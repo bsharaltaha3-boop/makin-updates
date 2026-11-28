@@ -17,7 +17,6 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" defer></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js" defer></script>
 <style>
 :root{--brand-dark:#25343d;--brand-slate:#33464f;--brand-navy:#2b3345;--brand-ochre:#caa642;--brand-sand:#b4a28a;--brand-cream:#e7e4d9;--brand-tint:#f2f5f7;--ink-900:#1a242c;--ink-700:#3d4f5c;--ink-500:#6b7d8a;--line:#dfe6ec;--line-strong:#c5d1db;--bg:#f4f6f8;--white:#ffffff;--green:#16794c;--green-bg:#e7f6ee;--blue:#15629a;--blue-bg:#e6f2fb;--orange:#b85610;--orange-bg:#fef1e6;--red:#b92222;--red-bg:#fdeaea;--radius:13px;--shadow:0 2px 12px rgba(43,58,68,0.06)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -3347,7 +3346,7 @@ body:not(.printing-cert) .st-card:not(.open),body:not(.printing-cert) .archive-c
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v161</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v162</span>
         </button>
       </div>
     </div>
@@ -34405,7 +34404,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v161";
+const TIBYAN_APP_VERSION = "v162";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -34507,6 +34506,7 @@ function installMakinOtaBannerGuard() {
   } catch {}
 }
 
+// ===== MAKIN v162: PURE FIREBASE RTDB REST API ENGINE (0 CONCURRENT SOCKETS + AUTO-RETRY + TOKEN REFRESH + PRINT=SILENT) =====
 function initCentralFirebaseSDK() {
   if (typeof firebase === "undefined") return false;
   try {
@@ -34516,9 +34516,10 @@ function initCentralFirebaseSDK() {
       _fbApp = firebase.app();
     }
     _fbAuth = firebase.auth();
-    _fbDb = firebase.database();
-    // v116 Spark Free-Tier Booster: start RTDB in goOffline() mode so idle apps hold 0 concurrent sockets!
-    try { _fbDb.goOffline(); _fbDbIsOnline = false; } catch {}
+    _fbDb = {
+      mode: "rest",
+      baseUrl: String(TIBYAN_FIREBASE_CONFIG.databaseURL || "").replace(/\/+$/, "")
+    };
 
     if (!_fbAuthListenerAttached) {
       _fbAuthListenerAttached = true;
@@ -34534,33 +34535,6 @@ function initCentralFirebaseSDK() {
   }
 }
 
-let _fbDbActiveOps = 0;
-let _fbDbIdleTimer = null;
-let _fbDbIsOnline = false;
-
-async function runWithFbDbOnline(opFn) {
-  if (!_fbDb) return null;
-  clearTimeout(_fbDbIdleTimer);
-  _fbDbIdleTimer = null;
-  _fbDbActiveOps++;
-  if (!_fbDbIsOnline) {
-    try { _fbDb.goOnline(); _fbDbIsOnline = true; } catch {}
-  }
-  try {
-    return await opFn();
-  } finally {
-    _fbDbActiveOps = Math.max(0, _fbDbActiveOps - 1);
-    if (_fbDbActiveOps === 0) {
-      clearTimeout(_fbDbIdleTimer);
-      _fbDbIdleTimer = setTimeout(() => {
-        if (_fbDb && _fbDbActiveOps === 0 && _activeFbListeners.length === 0) {
-          try { _fbDb.goOffline(); _fbDbIsOnline = false; } catch {}
-        }
-      }, 4500);
-    }
-  }
-}
-
 function isCentralCloudReady() {
   return Boolean(_fbAuth && _fbDb && typeof firebase !== "undefined");
 }
@@ -34569,44 +34543,141 @@ function getPlatformCloudUrl() {
   return TIBYAN_FIREBASE_CONFIG.databaseURL;
 }
 
+function _buildFbRestUrl(path, idToken = "", silent = false) {
+  const base = (_fbDb && _fbDb.baseUrl)
+    ? _fbDb.baseUrl
+    : String(TIBYAN_FIREBASE_CONFIG.databaseURL || "").replace(/\/+$/, "");
+  const cleanSegs = String(path || "")
+    .replace(/^\/+|\/+$/g, "")
+    .split("/")
+    .filter(Boolean)
+    .map(seg => encodeURIComponent(seg));
+  const pathPart = cleanSegs.length ? `/${cleanSegs.join("/")}.json` : "/.json";
+  const params = [];
+  if (idToken) params.push(`auth=${encodeURIComponent(idToken)}`);
+  if (silent) params.push("print=silent");
+  return `${base}${pathPart}${params.length ? "?" + params.join("&") : ""}`;
+}
+
+async function _getFbRestAuthToken(forceRefresh = false) {
+  try {
+    const u = _fbAuth?.currentUser;
+    if (!u) return "";
+    return await u.getIdToken(Boolean(forceRefresh));
+  } catch (e) {
+    console.warn("Firebase token fetch warning:", e?.message || e);
+    return "";
+  }
+}
+
+async function _fbRestRequest(method, path, bodyObj = undefined, opts = {}) {
+  if (!_fbDb) return { ok: false, status: 0, data: null };
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    return { ok: false, status: 0, offline: true, data: null };
+  }
+  const maxAttempts = Math.max(1, Number(opts.retries) || 3);
+  const timeoutMs = Math.max(4000, Number(opts.timeoutMs) || 12000);
+  const silent = Boolean(opts.silent);
+  const payloadStr = (method === "PUT" || method === "PATCH") ? JSON.stringify(bodyObj) : undefined;
+
+  let refreshedTokenOnce = false;
+  let token = await _getFbRestAuthToken(false);
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const url = _buildFbRestUrl(path, token, silent);
+    let controller = null;
+    let timer = null;
+    try {
+      if (typeof AbortController !== "undefined") {
+        controller = new AbortController();
+        timer = setTimeout(() => { try { controller.abort(); } catch {} }, timeoutMs);
+      }
+      const fetchOpts = {
+        method,
+        cache: "no-store",
+        headers: payloadStr !== undefined ? { "Content-Type": "application/json; charset=utf-8" } : undefined,
+        body: payloadStr,
+        signal: controller ? controller.signal : undefined
+      };
+      const res = await fetch(url, fetchOpts);
+      if (timer) clearTimeout(timer);
+
+      if (res.status === 401 && !refreshedTokenOnce && _fbAuth?.currentUser) {
+        refreshedTokenOnce = true;
+        const freshTok = await _getFbRestAuthToken(true);
+        if (freshTok && freshTok !== token) {
+          token = freshTok;
+          attempt--; // Retry immediately with refreshed auth token
+          continue;
+        }
+      }
+
+      if (res.status === 204) {
+        return { ok: true, status: 204, data: null };
+      }
+      if (res.ok) {
+        if (silent) return { ok: true, status: res.status, data: null };
+        const txt = await res.text();
+        if (!txt || txt === "null") return { ok: true, status: res.status, data: null };
+        try {
+          return { ok: true, status: res.status, data: JSON.parse(txt) };
+        } catch {
+          return { ok: true, status: res.status, data: null };
+        }
+      }
+
+      // Non-retryable client errors (permission denied / malformed request)
+      if (res.status === 400 || res.status === 403 || res.status === 404) {
+        console.warn(`fbRest ${method} ${res.status} on`, path);
+        return { ok: false, status: res.status, data: null };
+      }
+
+      // Transient server / rate-limit errors (429, 5xx) -> retry with exponential backoff + jitter
+      if (attempt < maxAttempts) {
+        const delayMs = (attempt === 1 ? 450 : 1250) + Math.floor(Math.random() * 280);
+        await new Promise(r => setTimeout(r, delayMs));
+        continue;
+      }
+      console.warn(`fbRest ${method} failed (${res.status}) on`, path);
+      return { ok: false, status: res.status, data: null };
+    } catch (e) {
+      if (timer) clearTimeout(timer);
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        return { ok: false, status: 0, offline: true, data: null };
+      }
+      if (attempt < maxAttempts) {
+        const delayMs = (attempt === 1 ? 450 : 1250) + Math.floor(Math.random() * 280);
+        await new Promise(r => setTimeout(r, delayMs));
+        continue;
+      }
+      console.warn(`fbRest ${method} error on`, path, e?.message || e);
+      return { ok: false, status: 0, data: null };
+    }
+  }
+  return { ok: false, status: 0, data: null };
+}
+
 async function fbDbGet(path) {
   if (!_fbDb) return null;
-  try {
-    return await runWithFbDbOnline(async () => {
-      const snap = await _fbDb.ref(path).once("value");
-      return snap.exists() ? snap.val() : null;
-    });
-  } catch (e) {
-    console.warn("fbDbGet error on", path, e?.message || e);
-    return null;
-  }
+  const res = await _fbRestRequest("GET", path, undefined, { retries: 3, timeoutMs: 12000, silent: false });
+  return res.ok ? res.data : null;
 }
 
 async function fbDbSet(path, val) {
   if (!_fbDb) return false;
-  try {
-    return Boolean(await runWithFbDbOnline(async () => {
-      if (val === null || val === undefined) await _fbDb.ref(path).remove();
-      else await _fbDb.ref(path).set(val);
-      return true;
-    }));
-  } catch (e) {
-    console.warn("fbDbSet error on", path, e?.message || e);
-    return false;
+  if (val === null || val === undefined) {
+    const res = await _fbRestRequest("DELETE", path, undefined, { retries: 3, timeoutMs: 12000, silent: true });
+    return Boolean(res.ok);
   }
+  const res = await _fbRestRequest("PUT", path, val, { retries: 3, timeoutMs: 15000, silent: true });
+  return Boolean(res.ok);
 }
 
 async function fbDbUpdate(path, patchObj) {
   if (!_fbDb || !patchObj || typeof patchObj !== "object") return false;
-  try {
-    return Boolean(await runWithFbDbOnline(async () => {
-      await _fbDb.ref(path).update(patchObj);
-      return true;
-    }));
-  } catch (e) {
-    console.warn("fbDbUpdate error on", path, e?.message || e);
-    return false;
-  }
+  if (Object.keys(patchObj).length === 0) return true;
+  const res = await _fbRestRequest("PATCH", path, patchObj, { retries: 3, timeoutMs: 15000, silent: true });
+  return Boolean(res.ok);
 }
 
 function fastStrHashV97(str) {
@@ -36494,17 +36565,12 @@ let _notifPollState = { uid: "", initAnn: true, initMsgs: true, initLinks: true,
 
 function stopLiveNotificationListeners() {
   if (_notifPollTimer) { clearInterval(_notifPollTimer); _notifPollTimer = null; }
-  _activeFbListeners.forEach(({ ref, ev, cb }) => {
-    try { ref.off(ev, cb); } catch {}
-  });
   _activeFbListeners = [];
 }
 
-function attachFbListener(path, ev, cb) {
-  if (!_fbDb) return;
-  const ref = _fbDb.ref(path);
-  ref.on(ev, cb, () => {});
-  _activeFbListeners.push({ ref, ev, cb });
+// v162: Pure REST architecture — permanent WebSocket listeners disabled to support 1,000+ concurrent users on Spark!
+function attachFbListener() {
+  return;
 }
 
 async function pollLiveNotificationsOnce(forceInitial = false) {
@@ -36658,7 +36724,7 @@ function seedNotifPollBaselineFromLocal(u) {
 function onAppReturnToForegroundPoll() {
   if (!navigator.onLine || !_fbAuth?.currentUser) return;
   const elapsed = Date.now() - (_notifPollState.lastPollAt || 0);
-  if (elapsed >= 210000) { // 3.5 minutes cooldown on foreground return
+  if (elapsed >= 90000) { // v162: 90s foreground cooldown -> near-instant check on return with 0 open sockets!
     pollLiveNotificationsOnce(false);
   }
 }
@@ -36668,52 +36734,17 @@ function startLiveNotificationListeners(skipImmediate = false) {
   if (!_fbDb || !_fbAuth?.currentUser) return;
   const u = getCurrentAccountUser();
   if (!u) return;
-  // v144: Instant Real-Time Listener on tiny config/announcement
-  attachFbListener("config/announcement", "value", snap => {
-    try {
-      const ann = snap?.val?.() || null;
-      renderGlobalAnnouncement(ann, null);
-      if (ann && ann.active && ann.body) {
-        deliverFounderAnnouncementIfNew(ann);
-      }
-    } catch {}
-  });
-  // v151: Instant Real-Time Listener on Supervisor Messages (sub-second delivery to teachers!)
-  if (isUserTeacherCapable(u) && u.supervisorId && u.supervisorStatus === "approved") {
-    let _msgRtFirst = true;
-    const _supIdRt = u.supervisorId;
-    attachFbListener(`messages/${_supIdRt}`, "value", snap => {
-      try {
-        const arr = normalizeMessagesArray(snap?.val?.());
-        tibyanAccounts.messages[_supIdRt] = arr;
-        saveAccountsState();
-        updateTeacherAccountDrawerUI();
-        if (_msgRtFirst) { _msgRtFirst = false; return; }
-        const curU = getCurrentAccountUser();
-        if (!curU) return;
-        const myUnread = arr.filter(m => m && (m.toTeacherId === "all" || m.toTeacherId === curU.id) && !(m.readBy && m.readBy[curU.id]));
-        if (myUnread.length) {
-          const latest = myUnread[0];
-          fireTibyanNotification(
-            `msg_${latest.id || latest.sentAt}`,
-            `📩 رسالة من المشرف: ${latest.title || "تنبيه"}`,
-            String(latest.body || "").slice(0, 120),
-            "📩",
-            () => openTeacherMessagesModal()
-          );
-        }
-      } catch {}
-    });
-  }
   if (!skipImmediate) {
     pollLiveNotificationsOnce(true);
   }
-  const intervalMs = isUserSupervisorCapable(u) ? 240000 : 360000; // 4 min Supervisor, 6 min Teacher
+  // v162: Pure REST lightweight polling with random jitter (3.5m Supervisor / 4.5m Teacher) -> 0 concurrent socket limit!
+  const baseMs = isUserSupervisorCapable(u) ? 210000 : 270000;
+  const jitterMs = Math.floor(Math.random() * 20000);
   _notifPollTimer = setInterval(() => {
     if (document.visibilityState === "visible" && navigator.onLine) {
       pollLiveNotificationsOnce(false);
     }
-  }, intervalMs);
+  }, baseMs + jitterMs);
 }
 
 // ==================== AUTOMATIC 10:00 AM CLASS-DAY REMINDER & WHATSAPP ENGINE (v64) ====================
@@ -37406,6 +37437,9 @@ async function syncCentralCloudNow(showFeedback = false) {
     }
 
     if (ok) {
+      _cloudBgRetryCount = 0;
+      clearTimeout(_cloudBgRetryTimer);
+      _cloudBgRetryTimer = null;
       if (_stateMutationSeq === seqAtStart) {
         localStorage.removeItem(CLOUD_DIRTY_KEY);
       }
@@ -37414,12 +37448,14 @@ async function syncCentralCloudNow(showFeedback = false) {
       if (showFeedback) showToast("✅ تم حفظ جميع بيانات الطلاب والتقارير على حسابك السحابي ☁️");
     } else {
       updateCentralCloudIndicatorUI("offline");
+      scheduleCloudSyncAutoRetry();
       if (showFeedback) showToast("⚠️ تعذّر الحفظ الآن — سيُعاد الحفظ تلقائياً عند استقرار الاتصال");
     }
     return ok;
   } catch (e) {
     console.warn("syncCentralCloudNow error:", e);
     updateCentralCloudIndicatorUI("offline");
+    scheduleCloudSyncAutoRetry();
     return false;
   } finally {
     _cloudSyncInFlight = false;
@@ -37430,11 +37466,30 @@ async function syncCentralCloudNow(showFeedback = false) {
   }
 }
 
+let _cloudBgRetryTimer = null;
+let _cloudBgRetryCount = 0;
+function scheduleCloudSyncAutoRetry() {
+  if (!navigator.onLine || !isCloudSyncDirty()) return;
+  if (_cloudBgRetryCount >= 3) return;
+  clearTimeout(_cloudBgRetryTimer);
+  const delays = [20000, 45000, 90000];
+  const waitMs = delays[_cloudBgRetryCount] || 60000;
+  _cloudBgRetryCount++;
+  _cloudBgRetryTimer = setTimeout(() => {
+    _cloudBgRetryTimer = null;
+    if (navigator.onLine && isCloudSyncDirty() && !_cloudSyncInFlight) {
+      syncCentralCloudNow(false);
+    }
+  }, waitMs);
+}
+
 function installAutoOnlineCloudSync() {
   if (_onlineSyncAttached) return;
   _onlineSyncAttached = true;
 
   window.addEventListener("online", async () => {
+    _cloudBgRetryCount = 0;
+    clearTimeout(_cloudBgRetryTimer);
     updateCentralCloudIndicatorUI("syncing");
     const u = getCurrentAccountUser();
     if (!u) return;
@@ -37459,5 +37514,5 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 
-<!-- Makin App v161 -->
+<!-- Makin App v162 -->
 </html>
