@@ -3347,7 +3347,7 @@ body:not(.printing-cert) .st-card:not(.open),body:not(.printing-cert) .archive-c
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v160</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v161</span>
         </button>
       </div>
     </div>
@@ -3505,9 +3505,8 @@ body:not(.printing-cert) .st-card:not(.open),body:not(.printing-cert) .archive-c
                 <label for="monthlyTargetDays">أيام الدوام المقررة للشهر</label>
                 <input type="number" id="monthlyTargetDays" min="1" max="31" onchange="updateMonthDaysTarget(this.value)">
               </div>
-              <div class="rep-mtools-grid-3">
+              <div class="rep-mtools-grid-3" style="grid-template-columns:1fr 1fr;">
                 <button type="button" class="btn btn-soft btn-sm" onclick="openMonthCarryModal()">➕ ضمّ يوم</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="openMonthlyBaselineModal()">📝 رصيد سابق</button>
                 <button type="button" class="btn btn-outline btn-sm" onclick="markMonthAsSubmitted(document.getElementById('monthlyHijriFilter').value)">✓ تم الرفع</button>
               </div>
             </div>
@@ -4149,34 +4148,35 @@ body:not(.printing-cert) .st-card:not(.open),body:not(.printing-cert) .archive-c
         </div>
       </div>
 
-      <!-- TAB 4: PRIOR MONTH PROGRESS FOR THIS STUDENT (v158 — MID-MONTH JOINERS) -->
+      <!-- TAB 4: CLEAN PRIOR MONTH BALANCE FOR THIS STUDENT (v161) -->
       <div class="stm-pane" id="stmPane_prior">
         <div class="stm-prior-hint">
-          📌 إذا بدأ الطالب أو الحلقة من منتصف الشهر، أدخل هنا ما حفظه وراجعه ونقاطه السابقة؛ وسيُدمج <b>تلقائياً</b> في التقرير الشهري والإحصائيات.
+          📌 أدخل رصيد الطالب من <b>بداية الشهر إلى آخر يوم تحدده</b>؛ يُضمّ تلقائياً للتقرير الشهري فوق أي أيام مسجّلة بعده، وتُوضع إشارة <b>✓</b> تلقائياً على أيام الفترة.
         </div>
 
         <div class="exec-card" style="margin-bottom:8px; padding:9px 10px;">
-          <div style="display:flex; align-items:end; gap:7px;">
+          <div style="display:flex; align-items:end; gap:7px; margin-bottom:7px;">
             <div class="field" style="flex:1; margin-bottom:0;">
               <label style="font-size:11px;">الشهر الهجري</label>
               <select id="stPriorMonthSelect" onchange="onStPriorMonthChange(this.value)" style="padding:6px 8px; font-size:12.5px; font-weight:800;"></select>
             </div>
             <button type="button" class="btn btn-danger btn-sm" style="height:35px; padding:0 10px;" onclick="clearStModalPriorData()">🗑️ مسح</button>
           </div>
+          <div class="field" style="margin-bottom:0;">
+            <label style="font-size:11px;">من بداية الشهر إلى يوم (آخر يوم بالرصيد السابق)</label>
+            <select id="stPriorToDateSelect" onchange="onStPriorToDateChange()" style="padding:6px 8px; font-size:12.5px; font-weight:800;"></select>
+          </div>
+          <div id="stPriorDateHint"></div>
         </div>
 
         <!-- Quran Prior Mem -->
         <div id="stPriorQuranMemBox" class="exec-card" style="margin-bottom:8px; border-right:3.5px solid #15629a;">
           <div class="mb-sec-ttl">
-            <span>📖 الحفظ بهذا الشهر (حساب تلقائي بالمصحف)</span>
-            <div style="display:flex; gap:4px;">
-              <button type="button" class="mb-mini-act" onclick="stPriorFillFromPlanStart()">📌 من بدايته</button>
-              <button type="button" class="mb-mini-act" onclick="stPriorQuickFullSurah()">⚡ سورة كاملة</button>
-            </div>
+            <span>📖 المحفوظ خلال الفترة (يحسب الصفحات تلقائياً)</span>
           </div>
           <div class="mb-surah-pair">
             <div class="field">
-              <label>من سورة (بداية الشهر)</label>
+              <label>السورة التي بدأ بها أول الشهر</label>
               <select id="stPriorFromSurah" onchange="onStPriorSurahChange('from', this.value)"></select>
             </div>
             <div class="field">
@@ -4186,7 +4186,7 @@ body:not(.printing-cert) .st-card:not(.open),body:not(.printing-cert) .archive-c
           </div>
           <div class="mb-surah-pair">
             <div class="field">
-              <label>إلى سورة (أين وصل الآن)</label>
+              <label>السورة التي وصل عندها باليوم المحدّد</label>
               <select id="stPriorToSurah" onchange="onStPriorSurahChange('to', this.value)"></select>
             </div>
             <div class="field">
@@ -4195,24 +4195,19 @@ body:not(.printing-cert) .st-card:not(.open),body:not(.printing-cert) .archive-c
             </div>
           </div>
           <div class="mb-auto-pg-row">
-            <div class="mb-auto-pg-lbl">صفحات الحفظ<small id="stPriorCalcHint">اختر «من» و«إلى» ليحسب الصفحات تلقائياً</small></div>
+            <div class="mb-auto-pg-lbl">صفحات المحفوظ<small id="stPriorCalcHint">اختر «من» و«إلى» ليحسب الصفحات تلقائياً</small></div>
             <input type="text" inputmode="decimal" id="stPriorMemPages" class="mb-auto-pg-inp" placeholder="0" oninput="onStPriorManualFieldChange()">
           </div>
-          <label class="check-inline" style="margin-top:7px; font-size:11.5px;">
-            <input type="checkbox" id="stPriorAutoAdvanceCheck" checked>
-            <span>🔄 إكمال حفظ الطالب تلقائياً من الآية التي تلي «إلى»</span>
-          </label>
         </div>
 
         <!-- Rashidi Prior Mem -->
         <div id="stPriorRashidiMemBox" class="exec-card" style="display:none; margin-bottom:8px; border-right:3.5px solid #6d28d9;">
           <div class="mb-sec-ttl">
-            <span>🔤 القاعدة الرشيدية بهذا الشهر</span>
-            <button type="button" class="mb-mini-act" onclick="stPriorFillFromPlanStart()">📌 من بدايته</button>
+            <span>🔤 القاعدة الرشيدية خلال الفترة</span>
           </div>
           <div class="exec-grid-2" style="margin-bottom:6px;">
-            <div class="field"><label style="font-size:10.5px;">من صفحة</label><input type="text" inputmode="numeric" id="stPriorRashidiFrom" style="text-align:center; padding:6px;" placeholder="1" oninput="onStPriorAyahOrRashidiChange()"></div>
-            <div class="field"><label style="font-size:10.5px;">إلى صفحة</label><input type="text" inputmode="numeric" id="stPriorRashidiTo" style="text-align:center; padding:6px;" placeholder="8" oninput="onStPriorAyahOrRashidiChange()"></div>
+            <div class="field"><label style="font-size:10.5px;">من صفحة (أول الشهر)</label><input type="text" inputmode="numeric" id="stPriorRashidiFrom" style="text-align:center; padding:6px;" placeholder="1" oninput="onStPriorAyahOrRashidiChange()"></div>
+            <div class="field"><label style="font-size:10.5px;">إلى صفحة (اليوم المحدّد)</label><input type="text" inputmode="numeric" id="stPriorRashidiTo" style="text-align:center; padding:6px;" placeholder="8" oninput="onStPriorAyahOrRashidiChange()"></div>
           </div>
           <div class="mb-auto-pg-row">
             <div class="mb-auto-pg-lbl">صفحات الرشيدي<small id="stPriorRashidiHint">أدخل من ص ← إلى ص ليحسبها تلقائياً</small></div>
@@ -4220,70 +4215,29 @@ body:not(.printing-cert) .st-card:not(.open),body:not(.printing-cert) .archive-c
           </div>
         </div>
 
-        <!-- Review & Points -->
+        <!-- Review, Points & Absences (Direct & Clean) -->
         <div class="exec-card" style="margin-bottom:8px; border-right:3.5px solid #c8a14b;">
-          <div class="mb-sec-ttl"><span id="stPriorRevPtsTitle">📘 المراجعة والنقاط بهذا الشهر</span></div>
-          <div class="exec-grid-2" id="stPriorRevPtsGrid">
+          <div class="mb-sec-ttl"><span id="stPriorRevPtsTitle">📘 المراجعة والنقاط والغياب (يدوياً)</span></div>
+          <div class="exec-grid-2" id="stPriorRevPtsGrid" style="margin-bottom:8px;">
             <div class="field" id="stPriorRevCol">
               <label style="font-size:10.5px;">صفحات المراجعة</label>
-              <input type="text" inputmode="decimal" id="stPriorRevPages" style="padding:6px 8px; text-align:center; font-weight:800; font-size:14px;" placeholder="0" oninput="onStPriorManualFieldChange()">
-              <div class="mb-qadd-row">
-                <button type="button" class="mb-qadd-btn" onclick="stPriorStepField('stPriorRevPages',1)">+1</button>
-                <button type="button" class="mb-qadd-btn" onclick="stPriorStepField('stPriorRevPages',2)">+2</button>
-                <button type="button" class="mb-qadd-btn" onclick="stPriorStepField('stPriorRevPages',5)">+5</button>
-                <button type="button" class="mb-qadd-btn" onclick="stPriorStepField('stPriorRevPages',10)">+10</button>
-              </div>
+              <input type="text" inputmode="decimal" id="stPriorRevPages" style="padding:7px 8px; text-align:center; font-weight:800; font-size:14px;" placeholder="0" oninput="onStPriorManualFieldChange()">
             </div>
             <div class="field" id="stPriorPtsCol">
-              <label style="font-size:10.5px;">النقاط السابقة</label>
-              <input type="text" inputmode="numeric" id="stPriorPoints" style="padding:6px 8px; text-align:center; font-weight:800; font-size:14px;" placeholder="0" oninput="onStPriorManualFieldChange()">
-              <div class="mb-qadd-row">
-                <button type="button" class="mb-qadd-btn" onclick="stPriorStepField('stPriorPoints',10)">+10</button>
-                <button type="button" class="mb-qadd-btn" onclick="stPriorStepField('stPriorPoints',20)">+20</button>
-                <button type="button" class="mb-qadd-btn" onclick="stPriorStepField('stPriorPoints',50)">+50</button>
-                <button type="button" class="mb-qadd-btn" onclick="stPriorStepField('stPriorPoints',100)">+100</button>
-              </div>
+              <label style="font-size:10.5px;">النقاط</label>
+              <input type="text" inputmode="numeric" id="stPriorPoints" style="padding:7px 8px; text-align:center; font-weight:800; font-size:14px;" placeholder="0" oninput="onStPriorManualFieldChange()">
             </div>
           </div>
-        </div>
-
-        <!-- Optional Details: Sabr, Period, Attendance, Note -->
-        <div class="exec-card" style="margin-bottom:8px; border-right:3.5px solid #16794c; padding:8px 10px;">
-          <details id="stPriorOptDetails" class="mb-opt-details">
-            <summary>
-              <span>⚙️ تفاصيل إضافية (سبر جزء • حضور وغياب • فترة خاصة • ملاحظة)</span>
-              <span style="font-size:10.5px; color:var(--ink-500);">اختياري ▾</span>
-            </summary>
-
-            <div class="mb-sabr-row" id="stPriorSabrRow">
-              <div class="field"><label style="font-size:10.5px;">سبر جزء سابق</label><select id="stPriorSabrJuz" style="padding:6px 7px; font-size:12px;" onchange="onStPriorManualFieldChange()"></select></div>
-              <div class="field"><label style="font-size:10.5px;">العلامة %</label><input type="text" inputmode="numeric" id="stPriorSabrScore" style="padding:6px 7px; font-size:12.5px; text-align:center; font-weight:800; direction:ltr;" placeholder="98" oninput="onStPriorManualFieldChange()"></div>
+          <div class="exec-grid-2">
+            <div class="field">
+              <label style="font-size:10.5px;">غياب مبرر</label>
+              <input type="text" inputmode="numeric" id="stPriorExcusedDays" style="padding:7px 8px; text-align:center; font-weight:800; font-size:14px;" placeholder="0" oninput="onStPriorManualFieldChange()">
             </div>
-
-            <div class="mb-st-period-box">
-              <div style="font-size:10.8px; font-weight:800; color:var(--brand-slate); margin-bottom:5px;">📅 فترة دوام سابقة لهذا الطالب (حساب تلقائي)</div>
-              <div class="exec-grid-2" style="gap:5px;">
-                <div class="field"><label style="font-size:10px;">من تاريخ</label><input type="date" id="stPriorFromDate" style="padding:4px 5px; font-size:11.5px; direction:ltr; text-align:center;" onchange="onStPriorDateRangeChange()"></div>
-                <div class="field"><label style="font-size:10px;">إلى تاريخ</label><input type="date" id="stPriorToDate" style="padding:4px 5px; font-size:11.5px; direction:ltr; text-align:center;" onchange="onStPriorDateRangeChange()"></div>
-              </div>
-              <div id="stPriorDateHint"></div>
-              <div class="mb-st-period-acts" id="stPriorPeriodBtns">
-                <button type="button" class="g" onclick="stPriorQuickCalcFromPeriod('att')">✓ حضوره</button>
-                <button type="button" id="stPriorCalcRevBtn" onclick="stPriorQuickCalcFromPeriod('rev')">📘 مراجعته</button>
-                <button type="button" id="stPriorCalcPtsBtn" onclick="stPriorQuickCalcFromPeriod('pts')">⭐ نقاطه</button>
-              </div>
+            <div class="field">
+              <label style="font-size:10.5px;">غياب غير مبرر</label>
+              <input type="text" inputmode="numeric" id="stPriorAbsentDays" style="padding:7px 8px; text-align:center; font-weight:800; font-size:14px;" placeholder="0" oninput="onStPriorManualFieldChange()">
             </div>
-
-            <div class="form-grid" style="grid-template-columns:repeat(3, 1fr); gap:6px; margin-bottom:6px;">
-              <div class="field"><label style="font-size:10.5px;">أيام حضور</label><input type="text" inputmode="numeric" id="stPriorPresentDays" style="padding:5px 7px; font-size:12.5px; text-align:center; font-weight:800;" placeholder="0" oninput="onStPriorManualFieldChange()"></div>
-              <div class="field"><label style="font-size:10.5px;">غياب مبرر</label><input type="text" inputmode="numeric" id="stPriorExcusedDays" style="padding:5px 7px; font-size:12.5px; text-align:center; font-weight:800;" placeholder="0" oninput="onStPriorAbsChange()"></div>
-              <div class="field"><label style="font-size:10.5px;">غياب غير مبرر</label><input type="text" inputmode="numeric" id="stPriorAbsentDays" style="padding:5px 7px; font-size:12.5px; text-align:center; font-weight:800;" placeholder="0" oninput="onStPriorAbsChange()"></div>
-            </div>
-
-            <div class="field" style="margin-bottom:0;">
-              <input type="text" id="stPriorNote" style="padding:5.5px 8px; font-size:11.8px;" placeholder="ملاحظة سابقة اختيارية (تظهر بالتقرير الشهري)..." oninput="onStPriorManualFieldChange()">
-            </div>
-          </details>
+          </div>
         </div>
       </div>
 
@@ -4324,15 +4278,15 @@ body:not(.printing-cert) .st-card:not(.open),body:not(.printing-cert) .archive-c
   </div>
 </div>
 
-<!-- ===== MODAL: MONTHLY BASELINE & FAST MID-MONTH ONBOARDING STUDIO (v157) ===== -->
+<!-- ===== MODAL: CLEAN PRIOR MONTH BALANCE FOR HALAQA (v161) ===== -->
 <div class="modal-backdrop exec-modal-backdrop" id="monthBaselineModal" style="z-index:154;" onclick="if(event.target===this) closeModal('monthBaselineModal')">
-  <div class="exec-modal-box" style="max-width:620px;">
+  <div class="exec-modal-box" style="max-width:600px;">
     <div class="exec-modal-hdr">
       <div class="es-handle"></div>
       <div class="exec-modal-hdr-row">
         <div style="min-width:0; flex:1;">
-          <h3 id="mbModalTitle">📝 رصيد الأيام الماضية</h3>
-          <div class="exec-modal-sub" id="mbModalSub">أدخل لكل طالب حفظه ومراجعته ونقاطه ليُدمج تلقائياً في التقرير الشهري</div>
+          <h3 id="mbModalTitle">📝 رصيد سابق للشهر</h3>
+          <div class="exec-modal-sub" id="mbModalSub">يُدمج تلقائياً مع الأيام المسجّلة بعده وتُوضع إشارة ✓ على أيام الفترة</div>
         </div>
         <button type="button" class="exec-modal-close" onclick="closeModal('monthBaselineModal')" aria-label="إغلاق">×</button>
       </div>
@@ -4342,44 +4296,17 @@ body:not(.printing-cert) .st-card:not(.open),body:not(.printing-cert) .archive-c
       <div id="mbLiveKpiBar" class="mb-kpi-4"></div>
 
       <div class="exec-card" style="margin-bottom:8px; padding:9px 10px;">
-        <div class="mb-month-row">
+        <div class="exec-grid-2" style="margin-bottom:0;">
           <div class="field">
-            <label>الشهر الهجري (للتقرير الشهري)</label>
-            <select id="mbMonthSelect" onchange="onMbMonthSelectChange(this.value)"></select>
+            <label>الشهر الهجري</label>
+            <select id="mbMonthSelect" onchange="onMbMonthSelectChange(this.value)" style="padding:6px 8px; font-size:12.5px; font-weight:800;"></select>
           </div>
           <div class="field">
-            <label>أيام دوام مضت</label>
-            <input type="text" inputmode="numeric" id="mbExtraDays" placeholder="مثال: 6" oninput="onMbExtraDaysInput(this.value)">
+            <label>من أول الشهر إلى يوم *</label>
+            <select id="mbToDateSelect" onchange="onMbToDateSelectChange()" style="padding:6px 8px; font-size:12.5px; font-weight:800;"></select>
           </div>
         </div>
-
-        <details class="mb-tools-drawer" id="mbGlobalToolsDrawer">
-          <summary>
-            <span>🗓️ أدوات عامة للحلقة (تحديد فترة الشهر وتعبئة جماعية)</span>
-            <span style="font-size:11px; color:var(--ink-500);">اختياري ▾</span>
-          </summary>
-          <div class="mb-preset-chips">
-            <button type="button" class="mb-pchip" onclick="applyMbDatePreset('month_to_today')">📅 من أول الشهر لليوم</button>
-            <button type="button" class="mb-pchip" onclick="applyMbDatePreset('first_week')">📆 أول أسبوع</button>
-            <button type="button" class="mb-pchip" onclick="applyMbDatePreset('first_two_weeks')">📆 أول أسبوعين</button>
-            <button type="button" class="mb-pchip" onclick="applyMbDatePreset('full_month')">🗓️ الشهر كاملاً</button>
-          </div>
-          <div class="exec-grid-2" style="margin-bottom:0;">
-            <div class="field">
-              <label>من تاريخ</label>
-              <input type="date" id="mbFromDate" style="direction:ltr; text-align:center;" onchange="onMbDateRangeChange()">
-            </div>
-            <div class="field">
-              <label>إلى تاريخ</label>
-              <input type="date" id="mbToDate" style="direction:ltr; text-align:center;" onchange="onMbDateRangeChange()">
-            </div>
-          </div>
-          <div id="mbPeriodCalcHint"></div>
-          <div id="mbBulkActionsWrap"></div>
-          <div style="margin-top:7px; text-align:left;">
-            <a href="#" onclick="event.preventDefault(); closeModal('monthBaselineModal'); openNewSessionModal(true);" style="font-size:11.5px; color:var(--blue); font-weight:800; text-decoration:none;">📅 أو تسجيل يوم دوام كامل بتاريخ محدد ←</a>
-          </div>
-        </details>
+        <div id="mbPeriodCalcHint"></div>
       </div>
 
       <div class="exec-card" style="margin-bottom:8px; padding:8px 10px;">
@@ -4396,11 +4323,7 @@ body:not(.printing-cert) .st-card:not(.open),body:not(.printing-cert) .archive-c
       <div id="mbStudentsList"></div>
     </div>
 
-    <div class="exec-modal-footer" style="flex-direction:column; align-items:stretch; gap:0; padding-top:8px;">
-      <label class="mb-sync-bar">
-        <input type="checkbox" id="mbSyncStudentProfilesCheck" checked>
-        <span>🔄 إكمال الحفظ تلقائياً بعد «إلى» + دمج النقاط السابقة بدورة النقاط والأجزاء المسبورة</span>
-      </label>
+    <div class="exec-modal-footer" style="padding-top:9px;">
       <div style="display:flex; gap:6px; width:100%; align-items:center;">
         <button type="button" class="btn btn-danger btn-sm" onclick="clearCurrentMonthBaseline()">🗑️ مسح الشهر</button>
         <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('monthBaselineModal')">إلغاء</button>
@@ -15437,10 +15360,6 @@ function syncStPriorTrackUI() {
   const ptsCol = document.getElementById("stPriorPtsCol");
   const revPtsGrid = document.getElementById("stPriorRevPtsGrid");
   const revPtsTtl = document.getElementById("stPriorRevPtsTitle");
-  const sabrRow = document.getElementById("stPriorSabrRow");
-  const calcRevBtn = document.getElementById("stPriorCalcRevBtn");
-  const calcPtsBtn = document.getElementById("stPriorCalcPtsBtn");
-  const pBtns = document.getElementById("stPriorPeriodBtns");
 
   if (qBox) qBox.style.display = isRashidi ? "none" : "block";
   if (rBox) rBox.style.display = isRashidi ? "block" : "none";
@@ -15448,26 +15367,24 @@ function syncStPriorTrackUI() {
   if (ptsCol) ptsCol.style.display = ptsOn ? "block" : "none";
   if (revPtsGrid) {
     const showBoth = !isRashidi && ptsOn;
+    revPtsGrid.style.display = (!isRashidi || ptsOn) ? "grid" : "none";
     revPtsGrid.style.gridTemplateColumns = showBoth ? "repeat(2, minmax(0, 1fr))" : "1fr";
-    const card = revPtsGrid.closest(".exec-card");
-    if (card) card.style.display = (!isRashidi || ptsOn) ? "block" : "none";
   }
   if (revPtsTtl) {
     revPtsTtl.textContent = !isRashidi && ptsOn
-      ? "📘 المراجعة والنقاط بهذا الشهر"
-      : (!isRashidi ? "📘 المراجعة بهذا الشهر" : "⭐ النقاط السابقة بهذا الشهر");
-  }
-  if (sabrRow) sabrRow.style.display = isRashidi ? "none" : "grid";
-  if (calcRevBtn) calcRevBtn.style.display = isRashidi ? "none" : "";
-  if (calcPtsBtn) calcPtsBtn.style.display = ptsOn ? "" : "none";
-  if (pBtns) {
-    const cnt = 1 + (isRashidi ? 0 : 1) + (ptsOn ? 1 : 0);
-    pBtns.style.gridTemplateColumns = `repeat(${cnt}, minmax(0, 1fr))`;
+      ? "📘 المراجعة والنقاط والغياب (يدوياً)"
+      : (!isRashidi ? "📘 المراجعة والغياب (يدوياً)" : (ptsOn ? "⭐ النقاط والغياب (يدوياً)" : "📅 الغياب (يدوياً)"));
   }
 }
 
 function _readStPriorFormObj() {
+  const h = getActiveHalaqa();
   const isRashidi = (document.getElementById("stTrackInput")?.value || "quran") === "rashidi";
+  const monthLbl = (document.getElementById("stPriorMonthSelect")?.value || _stPriorActiveMonth || getExactHijriInfo(todayISO()).monthLabel).trim();
+  const bounds = _findHijriMonthIsoBounds(monthLbl);
+  const toDate = document.getElementById("stPriorToDateSelect")?.value || "";
+  const fromDate = toDate ? (bounds.firstIso || toDate) : "";
+
   const fromSid = document.getElementById("stPriorFromSurah")?.value || "";
   const toSid = document.getElementById("stPriorToSurah")?.value || "";
   const s1 = fromSid ? SURAH_MAP[Number(fromSid)] : null;
@@ -15480,18 +15397,18 @@ function _readStPriorFormObj() {
   const mPg = isRashidi ? rPg : parseArabicNum(document.getElementById("stPriorMemPages")?.value, 0);
   const revPg = isRashidi ? 0 : parseArabicNum(document.getElementById("stPriorRevPages")?.value, 0);
   const pts = Math.max(0, Math.round(parseArabicNum(document.getElementById("stPriorPoints")?.value, 0)));
-  const sabrJuz = isRashidi ? "" : (document.getElementById("stPriorSabrJuz")?.value || "");
-  const scRaw = toAsciiDigits(document.getElementById("stPriorSabrScore")?.value || "").replace(/[^0-9.]/g, "");
-  const sabrScore = (sabrJuz && scRaw !== "") ? Math.max(0, Math.min(100, Math.round(Number(scRaw)))) : "";
-  const pres = Math.max(0, Math.round(parseArabicNum(document.getElementById("stPriorPresentDays")?.value, 0)));
   const exc = Math.max(0, Math.round(parseArabicNum(document.getElementById("stPriorExcusedDays")?.value, 0)));
   const abs = Math.max(0, Math.round(parseArabicNum(document.getElementById("stPriorAbsentDays")?.value, 0)));
-  const note = (document.getElementById("stPriorNote")?.value || "").trim();
-  const fromDate = document.getElementById("stPriorFromDate")?.value || "";
-  const toDate = document.getElementById("stPriorToDate")?.value || "";
+
+  const stats = (h && fromDate && toDate) ? _countClassDaysInRange(h, fromDate, toDate) : null;
+  const pres = stats ? Math.max(0, stats.total - exc - abs) : 0;
 
   const fromMem = isRashidi ? (rf ? `الرشيدي ص ${rf}` : "") : (s1 ? `${s1.n} - ${fA}` : "");
   const toMem = isRashidi ? (rt ? `الرشيدي ص ${rt}` : (rf ? `الرشيدي ص ${rf}` : "")) : (s2 ? `${s2.n} - ${tA}` : "");
+
+  // Preserve legacy sabrJuz/note if student already had them stored previously
+  const stId = (document.getElementById("stEditId")?.value || "").trim();
+  const prevStored = (stId && h?.monthlyBaselines?.[monthLbl]?.students?.[stId]) || {};
 
   return {
     fromMem, toMem,
@@ -15508,7 +15425,9 @@ function _readStPriorFormObj() {
     presentDays: pres,
     excusedDays: exc,
     absentDays: abs,
-    sabrJuz, sabrScore, note,
+    sabrJuz: prevStored.sabrJuz || "",
+    sabrScore: prevStored.sabrScore !== undefined ? prevStored.sabrScore : "",
+    note: prevStored.note || "",
     fromDate, toDate
   };
 }
@@ -15542,8 +15461,9 @@ function loadStPriorMonthFields(stId, monthLbl, forcedDir = "") {
   if (!h) return;
   _stPriorActiveMonth = monthLbl || getExactHijriInfo(todayISO()).monthLabel;
   const dir = forcedDir || document.getElementById("stDirectionInput")?.value || h.defaultDir || "desc";
-  const rawB = (stId && h.monthlyBaselines?.[_stPriorActiveMonth]?.students?.[stId])
-    ? JSON.parse(JSON.stringify(h.monthlyBaselines[_stPriorActiveMonth].students[stId]))
+  const bMonth = h.monthlyBaselines?.[_stPriorActiveMonth] || {};
+  const rawB = (stId && bMonth.students?.[stId])
+    ? JSON.parse(JSON.stringify(bMonth.students[stId]))
     : {};
 
   if (!rawB.fromSurahId && rawB.fromMem) {
@@ -15553,6 +15473,14 @@ function loadStPriorMonthFields(stId, monthLbl, forcedDir = "") {
   if (!rawB.toSurahId && rawB.toMem) {
     const p2 = _parseBaselineSurahText(rawB.toMem);
     if (p2.surahId) { rawB.toSurahId = p2.surahId; rawB.toAyah = p2.ayah || SURAH_MAP[Number(p2.surahId)]?.a || 1; }
+  }
+
+  const effToDate = rawB.toDate || bMonth.toDate || "";
+  const toSel = document.getElementById("stPriorToDateSelect");
+  if (toSel) {
+    toSel.innerHTML = _buildHijriMonthDayOptionsHtml(h, _stPriorActiveMonth, effToDate);
+    toSel.value = effToDate;
+    _syncStPriorSelectLabel(toSel);
   }
 
   const fSel = document.getElementById("stPriorFromSurah");
@@ -15583,23 +15511,8 @@ function loadStPriorMonthFields(stId, monthLbl, forcedDir = "") {
   setVal("stPriorRashidiPages", rawB.rashidiPages || "");
   setVal("stPriorRevPages", rawB.revPages || "");
   setVal("stPriorPoints", rawB.points || "");
-  setVal("stPriorSabrScore", rawB.sabrScore !== undefined && rawB.sabrScore !== "" ? rawB.sabrScore : "");
-  setVal("stPriorFromDate", rawB.fromDate || "");
-  setVal("stPriorToDate", rawB.toDate || "");
-  setVal("stPriorPresentDays", rawB.presentDays || "");
   setVal("stPriorExcusedDays", rawB.excusedDays || "");
   setVal("stPriorAbsentDays", rawB.absentDays || "");
-  const nEl = document.getElementById("stPriorNote");
-  if (nEl) nEl.value = rawB.note || "";
-
-  const sjSel = document.getElementById("stPriorSabrJuz");
-  if (sjSel) {
-    sjSel.innerHTML = juzOptionsHtml(rawB.sabrJuz || "");
-    sjSel.value = rawB.sabrJuz || "";
-    _syncStPriorSelectLabel(sjSel);
-  }
-  const advCb = document.getElementById("stPriorAutoAdvanceCheck");
-  if (advCb) advCb.checked = true;
 
   const hintEl = document.getElementById("stPriorCalcHint");
   if (hintEl) {
@@ -15610,10 +15523,7 @@ function loadStPriorMonthFields(stId, monthLbl, forcedDir = "") {
   const rHint = document.getElementById("stPriorRashidiHint");
   if (rHint) rHint.textContent = rawB.rashidiPages > 0 ? `✓ حُسبت تلقائياً (${rawB.rashidiPages} ص)` : "أدخل من ص ← إلى ص ليحسبها تلقائياً";
 
-  const optDet = document.getElementById("stPriorOptDetails");
-  if (optDet) optDet.open = _hasMbStudentOptData(rawB);
-
-  onStPriorDateRangeChange(false);
+  onStPriorToDateChange();
   syncStPriorTrackUI();
   _refreshStPriorTabDot();
 }
@@ -15621,6 +15531,17 @@ function loadStPriorMonthFields(stId, monthLbl, forcedDir = "") {
 function onStPriorMonthChange(monthLbl) {
   const stId = (document.getElementById("stEditId")?.value || "").trim();
   loadStPriorMonthFields(stId, monthLbl);
+}
+
+function onStPriorToDateChange() {
+  const h = getActiveHalaqa();
+  const monthLbl = (document.getElementById("stPriorMonthSelect")?.value || _stPriorActiveMonth || "").trim();
+  const toIso = document.getElementById("stPriorToDateSelect")?.value || "";
+  const hint = document.getElementById("stPriorDateHint");
+  if (hint) {
+    hint.innerHTML = _buildBaselinePeriodStatusHtml(h, monthLbl, toIso);
+  }
+  _refreshStPriorTabDot();
 }
 
 function onStPriorSurahChange(which, sidVal) {
@@ -15682,140 +15603,6 @@ function onStPriorAyahOrRashidiChange() {
   _refreshStPriorTabDot();
 }
 
-function stPriorFillFromPlanStart() {
-  const isRashidi = (document.getElementById("stTrackInput")?.value || "quran") === "rashidi";
-  if (isRashidi) {
-    const p = Math.max(1, Math.round(parseArabicNum(document.getElementById("stRashidiPageInput")?.value, 1)));
-    const fEl = document.getElementById("stPriorRashidiFrom");
-    const tEl = document.getElementById("stPriorRashidiTo");
-    if (fEl) fEl.value = String(p);
-    if (tEl && !tEl.value) tEl.value = String(p);
-    onStPriorAyahOrRashidiChange();
-    return;
-  }
-  const dir = document.getElementById("stDirectionInput")?.value || "desc";
-  const sid = document.getElementById("stStartSurahInput")?.value || (dir === "asc" ? "2" : "114");
-  const sObj = SURAH_MAP[Number(sid)];
-  if (!sObj) return;
-  const aVal = Math.max(1, Math.min(sObj.a, parseArabicNum(document.getElementById("stStartAyahInput")?.value, 1)));
-  const fSel = document.getElementById("stPriorFromSurah");
-  if (fSel) { fSel.value = String(sObj.id); _syncStPriorSelectLabel(fSel); }
-  const fA = document.getElementById("stPriorFromAyah");
-  if (fA) fA.value = String(aVal);
-  const fLbl = document.getElementById("stPriorFromAyahLbl");
-  if (fLbl) fLbl.textContent = `من آية (1–${sObj.a})`;
-  const tSel = document.getElementById("stPriorToSurah");
-  if (tSel && !tSel.value) {
-    tSel.value = String(sObj.id);
-    _syncStPriorSelectLabel(tSel);
-    const tA = document.getElementById("stPriorToAyah");
-    if (tA) tA.value = String(sObj.a);
-    const tLbl = document.getElementById("stPriorToAyahLbl");
-    if (tLbl) tLbl.textContent = `إلى آية (1–${sObj.a})`;
-  }
-  onStPriorAyahOrRashidiChange();
-}
-
-function stPriorQuickFullSurah() {
-  const dir = document.getElementById("stDirectionInput")?.value || "desc";
-  const sid = document.getElementById("stPriorFromSurah")?.value || document.getElementById("stStartSurahInput")?.value || (dir === "asc" ? "2" : "114");
-  const sObj = SURAH_MAP[Number(sid)];
-  if (!sObj) return;
-  const fSel = document.getElementById("stPriorFromSurah");
-  const tSel = document.getElementById("stPriorToSurah");
-  if (fSel) { fSel.value = String(sObj.id); _syncStPriorSelectLabel(fSel); }
-  if (tSel) { tSel.value = String(sObj.id); _syncStPriorSelectLabel(tSel); }
-  const fA = document.getElementById("stPriorFromAyah");
-  const tA = document.getElementById("stPriorToAyah");
-  if (fA) fA.value = "1";
-  if (tA) tA.value = String(sObj.a);
-  const fLbl = document.getElementById("stPriorFromAyahLbl");
-  const tLbl = document.getElementById("stPriorToAyahLbl");
-  if (fLbl) fLbl.textContent = `من آية (1–${sObj.a})`;
-  if (tLbl) tLbl.textContent = `إلى آية (1–${sObj.a})`;
-  onStPriorAyahOrRashidiChange();
-}
-
-function stPriorStepField(inputId, delta) {
-  const el = document.getElementById(inputId);
-  if (!el) return;
-  const cur = parseArabicNum(el.value, 0);
-  const nxt = Math.max(0, Math.round((cur + delta) * 100) / 100);
-  el.value = nxt || "";
-  _refreshStPriorTabDot();
-}
-
-function onStPriorDateRangeChange(autoFillAtt = true) {
-  const h = getActiveHalaqa();
-  const f = document.getElementById("stPriorFromDate")?.value || "";
-  const t = document.getElementById("stPriorToDate")?.value || "";
-  const stats = _countClassDaysInRange(h, f, t);
-  const hint = document.getElementById("stPriorDateHint");
-  if (hint) {
-    hint.innerHTML = stats
-      ? `<div style="font-size:10.5px; font-weight:700; color:var(--blue); margin-top:4px;">📊 دوام هذه الفترة: <b>${stats.total}</b> يوم (${stats.daily} تسميع + ${stats.rev} مراجعة)</div>`
-      : "";
-  }
-  if (autoFillAtt && stats) {
-    const days = stats.unrecorded > 0 ? stats.unrecorded : stats.total;
-    const exc = Math.max(0, Math.round(parseArabicNum(document.getElementById("stPriorExcusedDays")?.value, 0)));
-    const abs = Math.max(0, Math.round(parseArabicNum(document.getElementById("stPriorAbsentDays")?.value, 0)));
-    const pEl = document.getElementById("stPriorPresentDays");
-    if (pEl) pEl.value = String(Math.max(0, days - exc - abs));
-  }
-  _refreshStPriorTabDot();
-}
-
-function onStPriorAbsChange() {
-  const h = getActiveHalaqa();
-  const f = document.getElementById("stPriorFromDate")?.value || "";
-  const t = document.getElementById("stPriorToDate")?.value || "";
-  const stats = _countClassDaysInRange(h, f, t);
-  if (stats) {
-    const days = stats.unrecorded > 0 ? stats.unrecorded : stats.total;
-    const exc = Math.max(0, Math.round(parseArabicNum(document.getElementById("stPriorExcusedDays")?.value, 0)));
-    const abs = Math.max(0, Math.round(parseArabicNum(document.getElementById("stPriorAbsentDays")?.value, 0)));
-    const pEl = document.getElementById("stPriorPresentDays");
-    if (pEl) pEl.value = String(Math.max(0, days - exc - abs));
-  }
-  _refreshStPriorTabDot();
-}
-
-function stPriorQuickCalcFromPeriod(kind) {
-  const h = getActiveHalaqa();
-  if (!h) return;
-  const f = document.getElementById("stPriorFromDate")?.value || "";
-  const t = document.getElementById("stPriorToDate")?.value || "";
-  const stats = _countClassDaysInRange(h, f, t);
-  const days = stats ? (stats.unrecorded > 0 ? stats.unrecorded : stats.total) : 0;
-  if (kind === "att") {
-    if (!days) { showToast("اختر «من تاريخ» و«إلى تاريخ» أولاً"); return; }
-    const exc = Math.max(0, Math.round(parseArabicNum(document.getElementById("stPriorExcusedDays")?.value, 0)));
-    const abs = Math.max(0, Math.round(parseArabicNum(document.getElementById("stPriorAbsentDays")?.value, 0)));
-    const pEl = document.getElementById("stPriorPresentDays");
-    if (pEl) pEl.value = String(Math.max(0, days - exc - abs));
-    showToast(`✓ أيام حضور الطالب: ${Math.max(0, days - exc - abs)}`);
-  } else if (kind === "rev") {
-    const revSess = stats ? Math.max(1, stats.rev) : 1;
-    const revPace = Math.max(1, Number(document.getElementById("stRevPaceInput")?.value || h.defaultRevPace || 2));
-    const val = Math.round(revSess * revPace * 100) / 100;
-    const rEl = document.getElementById("stPriorRevPages");
-    if (rEl) rEl.value = String(val);
-    showToast(`📘 صفحات المراجعة المقدّرة: ${val} ص`);
-  } else if (kind === "pts") {
-    const isRashidi = (document.getElementById("stTrackInput")?.value || "quran") === "rashidi";
-    const mPg = parseArabicNum(document.getElementById(isRashidi ? "stPriorRashidiPages" : "stPriorMemPages")?.value, 0);
-    const rPg = isRashidi ? 0 : parseArabicNum(document.getElementById("stPriorRevPages")?.value, 0);
-    const pres = Math.max(0, Math.round(parseArabicNum(document.getElementById("stPriorPresentDays")?.value, 0)));
-    const sabrBonus = (!isRashidi && document.getElementById("stPriorSabrJuz")?.value) ? 20 : 0;
-    const est = Math.round((mPg * 4) + (rPg * 2) + (pres * 2) + sabrBonus);
-    const ptEl = document.getElementById("stPriorPoints");
-    if (ptEl) ptEl.value = est || "";
-    showToast(est > 0 ? `⭐ النقاط المقدّرة: ${est}` : "أدخل الحفظ أو الحضور أولاً");
-  }
-  _refreshStPriorTabDot();
-}
-
 function onStPriorManualFieldChange() {
   _refreshStPriorTabDot();
 }
@@ -15826,12 +15613,12 @@ function clearStModalPriorData() {
   const tSel = document.getElementById("stPriorToSurah");
   if (fSel) { fSel.innerHTML = surahOptionsHtml("", "-- اختر سورة البداية --", dir); _syncStPriorSelectLabel(fSel); }
   if (tSel) { tSel.innerHTML = surahOptionsHtml("", "-- اختر سورة النهاية --", dir); _syncStPriorSelectLabel(tSel); }
-  ["stPriorFromAyah","stPriorToAyah","stPriorMemPages","stPriorRashidiFrom","stPriorRashidiTo","stPriorRashidiPages","stPriorRevPages","stPriorPoints","stPriorSabrScore","stPriorFromDate","stPriorToDate","stPriorPresentDays","stPriorExcusedDays","stPriorAbsentDays","stPriorNote"].forEach(id => {
+  const tdSel = document.getElementById("stPriorToDateSelect");
+  if (tdSel) { tdSel.value = ""; _syncStPriorSelectLabel(tdSel); }
+  ["stPriorFromAyah","stPriorToAyah","stPriorMemPages","stPriorRashidiFrom","stPriorRashidiTo","stPriorRashidiPages","stPriorRevPages","stPriorPoints","stPriorExcusedDays","stPriorAbsentDays"].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.value = "";
   });
-  const sj = document.getElementById("stPriorSabrJuz");
-  if (sj) { sj.value = ""; _syncStPriorSelectLabel(sj); }
   const h1 = document.getElementById("stPriorCalcHint");
   if (h1) h1.textContent = "اختر «من» و«إلى» ليحسب الصفحات تلقائياً";
   const h2 = document.getElementById("stPriorRashidiHint");
@@ -15995,7 +15782,7 @@ function saveStudentModal() {
       h.students.push(savedSt);
     }
 
-    // v158: Save per-student prior month progress (رصيد الشهر) directly from خطة الطالب!
+    // v161: Save per-student prior month balance + mark period days as ✓ + preserve any sessions recorded AFTER cutoff!
     let effStartSid = startSurahId;
     let effStartAyah = startFromAyah;
     let effRashidiPage = rashidiPage;
@@ -16006,29 +15793,30 @@ function saveStudentModal() {
       if (priorHasData) {
         const bMonthObj = getMonthBaselineObj(h, priorMonthLbl);
         bMonthObj.students[savedSt.id] = priorObj;
-        // Sync Sabr Juz to memorized Juz list
-        if (priorObj.sabrJuz && savedSt.track !== "rashidi") {
-          const jObj = getJuzByName(priorObj.sabrJuz);
-          if (jObj) {
-            if (!Array.isArray(savedSt.extraMemJuzIds)) savedSt.extraMemJuzIds = [];
-            if (!savedSt.extraMemJuzIds.includes(jObj.id)) {
-              savedSt.extraMemJuzIds.push(jObj.id);
-              savedSt.extraMemJuzIds.sort((a, c) => a - c);
-            }
+        // Ensure month baseline range reflects the chosen cutoff day so calendar marks ✓ automatically!
+        if (priorObj.toDate) {
+          const bBounds = _findHijriMonthIsoBounds(priorMonthLbl);
+          if (!bMonthObj.fromDate) bMonthObj.fromDate = bBounds.firstIso || priorObj.fromDate;
+          if (!bMonthObj.toDate || priorObj.toDate > bMonthObj.toDate) bMonthObj.toDate = priorObj.toDate;
+          const stC = _countClassDaysInRange(h, bMonthObj.fromDate, bMonthObj.toDate);
+          if (stC) bMonthObj.extraDays = stC.unrecorded;
+        }
+        // Sync prior points into active Points Cycle so Stats/Leaderboard include them seamlessly
+        if (isPointsEnabled(h)) {
+          const pc = ensurePointsConfig(h);
+          if (pc) {
+            if (priorObj.points > 0) pc.pastPoints[savedSt.id] = priorObj.points;
+            else if (pc.pastPoints[savedSt.id]) delete pc.pastPoints[savedSt.id];
           }
         }
-        // Sync prior points into active Points Cycle so Stats/Leaderboard include them automatically
-        if (isPointsEnabled(h) && priorObj.points > 0) {
-          const pc = ensurePointsConfig(h);
-          if (pc) pc.pastPoints[savedSt.id] = priorObj.points;
-        }
-        // Optional auto-advance starting point right after "إلى" (if student has no graded daily session yet in this month)
-        const autoAdv = Boolean(document.getElementById("stPriorAutoAdvanceCheck")?.checked);
-        const hasGradedDailyInPriorM = (h.sessions || []).some(s =>
-          s && !s.noClass && s.type === "daily" && getSessionReportMonth(s) === priorMonthLbl &&
+        // Only auto-advance student's start point if NO graded session exists AFTER cutoff (never overwrite post-period work!)
+        const effCut = priorObj.toDate || bMonthObj.toDate || "";
+        const hasGradedAfterCut = (h.sessions || []).some(s =>
+          s && !s.noClass && s.type === "daily" &&
+          (!effCut ? getSessionReportMonth(s) === priorMonthLbl : (s.date || "") > effCut) &&
           s.records?.[savedSt.id]?.recEval && s.records[savedSt.id].recEval !== "إعادة"
         );
-        if (autoAdv && !hasGradedDailyInPriorM) {
+        if (!hasGradedAfterCut) {
           if (savedSt.track === "rashidi" && parseArabicNum(priorObj.rashidiTo, 0) > 0) {
             effRashidiPage = Math.min(85, Math.round(parseArabicNum(priorObj.rashidiTo, 1)) + 1);
             savedSt.rashidiPage = effRashidiPage;
@@ -16616,6 +16404,7 @@ let _lastRealCalendarISO = "";
 function isSessionFinishedForUnlock(s, h) {
   if (!s || !h) return false;
   if (s.noClass || s.finalized) return true;
+  if (s.date && getBaselineCoverageForDate(h, s.date)) return true;
   if (!h.students || !h.students.length) return false;
   if (!isSessionHasRealActivity(s)) return false;
   return h.students.every(st => !isStudentPending(s, getStudentRecord(s, st.id), st));
@@ -16794,8 +16583,16 @@ async function onNavDayPillClick(iso) {
   }
   const tod = todayISO();
   const sess = (h.sessions || []).find(s => s && s.date === iso);
+  const baselineCov = getBaselineCoverageForDate(h, iso);
   const isCompletedOrPast = Boolean(sess && !sess.noClass && (isSessionFinishedForUnlock(sess, h) || (iso < tod && isSessionHasRealActivity(sess))));
-  if (isCompletedOrPast) {
+  if (baselineCov && !sess) {
+    const hj = getExactHijriInfo(iso);
+    const ok = await makinConfirm(
+      `يوم ${hj.dayName} (${hj.formatted}) مُنجَز ومُغطّى ضمن الرصيد السابق لشهر ${baselineCov.monthLabel}.\nهل تود فتحه لتسجيل جلسة يدوية؟`,
+      { title: "✓ يوم مُنجَز (رصيد سابق)", okText: "نعم، فتح اليوم", cancelText: "إلغاء" }
+    );
+    if (!ok) return;
+  } else if (isCompletedOrPast) {
     const hj = getExactHijriInfo(iso);
     const ok = await makinConfirm(
       `تم الانتهاء من جلسة ${sess.dayName || hj.dayName} (${sess.hijriDate || hj.formatted}) مسبقاً.\nهل تود التعديل عليها؟`,
@@ -18336,7 +18133,8 @@ function renderTodayBanner() {
     const ncCls = isNoClass ? "is-nc" : "";
     const isLocked = isDateSequentiallyLocked(d.iso, h);
     const lockCls = isLocked ? "is-locked" : "";
-    const isCompletedDay = Boolean(sess && !isNoClass && (isSessionFinishedForUnlock(sess, h) || (d.iso < tod && hasActivity)));
+    const baselineCov = !isNoClass ? getBaselineCoverageForDate(h, d.iso) : null;
+    const isCompletedDay = Boolean(baselineCov || (sess && !isNoClass && (isSessionFinishedForUnlock(sess, h) || (d.iso < tod && hasActivity))));
     const doneCls = isCompletedDay ? "is-done-day" : "";
     const shortName = activeClassDows.length <= 4 ? d.hj.dayName : d.hj.dayName.replace(/^ال/, "");
     const mShort = (HIJRI_MONTHS[d.hj.month] || "").split(" ")[0];
@@ -23459,12 +23257,79 @@ function populateMonthFilters() {
 
 function updateMonthDaysTarget(val) { const h = getActiveHalaqa(); h.monthDays = Number(val) || 12; saveState(); renderMonthlyReport(); }
 
+const _hijriMonthBoundsCache = {};
+function _findHijriMonthIsoBounds(monthLbl) {
+  if (!monthLbl || monthLbl === "ALL") return { firstIso: "", lastIso: "", days: [] };
+  const cacheKey = `${todayISO()}::${monthLbl}`;
+  if (_hijriMonthBoundsCache[cacheKey]) return _hijriMonthBoundsCache[cacheKey];
+  const baseDate = new Date(todayISO() + "T12:00:00");
+  let firstIso = "", lastIso = "";
+  const days = [];
+  for (let off = -150; off <= 55; off++) {
+    const d = new Date(baseDate.getTime());
+    d.setDate(d.getDate() + off);
+    const iso = dateToISO(d);
+    const hj = getExactHijriInfo(iso);
+    if (hj.monthLabel === monthLbl) {
+      if (!firstIso) firstIso = iso;
+      lastIso = iso;
+      days.push({ iso, dow: d.getDay(), hj });
+    } else if (firstIso) {
+      break;
+    }
+  }
+  const out = { firstIso, lastIso, days };
+  _hijriMonthBoundsCache[cacheKey] = out;
+  return out;
+}
+
 function getMonthBaselineObj(h, monthLabel) {
-  if (!h || !monthLabel || monthLabel === "ALL") return { extraDays: 0, students: {} };
+  if (!h || !monthLabel || monthLabel === "ALL") return { extraDays: 0, fromDate: "", toDate: "", students: {} };
   if (!h.monthlyBaselines) h.monthlyBaselines = {};
-  if (!h.monthlyBaselines[monthLabel]) h.monthlyBaselines[monthLabel] = { extraDays: 0, students: {} };
+  if (!h.monthlyBaselines[monthLabel]) h.monthlyBaselines[monthLabel] = { extraDays: 0, fromDate: "", toDate: "", students: {} };
   if (!h.monthlyBaselines[monthLabel].students) h.monthlyBaselines[monthLabel].students = {};
   return h.monthlyBaselines[monthLabel];
+}
+
+function getMonthEffectiveBaselineRange(h, monthLabel) {
+  const b = h?.monthlyBaselines?.[monthLabel];
+  if (!b) return { fromDate: "", toDate: "", filledCount: 0 };
+  let filledCount = 0;
+  let maxStTo = "";
+  Object.values(b.students || {}).forEach(sb => {
+    if (_isMbStudentFilled(sb)) {
+      filledCount++;
+      if (sb.toDate && (!maxStTo || sb.toDate > maxStTo)) maxStTo = sb.toDate;
+    }
+  });
+  const toDate = b.toDate || maxStTo || "";
+  if (!toDate) return { fromDate: "", toDate: "", filledCount };
+  const bounds = _findHijriMonthIsoBounds(monthLabel);
+  const fromDate = b.fromDate || bounds.firstIso || toDate;
+  return { fromDate, toDate, filledCount };
+}
+
+function getBaselineCoverageForDate(h, iso) {
+  if (!h || !iso || !h.monthlyBaselines) return null;
+  for (const mKey of Object.keys(h.monthlyBaselines)) {
+    const rng = getMonthEffectiveBaselineRange(h, mKey);
+    if (!rng.fromDate || !rng.toDate) continue;
+    // Mark days ✓ when a period end-date is set (either with student balances or explicit range)
+    const b = h.monthlyBaselines[mKey];
+    if (rng.filledCount === 0 && !b?.toDate) continue;
+    if (iso >= rng.fromDate && iso <= rng.toDate) {
+      return { monthLabel: mKey, fromDate: rng.fromDate, toDate: rng.toDate };
+    }
+  }
+  return null;
+}
+
+function getStudentBaselineCutoffIso(h, monthLabel, stId) {
+  const b = h?.monthlyBaselines?.[monthLabel];
+  if (!b) return "";
+  const sb = b.students?.[stId];
+  if (!_isMbStudentFilled(sb)) return "";
+  return sb.toDate || b.toDate || "";
 }
 
 function getStudentBaselineTotals(h, monthFilter, stId) {
@@ -23472,17 +23337,28 @@ function getStudentBaselineTotals(h, monthFilter, stId) {
   if (!h || !h.monthlyBaselines) return res;
   const keys = monthFilter === "ALL" ? Object.keys(h.monthlyBaselines) : [monthFilter];
   keys.forEach(mk => {
-    const sb = h.monthlyBaselines[mk]?.students?.[stId];
-    if (!sb) return;
+    const bMonth = h.monthlyBaselines[mk];
+    const sb = bMonth?.students?.[stId];
+    if (!sb || !_isMbStudentFilled(sb)) return;
     if (!res.fromMem && sb.fromMem) res.fromMem = sb.fromMem.trim();
     if (sb.toMem) res.toMem = sb.toMem.trim();
     res.memPages += parseArabicNum(sb.memPages, 0);
     res.rashidiPages += parseArabicNum(sb.rashidiPages, 0);
     res.revPages += parseArabicNum(sb.revPages, 0);
     res.points += parseArabicNum(sb.points, 0);
-    res.presentDays += Math.max(0, Math.round(parseArabicNum(sb.presentDays, 0)));
-    res.excusedDays += Math.max(0, Math.round(parseArabicNum(sb.excusedDays, 0)));
-    res.absentDays += Math.max(0, Math.round(parseArabicNum(sb.absentDays, 0)));
+    const exc = Math.max(0, Math.round(parseArabicNum(sb.excusedDays, 0)));
+    const abs = Math.max(0, Math.round(parseArabicNum(sb.absentDays, 0)));
+    res.excusedDays += exc;
+    res.absentDays += abs;
+    const effTo = sb.toDate || bMonth?.toDate || "";
+    if (effTo) {
+      const effFrom = sb.fromDate || bMonth?.fromDate || _findHijriMonthIsoBounds(mk).firstIso || effTo;
+      const stats = _countClassDaysInRange(h, effFrom, effTo);
+      const autoPres = stats ? Math.max(0, stats.total - exc - abs) : Math.max(0, Math.round(parseArabicNum(sb.presentDays, 0)));
+      res.presentDays += autoPres;
+    } else {
+      res.presentDays += Math.max(0, Math.round(parseArabicNum(sb.presentDays, 0)));
+    }
     const cleanBaseSabr = formatJuzClean(sb.sabrJuz);
     if (cleanBaseSabr) {
       const hasSc = sb.sabrScore !== "" && sb.sabrScore !== undefined && sb.sabrScore !== null && !isNaN(Number(sb.sabrScore));
@@ -23498,10 +23374,18 @@ function getStudentBaselineTotals(h, monthFilter, stId) {
 
 function getBaselineExtraDays(h, monthFilter) {
   if (!h || !h.monthlyBaselines) return 0;
+  const calcForMonth = mk => {
+    const rng = getMonthEffectiveBaselineRange(h, mk);
+    if (rng.fromDate && rng.toDate) {
+      const st = _countClassDaysInRange(h, rng.fromDate, rng.toDate);
+      return st ? st.unrecorded : 0;
+    }
+    return parseArabicNum(h.monthlyBaselines[mk]?.extraDays, 0);
+  };
   if (monthFilter === "ALL") {
-    return Object.values(h.monthlyBaselines).reduce((acc, b) => acc + parseArabicNum(b?.extraDays, 0), 0);
+    return Object.keys(h.monthlyBaselines).reduce((acc, mk) => acc + calcForMonth(mk), 0);
   }
-  return parseArabicNum(h.monthlyBaselines[monthFilter]?.extraDays, 0);
+  return calcForMonth(monthFilter);
 }
 
 function computeMonthlyData(monthFilter) {
@@ -23517,6 +23401,20 @@ function computeMonthlyData(monthFilter) {
     const base = isPointsCycle
       ? { fromMem: "", toMem: "", memPages: 0, rashidiPages: 0, revPages: 0, points: getStudentPastPoints(h, st.id), presentDays: 0, excusedDays: 0, absentDays: 0, sabrList: [], note: "" }
       : getStudentBaselineTotals(h, monthFilter, st.id);
+
+    // Filter out any session ON/BEFORE this student's prior-balance cutoff date so post-period sessions merge cleanly with ZERO double-counting!
+    const stSessions = sessions.filter(s => {
+      const sm = getSessionReportMonth(s);
+      const cut = getStudentBaselineCutoffIso(h, sm, st.id);
+      if (!cut || !s.date) return true;
+      if (isPointsCycle) {
+        // Only skip session inside baseline period if student actually had baseline points synced into pastPoints
+        const sbPts = parseArabicNum(h.monthlyBaselines?.[sm]?.students?.[st.id]?.points, 0);
+        return sbPts > 0 ? s.date > cut : true;
+      }
+      return s.date > cut;
+    });
+
     let firstMem = base.fromMem || null;
     let lastMem = base.toMem || null;
     let memPages = st.track === "rashidi" ? 0 : base.memPages;
@@ -23527,7 +23425,7 @@ function computeMonthlyData(monthFilter) {
     let presentDays = base.presentDays || 0, lateDays = 0, excusedDays = base.excusedDays || 0, absentDays = base.absentDays || 0;
     const sabrList = [...base.sabrList];
 
-    sessions.forEach(s => {
+    stSessions.forEach(s => {
       const r = s.records?.[st.id];
       if (!r) return;
       if (r.attendance === "حاضر" || r.attendance === "حضر ولم يُسمّع") presentDays++;
@@ -23581,7 +23479,7 @@ function computeMonthlyData(monthFilter) {
     });
 
     if (st.track !== "rashidi") {
-      memPages += computeStudentPeriodMemPagesRaw(st, sessions, h);
+      memPages += computeStudentPeriodMemPagesRaw(st, stSessions, h);
     }
     const noteKey = `${monthFilter}__${st.id}`;
     return {
@@ -23594,9 +23492,21 @@ function computeMonthlyData(monthFilter) {
     };
   });
 
-  const extraDays = getBaselineExtraDays(h, monthFilter);
+  let extraDays = getBaselineExtraDays(h, monthFilter);
+  let sessionsCount = sessions.length + extraDays;
+  if (!isPointsCycle && monthFilter !== "ALL") {
+    const mRng = getMonthEffectiveBaselineRange(h, monthFilter);
+    if (mRng.fromDate && mRng.toDate) {
+      const mStats = _countClassDaysInRange(h, mRng.fromDate, mRng.toDate);
+      const afterCnt = sessions.filter(s => (s.date || "") > mRng.toDate).length;
+      if (mStats) {
+        sessionsCount = mStats.total + afterCnt;
+        extraDays = Math.max(0, sessionsCount - sessions.length);
+      }
+    }
+  }
   const totals = {
-    sessionsCount: sessions.length + extraDays,
+    sessionsCount,
     recordedSessions: sessions.length,
     extraDays,
     memPages: Math.round(rows.reduce((a, b) => a + b.memPages, 0) * 100) / 100,
@@ -23608,9 +23518,9 @@ function computeMonthlyData(monthFilter) {
   return { rows, totals };
 }
 
-// ==================== MONTHLY BASELINE & FAST MID-MONTH ONBOARDING STUDIO (v157) ====================
+// ==================== CLEAN PRIOR MONTH BALANCE ENGINE (v161) ====================
 let _mbMonthLabel = "";
-let _mbFilter = "all"; // "all" | "empty" | "filled"
+let _mbFilter = "all";
 let _mbOpenStudentId = null;
 let _mbExpandAll = false;
 let _mbDraft = { extraDays: 0, fromDate: "", toDate: "", students: {} };
@@ -23631,17 +23541,7 @@ function _isMbStudentFilled(b) {
     b.fromMem || b.toMem || b.fromSurahId || b.toSurahId ||
     parseArabicNum(b.memPages, 0) > 0 || parseArabicNum(b.rashidiPages, 0) > 0 ||
     parseArabicNum(b.revPages, 0) > 0 || parseArabicNum(b.points, 0) > 0 ||
-    b.sabrJuz || parseArabicNum(b.presentDays, 0) > 0 ||
-    parseArabicNum(b.excusedDays, 0) > 0 || parseArabicNum(b.absentDays, 0) > 0 ||
-    (b.note && String(b.note).trim())
-  );
-}
-
-function _hasMbStudentOptData(b) {
-  if (!b) return false;
-  return Boolean(
-    b.sabrJuz || b.fromDate || b.toDate ||
-    parseArabicNum(b.presentDays, 0) > 0 || parseArabicNum(b.excusedDays, 0) > 0 ||
+    b.sabrJuz || parseArabicNum(b.excusedDays, 0) > 0 ||
     parseArabicNum(b.absentDays, 0) > 0 || (b.note && String(b.note).trim())
   );
 }
@@ -23678,23 +23578,6 @@ function _getAvailableBaselineMonths(h) {
   return list;
 }
 
-function _findHijriMonthIsoBounds(monthLbl) {
-  const baseDate = new Date(todayISO() + "T12:00:00");
-  let firstIso = "", lastIso = "";
-  for (let off = -135; off <= 45; off++) {
-    const d = new Date(baseDate.getTime());
-    d.setDate(d.getDate() + off);
-    const iso = dateToISO(d);
-    if (getExactHijriInfo(iso).monthLabel === monthLbl) {
-      if (!firstIso) firstIso = iso;
-      lastIso = iso;
-    } else if (firstIso) {
-      break;
-    }
-  }
-  return { firstIso, lastIso };
-}
-
 function _countClassDaysInRange(h, fromIso, toIso) {
   if (!h || !fromIso || !toIso || fromIso > toIso) return null;
   const classDows = getHalaqaClassDays(h);
@@ -23719,6 +23602,45 @@ function _countClassDaysInRange(h, fromIso, toIso) {
   return { total, daily, rev, alreadyRecorded, unrecorded: Math.max(0, total - alreadyRecorded) };
 }
 
+function _buildHijriMonthDayOptionsHtml(h, monthLbl, selectedIso = "") {
+  const bounds = _findHijriMonthIsoBounds(monthLbl);
+  const classDows = getHalaqaClassDays(h);
+  const revDows = getHalaqaReviewDays(h);
+  const opts = [`<option value="">-- اختر آخر يوم بالرصيد السابق --</option>`];
+  (bounds.days || []).forEach(item => {
+    const isCls = classDows.includes(item.dow);
+    const isRev = isCls && revDows.includes(item.dow);
+    const tag = isCls ? (isRev ? " • مراجعة 📘" : " • دوام") : "";
+    const lbl = `${item.hj.day} ${HIJRI_MONTHS[item.hj.month] || ""} (${item.hj.dayName}${tag})`;
+    opts.push(`<option value="${item.iso}" ${item.iso === selectedIso ? "selected" : ""}>${escapeHtml(lbl)}</option>`);
+  });
+  return opts.join("");
+}
+
+function _buildBaselinePeriodStatusHtml(h, monthLbl, toIso) {
+  if (!h || !monthLbl || !toIso) {
+    return `<div style="font-size:11px; color:var(--ink-500); font-weight:700; margin-top:6px;">اختر آخر يوم في الشهر ليُوضع صح <b>✓</b> تلقائياً على أيام الفترة.</div>`;
+  }
+  const bounds = _findHijriMonthIsoBounds(monthLbl);
+  const fromIso = bounds.firstIso || toIso;
+  const stats = _countClassDaysInRange(h, fromIso, toIso);
+  if (!stats) return "";
+  const hj1 = getExactHijriInfo(fromIso);
+  const hj2 = getExactHijriInfo(toIso);
+  const afterSessions = (h.sessions || []).filter(s =>
+    s && !s.noClass && isSessionHasRealActivity(s) && getSessionReportMonth(s) === monthLbl && (s.date || "") > toIso
+  );
+  const afterLine = afterSessions.length > 0
+    ? `<br><span style="color:var(--green);">➕ يوجد <b>${afterSessions.length}</b> ${afterSessions.length === 1 ? "جلسة مسجّلة" : "جلسات مسجّلة"} بالبرنامج بعد هذا التاريخ — تُجمع تلقائياً فوق الرصيد دون تكرار.</span>`
+    : "";
+  const overlapLine = stats.alreadyRecorded > 0
+    ? `<br><span style="color:var(--orange);">🛡️ يوجد ${stats.alreadyRecorded} جلسة داخل الفترة ولن تُحسب مرتين للطلاب المُدخَل لهم رصيد.</span>`
+    : "";
+  return `<div class="mb-period-info">
+    ✓ من <b>${hj1.day} ${HIJRI_MONTHS[hj1.month] || ""}</b> إلى <b>${hj2.day} ${HIJRI_MONTHS[hj2.month] || ""}</b>: سيُوضع صح <b>✓</b> على <b>${stats.total}</b> يوم دوام (${stats.daily} تسميع + ${stats.rev} مراجعة).${afterLine}${overlapLine}
+  </div>`;
+}
+
 function _loadMbMonthIntoDraft(h, monthLbl) {
   _mbMonthLabel = monthLbl;
   const existing = getMonthBaselineObj(h, _mbMonthLabel);
@@ -23735,56 +23657,48 @@ function _loadMbMonthIntoDraft(h, monthLbl) {
       if (p2.surahId) { b.toSurahId = p2.surahId; b.toAyah = p2.ayah || SURAH_MAP[Number(p2.surahId)]?.a || 1; }
     }
   });
+  const bounds = _findHijriMonthIsoBounds(_mbMonthLabel);
+  const mRng = getMonthEffectiveBaselineRange(h, _mbMonthLabel);
+  const effTo = existing.toDate || mRng.toDate || "";
+  const effFrom = effTo ? (existing.fromDate || bounds.firstIso || effTo) : "";
   _mbDraft = {
     extraDays: parseArabicNum(existing.extraDays, 0),
-    fromDate: existing.fromDate || "",
-    toDate: existing.toDate || "",
+    fromDate: effFrom,
+    toDate: effTo,
     students: cloned
   };
   const titleEl = document.getElementById("mbModalTitle");
-  if (titleEl) titleEl.textContent = "📝 رصيد الأيام الماضية";
+  if (titleEl) titleEl.textContent = "📝 رصيد سابق للشهر";
   const subEl = document.getElementById("mbModalSub");
-  if (subEl) subEl.textContent = `شهر ${_mbMonthLabel} هـ • يُدمج تلقائياً في التقرير الشهري`;
-  const daysEl = document.getElementById("mbExtraDays");
-  if (daysEl) daysEl.value = _mbDraft.extraDays || "";
-  const fEl = document.getElementById("mbFromDate");
-  const tEl = document.getElementById("mbToDate");
-  if (fEl) fEl.value = _mbDraft.fromDate || "";
-  if (tEl) tEl.value = _mbDraft.toDate || "";
+  if (subEl) subEl.textContent = `شهر ${_mbMonthLabel} هـ • يُدمج تلقائياً مع الأيام المسجّلة بعده`;
+  const toSel = document.getElementById("mbToDateSelect");
+  if (toSel) {
+    toSel.innerHTML = _buildHijriMonthDayOptionsHtml(h, _mbMonthLabel, effTo);
+    toSel.value = effTo;
+    _syncStPriorSelectLabel(toSel);
+  }
   const firstUnfilled = (h.students || []).find(st => !_isMbStudentFilled(_mbDraft.students[st.id]));
   _mbOpenStudentId = firstUnfilled ? firstUnfilled.id : (h.students?.[0]?.id || null);
-  renderMbPeriodAndBulkUI();
+  renderMbPeriodStatusUI();
 }
 
-function renderMbPeriodAndBulkUI() {
+function renderMbPeriodStatusUI() {
   const h = getActiveHalaqa();
-  if (!h) return;
   const hintEl = document.getElementById("mbPeriodCalcHint");
-  const bulkEl = document.getElementById("mbBulkActionsWrap");
-  const stats = _countClassDaysInRange(h, _mbDraft.fromDate, _mbDraft.toDate);
-  if (hintEl) {
-    if (stats) {
-      const hj1 = getExactHijriInfo(_mbDraft.fromDate).formatted;
-      const hj2 = getExactHijriInfo(_mbDraft.toDate).formatted;
-      const recNote = stats.alreadyRecorded > 0
-        ? `<br>⚠️ منها <b>${stats.alreadyRecorded}</b> جلسة مسجّلة بالتطبيق — والمتبقي <b>${stats.unrecorded}</b> يوم غير مسجّل.`
-        : "";
-      hintEl.innerHTML = `<div class="mb-period-info">
-        📊 الفترة (${hj1} ← ${hj2}): <b>${stats.total}</b> يوم دوام (<b>${stats.daily}</b> تسميع + <b>${stats.rev}</b> مراجعة)${recNote}
-      </div>`;
-    } else {
-      hintEl.innerHTML = "";
-    }
+  if (hintEl && h) {
+    hintEl.innerHTML = _buildBaselinePeriodStatusHtml(h, _mbMonthLabel, _mbDraft.toDate);
   }
-  if (bulkEl) {
-    const ptsOn = isPointsEnabled(h);
-    bulkEl.innerHTML = `<div class="mb-bulk-grid">
-      <button type="button" class="mb-bulk-btn g" onclick="mbBulkFillAttendance()">✅ حضور للكل</button>
-      <button type="button" class="mb-bulk-btn" onclick="mbBulkEstimateReview()">📘 مراجعة للكل</button>
-      ${ptsOn ? `<button type="button" class="mb-bulk-btn o" onclick="mbBulkEstimatePoints()">⭐ تقدير نقاط للكل</button>` : ""}
-      ${ptsOn ? `<button type="button" class="mb-bulk-btn r" onclick="mbBulkZeroAllPoints()">🔄 تصفير نقاط القائمة</button>` : ""}
-    </div>`;
-  }
+}
+
+function onMbToDateSelectChange() {
+  const h = getActiveHalaqa();
+  const toIso = document.getElementById("mbToDateSelect")?.value || "";
+  const bounds = _findHijriMonthIsoBounds(_mbMonthLabel);
+  _mbDraft.toDate = toIso;
+  _mbDraft.fromDate = toIso ? (bounds.firstIso || toIso) : "";
+  const st = (h && _mbDraft.fromDate && _mbDraft.toDate) ? _countClassDaysInRange(h, _mbDraft.fromDate, _mbDraft.toDate) : null;
+  _mbDraft.extraDays = st ? st.unrecorded : 0;
+  renderMbPeriodStatusUI();
 }
 
 function renderMbLiveSummaryUI() {
@@ -23794,7 +23708,7 @@ function renderMbLiveSummaryUI() {
   const fBar = document.getElementById("mbFilterBar");
   const expBtn = document.getElementById("mbExpandAllBtn");
   const ptsOn = isPointsEnabled(h);
-  let filledCnt = 0, memSum = 0, revSum = 0, ptsSum = 0, sabrCnt = 0;
+  let filledCnt = 0, memSum = 0, revSum = 0, ptsSum = 0, absSum = 0;
   (h.students || []).forEach(st => {
     const b = _mbDraft.students[st.id];
     if (_isMbStudentFilled(b)) filledCnt++;
@@ -23802,7 +23716,7 @@ function renderMbLiveSummaryUI() {
       memSum += st.track === "rashidi" ? parseArabicNum(b.rashidiPages || b.memPages, 0) : parseArabicNum(b.memPages, 0);
       revSum += parseArabicNum(b.revPages, 0);
       ptsSum += parseArabicNum(b.points, 0);
-      if (b.sabrJuz) sabrCnt++;
+      absSum += Math.round(parseArabicNum(b.excusedDays, 0) + parseArabicNum(b.absentDays, 0));
     }
   });
   const totalSt = (h.students || []).length;
@@ -23812,7 +23726,7 @@ function renderMbLiveSummaryUI() {
       <div class="mb-kpi-tile g"><b>${filledCnt}/${totalSt}</b><span>مُدخَل</span></div>
       <div class="mb-kpi-tile b"><b>${formatNum(Math.round(memSum * 100) / 100)} ص</b><span>الحفظ</span></div>
       <div class="mb-kpi-tile o"><b>${formatNum(Math.round(revSum * 100) / 100)} ص</b><span>المراجعة</span></div>
-      <div class="mb-kpi-tile"><b>${ptsOn ? `${Math.round(ptsSum)} ⭐` : `${sabrCnt} سبر`}</b><span>${ptsOn ? "النقاط" : "الأجزاء"}</span></div>`;
+      <div class="mb-kpi-tile"><b>${ptsOn ? `${Math.round(ptsSum)} ⭐` : `${absSum} غياب`}</b><span>${ptsOn ? "النقاط" : "الغياب"}</span></div>`;
   }
   if (fBar) {
     fBar.innerHTML = `
@@ -23864,18 +23778,18 @@ function mbGoNextStudent(curStId) {
     renderMbLiveSummaryUI();
     renderMonthlyBaselineList();
     requestAnimationFrame(() => {
-      document.getElementById(`mbCard_${nextSt.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById(`mbCard_${nextSt.id}`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
   } else {
     _mbOpenStudentId = null;
     renderMbLiveSummaryUI();
     renderMonthlyBaselineList();
-    showToast("✓ انتهيت من إدخال الطلاب — اضغط «حفظ ودمج بالتقرير» بالأسفل");
+    showToast("أحسنت! وصلت لآخر طالب — اضغط «حفظ ودمج بالتقرير» ✓");
   }
 }
 
-function setMbFilter(mode) {
-  _mbFilter = mode || "all";
+function setMbFilter(f) {
+  _mbFilter = f;
   renderMbLiveSummaryUI();
   renderMonthlyBaselineList();
 }
@@ -23894,197 +23808,8 @@ function clearMbStudentSearch() {
   renderMonthlyBaselineList();
 }
 
-function onMbExtraDaysInput(val) {
-  _mbDraft.extraDays = Math.max(0, Math.round(parseArabicNum(val, 0)));
-}
-
-function onMbDateRangeChange() {
-  const h = getActiveHalaqa();
-  if (!h) return;
-  const f = document.getElementById("mbFromDate")?.value || "";
-  const t = document.getElementById("mbToDate")?.value || "";
-  _mbDraft.fromDate = f;
-  _mbDraft.toDate = t;
-  const stats = _countClassDaysInRange(h, f, t);
-  if (stats) {
-    const autoDays = stats.unrecorded > 0 ? stats.unrecorded : stats.total;
-    _mbDraft.extraDays = autoDays;
-    const daysEl = document.getElementById("mbExtraDays");
-    if (daysEl) daysEl.value = autoDays || "";
-  }
-  renderMbPeriodAndBulkUI();
-}
-
-function applyMbDatePreset(preset) {
-  const h = getActiveHalaqa();
-  if (!h) return;
-  const { firstIso, lastIso } = _findHijriMonthIsoBounds(_mbMonthLabel);
-  if (!firstIso) {
-    showToast("اختر التاريخين يدوياً لهذا الشهر");
-    return;
-  }
-  const today = todayISO();
-  let f = firstIso, t = lastIso;
-  if (preset === "month_to_today") {
-    const yest = new Date(today + "T12:00:00");
-    yest.setDate(yest.getDate() - 1);
-    const yestIso = dateToISO(yest);
-    t = yestIso < firstIso ? firstIso : (yestIso > lastIso ? lastIso : yestIso);
-  } else if (preset === "first_week") {
-    const d = new Date(firstIso + "T12:00:00");
-    d.setDate(d.getDate() + 6);
-    t = dateToISO(d) > lastIso ? lastIso : dateToISO(d);
-  } else if (preset === "first_two_weeks") {
-    const d = new Date(firstIso + "T12:00:00");
-    d.setDate(d.getDate() + 13);
-    t = dateToISO(d) > lastIso ? lastIso : dateToISO(d);
-  }
-  const fEl = document.getElementById("mbFromDate");
-  const tEl = document.getElementById("mbToDate");
-  if (fEl) fEl.value = f;
-  if (tEl) tEl.value = t;
-  onMbDateRangeChange();
-  showToast(`تم حساب أيام الدوام تلقائياً (${_mbDraft.extraDays} يوم) ✓`);
-}
-
-function mbBulkFillAttendance() {
-  const h = getActiveHalaqa();
-  if (!h) return;
-  const days = Math.max(0, Math.round(parseArabicNum(document.getElementById("mbExtraDays")?.value || _mbDraft.extraDays, 0)));
-  if (!days) {
-    showToast("اكتب «أيام دوام مضت» أو اختر فترة من تاريخ ← إلى تاريخ أولاً");
-    return;
-  }
-  _mbDraft.extraDays = days;
-  h.students.forEach(st => {
-    const b = _ensureMbStudentObj(st.id);
-    const exc = Math.max(0, Math.round(parseArabicNum(b.excusedDays, 0)));
-    const abs = Math.max(0, Math.round(parseArabicNum(b.absentDays, 0)));
-    b.presentDays = Math.max(0, days - exc - abs);
-  });
-  renderMbLiveSummaryUI();
-  renderMonthlyBaselineList();
-  showToast(`تم تعبئة الحضور لـ ${h.students.length} طالب (${days} أيام) ✓`);
-}
-
-function mbBulkEstimateReview() {
-  const h = getActiveHalaqa();
-  if (!h) return;
-  const stats = _countClassDaysInRange(h, _mbDraft.fromDate, _mbDraft.toDate);
-  const days = Math.max(0, Math.round(parseArabicNum(document.getElementById("mbExtraDays")?.value || _mbDraft.extraDays, 0)));
-  const revSessions = stats ? Math.max(1, stats.rev) : Math.max(1, Math.round(days / 3));
-  let updated = 0;
-  h.students.forEach(st => {
-    if (st.track === "rashidi") return;
-    const b = _ensureMbStudentObj(st.id);
-    const pace = Math.max(1, Number(st.revPace || h.defaultRevPace || 2));
-    b.revPages = Math.round(revSessions * pace * 100) / 100;
-    updated++;
-  });
-  renderMbLiveSummaryUI();
-  renderMonthlyBaselineList();
-  showToast(`تم تقدير صفحات المراجعة لـ ${updated} طالب ✓`);
-}
-
-function mbBulkEstimatePoints() {
-  const h = getActiveHalaqa();
-  if (!h) return;
-  let updated = 0;
-  h.students.forEach(st => {
-    const b = _ensureMbStudentObj(st.id);
-    const mPg = st.track === "rashidi" ? parseArabicNum(b.rashidiPages || b.memPages, 0) : parseArabicNum(b.memPages, 0);
-    const rPg = parseArabicNum(b.revPages, 0);
-    const pres = Math.max(0, Math.round(parseArabicNum(b.presentDays, 0)));
-    const sabrBonus = b.sabrJuz ? 20 : 0;
-    const est = Math.round((mPg * 4) + (rPg * 2) + (pres * 2) + sabrBonus);
-    if (est > 0) { b.points = est; updated++; }
-  });
-  renderMbLiveSummaryUI();
-  renderMonthlyBaselineList();
-  showToast(updated ? `تم تقدير النقاط تلقائياً لـ ${updated} طالب (قابلة للتعديل) ✓` : "أدخل الحفظ أو الحضور أولاً لتقدير النقاط");
-}
-
-async function mbBulkZeroAllPoints() {
-  const h = getActiveHalaqa();
-  if (!h) return;
-  const ok = await makinConfirm(
-    "هل تريد تصفير خانة «النقاط السابقة» لجميع الطلاب في هذه القائمة فقط؟\n\n(لن تتأثر نقاط الجلسات المسجّلة ولا دورة النقاط الحالية).",
-    { title: "🔄 تصفير نقاط القائمة", danger: true, okText: "تصفير" }
-  );
-  if (!ok) return;
-  Object.keys(_mbDraft.students || {}).forEach(stId => {
-    if (_mbDraft.students[stId]) _mbDraft.students[stId].points = 0;
-  });
-  renderMbLiveSummaryUI();
-  renderMonthlyBaselineList();
-  showToast("🔄 تم تصفير خانة النقاط السابقة في القائمة فقط ✓");
-}
-
-// Per-student custom date range & quick fill (لكل طالب بطالبه!)
-function onMbStudentDateChange(stId, which, val) {
-  const h = getActiveHalaqa();
-  const b = _ensureMbStudentObj(stId);
-  if (which === "from") b.fromDate = val || "";
-  else b.toDate = val || "";
-  const stats = _countClassDaysInRange(h, b.fromDate, b.toDate);
-  if (stats) {
-    const days = stats.unrecorded > 0 ? stats.unrecorded : stats.total;
-    const exc = Math.max(0, Math.round(parseArabicNum(b.excusedDays, 0)));
-    const abs = Math.max(0, Math.round(parseArabicNum(b.absentDays, 0)));
-    b.presentDays = Math.max(0, days - exc - abs);
-  }
-  renderMbLiveSummaryUI();
-  renderMonthlyBaselineList();
-}
-
-function mbFillOneStudentFromPeriod(stId, kind) {
-  const h = getActiveHalaqa();
-  const st = h?.students.find(x => x.id === stId);
-  if (!h || !st) return;
-  const b = _ensureMbStudentObj(stId);
-  const stStats = _countClassDaysInRange(h, b.fromDate, b.toDate);
-  const globStats = _countClassDaysInRange(h, _mbDraft.fromDate, _mbDraft.toDate);
-  const stats = stStats || globStats;
-  const baseDays = stStats
-    ? (stStats.unrecorded > 0 ? stStats.unrecorded : stStats.total)
-    : Math.max(0, Math.round(parseArabicNum(document.getElementById("mbExtraDays")?.value || _mbDraft.extraDays, 0)));
-
-  if (kind === "att") {
-    if (!baseDays) { showToast("حدّد تاريخاً لهذا الطالب أو «أيام دوام مضت» أولاً"); return; }
-    const exc = Math.max(0, Math.round(parseArabicNum(b.excusedDays, 0)));
-    const abs = Math.max(0, Math.round(parseArabicNum(b.absentDays, 0)));
-    b.presentDays = Math.max(0, baseDays - exc - abs);
-    showToast(`✓ حضور ${st.name}: ${b.presentDays} أيام`);
-  } else if (kind === "rev") {
-    const revSess = stats ? Math.max(1, stats.rev) : Math.max(1, Math.round(baseDays / 3));
-    const pace = Math.max(1, Number(st.revPace || h.defaultRevPace || 2));
-    b.revPages = Math.round(revSess * pace * 100) / 100;
-    showToast(`📘 مراجعة ${st.name}: ${b.revPages} ص`);
-  } else if (kind === "pts") {
-    const mPg = st.track === "rashidi" ? parseArabicNum(b.rashidiPages || b.memPages, 0) : parseArabicNum(b.memPages, 0);
-    const rPg = parseArabicNum(b.revPages, 0);
-    const pres = Math.max(0, Math.round(parseArabicNum(b.presentDays, 0)));
-    const sabrBonus = b.sabrJuz ? 20 : 0;
-    b.points = Math.round((mPg * 4) + (rPg * 2) + (pres * 2) + sabrBonus);
-    showToast(`⭐ نقاط ${st.name}: ${b.points}`);
-  }
-  renderMbLiveSummaryUI();
-  renderMonthlyBaselineList();
-}
-
-function mbQuickStepField(stId, field, delta) {
-  const b = _ensureMbStudentObj(stId);
-  const cur = parseArabicNum(b[field], 0);
-  const nextVal = Math.max(0, Math.round((cur + delta) * 100) / 100);
-  b[field] = nextVal;
-  const el = document.getElementById(`mbInp_${field}_${stId}`);
-  if (el) el.value = nextVal || "";
-  _patchMbStudentHeaderSummary(stId);
-  renderMbLiveSummaryUI();
-}
-
 function _buildMbMiniSummaryText(st, b, ptsOn) {
-  if (!_isMbStudentFilled(b)) return "اضغط لإدخال الحفظ والمراجعة والنقاط";
+  if (!_isMbStudentFilled(b)) return "اضغط لإدخال المحفوظ والمراجعة والنقاط والغياب";
   const parts = [];
   const isRashidi = st.track === "rashidi";
   const mPg = isRashidi ? parseArabicNum(b.rashidiPages || b.memPages, 0) : parseArabicNum(b.memPages, 0);
@@ -24094,9 +23819,11 @@ function _buildMbMiniSummaryText(st, b, ptsOn) {
   } else if (mPg > 0) {
     parts.push(`📖 ${formatNum(mPg)} ص`);
   }
-  if (parseArabicNum(b.revPages, 0) > 0) parts.push(`📘 مراجعة ${formatNum(b.revPages)} ص`);
+  if (parseArabicNum(b.revPages, 0) > 0) parts.push(`📘 ${formatNum(b.revPages)} ص`);
   if (ptsOn && parseArabicNum(b.points, 0) > 0) parts.push(`⭐ ${Math.round(parseArabicNum(b.points, 0))}`);
-  if (b.sabrJuz) parts.push(`🎓 ${formatJuzClean(b.sabrJuz)}`);
+  const exc = Math.round(parseArabicNum(b.excusedDays, 0));
+  const abs = Math.round(parseArabicNum(b.absentDays, 0));
+  if (exc > 0 || abs > 0) parts.push(`غياب: ${exc + abs}`);
   return parts.join(" • ") || "بيانات محفوظة";
 }
 
@@ -24128,9 +23855,8 @@ function onMbMonthSelectChange(monthLbl) {
 function openMonthlyBaselineModal(forcedMonth = "") {
   const h = getActiveHalaqa();
   if (!h) return;
-  const selVal = forcedMonth || document.getElementById("monthlyHijriFilter")?.value || "";
   const todayHj = getExactHijriInfo(todayISO());
-  const targetM = (selVal && selVal !== "ALL") ? selVal : todayHj.monthLabel;
+  const targetM = (forcedMonth && forcedMonth !== "ALL") ? forcedMonth : todayHj.monthLabel;
 
   const months = _getAvailableBaselineMonths(h);
   if (!months.includes(targetM)) months.unshift(targetM);
@@ -24138,6 +23864,7 @@ function openMonthlyBaselineModal(forcedMonth = "") {
   if (mSel) {
     mSel.innerHTML = months.map(m => `<option value="${escapeHtml(m)}" ${m === targetM ? 'selected' : ''}>${escapeHtml(m)} هـ</option>`).join("");
     mSel.value = targetM;
+    _syncStPriorSelectLabel(mSel);
   }
 
   _mbFilter = "all";
@@ -24147,11 +23874,10 @@ function openMonthlyBaselineModal(forcedMonth = "") {
   if (sInp) sInp.value = "";
   const clr = document.getElementById("mbStudentSearchClear");
   if (clr) clr.style.display = "none";
-  const gDet = document.getElementById("mbGlobalToolsDrawer");
-  if (gDet) gDet.open = false;
   renderMbLiveSummaryUI();
   renderMonthlyBaselineList();
   openModal("monthBaselineModal");
+  if (typeof enhanceAllVisibleSelects === "function") { try { enhanceAllVisibleSelects(document.getElementById("monthBaselineModal")); } catch {} }
   const bodyEl = document.querySelector("#monthBaselineModal .exec-modal-body");
   if (bodyEl) bodyEl.scrollTop = 0;
 }
@@ -24179,54 +23905,51 @@ function _recalcMbStudentPages(stId, updateDom = true) {
       if (inp) inp.value = b.rashidiPages || "";
       const tag = document.getElementById(`mbCalcHint_${stId}`);
       if (tag) tag.textContent = b.rashidiPages > 0 ? `✓ حُسبت تلقائياً (${b.rashidiPages} ص)` : "أدخل من ص ← إلى ص";
-      _patchMbStudentHeaderSummary(stId);
     }
+    _patchMbStudentHeaderSummary(stId);
     renderMbLiveSummaryUI();
     return;
   }
 
   const s1 = b.fromSurahId ? SURAH_MAP[Number(b.fromSurahId)] : null;
   const s2 = b.toSurahId ? SURAH_MAP[Number(b.toSurahId)] : s1;
-  if (s1) {
+  if (s1 && s2) {
     const f1 = Math.max(1, Math.min(s1.a, parseArabicNum(b.fromAyah, 1)));
+    let t2 = Math.max(1, Math.min(s2.a, parseArabicNum(b.toAyah, s2.a)));
+    if (s2.id === s1.id && t2 < f1) t2 = f1;
     b.fromAyah = f1;
+    b.toSurahId = String(s2.id);
+    b.toAyah = t2;
     b.fromMem = `${s1.n} - ${f1}`;
-    if (s2) {
-      let t2 = Math.max(1, Math.min(s2.a, parseArabicNum(b.toAyah, s2.a)));
-      if (s2.id === s1.id && t2 < f1) t2 = f1;
-      b.toSurahId = String(s2.id);
-      b.toAyah = t2;
-      b.toMem = `${s2.n} - ${t2}`;
-      const raw = calcRawRangePages(s1.id, f1, t2, s2.id);
-      b.memPages = snapCleanPages(raw);
-      if (updateDom) {
-        const inp = document.getElementById(`mbMemPg_${stId}`);
-        if (inp) inp.value = b.memPages || "";
-        const tag = document.getElementById(`mbCalcHint_${stId}`);
-        if (tag) tag.textContent = `✓ بالمصحف (${b.fromMem} ← ${b.toMem})`;
-        _patchMbStudentHeaderSummary(stId);
-      }
+    b.toMem = `${s2.n} - ${t2}`;
+    const rawPg = calcRawRangePages(s1.id, f1, t2, s2.id);
+    b.memPages = snapCleanPages(rawPg);
+    if (updateDom) {
+      const inp = document.getElementById(`mbMemPg_${stId}`);
+      if (inp) inp.value = b.memPages || "";
+      const tag = document.getElementById(`mbCalcHint_${stId}`);
+      if (tag) tag.textContent = `✓ بالمصحف (${b.fromMem} ← ${b.toMem})`;
     }
   } else {
-    b.fromMem = "";
-    if (!b.toSurahId) b.toMem = "";
-    if (updateDom) _patchMbStudentHeaderSummary(stId);
+    b.fromMem = s1 ? `${s1.n} - ${Math.max(1, parseArabicNum(b.fromAyah, 1))}` : "";
+    b.toMem = s2 ? `${s2.n} - ${Math.max(1, parseArabicNum(b.toAyah, s2.a))}` : "";
   }
+  _patchMbStudentHeaderSummary(stId);
   renderMbLiveSummaryUI();
 }
 
-function onMbSurahSelectChange(stId, which, surahIdVal) {
+function onMbSurahSelectChange(stId, which, sidVal) {
   const b = _ensureMbStudentObj(stId);
-  const sObj = surahIdVal ? SURAH_MAP[Number(surahIdVal)] : null;
+  const sObj = sidVal ? SURAH_MAP[Number(sidVal)] : null;
   if (which === "from") {
-    b.fromSurahId = sObj ? String(sObj.id) : "";
+    b.fromSurahId = sidVal || "";
     b.fromAyah = sObj ? 1 : "";
     if (sObj && !b.toSurahId) {
       b.toSurahId = String(sObj.id);
       b.toAyah = sObj.a;
     }
   } else {
-    b.toSurahId = sObj ? String(sObj.id) : "";
+    b.toSurahId = sidVal || "";
     b.toAyah = sObj ? sObj.a : "";
   }
   _recalcMbStudentPages(stId, false);
@@ -24235,82 +23958,31 @@ function onMbSurahSelectChange(stId, which, surahIdVal) {
 
 function onMbAyahInput(stId, which, val) {
   const b = _ensureMbStudentObj(stId);
-  if (which === "from") b.fromAyah = parseArabicNum(val, "");
-  else b.toAyah = parseArabicNum(val, "");
+  if (which === "from") b.fromAyah = val;
+  else b.toAyah = val;
   _recalcMbStudentPages(stId, true);
-}
-
-function mbQuickFullSurah(stId) {
-  const h = getActiveHalaqa();
-  const st = h?.students.find(x => x.id === stId);
-  const b = _ensureMbStudentObj(stId);
-  const sid = b.fromSurahId || st?.startSurahId || (st?.direction === "asc" ? "2" : "114");
-  const sObj = SURAH_MAP[Number(sid)];
-  if (!sObj) return;
-  b.fromSurahId = String(sObj.id);
-  b.fromAyah = 1;
-  b.toSurahId = String(sObj.id);
-  b.toAyah = sObj.a;
-  _recalcMbStudentPages(stId, false);
-  renderMonthlyBaselineList();
-}
-
-function mbQuickFillFromStudentStart(stId) {
-  const h = getActiveHalaqa();
-  const st = h?.students.find(x => x.id === stId);
-  if (!st) return;
-  const b = _ensureMbStudentObj(stId);
-  if (st.track === "rashidi") {
-    b.rashidiFrom = Math.max(1, Number(st.rashidiPage) || 1);
-    if (!b.rashidiTo) b.rashidiTo = b.rashidiFrom;
-    _recalcMbStudentPages(stId, false);
-    renderMonthlyBaselineList();
-    return;
-  }
-  const sid = String(st.startSurahId || (st.direction === "asc" ? 2 : 114));
-  const sObj = SURAH_MAP[Number(sid)];
-  if (!sObj) return;
-  b.fromSurahId = String(sObj.id);
-  b.fromAyah = Math.max(1, Math.min(sObj.a, Number(st.startFromAyah) || 1));
-  if (!b.toSurahId) {
-    b.toSurahId = String(sObj.id);
-    b.toAyah = sObj.a;
-  }
-  _recalcMbStudentPages(stId, false);
-  renderMonthlyBaselineList();
 }
 
 function mbClearOneStudent(stId) {
   delete _mbDraft.students[stId];
   renderMbLiveSummaryUI();
   renderMonthlyBaselineList();
+  showToast("تم مسح رصيد هذا الطالب");
 }
 
 function updateMbDraftField(stId, field, val) {
-  const h = getActiveHalaqa();
   const b = _ensureMbStudentObj(stId);
-  const numFields = ["memPages", "rashidiPages", "revPages", "points", "presentDays", "excusedDays", "absentDays", "rashidiFrom", "rashidiTo"];
-  if (field === "sabrScore") {
-    const cleaned = toAsciiDigits(val).replace(/[^0-9.]/g, "");
-    b.sabrScore = cleaned === "" ? "" : Math.max(0, Math.min(100, Math.round(Number(cleaned))));
-  } else {
-    b[field] = numFields.includes(field) ? parseArabicNum(val, 0) : val;
-  }
-  if (field === "rashidiFrom" || field === "rashidiTo") {
+  if (["memPages", "revPages", "rashidiPages"].includes(field)) {
+    b[field] = parseArabicNum(val, 0);
+    if (field === "rashidiPages") b.memPages = b.rashidiPages;
+  } else if (["points", "excusedDays", "absentDays"].includes(field)) {
+    b[field] = Math.max(0, Math.round(parseArabicNum(val, 0)));
+  } else if (field === "rashidiFrom" || field === "rashidiTo") {
+    b[field] = val;
     _recalcMbStudentPages(stId, true);
     return;
-  }
-  if (field === "rashidiPages") b.memPages = b.rashidiPages;
-  if (field === "excusedDays" || field === "absentDays") {
-    const stStats = _countClassDaysInRange(h, b.fromDate, b.toDate);
-    const refDays = stStats ? (stStats.unrecorded > 0 ? stStats.unrecorded : stStats.total) : _mbDraft.extraDays;
-    if (refDays > 0) {
-      const exc = Math.max(0, Math.round(parseArabicNum(b.excusedDays, 0)));
-      const abs = Math.max(0, Math.round(parseArabicNum(b.absentDays, 0)));
-      b.presentDays = Math.max(0, refDays - exc - abs);
-      const pInp = document.getElementById(`mbPres_${stId}`);
-      if (pInp) pInp.value = b.presentDays || "";
-    }
+  } else {
+    b[field] = String(val || "").trim();
   }
   _patchMbStudentHeaderSummary(stId);
   renderMbLiveSummaryUI();
@@ -24318,29 +23990,29 @@ function updateMbDraftField(stId, field, val) {
 
 function renderMonthlyBaselineList() {
   const h = getActiveHalaqa();
-  const listEl = document.getElementById("mbStudentsList");
-  if (!h || !listEl) return;
+  const wrap = document.getElementById("mbStudentsList");
+  if (!h || !wrap) return;
+  const ptsOn = isPointsEnabled(h);
   const nq = normalizeSearchArabic(document.getElementById("mbStudentSearch")?.value || "");
-  const filtered = h.students
-    .map((st, idx) => ({ st, idx, filled: _isMbStudentFilled(_mbDraft.students[st.id]) }))
-    .filter(x => {
-      if (nq && !matchesArabicQuery(normalizeSearchArabic(x.st.name), nq)) return false;
-      if (_mbFilter === "filled" && !x.filled) return false;
-      if (_mbFilter === "empty" && x.filled && x.st.id !== _mbOpenStudentId) return false;
-      return true;
-    });
+  const allIndexed = (h.students || []).map((st, idx) => ({ st, idx, b: _mbDraft.students[st.id] || {} }));
+  const filtered = allIndexed.filter(({ st, b }) => {
+    if (nq && !matchesArabicQuery(normalizeSearchArabic(st.name), nq)) return false;
+    const fl = _isMbStudentFilled(b);
+    if (_mbFilter === "filled" && !fl) return false;
+    if (_mbFilter === "empty" && fl && st.id !== _mbOpenStudentId) return false;
+    return true;
+  });
 
   if (!filtered.length) {
-    listEl.innerHTML = `<div class="empty-state" style="padding:18px;"><p>لا يوجد طلاب في هذا العرض</p></div>`;
+    wrap.innerHTML = `<div class="empty-state" style="padding:20px 10px;"><h3>لا يوجد طلاب ضمن هذا التصنيف</h3></div>`;
     return;
   }
 
-  const ptsOn = isPointsEnabled(h);
-  listEl.innerHTML = filtered.map(({ st, idx, filled }, fIdx) => {
-    const b = _mbDraft.students[st.id] || {};
+  wrap.innerHTML = filtered.map(({ st, idx, b }, fIdx) => {
+    const filled = _isMbStudentFilled(b);
     const isOpen = _mbExpandAll || _mbOpenStudentId === st.id;
     const miniSum = _buildMbMiniSummaryText(st, b, ptsOn);
-    const nextItem = filtered[fIdx + 1];
+    const nextItem = filtered[fIdx + 1] || null;
 
     if (!isOpen) {
       return `<div class="base-st-card v157 ${filled ? 'is-filled' : ''}" id="mbCard_${st.id}">
@@ -24365,20 +24037,12 @@ function renderMonthlyBaselineList() {
       ? (b.rashidiPages > 0 ? `✓ حُسبت تلقائياً (${b.rashidiPages} ص)` : "أدخل من ص ← إلى ص")
       : (s1 && s2 ? `✓ بالمصحف (${b.fromMem || ""} ← ${b.toMem || ""})` : "اختر «من» و«إلى» ليحسب الصفحات تلقائياً");
 
-    const stPeriodStats = _countClassDaysInRange(h, b.fromDate, b.toDate);
-    const stPeriodHint = stPeriodStats
-      ? `<div style="font-size:10.5px; font-weight:700; color:var(--blue); margin-top:4px;">📊 دوام هذا الطالب: <b>${stPeriodStats.total}</b> يوم (${stPeriodStats.daily} تسميع + ${stPeriodStats.rev} مراجعة)</div>`
-      : "";
-
     const memSecHtml = isRashidi ? `
       <div class="mb-sec-box mem">
-        <div class="mb-sec-ttl">
-          <span>🔤 القاعدة الرشيدية (حساب تلقائي)</span>
-          <button type="button" class="mb-mini-act" onclick="mbQuickFillFromStudentStart('${st.id}')">📌 بدايته</button>
-        </div>
+        <div class="mb-sec-ttl"><span>🔤 القاعدة الرشيدية خلال الفترة</span></div>
         <div class="exec-grid-2" style="margin-bottom:5px;">
-          <div class="field"><label style="font-size:10.5px;">من صفحة</label><input type="text" inputmode="numeric" style="text-align:center; padding:6px;" value="${b.rashidiFrom || ''}" placeholder="1" oninput="updateMbDraftField('${st.id}','rashidiFrom',this.value)"></div>
-          <div class="field"><label style="font-size:10.5px;">إلى صفحة</label><input type="text" inputmode="numeric" style="text-align:center; padding:6px;" value="${b.rashidiTo || ''}" placeholder="8" oninput="updateMbDraftField('${st.id}','rashidiTo',this.value)"></div>
+          <div class="field"><label style="font-size:10.5px;">من صفحة (أول الشهر)</label><input type="text" inputmode="numeric" style="text-align:center; padding:6px;" value="${b.rashidiFrom || ''}" placeholder="1" oninput="updateMbDraftField('${st.id}','rashidiFrom',this.value)"></div>
+          <div class="field"><label style="font-size:10.5px;">إلى صفحة (اليوم المحدّد)</label><input type="text" inputmode="numeric" style="text-align:center; padding:6px;" value="${b.rashidiTo || ''}" placeholder="8" oninput="updateMbDraftField('${st.id}','rashidiTo',this.value)"></div>
         </div>
         <div class="mb-auto-pg-row">
           <div class="mb-auto-pg-lbl">صفحات الرشيدي<small id="mbCalcHint_${st.id}">${escapeHtml(calcHint)}</small></div>
@@ -24386,16 +24050,10 @@ function renderMonthlyBaselineList() {
         </div>
       </div>` : `
       <div class="mb-sec-box mem">
-        <div class="mb-sec-ttl">
-          <span>📖 الحفظ في هذا الشهر (يحسب الصفحات تلقائياً)</span>
-          <div style="display:flex; gap:4px;">
-            <button type="button" class="mb-mini-act" onclick="mbQuickFillFromStudentStart('${st.id}')">📌 بدايته</button>
-            <button type="button" class="mb-mini-act" onclick="mbQuickFullSurah('${st.id}')">⚡ سورة كاملة</button>
-          </div>
-        </div>
+        <div class="mb-sec-ttl"><span>📖 المحفوظ خلال الفترة (يحسب الصفحات تلقائياً)</span></div>
         <div class="mb-surah-pair">
           <div class="field">
-            <label>من سورة (بداية الشهر)</label>
+            <label>السورة التي بدأ بها أول الشهر</label>
             <select onchange="onMbSurahSelectChange('${st.id}','from',this.value)">${surahOptionsHtml(b.fromSurahId || '', '-- اختر سورة البداية --', dir)}</select>
           </div>
           <div class="field">
@@ -24405,7 +24063,7 @@ function renderMonthlyBaselineList() {
         </div>
         <div class="mb-surah-pair">
           <div class="field">
-            <label>إلى سورة (أين وصل الآن)</label>
+            <label>السورة التي وصل عندها باليوم المحدّد</label>
             <select onchange="onMbSurahSelectChange('${st.id}','to',this.value)">${surahOptionsHtml(b.toSurahId || '', '-- اختر سورة النهاية --', dir)}</select>
           </div>
           <div class="field">
@@ -24414,12 +24072,10 @@ function renderMonthlyBaselineList() {
           </div>
         </div>
         <div class="mb-auto-pg-row">
-          <div class="mb-auto-pg-lbl">صفحات الحفظ<small id="mbCalcHint_${st.id}">${escapeHtml(calcHint)}</small></div>
+          <div class="mb-auto-pg-lbl">صفحات المحفوظ<small id="mbCalcHint_${st.id}">${escapeHtml(calcHint)}</small></div>
           <input type="text" inputmode="decimal" id="mbMemPg_${st.id}" class="mb-auto-pg-inp" value="${b.memPages || ''}" placeholder="0" oninput="updateMbDraftField('${st.id}','memPages',this.value)">
         </div>
       </div>`;
-
-    const optHasData = _hasMbStudentOptData(b);
 
     return `<div class="base-st-card v157 is-open ${filled ? 'is-filled' : ''}" id="mbCard_${st.id}">
       <button type="button" class="mb-st-head" onclick="toggleMbStudentCard('${st.id}')">
@@ -24437,70 +24093,30 @@ function renderMonthlyBaselineList() {
         ${memSecHtml}
 
         <div class="mb-sec-box rev">
-          <div class="mb-sec-ttl"><span>📘 المراجعة ${ptsOn ? 'والنقاط' : ''} في هذا الشهر</span></div>
-          <div class="exec-grid-2" style="${(!isRashidi && ptsOn) ? '' : 'grid-template-columns:1fr;'}">
+          <div class="mb-sec-ttl"><span>📘 المراجعة ${ptsOn ? 'والنقاط ' : ''}والغياب (يدوياً)</span></div>
+          ${(!isRashidi || ptsOn) ? `
+          <div class="exec-grid-2" style="margin-bottom:7px; ${(!isRashidi && ptsOn) ? '' : 'grid-template-columns:1fr;'}">
             ${!isRashidi ? `
               <div class="field">
                 <label style="font-size:10.5px;">صفحات المراجعة</label>
-                <input type="text" inputmode="decimal" id="mbInp_revPages_${st.id}" style="padding:6px 8px; text-align:center; font-weight:800; font-size:14px;" value="${b.revPages || ''}" placeholder="0" oninput="updateMbDraftField('${st.id}','revPages',this.value)">
-                <div class="mb-qadd-row">
-                  <button type="button" class="mb-qadd-btn" onclick="mbQuickStepField('${st.id}','revPages',1)">+1</button>
-                  <button type="button" class="mb-qadd-btn" onclick="mbQuickStepField('${st.id}','revPages',2)">+2</button>
-                  <button type="button" class="mb-qadd-btn" onclick="mbQuickStepField('${st.id}','revPages',5)">+5</button>
-                  <button type="button" class="mb-qadd-btn" onclick="mbQuickStepField('${st.id}','revPages',10)">+10</button>
-                </div>
+                <input type="text" inputmode="decimal" style="padding:7px 8px; text-align:center; font-weight:800; font-size:14px;" value="${b.revPages || ''}" placeholder="0" oninput="updateMbDraftField('${st.id}','revPages',this.value)">
               </div>` : ''}
             ${ptsOn ? `
               <div class="field">
-                <label style="font-size:10.5px;">النقاط السابقة</label>
-                <input type="text" inputmode="numeric" id="mbInp_points_${st.id}" style="padding:6px 8px; text-align:center; font-weight:800; font-size:14px;" value="${b.points || ''}" placeholder="0" oninput="updateMbDraftField('${st.id}','points',this.value)">
-                <div class="mb-qadd-row">
-                  <button type="button" class="mb-qadd-btn" onclick="mbQuickStepField('${st.id}','points',10)">+10</button>
-                  <button type="button" class="mb-qadd-btn" onclick="mbQuickStepField('${st.id}','points',20)">+20</button>
-                  <button type="button" class="mb-qadd-btn" onclick="mbQuickStepField('${st.id}','points',50)">+50</button>
-                  <button type="button" class="mb-qadd-btn" onclick="mbQuickStepField('${st.id}','points',100)">+100</button>
-                </div>
+                <label style="font-size:10.5px;">النقاط</label>
+                <input type="text" inputmode="numeric" style="padding:7px 8px; text-align:center; font-weight:800; font-size:14px;" value="${b.points || ''}" placeholder="0" oninput="updateMbDraftField('${st.id}','points',this.value)">
               </div>` : ''}
+          </div>` : ''}
+          <div class="exec-grid-2">
+            <div class="field">
+              <label style="font-size:10.5px;">غياب مبرر</label>
+              <input type="text" inputmode="numeric" style="padding:7px 8px; text-align:center; font-weight:800; font-size:14px;" value="${b.excusedDays || ''}" placeholder="0" oninput="updateMbDraftField('${st.id}','excusedDays',this.value)">
+            </div>
+            <div class="field">
+              <label style="font-size:10.5px;">غياب غير مبرر</label>
+              <input type="text" inputmode="numeric" style="padding:7px 8px; text-align:center; font-weight:800; font-size:14px;" value="${b.absentDays || ''}" placeholder="0" oninput="updateMbDraftField('${st.id}','absentDays',this.value)">
+            </div>
           </div>
-        </div>
-
-        <div class="mb-sec-box opt">
-          <details class="mb-opt-details" ${optHasData ? 'open' : ''}>
-            <summary>
-              <span>⚙️ تفاصيل إضافية لهذا الطالب (سبر • حضور/غياب • فترة خاصة)</span>
-              <span style="font-size:10.5px; color:var(--ink-500);">${optHasData ? 'مُعبّأ ▾' : 'اختياري ▾'}</span>
-            </summary>
-
-            ${!isRashidi ? `
-            <div class="mb-sabr-row">
-              <div class="field"><label style="font-size:10.5px;">سبر جزء سابق</label><select style="padding:6px 7px; font-size:12px;" onchange="updateMbDraftField('${st.id}','sabrJuz',this.value)">${juzOptionsHtml(b.sabrJuz || '')}</select></div>
-              <div class="field"><label style="font-size:10.5px;">العلامة %</label><input type="text" inputmode="numeric" style="padding:6px 7px; font-size:12.5px; text-align:center; font-weight:800; direction:ltr;" value="${b.sabrScore !== undefined && b.sabrScore !== '' ? b.sabrScore : ''}" placeholder="98" oninput="updateMbDraftField('${st.id}','sabrScore',this.value)"></div>
-            </div>` : ''}
-
-            <div class="mb-st-period-box">
-              <div style="font-size:10.8px; font-weight:800; color:var(--brand-slate); margin-bottom:5px;">📅 فترة خاصة لهذا الطالب (لحساب حضوره ومراجعته لحاله)</div>
-              <div class="exec-grid-2" style="gap:5px;">
-                <div class="field"><label style="font-size:10px;">من تاريخ</label><input type="date" style="padding:4px 5px; font-size:11.5px; direction:ltr; text-align:center;" value="${b.fromDate || ''}" onchange="onMbStudentDateChange('${st.id}','from',this.value)"></div>
-                <div class="field"><label style="font-size:10px;">إلى تاريخ</label><input type="date" style="padding:4px 5px; font-size:11.5px; direction:ltr; text-align:center;" value="${b.toDate || ''}" onchange="onMbStudentDateChange('${st.id}','to',this.value)"></div>
-              </div>
-              ${stPeriodHint}
-              <div class="mb-st-period-acts ${ptsOn ? '' : 'cols-2'}">
-                <button type="button" class="g" onclick="mbFillOneStudentFromPeriod('${st.id}','att')">✓ حضوره</button>
-                ${!isRashidi ? `<button type="button" onclick="mbFillOneStudentFromPeriod('${st.id}','rev')">📘 مراجعته</button>` : ''}
-                ${ptsOn ? `<button type="button" onclick="mbFillOneStudentFromPeriod('${st.id}','pts')">⭐ نقاطه</button>` : ''}
-              </div>
-            </div>
-
-            <div class="form-grid" style="grid-template-columns:repeat(3, 1fr); gap:6px; margin-bottom:6px;">
-              <div class="field"><label style="font-size:10.5px;">أيام حضور</label><input type="text" inputmode="numeric" id="mbPres_${st.id}" style="padding:5px 7px; font-size:12.5px; text-align:center; font-weight:800;" value="${b.presentDays || ''}" placeholder="0" oninput="updateMbDraftField('${st.id}','presentDays',this.value)"></div>
-              <div class="field"><label style="font-size:10.5px;">غياب مبرر</label><input type="text" inputmode="numeric" style="padding:5px 7px; font-size:12.5px; text-align:center; font-weight:800;" value="${b.excusedDays || ''}" placeholder="0" oninput="updateMbDraftField('${st.id}','excusedDays',this.value)"></div>
-              <div class="field"><label style="font-size:10.5px;">غياب غير مبرر</label><input type="text" inputmode="numeric" style="padding:5px 7px; font-size:12.5px; text-align:center; font-weight:800;" value="${b.absentDays || ''}" placeholder="0" oninput="updateMbDraftField('${st.id}','absentDays',this.value)"></div>
-            </div>
-
-            <div class="field" style="margin-bottom:0;">
-              <input type="text" style="padding:5.5px 8px; font-size:11.8px;" value="${escapeHtml(b.note || '')}" placeholder="ملاحظة سابقة اختيارية (تظهر بالتقرير الشهري)..." oninput="updateMbDraftField('${st.id}','note',this.value)">
-            </div>
-          </details>
         </div>
 
         <div class="mb-st-foot">
@@ -24516,66 +24132,71 @@ function saveMonthlyBaseline() {
   const h = getActiveHalaqa();
   if (!h || !_mbMonthLabel) return;
   if (!h.monthlyBaselines) h.monthlyBaselines = {};
-  _mbDraft.extraDays = Math.max(0, Math.round(parseArabicNum(document.getElementById("mbExtraDays")?.value, 0)));
-  _mbDraft.fromDate = document.getElementById("mbFromDate")?.value || "";
-  _mbDraft.toDate = document.getElementById("mbToDate")?.value || "";
+  const bounds = _findHijriMonthIsoBounds(_mbMonthLabel);
+  const toDate = document.getElementById("mbToDateSelect")?.value || _mbDraft.toDate || "";
+  const fromDate = toDate ? (bounds.firstIso || toDate) : "";
+  const periodStats = (fromDate && toDate) ? _countClassDaysInRange(h, fromDate, toDate) : null;
+
+  _mbDraft.fromDate = fromDate;
+  _mbDraft.toDate = toDate;
+  _mbDraft.extraDays = periodStats ? periodStats.unrecorded : 0;
+
+  // Apply period dates cleanly onto every filled student & derive presentDays automatically
+  const cleanedStudents = {};
+  (h.students || []).forEach(st => {
+    const b = _mbDraft.students[st.id];
+    if (!b || !_isMbStudentFilled(b)) return;
+    const copy = JSON.parse(JSON.stringify(b));
+    copy.fromDate = fromDate;
+    copy.toDate = toDate;
+    const exc = Math.max(0, Math.round(parseArabicNum(copy.excusedDays, 0)));
+    const abs = Math.max(0, Math.round(parseArabicNum(copy.absentDays, 0)));
+    copy.presentDays = periodStats ? Math.max(0, periodStats.total - exc - abs) : 0;
+    cleanedStudents[st.id] = copy;
+  });
+  _mbDraft.students = cleanedStudents;
   h.monthlyBaselines[_mbMonthLabel] = JSON.parse(JSON.stringify(_mbDraft));
 
-  const doSync = Boolean(document.getElementById("mbSyncStudentProfilesCheck")?.checked);
+  // Sync prior points + auto-advance ONLY students who do NOT have graded sessions AFTER cutoffIso!
   let syncedProfiles = 0;
   const pc = isPointsEnabled(h) ? ensurePointsConfig(h) : null;
-  if (doSync) {
-    const monthRecordedDaily = (h.sessions || []).filter(s => s && !s.noClass && s.type === "daily" && isSessionHasRealActivity(s) && getSessionReportMonth(s) === _mbMonthLabel);
-    h.students.forEach(st => {
-      const b = _mbDraft.students[st.id];
-      if (!b) return;
-      let changed = false;
-      // 1) Sync past points into active Points Cycle so Stats/Leaderboard immediately include them!
-      const bPts = Math.max(0, Math.round(parseArabicNum(b.points, 0)));
-      if (pc && bPts > 0) {
-        pc.pastPoints[st.id] = bPts;
-        changed = true;
-      }
-      // 2) Add Sabr Juz into student's memorized Juz list
-      if (b.sabrJuz && st.track !== "rashidi") {
-        const jObj = getJuzByName(b.sabrJuz);
-        if (jObj) {
-          if (!Array.isArray(st.extraMemJuzIds)) st.extraMemJuzIds = [];
-          if (!st.extraMemJuzIds.includes(jObj.id)) {
-            st.extraMemJuzIds.push(jObj.id);
-            st.extraMemJuzIds.sort((a, c) => a - c);
-            changed = true;
-          }
-        }
-      }
-      // 3) Advance student starting point to continue right after "إلى" (if not yet evaluated in this month)
-      const hasDailyInMonth = monthRecordedDaily.some(s => {
-        const r = s.records?.[st.id];
-        return r && r.recEval && r.recEval !== "إعادة";
-      });
-      if (!hasDailyInMonth) {
-        if (st.track === "rashidi" && parseArabicNum(b.rashidiTo, 0) > 0) {
-          st.rashidiPage = Math.min(85, Math.round(parseArabicNum(b.rashidiTo, 1)) + 1);
-          changed = true;
-        } else if (st.track !== "rashidi" && b.toSurahId && SURAH_MAP[Number(b.toSurahId)]) {
-          const s2 = SURAH_MAP[Number(b.toSurahId)];
-          const t2 = Math.max(1, Math.min(s2.a, parseArabicNum(b.toAyah, s2.a)));
-          const dir = st.direction || h.defaultDir || "desc";
-          const nextHw = computeNextHomework(s2.id, t2, t2, null, dir, Number(st.pace) || 0.5);
-          if (nextHw?.hwSurahId) {
-            st.startSurahId = String(nextHw.hwSurahId);
-            st.startFromAyah = Math.max(1, parseArabicNum(nextHw.hwFrom, 1));
-            changed = true;
-          }
-        }
-      }
-      if (changed) syncedProfiles++;
-    });
-    // Refresh current open daily session for un-evaluated students so they start right after "إلى"!
-    const curS = getCurrentSession();
-    if (curS && !curS.noClass && curS.type === "daily") {
-      prefillDailyRecitation(false, false);
+  h.students.forEach(st => {
+    const b = cleanedStudents[st.id];
+    if (!b) return;
+    let changed = false;
+    const bPts = Math.max(0, Math.round(parseArabicNum(b.points, 0)));
+    if (pc) {
+      if (bPts > 0) { pc.pastPoints[st.id] = bPts; changed = true; }
+      else if (pc.pastPoints[st.id]) { delete pc.pastPoints[st.id]; }
     }
+    const hasGradedAfterCutoff = (h.sessions || []).some(s =>
+      s && !s.noClass && s.type === "daily" &&
+      (!toDate ? getSessionReportMonth(s) === _mbMonthLabel : (s.date || "") > toDate) &&
+      s.records?.[st.id]?.recEval && s.records[st.id].recEval !== "إعادة"
+    );
+    if (!hasGradedAfterCutoff) {
+      if (st.track === "rashidi" && parseArabicNum(b.rashidiTo, 0) > 0) {
+        st.rashidiPage = Math.min(85, Math.round(parseArabicNum(b.rashidiTo, 1)) + 1);
+        changed = true;
+      } else if (st.track !== "rashidi" && b.toSurahId && SURAH_MAP[Number(b.toSurahId)]) {
+        const s2 = SURAH_MAP[Number(b.toSurahId)];
+        const t2 = Math.max(1, Math.min(s2.a, parseArabicNum(b.toAyah, s2.a)));
+        const dir = st.direction || h.defaultDir || "desc";
+        const nextHw = computeNextHomework(s2.id, t2, t2, null, dir, Number(st.pace) || 0.5);
+        if (nextHw?.hwSurahId) {
+          st.startSurahId = String(nextHw.hwSurahId);
+          st.startFromAyah = Math.max(1, parseArabicNum(nextHw.hwFrom, 1));
+          changed = true;
+        }
+      }
+    }
+    if (changed) syncedProfiles++;
+  });
+
+  // Refresh current open daily session ONLY for unevaluated students whose session is after cutoff
+  const curS = getCurrentSession();
+  if (curS && !curS.noClass && curS.type === "daily" && (!toDate || (curS.date || "") > toDate)) {
+    prefillDailyRecitation(false, false);
   }
 
   saveState();
@@ -24586,14 +24207,13 @@ function saveMonthlyBaseline() {
   renderMonthEndAlert();
   renderStudentsTab();
   renderSessionPreservingScroll(true);
-  showToast(syncedProfiles > 0
-    ? `تم حفظ الرصيد ودمجه بالتقرير وتحديث مسار ${syncedProfiles} طالب ✓`
-    : `تم حفظ رصيد الأيام الماضية ودمجه في تقرير شهر ${_mbMonthLabel} ✓`);
+  const chkNote = periodStats ? ` ووُضعت إشارة ✓ على ${periodStats.total} أيام` : "";
+  showToast(`✓ تم حفظ رصيد شهر ${_mbMonthLabel} ودمجه بالتقرير${chkNote}`);
 }
 
 async function clearCurrentMonthBaseline() {
   const h = getActiveHalaqa();
-  if (!h || !_mbMonthLabel || !(await makinConfirm(`مسح الرصيد السابق المُدخل لشهر ${_mbMonthLabel}؟`, { title: "🗑️ مسح الرصيد السابق", danger: true, okText: "مسح" }))) return;
+  if (!h || !_mbMonthLabel || !(await makinConfirm(`مسح الرصيد السابق المُدخل لشهر ${_mbMonthLabel} وإزالة علامات ✓ الخاصة به؟`, { title: "🗑️ مسح الرصيد السابق", danger: true, okText: "مسح" }))) return;
   if (h.monthlyBaselines) delete h.monthlyBaselines[_mbMonthLabel];
   saveState();
   updateDrawerQuickStates();
@@ -24601,6 +24221,7 @@ async function clearCurrentMonthBaseline() {
   renderMonthlyReport();
   renderStats();
   renderMonthEndAlert();
+  renderSessionPreservingScroll(true);
   showToast("تم مسح الرصيد السابق لهذا الشهر");
 }
 
@@ -34194,7 +33815,26 @@ function renderHalaqaSettingsModal() {
   const alertThr = Number(h.parentAlertThreshold) || 3;
   const seqLock = h.sequentialDayLock !== false;
 
+  const _todayM = getExactHijriInfo(todayISO()).monthLabel;
+  const _mbRng = getMonthEffectiveBaselineRange(h, _todayM);
+  const _mbStatusSub = _mbRng.toDate
+    ? `شهر ${_todayM} هـ • مُدخَل لـ ${_mbRng.filledCount} طالب • مغطّى بـ ✓ حتى ${getExactHijriInfo(_mbRng.toDate).day} ${HIJRI_MONTHS[getExactHijriInfo(_mbRng.toDate).month] || ""}`
+    : `أدخل المحفوظ والمراجعة والنقاط والغياب من بداية الشهر إلى اليوم الذي تحدده، وتُوضع إشارة ✓ على أيامه تلقائياً`;
+
   body.innerHTML = `
+
+    <div class="exec-card" style="border-right:4px solid #c8a14b;">
+      <div class="exec-card-ttl">
+        <span>📝 رصيد سابق للشهر</span>
+        ${_mbRng.filledCount > 0 ? `<span class="badge b-green">${_mbRng.filledCount} طالب ✓</span>` : `<span class="badge b-blue">من بداية الشهر</span>`}
+      </div>
+      <div style="font-size:11.5px; color:var(--ink-700); font-weight:700; line-height:1.5; margin-bottom:9px;">
+        ${escapeHtml(_mbStatusSub)}
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" style="width:100%; padding:9px 12px;" onclick="closeModal('halaqaRulesModal'); openMonthlyBaselineModal('${escapeHtml(_todayM)}');">
+        📝 إدخال / تعديل الرصيد السابق لطلاب الحلقة
+      </button>
+    </div>
 
     <div class="exec-card">
       <div class="exec-card-ttl"><span>⭐ النقاط والتحفيز</span></div>
@@ -34765,7 +34405,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v160";
+const TIBYAN_APP_VERSION = "v161";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -37819,5 +37459,5 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 
-<!-- Makin App v160 -->
+<!-- Makin App v161 -->
 </html>
