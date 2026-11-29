@@ -3153,21 +3153,12 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
 .eop-exam-item{background:#f8fafc;border:1.25px solid #dce5ef;border-right:3.5px solid #16794c;border-radius:10px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 #hdExportStage.is-indiv-stage .el-paper-sheet{width:100%!important;min-width:0!important}
 #hdExportStage.is-indiv-stage .eps-sheet-inner{padding:26px 34px 28px!important}
-/* MAKIN v174: HALAQA EXAMS STUDIO + ONE-CLICK AI SMART PASTE PARSER */
+/* MAKIN v174: HALAQA EXAMS STUDIO */
 #halaqaExamsModal{padding:10px!important}
 @media (max-width: 680px){#halaqaExamsModal{padding:0!important;align-items:flex-end!important}}
 #halaqaExamsModal .exec-modal-box{max-width:680px!important;max-height:94vh!important;border-radius:22px!important;border:1px solid rgba(200,161,75,0.4)!important}
 @media (max-width: 680px){#halaqaExamsModal .exec-modal-box{max-width:100%!important;height:95vh!important;max-height:95vh!important;border-radius:20px 20px 0 0!important}}
 #halaqaExamsModal .exec-modal-body{padding:12px 13px 16px!important;background:var(--bg)}
-#aiExamPasteModal{padding:10px!important}
-@media (max-width: 680px){#aiExamPasteModal{padding:0!important;align-items:flex-end!important}}
-#aiExamPasteModal .exec-modal-box{max-width:580px!important;max-height:92vh!important;border-radius:22px!important;border:1.5px solid rgba(200,161,75,0.48)!important}
-@media (max-width: 680px){#aiExamPasteModal .exec-modal-box{max-width:100%!important;max-height:94vh!important;border-radius:20px 20px 0 0!important}}
-.ai-paste-area{width:100%;min-height:190px;padding:10px 12px;border:1.5px solid var(--line-strong);border-radius:12px;background:var(--bg);color:var(--ink-900);font-size:13px;font-weight:600;line-height:1.68;resize:vertical}
-.ai-paste-area:focus{outline:none;border-color:#142a46;background:var(--white);box-shadow:0 0 0 3px rgba(20,42,70,0.1)}
-[data-theme="dark"] .ai-paste-area:focus{border-color:#c8a14b}
-.ai-parse-live{background:var(--green-bg);border:1px solid rgba(22,121,76,0.28);border-right:4px solid var(--green);border-radius:11px;padding:8px 11px;margin-top:8px;font-size:12px;font-weight:800;color:var(--green);line-height:1.55}
-.ai-parse-live.empty{background:var(--brand-tint);border-color:var(--line);border-right-color:#142a46;color:var(--ink-700);font-weight:700}
 .eps-hdr-halaqa-badge{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;text-align:left;gap:3px}
 .eps-hb-pill{background:#f4f7fb;border:1.25px solid #cbd5e1;border-right:3.5px solid #142a46;border-radius:8px;padding:5px 11px;text-align:center;min-width:136px}
 .eps-hb-pill b{display:block;font-size:13px;font-weight:800;color:#0f243e;line-height:1.3}
@@ -3787,7 +3778,7 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v175</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v176</span>
         </button>
       </div>
     </div>
@@ -4144,25 +4135,6 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
     </div>
     <div id="hxModalBody" class="exec-modal-body"></div>
     <div id="hxModalFooter" class="exec-modal-footer" style="display:none;"></div>
-  </div>
-</div>
-
-<!-- ===== MODAL: ONE-CLICK AI SMART PASTE EXAM GENERATOR (BOTH HALAQA & ELITE — v174) ===== -->
-<div class="modal-backdrop exec-modal-backdrop" id="aiExamPasteModal">
-  <div class="exec-modal-box">
-    <div class="exec-modal-hdr el-hdr-v166">
-      <div class="es-handle" style="margin:0 auto 7px;"></div>
-      <div class="exec-modal-hdr-row">
-        <span class="el-hdr-emblem"><svg class="mk-ico" aria-hidden="true"><use href="#ico-zap"/></svg></span>
-        <div style="min-width:0; flex:1;">
-          <h3 id="aiPasteModalTitle">تحويل أسئلة الذكاء إلى ورقة وصورة فورية</h3>
-          <div class="exec-modal-sub" id="aiPasteModalSub">الصق الأسئلة كما نسختها — يتعرّف عليها التطبيق تلقائياً</div>
-        </div>
-        <button type="button" class="el-hdr-icon-btn" onclick="closeModal('aiExamPasteModal')" aria-label="إغلاق"><svg class="mk-ico" aria-hidden="true"><use href="#ico-x"/></svg></button>
-      </div>
-    </div>
-    <div id="aiPasteModalBody" class="exec-modal-body"></div>
-    <div id="aiPasteModalFooter" class="exec-modal-footer"></div>
   </div>
 </div>
 
@@ -35467,7 +35439,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v175";
+const TIBYAN_APP_VERSION = "v176";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -41085,11 +41057,8 @@ function _renderEliteExamsTab(body, room, canEdit) {
     </div>
 
     ${canEdit ? `
-      <button type="button" class="el-btn el-btn-gold" style="width:100%; margin-bottom:7px; box-shadow:0 3px 10px rgba(200,161,75,0.28);" onclick="openAiExamPasteModal('elite')">
-        ${_elSvg("zap")}<span>لصق أسئلة من الذكاء ← ورقة وصورة فورية</span>
-      </button>
       <div style="display:grid; grid-template-columns:1.25fr 1fr; gap:7px; margin-bottom:10px;">
-        <button type="button" class="el-btn el-btn-navy" onclick="eliteStartNewExam('paper')">${_elSvg("plus")}<span>إنشاء امتحان يدوي</span></button>
+        <button type="button" class="el-btn el-btn-navy" onclick="eliteStartNewExam('paper')">${_elSvg("plus")}<span>إنشاء امتحان ورقي</span></button>
         <button type="button" class="el-btn el-btn-soft" onclick="eliteStartNewExam('direct')">${_elSvg("edit")}<span>رصد علامات سريع</span></button>
       </div>` : ''}
 
@@ -41234,7 +41203,6 @@ function _renderEliteExamBuilderView(body, footer, room, canEdit) {
         <div class="el-form-hdr-l"><b>${isPaper ? 'بيانات ورقة الامتحان' : 'بيانات الامتحان (رصد مباشر)'}</b><small>تُدمج العلامات تلقائياً في التقارير وملفات الشباب</small></div>
         <span class="badge b-green">${isPaper ? `${d.questions.length} سؤال • ` : ''}${totalMarks} درجة</span>
       </div>
-      ${isPaper ? `<button type="button" class="el-btn el-btn-sm el-btn-gold" style="width:100%; margin-bottom:10px;" onclick="_syncExamDraftFromDom(); openAiExamPasteModal('elite_append');">${_elSvg("zap")}<span>استيراد / لصق أسئلة من الذكاء الاصطناعي</span></button>` : ''}
 
       <div class="el-field-v166">
         <label><span>عنوان الامتحان *</span></label>
@@ -41906,540 +41874,6 @@ function eliteCopyExamReportText(examId) {
 
 
 // ==============================================================================
-// MAKIN v174: SMART AI EXAM PARSER (ONE-CLICK PASTE -> OFFICIAL EXAM SHEET)
-// Works identically for BOTH Regular Halaqa Students AND Elite Youth!
-// ==============================================================================
-let _aiPasteTarget = "halaqa"; // "halaqa" | "halaqa_append" | "elite" | "elite_append"
-let _aiPasteRawText = "";
-let _aiPasteCustomTitle = "";
-let _aiPasteDefaultMarks = 2;
-
-function _aiNormDigits(str) {
-  const map = { "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4", "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9" };
-  return String(str || "").replace(/[٠-٩]/g, ch => map[ch] || ch);
-}
-
-function _aiStripMd(str) {
-  return String(str || "")
-    .replace(/^#{1,6}\s*/, "")
-    .replace(/^>\s*/, "")
-    .replace(/\*\*([^*]+)\*\*/g, "$1")
-    .replace(/__([^_]+)__/g, "$1")
-    .replace(/`([^`]+)`/g, "$1")
-    .trim();
-}
-
-function _aiLetterToIdx(ch) {
-  const c = String(ch || "").trim().toUpperCase();
-  if (c === "أ" || c === "ا" || c === "إ" || c === "آ" || c === "A" || c === "1") return 0;
-  if (c === "ب" || c === "B" || c === "2") return 1;
-  if (c === "ج" || c === "C" || c === "3") return 2;
-  if (c === "د" || c === "D" || c === "4") return 3;
-  if (c === "هـ" || c === "ه" || c === "E" || c === "5") return 4;
-  return -1;
-}
-
-function _aiExtractMarksFromText(text, fallbackMarks) {
-  let t = String(text || "");
-  let marks = fallbackMarks;
-  const mNum = t.match(/[\(\[]\s*(\d+(?:\.\d+)?)\s*(?:درجة|درجات|علامة|علامات|نقطة|نقاط|pts?|marks?)?\s*[\)\]]/i);
-  if (mNum && Number(mNum[1]) > 0 && Number(mNum[1]) <= 100) {
-    marks = Number(mNum[1]);
-    t = t.replace(mNum[0], " ").replace(/\s+/g, " ").trim();
-    return { text: t, marks };
-  }
-  const mTwo = t.match(/[\(\[]\s*(?:درجتان|درجتين|علامتان|علامتين)\s*[\)\]]/);
-  if (mTwo) {
-    marks = 2;
-    t = t.replace(mTwo[0], " ").replace(/\s+/g, " ").trim();
-    return { text: t, marks };
-  }
-  const mOne = t.match(/[\(\[]\s*(?:درجة\s*واحدة|درجة|علامة\s*واحدة|علامة)\s*[\)\]]/);
-  if (mOne) {
-    marks = 1;
-    t = t.replace(mOne[0], " ").replace(/\s+/g, " ").trim();
-    return { text: t, marks };
-  }
-  const mHalf = t.match(/[\(\[]\s*(?:نصف\s*درجة)\s*[\)\]]/);
-  if (mHalf) {
-    marks = 0.5;
-    t = t.replace(mHalf[0], " ").replace(/\s+/g, " ").trim();
-    return { text: t, marks };
-  }
-  return { text: t.trim(), marks };
-}
-
-function _aiCleanCorrectMarker(optText) {
-  let s = String(optText || "").trim();
-  let isCorr = false;
-  const rxList = [
-    /[✓✔✅]/g,
-    /[\(\[]\s*(?:صح|صحيح|صحيحة|الإجابة الصحيحة|الاجابة الصحيحة|إجابة صحيحة|اجابة صحيحة|correct)\s*[\)\]]/gi,
-    /\s+\*$/g
-  ];
-  rxList.forEach(rx => {
-    if (rx.test(s)) {
-      isCorr = true;
-      s = s.replace(rx, "");
-    }
-  });
-  return { text: s.replace(/\s+/g, " ").trim(), isCorrect: isCorr };
-}
-
-function _aiSplitInlineOptions(line) {
-  const s = String(line || "").trim();
-  const rx = /(?:^|\s)([أاإآابجدهA-E]|هـ)\s*[\)\-\.\/:]\s*/g;
-  const matches = [];
-  let m;
-  while ((m = rx.exec(s)) !== null) {
-    const idx = _aiLetterToIdx(m[1]);
-    if (idx >= 0) matches.push({ pos: m.index, end: m.index + m[0].length, idx });
-  }
-  if (matches.length >= 2) {
-    const out = [];
-    for (let i = 0; i < matches.length; i++) {
-      const start = matches[i].end;
-      const stop = i + 1 < matches.length ? matches[i + 1].pos : s.length;
-      const body = s.slice(start, stop).replace(/[|،,•·]+$/, "").trim();
-      if (body) out.push({ idx: matches[i].idx, raw: body });
-    }
-    if (out.length >= 2) return out;
-  }
-  return null;
-}
-
-function parseAiExamTextToDraft(rawText, opts = {}) {
-  const defMarks = Math.max(0.5, Number(opts.defaultMarks) || 2);
-  const raw = _aiNormDigits(String(rawText || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n"));
-  const lines = raw.split("\n").map(l => _aiStripMd(l)).filter(l => l && !/^[-_=━═•*]{3,}$/.test(l));
-
-  let title = String(opts.title || "").trim();
-  let desc = "";
-  let durationMin = 20;
-
-  const keyRx = /^(?:نموذج الإجابة|نموذج الاجابة|الإجابات النموذجية|الاجابات النموذجية|مفتاح الإجابة|مفتاح الاجابة|الإجابات الصحيحة|الاجابات الصحيحة|الإجابات|الاجابات|الحلول|الحل النموذجي)\s*[:：\-]?$/i;
-  let mainLines = lines;
-  let keyLines = [];
-  for (let i = 0; i < lines.length; i++) {
-    if (keyRx.test(lines[i])) {
-      mainLines = lines.slice(0, i);
-      keyLines = lines.slice(i + 1);
-      break;
-    }
-  }
-
-  const ordWords = "الأول|الاول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر|الحادي عشر|الثاني عشر|الثالث عشر|الرابع عشر|الخامس عشر|السادس عشر|السابع عشر|الثامن عشر|التاسع عشر|العشرون";
-  const qStartRx = new RegExp(`^(?:(?:س|السؤال|سؤال|Q)\\s*(?:\\d+|${ordWords})|\\d+)\\s*[\\.\\-\\):：]\\s*(.+)$`, "i");
-  const optLineRx = /^([أاإآابجدهA-E]|هـ)\s*[\)\-\.\/:]\s*(.+)$/;
-  const bulletOptRx = /^[\-•●◦\*]\s+(.+)$/;
-  const ansLineRx = /^(?:الإجابة الصحيحة|الاجابة الصحيحة|الإجابة النموذجية|الاجابة النموذجية|الإجابة|الاجابة|الجواب الصحيح|الجواب|الحل|الصح|answer)\s*[:：\-]\s*(.+)$/i;
-  const sectionHdrRx = /^(?:أولاً|اولا|ثانياً|ثانيا|ثالثاً|ثالثا|رابعاً|رابعا|القسم|المجموعة|أسئلة|اسئلة)\s*[:：\-]/i;
-
-  const questions = [];
-  let cur = null;
-  let sectionHintType = "";
-
-  function flushCur() {
-    if (!cur) return;
-    const rawQ = cur.text.trim();
-    if (!rawQ) { cur = null; return; }
-    const { text: cleanQ, marks } = _aiExtractMarksFromText(rawQ, defMarks);
-
-    let type = cur.typeHint || "";
-    let options = cur.options || [];
-    let correct = cur.correct >= 0 ? cur.correct : 0;
-    let modelAnswer = cur.modelAnswer || "";
-
-    const normOpts = options.map(o => o.replace(/[✓✔✅✕✗❌\(\)\[\]]/g, "").trim());
-    const looksTfOpts = options.length === 2 &&
-      normOpts.some(o => /^(?:صح|صواب|صحيح|نعم|true)$/i.test(o)) &&
-      normOpts.some(o => /^(?:خطأ|خطا|خاطئ|لا|false)$/i.test(o));
-
-    const looksTfPrompt = /(?:صح\s*(?:أم|ام|أو|او|\/|و)\s*خطأ|صح\s*أو\s*خطا|صواب\s*(?:أم|أو|\/)\s*خطأ|ضع\s*علامة\s*(?:صح|✓|\()|أجب\s*بصح)/i.test(cleanQ)
-      || /\(\s*[✓✔✕✗]?\s*\)\s*$/.test(cleanQ);
-
-    if (looksTfOpts || (options.length === 0 && (looksTfPrompt || sectionHintType === "tf"))) {
-      type = "tf";
-      options = ["صح", "خطأ"];
-      if (cur.rawAns) {
-        if (/^(?:خطأ|خطا|خاطئ|خاطئة|لا|✕|✗|❌|false|ب|2)/i.test(cur.rawAns)) correct = 1;
-        else correct = 0;
-      }
-    } else if (options.length >= 2) {
-      type = "mcq";
-      options = options.slice(0, 5);
-      if (cur.rawAns) {
-        const mL = cur.rawAns.match(/^[\(\[]?([أاإآابجدهA-E1-5]|هـ)[\)\]\.\-:\s]?/);
-        if (mL) {
-          const idx = _aiLetterToIdx(mL[1]);
-          if (idx >= 0 && idx < options.length) correct = idx;
-        } else {
-          const normAns = cur.rawAns.replace(/[\(\)\[\]\.]/g, "").trim();
-          const foundIdx = options.findIndex(o => o && (o === normAns || o.includes(normAns) || normAns.includes(o)));
-          if (foundIdx >= 0) correct = foundIdx;
-        }
-      }
-    } else {
-      type = "text";
-      options = [];
-      if (cur.rawAns && !modelAnswer) modelAnswer = cur.rawAns;
-    }
-
-    const linesCnt = type === "text"
-      ? (/(?:اشرح|وضّح|وضح|اذكر|عدّد|عدد|قارن|تحدث|بيّن|بين|لماذا|علل)/i.test(cleanQ) ? 3 : 2)
-      : 2;
-
-    questions.push({
-      id: uid("eq"),
-      type,
-      text: cleanQ.replace(/\(\s*\)\s*$/, "").trim(),
-      options,
-      correct,
-      marks,
-      modelAnswer,
-      lines: linesCnt
-    });
-    cur = null;
-  }
-
-  for (let i = 0; i < mainLines.length; i++) {
-    const line = mainLines[i];
-
-    if (!cur && questions.length === 0) {
-      const mTitle = line.match(/^(?:العنوان|عنوان الامتحان|عنوان الاختبار|اسم الامتحان|الامتحان|الاختبار)\s*[:：\-]\s*(.+)$/i);
-      if (mTitle) { if (!title) title = mTitle[1].trim(); continue; }
-      const mDesc = line.match(/^(?:التعليمات|تعليمات الامتحان|تعليمات|ملاحظة|ملاحظات)\s*[:：\-]\s*(.+)$/i);
-      if (mDesc) { desc = mDesc[1].trim(); continue; }
-      const mDur = line.match(/^(?:المدة|الوقت|زمن الامتحان)\s*[:：\-]\s*(\d+)/i);
-      if (mDur) { durationMin = Math.min(180, Math.max(0, Number(mDur[1]) || 20)); continue; }
-      if (!qStartRx.test(line) && !sectionHdrRx.test(line) && !title && line.length <= 90 && /^(?:اختبار|امتحان|ورقة عمل|تقويم|مسابقة)/i.test(line)) {
-        title = line;
-        continue;
-      }
-    }
-
-    if (sectionHdrRx.test(line) && !optLineRx.test(line)) {
-      flushCur();
-      if (/صح\s*(?:أو|أم|\/|و)\s*خطأ|صواب\s*(?:أو|أم|\/)\s*خطأ/i.test(line)) sectionHintType = "tf";
-      else if (/اختر|اختيار/i.test(line)) sectionHintType = "mcq";
-      else if (/مقال|أجب عن|علل|اذكر/i.test(line)) sectionHintType = "text";
-      else sectionHintType = "";
-      continue;
-    }
-
-    const mAns = line.match(ansLineRx);
-    if (mAns && cur) {
-      cur.rawAns = mAns[1].trim();
-      continue;
-    }
-
-    const inlineOpts = cur ? _aiSplitInlineOptions(line) : null;
-    if (inlineOpts && cur) {
-      inlineOpts.forEach(o => {
-        const cl = _aiCleanCorrectMarker(o.raw);
-        if (cl.isCorrect) cur.correct = cur.options.length;
-        cur.options.push(cl.text);
-      });
-      continue;
-    }
-
-    const mOpt = line.match(optLineRx);
-    if (mOpt && cur) {
-      const cl = _aiCleanCorrectMarker(mOpt[2]);
-      if (cl.isCorrect) cur.correct = cur.options.length;
-      cur.options.push(cl.text);
-      continue;
-    }
-
-    const mBul = line.match(bulletOptRx);
-    if (mBul && cur) {
-      const cl = _aiCleanCorrectMarker(mBul[1]);
-      if (cl.isCorrect) cur.correct = cur.options.length;
-      cur.options.push(cl.text);
-      continue;
-    }
-
-    const mQ = line.match(qStartRx);
-    if (mQ) {
-      flushCur();
-      let qBody = mQ[1].trim();
-      let preOpts = [];
-      let preCorr = -1;
-      const sameLineSplit = qBody.match(/^(.+?[\?؟:])\s+([أاإآA]\s*[\)\-\.\/:].+)$/);
-      if (sameLineSplit) {
-        const inl = _aiSplitInlineOptions(sameLineSplit[2]);
-        if (inl && inl.length >= 2) {
-          qBody = sameLineSplit[1].trim();
-          inl.forEach(o => {
-            const cl = _aiCleanCorrectMarker(o.raw);
-            if (cl.isCorrect) preCorr = preOpts.length;
-            preOpts.push(cl.text);
-          });
-        }
-      }
-      cur = { text: qBody, options: preOpts, correct: preCorr, rawAns: "", modelAnswer: "", typeHint: "" };
-      continue;
-    }
-
-    if (cur && cur.options.length === 0 && !cur.rawAns && !/[؟?]$/.test(cur.text)) {
-      cur.text += " " + line;
-    } else if (!cur && !title && questions.length === 0 && line.length <= 75 && !/[؟?]$/.test(line)) {
-      title = line;
-    } else {
-      flushCur();
-      cur = { text: line, options: [], correct: -1, rawAns: "", modelAnswer: "", typeHint: "" };
-    }
-  }
-  flushCur();
-
-  if (keyLines.length && questions.length) {
-    keyLines.forEach((kl, ki) => {
-      const mK = kl.match(/^(?:س|السؤال|Q)?\s*(\d+)\s*[\.\-\):：]\s*(.+)$/i);
-      const qIdx = mK ? (Number(mK[1]) - 1) : ki;
-      const ansTxt = (mK ? mK[2] : kl).trim();
-      const q = questions[qIdx];
-      if (!q || !ansTxt) return;
-      if (q.type === "tf") {
-        q.correct = /^(?:خطأ|خطا|خاطئ|خاطئة|لا|✕|✗|❌|false|ب|2)/i.test(ansTxt) ? 1 : 0;
-      } else if (q.type === "mcq") {
-        const mL = ansTxt.match(/^[\(\[]?([أاإآابجدهA-E1-5]|هـ)[\)\]\.\-:\s]?/);
-        if (mL) {
-          const idx = _aiLetterToIdx(mL[1]);
-          if (idx >= 0 && idx < q.options.length) q.correct = idx;
-        } else {
-          const foundIdx = q.options.findIndex(o => o && (o === ansTxt || o.includes(ansTxt) || ansTxt.includes(o)));
-          if (foundIdx >= 0) q.correct = foundIdx;
-        }
-      } else {
-        q.modelAnswer = ansTxt;
-      }
-    });
-  }
-
-  return {
-    title: title || "اختبار قصير",
-    desc,
-    durationMin,
-    questions
-  };
-}
-
-// ===== AI SMART PASTE MODAL UI =====
-function openAiExamPasteModal(target = "halaqa") {
-  _aiPasteTarget = target;
-  _aiPasteRawText = "";
-  _aiPasteCustomTitle = "";
-  _aiPasteDefaultMarks = 2;
-  const sub = document.getElementById("aiPasteModalSub");
-  if (sub) {
-    sub.textContent = (target === "elite" || target === "elite_append")
-      ? "شباب النخبة — الصق الأسئلة لتحويلها فوراً لورقة وصورة HD"
-      : `${getActiveHalaqa()?.name || 'الحلقة'} — الصق الأسئلة لتحويلها فوراً لورقة وصورة HD`;
-  }
-  renderAiExamPasteModal();
-  openModal("aiExamPasteModal");
-}
-
-function renderAiExamPasteModal() {
-  const body = document.getElementById("aiPasteModalBody");
-  const footer = document.getElementById("aiPasteModalFooter");
-  if (!body || !footer) return;
-
-  const isAppend = _aiPasteTarget === "halaqa_append" || _aiPasteTarget === "elite_append";
-
-  body.innerHTML = `
-    <div class="el-info-strip gold" style="margin-bottom:9px;">
-      ${mkIcon("zap")}
-      <span>انسخ أي أسئلة من الذكاء الاصطناعي (اختيار من متعدد، صح وخطأ، أو مقالي) ثم اضغط <b>«لصق من الحافظة»</b> وسيُنسّقها التطبيق تلقائياً في ورقة امتحان رسمية جاهزة للصورة وPDF بضغطة واحدة.</span>
-    </div>
-
-    <div style="display:grid; grid-template-columns:1.15fr 1fr; gap:6px; margin-bottom:9px;">
-      <button type="button" class="el-btn el-btn-sm el-btn-navy" onclick="aiPasteFromClipboard()">${mkIcon("copy")}<span>لصق من الحافظة فوراً</span></button>
-      <button type="button" class="el-btn el-btn-sm el-btn-soft" onclick="copyAiExamHelperPrompt()">${mkIcon("file-text")}<span>نسخ أمر جاهز للذكاء</span></button>
-    </div>
-
-    <div class="exec-grid-2" style="margin-bottom:9px;">
-      <div class="el-field-v166" style="margin-bottom:0;">
-        <label>عنوان الامتحان (أو يُؤخذ تلقائياً)</label>
-        <input type="text" id="aiPasteTitleInp" value="${escapeHtml(_aiPasteCustomTitle)}" placeholder="مثال: اختبار سورة الملك" oninput="_aiPasteCustomTitle=this.value; _updateAiPasteLiveStatus();">
-      </div>
-      <div class="el-field-v166" style="margin-bottom:0;">
-        <label>الدرجة الافتراضية لكل سؤال</label>
-        <input type="number" id="aiPasteMarksInp" value="${_aiPasteDefaultMarks}" min="0.5" max="50" step="0.5" style="text-align:center; direction:ltr;" oninput="_aiPasteDefaultMarks=Math.max(0.5,Number(this.value)||2); _updateAiPasteLiveStatus();">
-      </div>
-    </div>
-
-    <div class="el-field-v166" style="margin-bottom:4px;">
-      <label>
-        <span>نص الأسئلة المنسوخ *</span>
-        ${_aiPasteRawText ? `<button type="button" class="el-btn el-btn-xs el-btn-danger" style="height:24px;" onclick="_aiPasteRawText=''; renderAiExamPasteModal();">مسح</button>` : ''}
-      </label>
-      <textarea id="aiPasteTextArea" class="ai-paste-area" placeholder="مثال:&#10;1. ما حكم النون الساكنة عند حرف الباء؟&#10;أ) إظهار&#10;ب) إقلاب ✓&#10;ج) إدغام&#10;د) إخفاء&#10;&#10;2. الإخلاص شرط لقبول العمل (صح أم خطأ)&#10;الإجابة: صح&#10;&#10;3. اذكر ثلاثة من آداب طالب العلم.&#10;الإجابة: الإخلاص، احترام المعلم، المداومة على الحفظ." oninput="_aiPasteRawText=this.value; _updateAiPasteLiveStatus();">${escapeHtml(_aiPasteRawText)}</textarea>
-    </div>
-
-    <div id="aiPasteLiveBox"></div>`;
-
-  _updateAiPasteLiveStatus();
-
-  footer.style.display = "flex";
-  footer.innerHTML = isAppend
-    ? `
-      <button type="button" class="el-btn el-btn-outline" onclick="closeModal('aiExamPasteModal')">إلغاء</button>
-      <button type="button" class="el-btn el-btn-green" style="flex:1;" onclick="aiApplyParsedExam('edit')">${mkIcon("check")}<span>إضافة الأسئلة للامتحان</span></button>`
-    : `
-      <button type="button" class="el-btn el-btn-soft" style="flex:0.85;" onclick="aiApplyParsedExam('edit')">${mkIcon("edit")}<span>مراجعة وتعديل</span></button>
-      <button type="button" class="el-btn el-btn-green" style="flex:1.35;" onclick="aiApplyParsedExam('instant_paper')">${mkIcon("image")}<span>إنشاء الورقة والصورة فوراً</span></button>`;
-}
-
-function _updateAiPasteLiveStatus() {
-  const box = document.getElementById("aiPasteLiveBox");
-  if (!box) return;
-  if (!_aiPasteRawText.trim()) {
-    box.innerHTML = `<div class="ai-parse-live empty">بانتظار لصق الأسئلة — يدعم الاختيار من متعدد، صح/خطأ، والمقالي مع استخراج الإجابات تلقائياً.</div>`;
-    return;
-  }
-  const parsed = parseAiExamTextToDraft(_aiPasteRawText, { title: _aiPasteCustomTitle, defaultMarks: _aiPasteDefaultMarks });
-  const qs = parsed.questions || [];
-  if (!qs.length) {
-    box.innerHTML = `<div class="ai-parse-live empty" style="border-right-color:var(--orange); color:var(--orange);">لم يُكتشف سؤال واضح بعد — تأكد أن الأسئلة مرقّمة مثل (1. ... أو س1: ...).</div>`;
-    return;
-  }
-  const mcq = qs.filter(q => q.type === "mcq").length;
-  const tf = qs.filter(q => q.type === "tf").length;
-  const txt = qs.filter(q => q.type === "text").length;
-  const tot = qs.reduce((a, q) => a + (Number(q.marks) || 1), 0);
-  const parts = [];
-  if (mcq) parts.push(`${mcq} اختيار`);
-  if (tf) parts.push(`${tf} صح/خطأ`);
-  if (txt) parts.push(`${txt} مقالي`);
-  box.innerHTML = `<div class="ai-parse-live">✓ تم التعرّف تلقائياً على <b>${qs.length} ${qs.length === 1 ? 'سؤال' : 'أسئلة'}</b> (${parts.join(" • ")}) — المجموع: <b>${_fmtArabicMarks(tot)}</b><br><span style="font-weight:700; opacity:0.9;">العنوان: ${escapeHtml(parsed.title)}</span></div>`;
-}
-
-async function aiPasteFromClipboard() {
-  try {
-    if (navigator.clipboard && typeof navigator.clipboard.readText === "function") {
-      const clip = String(await navigator.clipboard.readText() || "").trim();
-      if (clip) {
-        _aiPasteRawText = clip;
-        renderAiExamPasteModal();
-        showToast("✓ تم لصق الأسئلة وتحليلها تلقائياً");
-        return;
-      }
-    }
-  } catch {}
-  const ta = document.getElementById("aiPasteTextArea");
-  if (ta) { ta.focus(); }
-  showToast("اضغط مطوّلاً داخل المربع واختر «لصق»");
-}
-
-function copyAiExamHelperPrompt() {
-  const promptTxt = `أنشئ لي امتحاناً منظماً حول موضوع (اكتب الموضوع هنا) يتكوّن من 6 أسئلة متنوعة (اختيار من متعدد + صح أو خطأ + سؤال مقالي) بهذه الصيغة بالضبط:
-العنوان: اختبار ...
-1. نص السؤال (درجتان)
-أ) الخيار الأول
-ب) الخيار الثاني ✓
-ج) الخيار الثالث
-د) الخيار الرابع
-
-2. عبارة صح أو خطأ (درجة واحدة)
-الإجابة: صح
-
-3. سؤال مقالي قصير (درجتان)
-الإجابة: الإجابة النموذجية المختصرة`;
-  copyText(promptTxt, "✓ تم نسخ الأمر الجاهز — الصقه في الذكاء الاصطناعي ثم انسخ النتيجة هنا");
-}
-
-async function aiApplyParsedExam(action = "instant_paper") {
-  const raw = _aiPasteRawText.trim();
-  if (!raw) { showToast("الصق نص الأسئلة أولاً"); return; }
-  const parsed = parseAiExamTextToDraft(raw, { title: _aiPasteCustomTitle, defaultMarks: _aiPasteDefaultMarks });
-  if (!parsed.questions || !parsed.questions.length) {
-    showToast("لم يتم التعرّف على أسئلة — جرّب ترقيم الأسئلة (1. ... 2. ...)");
-    return;
-  }
-
-  const dIso = todayISO();
-  const hj = getExactHijriInfo(dIso);
-  const newExamObj = {
-    id: uid("exm"),
-    mode: "paper",
-    title: _aiPasteCustomTitle.trim() || parsed.title || "اختبار قصير",
-    desc: parsed.desc || "",
-    date: dIso,
-    hijriDate: hj.formatted,
-    hijriMonth: hj.monthLabel,
-    durationMin: parsed.durationMin || 20,
-    maxScore: parsed.questions.reduce((a, q) => a + (Number(q.marks) || 1), 0),
-    questions: parsed.questions,
-    createdAt: new Date().toISOString()
-  };
-
-  if (_aiPasteTarget === "elite_append" && _elExamDraft) {
-    if (!_elExamDraft.title) _elExamDraft.title = newExamObj.title;
-    if (!_elExamDraft.desc && newExamObj.desc) _elExamDraft.desc = newExamObj.desc;
-    const existingNonEmpty = (_elExamDraft.questions || []).filter(q => (q.text || "").trim());
-    _elExamDraft.questions = existingNonEmpty.concat(newExamObj.questions);
-    closeModal("aiExamPasteModal");
-    renderEliteModal();
-    showToast(`✓ تم استيراد ${newExamObj.questions.length} أسئلة بنجاح`);
-    return;
-  }
-
-  if (_aiPasteTarget === "halaqa_append" && _hxDraft) {
-    if (!_hxDraft.title) _hxDraft.title = newExamObj.title;
-    if (!_hxDraft.desc && newExamObj.desc) _hxDraft.desc = newExamObj.desc;
-    const existingNonEmpty = (_hxDraft.questions || []).filter(q => (q.text || "").trim());
-    _hxDraft.questions = existingNonEmpty.concat(newExamObj.questions);
-    closeModal("aiExamPasteModal");
-    renderHalaqaExamsModal();
-    showToast(`✓ تم استيراد ${newExamObj.questions.length} أسئلة بنجاح`);
-    return;
-  }
-
-  if (_aiPasteTarget === "elite") {
-    const room = _elActiveRoom;
-    if (!room || !_canEditEliteRoom(room)) return;
-    closeModal("aiExamPasteModal");
-    if (action === "edit") {
-      _elExamDraft = newExamObj;
-      _elSubView = "exam_edit";
-      renderEliteModal();
-      showToast(`✓ تم استيراد ${newExamObj.questions.length} أسئلة للمراجعة`);
-      return;
-    }
-    if (!Array.isArray(room.exams)) room.exams = [];
-    room.exams.unshift(newExamObj);
-    _elActiveExamId = newExamObj.id;
-    _elExamPaperShowKey = false;
-    _elSubView = "exam_paper";
-    await _elitePersistActiveRoom(`✓ تم إنشاء ورقة «${newExamObj.title}» (${newExamObj.questions.length} أسئلة)`);
-    renderEliteModal();
-    return;
-  }
-
-  const h = getActiveHalaqa();
-  if (!h) return;
-  closeModal("aiExamPasteModal");
-  if (action === "edit") {
-    _hxDraft = newExamObj;
-    _hxSubView = "edit";
-    renderHalaqaExamsModal();
-    showToast(`✓ تم استيراد ${newExamObj.questions.length} أسئلة للمراجعة`);
-    return;
-  }
-  if (!Array.isArray(h.exams)) h.exams = [];
-  h.exams.unshift(newExamObj);
-  saveState();
-  updateDrawerQuickStates();
-  _hxActiveExamId = newExamObj.id;
-  _hxPaperShowKey = false;
-  _hxSubView = "paper";
-  renderHalaqaExamsModal();
-  showToast(`✓ تم إنشاء ورقة «${newExamObj.title}» — جاهزة للحفظ كصورة أو PDF`);
-}
-
-
-// ==============================================================================
 // MAKIN v174: HALAQA EXAMS STUDIO FOR REGULAR STUDENTS (امتحانات الحلقة)
 // Stored cleanly inside h.exams & h.examResults (auto-synced with teacher_halaqat!)
 // ==============================================================================
@@ -42542,11 +41976,8 @@ function _renderHalaqaExamsListView(body, h) {
       <div class="el-kpi-tile g"><b>${globalPass}%</b><span>نسبة النجاح</span></div>
     </div>
 
-    <button type="button" class="el-btn el-btn-gold" style="width:100%; margin-bottom:7px; box-shadow:0 3px 10px rgba(200,161,75,0.28);" onclick="openAiExamPasteModal('halaqa')">
-      ${mkIcon("zap")}<span>لصق أسئلة من الذكاء ← ورقة وصورة فورية</span>
-    </button>
     <div style="display:grid; grid-template-columns:1.25fr 1fr; gap:7px; margin-bottom:10px;">
-      <button type="button" class="el-btn el-btn-navy" onclick="hxStartNewExam('paper')">${mkIcon("plus")}<span>إنشاء امتحان يدوي</span></button>
+      <button type="button" class="el-btn el-btn-navy" onclick="hxStartNewExam('paper')">${mkIcon("plus")}<span>إنشاء امتحان ورقي</span></button>
       <button type="button" class="el-btn el-btn-soft" onclick="hxStartNewExam('direct')">${mkIcon("edit")}<span>رصد علامات سريع</span></button>
     </div>
 
@@ -42583,7 +42014,7 @@ function _renderHalaqaExamsListView(body, h) {
     }).join("") : `
       <div class="empty-state" style="padding:26px 12px;">
         <h3>لا توجد امتحانات للحلقة بعد</h3>
-        <p style="font-size:12px; line-height:1.65;">انسخ الأسئلة من الذكاء الاصطناعي واضغط <b>«لصق أسئلة من الذكاء»</b> لتحويلها فوراً لورقة امتحان رسمية جاهزة كصورة HD أو PDF، أو أنشئ امتحاناً يدوياً وارصد علامات ${_hxG("الطلاب", "الطالبات")}.</p>
+        <p style="font-size:12px; line-height:1.65;">أنشئ امتحاناً ورقياً جاهزاً للطباعة أو الإرسال للواتساب مع نموذج إجابة للمعلم، أو افتح «رصد علامات سريع» لتسجيل درجات ${_hxG("الطلاب", "الطالبات")} وإصدار تقرير النتائج.</p>
       </div>`}
   `;
 }
@@ -42733,8 +42164,6 @@ function _renderHalaqaExamBuilderView(body, footer, h) {
         <div class="el-form-hdr-l"><b>${isPaper ? 'بيانات ورقة الامتحان' : 'بيانات الامتحان (رصد مباشر)'}</b><small>${escapeHtml(h.name)}</small></div>
         <span class="badge b-green">${isPaper ? `${d.questions.length} سؤال • ` : ''}${_fmtArabicMarks(totalMarks)}</span>
       </div>
-
-      ${isPaper ? `<button type="button" class="el-btn el-btn-sm el-btn-gold" style="width:100%; margin-bottom:10px;" onclick="_syncHxDraftFromDom(); openAiExamPasteModal('halaqa_append');">${mkIcon("zap")}<span>استيراد / لصق أسئلة من الذكاء الاصطناعي</span></button>` : ''}
 
       <div class="el-field-v166">
         <label><span>عنوان الامتحان *</span></label>
@@ -43338,5 +42767,5 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 
-<!-- Makin App v175 -->
+<!-- Makin App v176 -->
 </html>
