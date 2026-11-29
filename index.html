@@ -2780,7 +2780,19 @@ body:not(.printing-cert) .st-card:not(.open),body:not(.printing-cert) .archive-c
 @media (max-width: 380px){
 .es-rec-act-4 .lms-btn{font-size:10.2px!important;padding:6px 1px!important}
 }
-
+/* MAKIN v164: Multi-Sard & Multi-Sabr Comfortable Rows + Stats Period Bar */
+.mb-multi-group{display:flex;flex-direction:column;gap:5px;margin-bottom:6px}
+.mb-multi-sard-row{display:grid;grid-template-columns:1fr auto;gap:5px;align-items:center}
+.mb-multi-sabr-row{display:grid;grid-template-columns:1.75fr 0.72fr auto;gap:5px;align-items:center}
+.mb-multi-sard-row select,.mb-multi-sabr-row select{padding:6px 8px;font-size:12.5px;font-weight:800;border-radius:8px;width:100%}
+.mb-multi-sabr-row input{padding:6px 6px;font-size:13.5px;text-align:center;font-weight:800;direction:ltr;border-radius:8px;width:100%;height:36px}
+.mb-multi-del-btn{border:1px solid rgba(185,34,34,0.24);background:var(--red-bg);color:var(--red);width:32px;height:36px;border-radius:8px;font-size:15px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.mb-multi-del-btn:active{transform:scale(0.94)}
+.mb-multi-add-btn{border:1px dashed var(--line-strong);background:var(--bg);color:var(--blue);border-radius:8px;padding:5.5px 9px;font-size:11.2px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;width:100%;margin-top:2px}
+.mb-multi-add-btn:active{background:var(--brand-tint)}
+.mb-multi-sub-hdr{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;font-size:10.8px;font-weight:800;color:var(--ink-700)}
+.mb-multi-badge{font-size:10.2px;font-weight:800;padding:1.5px 7px;border-radius:99px;background:var(--blue-bg);color:var(--blue);white-space:nowrap}
+.mb-multi-badge.g{background:var(--green-bg);color:var(--green)}
 </style>
 </head>
 <body>
@@ -3346,7 +3358,7 @@ body:not(.printing-cert) .st-card:not(.open),body:not(.printing-cert) .archive-c
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v163</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v164</span>
         </button>
       </div>
     </div>
@@ -4239,26 +4251,27 @@ body:not(.printing-cert) .st-card:not(.open),body:not(.printing-cert) .archive-c
           </div>
         </div>
 
-        <!-- Sard & Sabr during Prior Period (v163) -->
+        <!-- Multi-Sard & Multi-Sabr during Prior Period (v164) -->
         <div id="stPriorSardSabrBox" class="exec-card" style="margin-bottom:8px; border-right:3.5px solid #16794c;">
-          <div class="mb-sec-ttl"><span>🎓 السبر و 📚 السرد خلال الفترة (اختياري)</span></div>
-          <div class="field" style="margin-bottom:7px;">
-            <label style="font-size:10.5px;">📚 سرد جزء كامل (تُضاف صفحاته للمراجعة تلقائياً)</label>
-            <select id="stPriorSardJuz" style="padding:6px 8px; font-size:12.5px; font-weight:800;" onchange="onStPriorSardOrSabrChange()"></select>
-            <div id="stPriorSardHint" style="font-size:10.5px; font-weight:700; color:var(--blue); margin-top:3px;"></div>
+          <div class="mb-sec-ttl"><span>🎓 السبر و 📚 السرد خلال الفترة (يمكنك إضافة جزء أو أكثر)</span></div>
+          <div style="margin-bottom:9px;">
+            <div class="mb-multi-sub-hdr">
+              <span>📚 أجزاء السرد (تُضاف صفحاتها للمراجعة تلقائياً)</span>
+              <span id="stPriorSardHint" class="mb-multi-badge" style="display:none;"></span>
+            </div>
+            <div id="stPriorSardRows" class="mb-multi-group"></div>
+            <button type="button" class="mb-multi-add-btn" onclick="stPriorAddSardRow()">➕ إضافة جزء سرد آخر</button>
           </div>
-          <div class="mb-sabr-row" style="margin-bottom:4px;">
-            <div class="field">
-              <label style="font-size:10.5px;">🎓 سبر جزء (لا يُضاف لصفحات الحفظ أو المراجعة)</label>
-              <select id="stPriorSabrJuz" style="padding:6px 8px; font-size:12.5px; font-weight:800;" onchange="onStPriorSardOrSabrChange()"></select>
+          <div style="padding-top:8px; border-top:1px dashed var(--line); margin-bottom:5px;">
+            <div class="mb-multi-sub-hdr">
+              <span>🎓 أجزاء السبر + العلامة % (لا تُضاف للحفظ أو المراجعة)</span>
+              <span id="stPriorSabrHint" class="mb-multi-badge g" style="display:none;"></span>
             </div>
-            <div class="field">
-              <label style="font-size:10.5px;">العلامة %</label>
-              <input type="text" inputmode="numeric" id="stPriorSabrScore" style="padding:6px 7px; font-size:13.5px; text-align:center; font-weight:800; direction:ltr;" placeholder="98" oninput="onStPriorManualFieldChange()">
-            </div>
+            <div id="stPriorSabrRows" class="mb-multi-group"></div>
+            <button type="button" class="mb-multi-add-btn" onclick="stPriorAddSabrRow()">➕ إضافة جزء سبر آخر</button>
           </div>
           <div style="font-size:10.2px; color:var(--ink-500); font-weight:700; line-height:1.45;">
-            ✓ <b>السرد</b> يضيف صفحات الجزء لصفحات المراجعة تلقائياً • <b>السبر</b> يُسجّل بعمود «أجزاء مسبورة» مع علامته (0 صفحات للحفظ والمراجعة).
+            ✓ <b>السرد</b> يضيف صفحات الأجزاء لصفحات المراجعة تلقائياً • <b>السبر</b> يُسجّل بعمود «أجزاء مسبورة» مع علامته (0 صفحات للحفظ والمراجعة).
           </div>
         </div>
       </div>
@@ -4983,6 +4996,13 @@ body:not(.printing-cert) .st-card:not(.open),body:not(.printing-cert) .archive-c
     <div class="modal-header" style="margin-bottom:9px; padding-bottom:8px;">
       <h3 id="prModalTitle" style="font-size:15px;">🏆 استوديو صور وملفات الإحصائيات</h3>
       <button class="close-x" onclick="closeModal('pointsReportModal')">×</button>
+    </div>
+
+    <div style="margin-bottom:9px;">
+      <button type="button" id="prPeriodTrigger" class="exec-picker-trigger" onclick="openExecPicker('statsPeriod')">
+        <span class="ept-left"><span class="ept-ico green">📅</span><span class="ept-txt"><span class="ept-main">اختر الشهر / الفترة...</span><span class="ept-sub">فترة الكشف والإحصائيات</span></span></span>
+        <span class="ept-right"><span class="ept-pill">تغيير الشهر</span><span class="ept-chev">▾</span></span>
+      </button>
     </div>
 
     <div class="stats-cat-dock-5" id="prCatTabsRow" style="margin-top:0; margin-bottom:9px;">
@@ -8913,6 +8933,7 @@ function ensurePointsConfig(h) {
       endDate: "",
       durationDays: 0,
       excludedSessionIds: [],
+      excludedBaselineMonths: [],
       pastNote: "",
       pastPoints: {},
       history: []
@@ -8921,6 +8942,7 @@ function ensurePointsConfig(h) {
   const pc = hal.pointsConfig;
   if (!pc.pastPoints || typeof pc.pastPoints !== "object") pc.pastPoints = {};
   if (!Array.isArray(pc.excludedSessionIds)) pc.excludedSessionIds = [];
+  if (!Array.isArray(pc.excludedBaselineMonths)) pc.excludedBaselineMonths = [];
   if (!Array.isArray(pc.history)) pc.history = [];
   return pc;
 }
@@ -8984,6 +9006,7 @@ async function resetPointsCycleFromZero(askConfirm = true) {
   }
   const tod = todayISO();
   pc.excludedSessionIds = (h.sessions || []).map(s => s.id);
+  pc.excludedBaselineMonths = Object.keys(h.monthlyBaselines || {});
   pc.pastPoints = {};
   pc.pastNote = "";
   pc.startDate = tod;
@@ -15375,6 +15398,8 @@ function setStudentModalTab(tab) {
 
 // ==================== STUDENT MODAL PRIOR MONTH TAB (v158 — PER-STUDENT IN خطة الطالب) ====================
 let _stPriorActiveMonth = "";
+let _stPriorSardRows = [""];
+let _stPriorSabrRows = [{ juz: "", score: "" }];
 
 function _syncStPriorSelectLabel(el) {
   if (el && typeof el._epSyncLabel === "function") { try { el._epSyncLabel(); } catch {} }
@@ -15438,10 +15463,15 @@ function _readStPriorFormObj() {
   const fromMem = isRashidi ? (rf ? `الرشيدي ص ${rf}` : "") : (s1 ? `${s1.n} - ${fA}` : "");
   const toMem = isRashidi ? (rt ? `الرشيدي ص ${rt}` : (rf ? `الرشيدي ص ${rf}` : "")) : (s2 ? `${s2.n} - ${tA}` : "");
 
-  const sardJuz = isRashidi ? "" : (document.getElementById("stPriorSardJuz")?.value || "");
-  const sabrJuz = isRashidi ? "" : (document.getElementById("stPriorSabrJuz")?.value || "");
-  const scRaw = toAsciiDigits(document.getElementById("stPriorSabrScore")?.value || "").replace(/[^0-9.]/g, "");
-  const sabrScore = (sabrJuz && scRaw !== "") ? Math.max(0, Math.min(100, Math.round(Number(scRaw)))) : "";
+  const sardList = isRashidi ? [] : _stPriorSardRows.map(x => String(x || "").trim()).filter(Boolean);
+  const sabrEntries = isRashidi ? [] : _stPriorSabrRows
+    .map(ent => {
+      const j = String(ent?.juz || "").trim();
+      const scR = toAsciiDigits(ent?.score ?? "").replace(/[^0-9.]/g, "");
+      const sc = (j && scR !== "") ? Math.max(0, Math.min(100, Math.round(Number(scR)))) : "";
+      return j ? { juz: j, score: sc } : null;
+    })
+    .filter(Boolean);
 
   const stId = (document.getElementById("stEditId")?.value || "").trim();
   const prevStored = (stId && h?.monthlyBaselines?.[monthLbl]?.students?.[stId]) || {};
@@ -15461,9 +15491,11 @@ function _readStPriorFormObj() {
     presentDays: pres,
     excusedDays: exc,
     absentDays: abs,
-    sardJuz,
-    sabrJuz,
-    sabrScore,
+    sardList,
+    sardJuz: sardList[0] || "",
+    sabrEntries,
+    sabrJuz: sabrEntries[0]?.juz || "",
+    sabrScore: sabrEntries[0]?.score !== undefined ? sabrEntries[0].score : "",
     note: prevStored.note || "",
     fromDate, toDate
   };
@@ -15550,21 +15582,11 @@ function loadStPriorMonthFields(stId, monthLbl, forcedDir = "") {
   setVal("stPriorPoints", rawB.points || "");
   setVal("stPriorExcusedDays", rawB.excusedDays || "");
   setVal("stPriorAbsentDays", rawB.absentDays || "");
-  setVal("stPriorSabrScore", rawB.sabrScore !== undefined && rawB.sabrScore !== "" ? rawB.sabrScore : "");
-
-  const sardSel = document.getElementById("stPriorSardJuz");
-  if (sardSel) {
-    sardSel.innerHTML = sardJuzOptionsHtml(rawB.sardJuz || "");
-    sardSel.value = rawB.sardJuz || "";
-    _syncStPriorSelectLabel(sardSel);
-  }
-  const sabrSel = document.getElementById("stPriorSabrJuz");
-  if (sabrSel) {
-    sabrSel.innerHTML = juzOptionsHtml(rawB.sabrJuz || "");
-    sabrSel.value = rawB.sabrJuz || "";
-    _syncStPriorSelectLabel(sabrSel);
-  }
-  onStPriorSardOrSabrChange();
+  const loadedSard = getBaselineSardList(rawB);
+  _stPriorSardRows = loadedSard.length ? [...loadedSard] : [""];
+  const loadedSabr = getBaselineSabrEntries(rawB);
+  _stPriorSabrRows = loadedSabr.length ? loadedSabr.map(e => ({ juz: e.juz, score: e.score })) : [{ juz: "", score: "" }];
+  renderStPriorSardSabrUI();
 
   const hintEl = document.getElementById("stPriorCalcHint");
   if (hintEl) {
@@ -15655,14 +15677,91 @@ function onStPriorAyahOrRashidiChange() {
   _refreshStPriorTabDot();
 }
 
-function onStPriorSardOrSabrChange() {
-  const sardName = document.getElementById("stPriorSardJuz")?.value || "";
+function _updateStPriorSardSabrBadges() {
+  const filledSard = _stPriorSardRows.filter(Boolean);
+  const sardPg = filledSard.reduce((acc, jn) => acc + (getJuzByName(jn)?.pages || 20), 0);
   const sardHint = document.getElementById("stPriorSardHint");
   if (sardHint) {
-    const jObj = sardName ? getJuzByName(sardName) : null;
-    sardHint.textContent = jObj ? `✓ يُضاف تلقائياً +${jObj.pages} ص فوق صفحات المراجعة` : "";
+    if (filledSard.length > 0) {
+      sardHint.style.display = "inline-block";
+      sardHint.textContent = `✓ ${filledSard.length} جزء (+${sardPg} ص مراجعة)`;
+    } else {
+      sardHint.style.display = "none";
+      sardHint.textContent = "";
+    }
   }
+  const filledSabr = _stPriorSabrRows.filter(e => e && e.juz);
+  const sabrHint = document.getElementById("stPriorSabrHint");
+  if (sabrHint) {
+    if (filledSabr.length > 0) {
+      sabrHint.style.display = "inline-block";
+      sabrHint.textContent = `✓ ${filledSabr.length} جزء مسبور`;
+    } else {
+      sabrHint.style.display = "none";
+      sabrHint.textContent = "";
+    }
+  }
+}
+
+function renderStPriorSardSabrUI() {
+  const sardWrap = document.getElementById("stPriorSardRows");
+  const sabrWrap = document.getElementById("stPriorSabrRows");
+  if (sardWrap) {
+    if (!_stPriorSardRows.length) _stPriorSardRows = [""];
+    sardWrap.innerHTML = _stPriorSardRows.map((val, idx) => `
+      <div class="mb-multi-sard-row">
+        <select onchange="stPriorUpdateSard(${idx}, this.value)">${sardJuzOptionsHtml(val || "")}</select>
+        ${(_stPriorSardRows.length > 1 || val) ? `<button type="button" class="mb-multi-del-btn" onclick="stPriorRemoveSardRow(${idx})" title="إزالة">×</button>` : ''}
+      </div>`).join("");
+    if (typeof enhanceAllVisibleSelects === "function") { try { enhanceAllVisibleSelects(sardWrap); } catch {} }
+  }
+  if (sabrWrap) {
+    if (!_stPriorSabrRows.length) _stPriorSabrRows = [{ juz: "", score: "" }];
+    sabrWrap.innerHTML = _stPriorSabrRows.map((ent, idx) => `
+      <div class="mb-multi-sabr-row">
+        <select onchange="stPriorUpdateSabr(${idx}, 'juz', this.value)">${juzOptionsHtml(ent?.juz || "")}</select>
+        <input type="text" inputmode="numeric" value="${ent?.score !== undefined && ent?.score !== '' ? ent.score : ''}" placeholder="98%" oninput="stPriorUpdateSabr(${idx}, 'score', this.value)">
+        ${(_stPriorSabrRows.length > 1 || ent?.juz) ? `<button type="button" class="mb-multi-del-btn" onclick="stPriorRemoveSabrRow(${idx})" title="إزالة">×</button>` : ''}
+      </div>`).join("");
+    if (typeof enhanceAllVisibleSelects === "function") { try { enhanceAllVisibleSelects(sabrWrap); } catch {} }
+  }
+  _updateStPriorSardSabrBadges();
   _refreshStPriorTabDot();
+}
+
+function stPriorUpdateSard(idx, val) {
+  _stPriorSardRows[idx] = String(val || "").trim();
+  renderStPriorSardSabrUI();
+}
+function stPriorAddSardRow() {
+  _stPriorSardRows.push("");
+  renderStPriorSardSabrUI();
+}
+function stPriorRemoveSardRow(idx) {
+  if (_stPriorSardRows.length <= 1) _stPriorSardRows = [""];
+  else _stPriorSardRows.splice(idx, 1);
+  renderStPriorSardSabrUI();
+}
+function stPriorUpdateSabr(idx, field, val) {
+  if (!_stPriorSabrRows[idx]) _stPriorSabrRows[idx] = { juz: "", score: "" };
+  if (field === "juz") {
+    _stPriorSabrRows[idx].juz = String(val || "").trim();
+    renderStPriorSardSabrUI();
+  } else {
+    const raw = toAsciiDigits(val || "").replace(/[^0-9.]/g, "");
+    _stPriorSabrRows[idx].score = raw !== "" ? Math.max(0, Math.min(100, Math.round(Number(raw)))) : "";
+    _updateStPriorSardSabrBadges();
+    _refreshStPriorTabDot();
+  }
+}
+function stPriorAddSabrRow() {
+  _stPriorSabrRows.push({ juz: "", score: "" });
+  renderStPriorSardSabrUI();
+}
+function stPriorRemoveSabrRow(idx) {
+  if (_stPriorSabrRows.length <= 1) _stPriorSabrRows = [{ juz: "", score: "" }];
+  else _stPriorSabrRows.splice(idx, 1);
+  renderStPriorSardSabrUI();
 }
 
 function onStPriorManualFieldChange() {
@@ -15677,16 +15776,13 @@ function clearStModalPriorData() {
   if (tSel) { tSel.innerHTML = surahOptionsHtml("", "-- اختر سورة النهاية --", dir); _syncStPriorSelectLabel(tSel); }
   const tdSel = document.getElementById("stPriorToDateSelect");
   if (tdSel) { tdSel.value = ""; _syncStPriorSelectLabel(tdSel); }
-  ["stPriorFromAyah","stPriorToAyah","stPriorMemPages","stPriorRashidiFrom","stPriorRashidiTo","stPriorRashidiPages","stPriorRevPages","stPriorPoints","stPriorExcusedDays","stPriorAbsentDays","stPriorSabrScore"].forEach(id => {
+  ["stPriorFromAyah","stPriorToAyah","stPriorMemPages","stPriorRashidiFrom","stPriorRashidiTo","stPriorRashidiPages","stPriorRevPages","stPriorPoints","stPriorExcusedDays","stPriorAbsentDays"].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.value = "";
   });
-  const sardS = document.getElementById("stPriorSardJuz");
-  if (sardS) { sardS.value = ""; _syncStPriorSelectLabel(sardS); }
-  const sabrS = document.getElementById("stPriorSabrJuz");
-  if (sabrS) { sabrS.value = ""; _syncStPriorSelectLabel(sabrS); }
-  const sardH = document.getElementById("stPriorSardHint");
-  if (sardH) sardH.textContent = "";
+  _stPriorSardRows = [""];
+  _stPriorSabrRows = [{ juz: "", score: "" }];
+  renderStPriorSardSabrUI();
   const h1 = document.getElementById("stPriorCalcHint");
   if (h1) h1.textContent = "اختر «من» و«إلى» ليحسب الصفحات تلقائياً";
   const h2 = document.getElementById("stPriorRashidiHint");
@@ -15869,21 +15965,24 @@ function saveStudentModal() {
           const stC = _countClassDaysInRange(h, bMonthObj.fromDate, bMonthObj.toDate);
           if (stC) bMonthObj.extraDays = stC.unrecorded;
         }
-        // Sync Sabr Juz to memorized Juz list (0 pages added to Hifz or Review!)
-        if (priorObj.sabrJuz && savedSt.track !== "rashidi") {
-          const jObj = getJuzByName(priorObj.sabrJuz);
-          if (jObj) {
-            if (!Array.isArray(savedSt.extraMemJuzIds)) savedSt.extraMemJuzIds = [];
-            if (!savedSt.extraMemJuzIds.includes(jObj.id)) {
-              savedSt.extraMemJuzIds.push(jObj.id);
-              savedSt.extraMemJuzIds.sort((a, c) => a - c);
+        // Sync ALL Sabr Juz entries to memorized Juz list (0 pages added to Hifz or Review!)
+        if (savedSt.track !== "rashidi") {
+          getBaselineSabrEntries(priorObj).forEach(ent => {
+            const jObj = getJuzByName(ent.juz);
+            if (jObj) {
+              if (!Array.isArray(savedSt.extraMemJuzIds)) savedSt.extraMemJuzIds = [];
+              if (!savedSt.extraMemJuzIds.includes(jObj.id)) {
+                savedSt.extraMemJuzIds.push(jObj.id);
+                savedSt.extraMemJuzIds.sort((a, c) => a - c);
+              }
             }
-          }
+          });
         }
-        // Sync prior points into active Points Cycle so Stats/Leaderboard include them seamlessly
-        if (isPointsEnabled(h)) {
-          const pc = ensurePointsConfig(h);
-          if (pc) {
+        // Ensure this month's prior balance enters active Points Cycle & Stats seamlessly!
+        const pc = ensurePointsConfig(h);
+        if (pc) {
+          pc.excludedBaselineMonths = (pc.excludedBaselineMonths || []).filter(m => m !== priorMonthLbl);
+          if (isPointsEnabled(h)) {
             if (priorObj.points > 0) pc.pastPoints[savedSt.id] = priorObj.points;
             else if (pc.pastPoints[savedSt.id]) delete pc.pastPoints[savedSt.id];
           }
@@ -23304,12 +23403,24 @@ function populateMonthFilters() {
   monthMap.set(todayHj.monthLabel, { label: todayHj.monthLabel, sortKey: curKey, count: 0 });
 
   h.sessions.forEach(s => {
-    if (s.noClass) return;
+    if (s.noClass || !isSessionHasRealActivity(s)) return;
     const lbl = getSessionReportMonth(s);
     const mk = getHijriMonthSortKey(lbl) || getSessionHijriKey(s);
     if (!lbl) return;
     if (!monthMap.has(lbl)) monthMap.set(lbl, { label: lbl, sortKey: mk || lbl, count: 0 });
     monthMap.get(lbl).count++;
+  });
+  Object.keys(h.monthlyBaselines || {}).forEach(lbl => {
+    if (!lbl || lbl === "ALL") return;
+    const rng = getMonthEffectiveBaselineRange(h, lbl);
+    const extra = getBaselineExtraDays(h, lbl);
+    if (rng.filledCount > 0 || rng.toDate || extra > 0) {
+      if (!monthMap.has(lbl)) {
+        const mk = getHijriMonthSortKey(lbl) || lbl;
+        monthMap.set(lbl, { label: lbl, sortKey: mk, count: 0 });
+      }
+      monthMap.get(lbl).count += extra;
+    }
   });
 
   const sortedMonths = Array.from(monthMap.values()).sort((a, b) => b.sortKey.localeCompare(a.sortKey));
@@ -23411,10 +23522,71 @@ function getStudentBaselineCutoffIso(h, monthLabel, stId) {
   return sb.toDate || b.toDate || "";
 }
 
+function getBaselineSardList(b) {
+  if (!b) return [];
+  if (Array.isArray(b.sardList)) {
+    return b.sardList.map(x => String(x || "").trim()).filter(Boolean);
+  }
+  return b.sardJuz && String(b.sardJuz).trim() ? [String(b.sardJuz).trim()] : [];
+}
+
+function getBaselineSardTotalPages(b) {
+  const seen = new Set();
+  let sum = 0;
+  getBaselineSardList(b).forEach(jn => {
+    const jObj = getJuzByName(jn);
+    const key = jObj ? String(jObj.id) : jn;
+    if (seen.has(key)) return;
+    seen.add(key);
+    sum += jObj ? jObj.pages : 20;
+  });
+  return sum;
+}
+
+function getBaselineSabrEntries(b) {
+  if (!b) return [];
+  if (Array.isArray(b.sabrEntries)) {
+    return b.sabrEntries
+      .map(e => {
+        const j = String(e?.juz || "").trim();
+        if (!j) return null;
+        const scRaw = (e?.score !== "" && e?.score !== undefined && e?.score !== null) ? toAsciiDigits(e.score).replace(/[^0-9.]/g, "") : "";
+        const sc = scRaw !== "" ? Math.max(0, Math.min(100, Math.round(Number(scRaw)))) : "";
+        return { juz: j, score: sc };
+      })
+      .filter(Boolean);
+  }
+  if (b.sabrJuz && String(b.sabrJuz).trim()) {
+    const scRaw = (b.sabrScore !== "" && b.sabrScore !== undefined && b.sabrScore !== null) ? toAsciiDigits(b.sabrScore).replace(/[^0-9.]/g, "") : "";
+    const sc = scRaw !== "" ? Math.max(0, Math.min(100, Math.round(Number(scRaw)))) : "";
+    return [{ juz: String(b.sabrJuz).trim(), score: sc }];
+  }
+  return [];
+}
+
+function getActiveCycleBaselineMonths(h) {
+  if (!h || !h.monthlyBaselines) return [];
+  const pc = ensurePointsConfig(h);
+  const excl = new Set(pc?.excludedBaselineMonths || []);
+  const endDate = pc?.endDate || "";
+  return Object.keys(h.monthlyBaselines).filter(mk => {
+    if (!mk || mk === "ALL" || excl.has(mk)) return false;
+    const rng = getMonthEffectiveBaselineRange(h, mk);
+    if (rng.filledCount === 0 && !rng.toDate) return false;
+    if (endDate) {
+      const bounds = _findHijriMonthIsoBounds(mk);
+      if (bounds.firstIso && bounds.firstIso > endDate) return false;
+    }
+    return true;
+  });
+}
+
 function getStudentBaselineTotals(h, monthFilter, stId) {
   const res = { fromMem: "", toMem: "", memPages: 0, rashidiPages: 0, revPages: 0, points: 0, presentDays: 0, excusedDays: 0, absentDays: 0, sabrList: [], note: "" };
   if (!h || !h.monthlyBaselines) return res;
-  const keys = monthFilter === "ALL" ? Object.keys(h.monthlyBaselines) : [monthFilter];
+  const keys = monthFilter === "ALL"
+    ? Object.keys(h.monthlyBaselines)
+    : (monthFilter === "POINTS_CYCLE" ? getActiveCycleBaselineMonths(h) : [monthFilter]);
   keys.forEach(mk => {
     const bMonth = h.monthlyBaselines[mk];
     const sb = bMonth?.students?.[stId];
@@ -23423,7 +23595,7 @@ function getStudentBaselineTotals(h, monthFilter, stId) {
     if (sb.toMem) res.toMem = sb.toMem.trim();
     res.memPages += parseArabicNum(sb.memPages, 0);
     res.rashidiPages += parseArabicNum(sb.rashidiPages, 0);
-    const baseSardPg = sb.sardJuz ? (getJuzByName(sb.sardJuz)?.pages || 20) : 0;
+    const baseSardPg = getBaselineSardTotalPages(sb);
     // STRICT RULE: Sard counts in Review pages; Sabr NEVER adds pages to Memorization or Review!
     res.revPages += parseArabicNum(sb.revPages, 0) + baseSardPg;
     res.points += parseArabicNum(sb.points, 0);
@@ -23440,12 +23612,13 @@ function getStudentBaselineTotals(h, monthFilter, stId) {
     } else {
       res.presentDays += Math.max(0, Math.round(parseArabicNum(sb.presentDays, 0)));
     }
-    const cleanBaseSabr = formatJuzClean(sb.sabrJuz);
-    if (cleanBaseSabr) {
-      const hasSc = sb.sabrScore !== "" && sb.sabrScore !== undefined && sb.sabrScore !== null && !isNaN(Number(sb.sabrScore));
-      const scLbl = hasSc ? `${cleanBaseSabr} (${Math.round(Number(sb.sabrScore))}%)` : cleanBaseSabr;
+    getBaselineSabrEntries(sb).forEach(ent => {
+      const cleanBaseSabr = formatJuzClean(ent.juz);
+      if (!cleanBaseSabr) return;
+      const hasSc = ent.score !== "" && ent.score !== undefined && ent.score !== null && !isNaN(Number(ent.score));
+      const scLbl = hasSc ? `${cleanBaseSabr} (${Math.round(Number(ent.score))}%)` : cleanBaseSabr;
       if (!res.sabrList.some(x => x.startsWith(cleanBaseSabr))) res.sabrList.push(scLbl);
-    }
+    });
     if (sb.note && String(sb.note).trim()) {
       res.note = res.note ? `${res.note} • ${String(sb.note).trim()}` : String(sb.note).trim();
     }
@@ -23466,6 +23639,9 @@ function getBaselineExtraDays(h, monthFilter) {
   if (monthFilter === "ALL") {
     return Object.keys(h.monthlyBaselines).reduce((acc, mk) => acc + calcForMonth(mk), 0);
   }
+  if (monthFilter === "POINTS_CYCLE") {
+    return getActiveCycleBaselineMonths(h).reduce((acc, mk) => acc + calcForMonth(mk), 0);
+  }
   return calcForMonth(monthFilter);
 }
 
@@ -23478,21 +23654,19 @@ function computeMonthlyData(monthFilter) {
       : (!s.noClass && isSessionHasRealActivity(s) && (monthFilter === "ALL" || getSessionReportMonth(s) === monthFilter))
   ).sort((a, b) => (a.date || "").localeCompare(b.date || ""));
 
+  const pc = isPointsCycle ? ensurePointsConfig(h) : null;
+  const cycleBaseMonthSet = isPointsCycle ? new Set(getActiveCycleBaselineMonths(h)) : null;
+
   const rows = h.students.map(st => {
-    const base = isPointsCycle
-      ? { fromMem: "", toMem: "", memPages: 0, rashidiPages: 0, revPages: 0, points: getStudentPastPoints(h, st.id), presentDays: 0, excusedDays: 0, absentDays: 0, sabrList: [], note: "" }
-      : getStudentBaselineTotals(h, monthFilter, st.id);
+    // v164: ALL prior balance fields (Hifz, Review+Sard, Sabr, Attendance, Absences, Points) flow cleanly into BOTH Monthly & Points Cycle Stats!
+    const base = getStudentBaselineTotals(h, monthFilter, st.id);
 
     // Filter out any session ON/BEFORE this student's prior-balance cutoff date so post-period sessions merge cleanly with ZERO double-counting!
     const stSessions = sessions.filter(s => {
       const sm = getSessionReportMonth(s);
+      if (isPointsCycle && !cycleBaseMonthSet.has(sm)) return true;
       const cut = getStudentBaselineCutoffIso(h, sm, st.id);
       if (!cut || !s.date) return true;
-      if (isPointsCycle) {
-        // Only skip session inside baseline period if student actually had baseline points synced into pastPoints
-        const sbPts = parseArabicNum(h.monthlyBaselines?.[sm]?.students?.[st.id]?.points, 0);
-        return sbPts > 0 ? s.date > cut : true;
-      }
       return s.date > cut;
     });
 
@@ -23501,8 +23675,14 @@ function computeMonthlyData(monthFilter) {
     let memPages = st.track === "rashidi" ? 0 : base.memPages;
     let revPages = base.revPages;
     let rashidiPages = st.track === "rashidi" ? (base.rashidiPages || base.memPages || 0) : (base.rashidiPages || 0);
-    const _extraPastAll = (!isPointsCycle && monthFilter === "ALL") ? Math.max(0, getStudentPastPoints(h, st.id) - base.points) : 0;
-    let totalPoints = base.points + _extraPastAll;
+    let basePoints = base.points;
+    if (isPointsCycle) {
+      const hasManualPast = Boolean(pc?.pastPoints && Object.prototype.hasOwnProperty.call(pc.pastPoints, st.id));
+      basePoints = hasManualPast ? getStudentPastPoints(h, st.id) : base.points;
+    } else if (monthFilter === "ALL") {
+      basePoints = base.points + Math.max(0, getStudentPastPoints(h, st.id) - base.points);
+    }
+    let totalPoints = basePoints;
     let presentDays = base.presentDays || 0, lateDays = 0, excusedDays = base.excusedDays || 0, absentDays = base.absentDays || 0;
     const sabrList = [...base.sabrList];
 
@@ -23575,7 +23755,28 @@ function computeMonthlyData(monthFilter) {
 
   let extraDays = getBaselineExtraDays(h, monthFilter);
   let sessionsCount = sessions.length + extraDays;
-  if (!isPointsCycle && monthFilter !== "ALL") {
+  if (isPointsCycle) {
+    const cMonths = getActiveCycleBaselineMonths(h);
+    if (cMonths.length) {
+      let baseTotalDays = 0;
+      const coveredSessions = new Set();
+      cMonths.forEach(mk => {
+        const mRng = getMonthEffectiveBaselineRange(h, mk);
+        if (mRng.fromDate && mRng.toDate) {
+          const mStats = _countClassDaysInRange(h, mRng.fromDate, mRng.toDate);
+          if (mStats) baseTotalDays += mStats.total;
+          sessions.forEach(s => {
+            if (getSessionReportMonth(s) === mk && (s.date || "") <= mRng.toDate) coveredSessions.add(s.id);
+          });
+        }
+      });
+      if (baseTotalDays > 0) {
+        const uncoveredCnt = sessions.filter(s => !coveredSessions.has(s.id)).length;
+        sessionsCount = baseTotalDays + uncoveredCnt;
+        extraDays = Math.max(0, sessionsCount - sessions.length);
+      }
+    }
+  } else if (monthFilter !== "ALL") {
     const mRng = getMonthEffectiveBaselineRange(h, monthFilter);
     if (mRng.fromDate && mRng.toDate) {
       const mStats = _countClassDaysInRange(h, mRng.fromDate, mRng.toDate);
@@ -23622,7 +23823,7 @@ function _isMbStudentFilled(b) {
     b.fromMem || b.toMem || b.fromSurahId || b.toSurahId ||
     parseArabicNum(b.memPages, 0) > 0 || parseArabicNum(b.rashidiPages, 0) > 0 ||
     parseArabicNum(b.revPages, 0) > 0 || parseArabicNum(b.points, 0) > 0 ||
-    b.sardJuz || b.sabrJuz || parseArabicNum(b.excusedDays, 0) > 0 ||
+    getBaselineSardList(b).length > 0 || getBaselineSabrEntries(b).length > 0 || parseArabicNum(b.excusedDays, 0) > 0 ||
     parseArabicNum(b.absentDays, 0) > 0 || (b.note && String(b.note).trim())
   );
 }
@@ -23634,7 +23835,7 @@ function _ensureMbStudentObj(stId) {
       rashidiFrom: "", rashidiTo: "", rashidiPages: 0,
       memPages: 0, revPages: 0, points: 0,
       presentDays: 0, excusedDays: 0, absentDays: 0,
-      sardJuz: "", sabrJuz: "", sabrScore: "", note: "",
+      sardList: [""], sardJuz: "", sabrEntries: [{ juz: "", score: "" }], sabrJuz: "", sabrScore: "", note: "",
       fromDate: "", toDate: ""
     };
   }
@@ -23737,6 +23938,10 @@ function _loadMbMonthIntoDraft(h, monthLbl) {
       const p2 = _parseBaselineSurahText(b.toMem);
       if (p2.surahId) { b.toSurahId = p2.surahId; b.toAyah = p2.ayah || SURAH_MAP[Number(p2.surahId)]?.a || 1; }
     }
+    const sl = getBaselineSardList(b);
+    b.sardList = sl.length ? [...sl] : [""];
+    const se = getBaselineSabrEntries(b);
+    b.sabrEntries = se.length ? se.map(e => ({ juz: e.juz, score: e.score })) : [{ juz: "", score: "" }];
   });
   const bounds = _findHijriMonthIsoBounds(_mbMonthLabel);
   const mRng = getMonthEffectiveBaselineRange(h, _mbMonthLabel);
@@ -23794,7 +23999,7 @@ function renderMbLiveSummaryUI() {
     const b = _mbDraft.students[st.id];
     if (_isMbStudentFilled(b)) filledCnt++;
     if (b) {
-      const bSardPg = (st.track !== "rashidi" && b.sardJuz) ? (getJuzByName(b.sardJuz)?.pages || 20) : 0;
+      const bSardPg = st.track !== "rashidi" ? getBaselineSardTotalPages(b) : 0;
       memSum += st.track === "rashidi" ? parseArabicNum(b.rashidiPages || b.memPages, 0) : parseArabicNum(b.memPages, 0);
       revSum += parseArabicNum(b.revPages, 0) + bSardPg;
       ptsSum += parseArabicNum(b.points, 0);
@@ -23901,13 +24106,19 @@ function _buildMbMiniSummaryText(st, b, ptsOn) {
   } else if (mPg > 0) {
     parts.push(`📖 ${formatNum(mPg)} ص`);
   }
-  const _sardPgMini = (!isRashidi && b.sardJuz) ? (getJuzByName(b.sardJuz)?.pages || 20) : 0;
+  const _sardArr = isRashidi ? [] : getBaselineSardList(b);
+  const _sabrArr = isRashidi ? [] : getBaselineSabrEntries(b);
+  const _sardPgMini = isRashidi ? 0 : getBaselineSardTotalPages(b);
   const _totRevMini = parseArabicNum(b.revPages, 0) + _sardPgMini;
   if (_totRevMini > 0) parts.push(`📘 ${formatNum(_totRevMini)} ص`);
-  if (!isRashidi && b.sardJuz) parts.push(`📚 سرد ${formatJuzCompactLabel(b.sardJuz)}`);
-  if (!isRashidi && b.sabrJuz) {
-    const _scM = (b.sabrScore !== "" && b.sabrScore !== undefined && b.sabrScore !== null && !isNaN(Number(b.sabrScore))) ? ` ${Math.round(Number(b.sabrScore))}%` : "";
-    parts.push(`🎓 سبر ${formatJuzCompactLabel(b.sabrJuz)}${_scM}`);
+  if (_sardArr.length === 1) parts.push(`📚 سرد ${formatJuzCompactLabel(_sardArr[0])}`);
+  else if (_sardArr.length > 1) parts.push(`📚 سرد ${_sardArr.length} أجزاء`);
+  if (_sabrArr.length === 1) {
+    const _e0 = _sabrArr[0];
+    const _scM = (_e0.score !== "" && _e0.score !== undefined && !isNaN(Number(_e0.score))) ? ` ${Math.round(Number(_e0.score))}%` : "";
+    parts.push(`🎓 سبر ${formatJuzCompactLabel(_e0.juz)}${_scM}`);
+  } else if (_sabrArr.length > 1) {
+    parts.push(`🎓 سبر ${_sabrArr.length} أجزاء`);
   }
   if (ptsOn && parseArabicNum(b.points, 0) > 0) parts.push(`⭐ ${Math.round(parseArabicNum(b.points, 0))}`);
   const exc = Math.round(parseArabicNum(b.excusedDays, 0));
@@ -24087,6 +24298,87 @@ function updateMbDraftField(stId, field, val) {
   renderMbLiveSummaryUI();
 }
 
+function _syncMbLegacySardSabr(b) {
+  const sl = Array.isArray(b.sardList) ? b.sardList.map(x => String(x || "").trim()).filter(Boolean) : [];
+  b.sardJuz = sl[0] || "";
+  const se = Array.isArray(b.sabrEntries) ? b.sabrEntries.filter(e => e && String(e.juz || "").trim()) : [];
+  b.sabrJuz = se[0]?.juz || "";
+  b.sabrScore = se[0]?.score !== undefined ? se[0].score : "";
+}
+
+function mbUpdateSardItem(stId, idx, val) {
+  const b = _ensureMbStudentObj(stId);
+  if (!Array.isArray(b.sardList) || !b.sardList.length) b.sardList = getBaselineSardList(b);
+  while (b.sardList.length <= idx) b.sardList.push("");
+  b.sardList[idx] = String(val || "").trim();
+  _syncMbLegacySardSabr(b);
+  renderMbLiveSummaryUI();
+  renderMonthlyBaselineList();
+}
+
+function mbAddSardRow(stId) {
+  const b = _ensureMbStudentObj(stId);
+  if (!Array.isArray(b.sardList) || !b.sardList.length) {
+    const cur = getBaselineSardList(b);
+    b.sardList = cur.length ? [...cur] : [""];
+  }
+  b.sardList.push("");
+  _syncMbLegacySardSabr(b);
+  renderMonthlyBaselineList();
+}
+
+function mbRemoveSardRow(stId, idx) {
+  const b = _ensureMbStudentObj(stId);
+  if (!Array.isArray(b.sardList)) b.sardList = getBaselineSardList(b);
+  if (b.sardList.length <= 1) b.sardList = [""];
+  else b.sardList.splice(idx, 1);
+  _syncMbLegacySardSabr(b);
+  renderMbLiveSummaryUI();
+  renderMonthlyBaselineList();
+}
+
+function mbUpdateSabrItem(stId, idx, field, val) {
+  const b = _ensureMbStudentObj(stId);
+  if (!Array.isArray(b.sabrEntries) || !b.sabrEntries.length) {
+    const cur = getBaselineSabrEntries(b);
+    b.sabrEntries = cur.length ? cur : [{ juz: "", score: "" }];
+  }
+  while (b.sabrEntries.length <= idx) b.sabrEntries.push({ juz: "", score: "" });
+  if (field === "juz") {
+    b.sabrEntries[idx].juz = String(val || "").trim();
+    _syncMbLegacySardSabr(b);
+    renderMbLiveSummaryUI();
+    renderMonthlyBaselineList();
+  } else {
+    const raw = toAsciiDigits(val || "").replace(/[^0-9.]/g, "");
+    b.sabrEntries[idx].score = raw !== "" ? Math.max(0, Math.min(100, Math.round(Number(raw)))) : "";
+    _syncMbLegacySardSabr(b);
+    _patchMbStudentHeaderSummary(stId);
+    renderMbLiveSummaryUI();
+  }
+}
+
+function mbAddSabrRow(stId) {
+  const b = _ensureMbStudentObj(stId);
+  if (!Array.isArray(b.sabrEntries) || !b.sabrEntries.length) {
+    const cur = getBaselineSabrEntries(b);
+    b.sabrEntries = cur.length ? cur : [{ juz: "", score: "" }];
+  }
+  b.sabrEntries.push({ juz: "", score: "" });
+  _syncMbLegacySardSabr(b);
+  renderMonthlyBaselineList();
+}
+
+function mbRemoveSabrRow(stId, idx) {
+  const b = _ensureMbStudentObj(stId);
+  if (!Array.isArray(b.sabrEntries)) b.sabrEntries = getBaselineSabrEntries(b);
+  if (b.sabrEntries.length <= 1) b.sabrEntries = [{ juz: "", score: "" }];
+  else b.sabrEntries.splice(idx, 1);
+  _syncMbLegacySardSabr(b);
+  renderMbLiveSummaryUI();
+  renderMonthlyBaselineList();
+}
+
 function renderMonthlyBaselineList() {
   const h = getActiveHalaqa();
   const wrap = document.getElementById("mbStudentsList");
@@ -24219,23 +24511,45 @@ function renderMonthlyBaselineList() {
         </div>
 
         ${!isRashidi ? (() => {
-          const _sardJObj = b.sardJuz ? getJuzByName(b.sardJuz) : null;
+          const _sardRows = (Array.isArray(b.sardList) && b.sardList.length)
+            ? b.sardList
+            : (getBaselineSardList(b).length ? getBaselineSardList(b) : [""]);
+          const _sabrRows = (Array.isArray(b.sabrEntries) && b.sabrEntries.length)
+            ? b.sabrEntries
+            : (getBaselineSabrEntries(b).length ? getBaselineSabrEntries(b) : [{ juz: "", score: "" }]);
+          const _sardCnt = _sardRows.filter(Boolean).length;
+          const _sardPg = getBaselineSardTotalPages(b);
+          const _sabrCnt = _sabrRows.filter(e => e && e.juz).length;
           return `<div class="mb-sec-box opt">
-            <div class="mb-sec-ttl"><span>🎓 السبر و 📚 السرد خلال الفترة (اختياري)</span></div>
-            <div class="field" style="margin-bottom:7px;">
-              <label style="font-size:10.5px;">📚 سرد جزء كامل (تُضاف صفحاته للمراجعة تلقائياً)</label>
-              <select style="padding:6px 8px; font-size:12.5px; font-weight:800;" onchange="updateMbDraftField('${st.id}','sardJuz',this.value)">${sardJuzOptionsHtml(b.sardJuz || '')}</select>
-              <div id="mbSardHint_${st.id}" style="font-size:10.5px; font-weight:700; color:var(--blue); margin-top:3px;">${_sardJObj ? `✓ يُضاف تلقائياً +${_sardJObj.pages} ص فوق صفحات المراجعة` : ''}</div>
+            <div class="mb-sec-ttl"><span>🎓 السبر و 📚 السرد خلال الفترة (جزء أو أكثر)</span></div>
+            <div style="margin-bottom:8px;">
+              <div class="mb-multi-sub-hdr">
+                <span>📚 أجزاء السرد (تُضاف للمراجعة تلقائياً)</span>
+                ${_sardCnt > 0 ? `<span class="mb-multi-badge">✓ ${_sardCnt} جزء (+${_sardPg} ص)</span>` : ''}
+              </div>
+              <div class="mb-multi-group">
+                ${_sardRows.map((sv, sIdx) => `
+                  <div class="mb-multi-sard-row">
+                    <select onchange="mbUpdateSardItem('${st.id}',${sIdx},this.value)">${sardJuzOptionsHtml(sv || '')}</select>
+                    ${(_sardRows.length > 1 || sv) ? `<button type="button" class="mb-multi-del-btn" onclick="mbRemoveSardRow('${st.id}',${sIdx})" title="إزالة">×</button>` : ''}
+                  </div>`).join("")}
+              </div>
+              <button type="button" class="mb-multi-add-btn" onclick="mbAddSardRow('${st.id}')">➕ إضافة جزء سرد آخر</button>
             </div>
-            <div class="mb-sabr-row" style="margin-bottom:4px;">
-              <div class="field">
-                <label style="font-size:10.5px;">🎓 سبر جزء (لا يُضاف لصفحات الحفظ أو المراجعة)</label>
-                <select style="padding:6px 8px; font-size:12.5px; font-weight:800;" onchange="updateMbDraftField('${st.id}','sabrJuz',this.value)">${juzOptionsHtml(b.sabrJuz || '')}</select>
+            <div style="padding-top:7px; border-top:1px dashed var(--line); margin-bottom:5px;">
+              <div class="mb-multi-sub-hdr">
+                <span>🎓 أجزاء السبر + العلامة % (0 صفحات)</span>
+                ${_sabrCnt > 0 ? `<span class="mb-multi-badge g">✓ ${_sabrCnt} جزء</span>` : ''}
               </div>
-              <div class="field">
-                <label style="font-size:10.5px;">العلامة %</label>
-                <input type="text" inputmode="numeric" style="padding:6px 7px; font-size:13.5px; text-align:center; font-weight:800; direction:ltr;" value="${b.sabrScore !== undefined && b.sabrScore !== '' ? b.sabrScore : ''}" placeholder="98" oninput="updateMbDraftField('${st.id}','sabrScore',this.value)">
+              <div class="mb-multi-group">
+                ${_sabrRows.map((ent, eIdx) => `
+                  <div class="mb-multi-sabr-row">
+                    <select onchange="mbUpdateSabrItem('${st.id}',${eIdx},'juz',this.value)">${juzOptionsHtml(ent?.juz || '')}</select>
+                    <input type="text" inputmode="numeric" value="${ent?.score !== undefined && ent?.score !== '' ? ent.score : ''}" placeholder="98%" oninput="mbUpdateSabrItem('${st.id}',${eIdx},'score',this.value)">
+                    ${(_sabrRows.length > 1 || ent?.juz) ? `<button type="button" class="mb-multi-del-btn" onclick="mbRemoveSabrRow('${st.id}',${eIdx})" title="إزالة">×</button>` : ''}
+                  </div>`).join("")}
               </div>
+              <button type="button" class="mb-multi-add-btn" onclick="mbAddSabrRow('${st.id}')">➕ إضافة جزء سبر آخر</button>
             </div>
             <div style="font-size:10.2px; color:var(--ink-500); font-weight:700; line-height:1.45;">
               ✓ <b>السرد</b> يُضاف لصفحات المراجعة تلقائياً • <b>السبر</b> يُسجّل بعمود «أجزاء مسبورة» فقط (0 صفحات للحفظ والمراجعة).
@@ -24272,6 +24586,11 @@ function saveMonthlyBaseline() {
     const b = _mbDraft.students[st.id];
     if (!b || !_isMbStudentFilled(b)) return;
     const copy = JSON.parse(JSON.stringify(b));
+    copy.sardList = getBaselineSardList(copy);
+    copy.sardJuz = copy.sardList[0] || "";
+    copy.sabrEntries = getBaselineSabrEntries(copy);
+    copy.sabrJuz = copy.sabrEntries[0]?.juz || "";
+    copy.sabrScore = copy.sabrEntries[0]?.score !== undefined ? copy.sabrEntries[0].score : "";
     copy.fromDate = fromDate;
     copy.toDate = toDate;
     const exc = Math.max(0, Math.round(parseArabicNum(copy.excusedDays, 0)));
@@ -24282,23 +24601,31 @@ function saveMonthlyBaseline() {
   _mbDraft.students = cleanedStudents;
   h.monthlyBaselines[_mbMonthLabel] = JSON.parse(JSON.stringify(_mbDraft));
 
-  // Sync prior points + auto-advance ONLY students who do NOT have graded sessions AFTER cutoffIso!
+  // Ensure this month's baseline enters active Points Cycle & Stats automatically!
+  const pcAll = ensurePointsConfig(h);
+  if (pcAll) {
+    pcAll.excludedBaselineMonths = (pcAll.excludedBaselineMonths || []).filter(m => m !== _mbMonthLabel);
+  }
+
+  // Sync prior points + ALL Sabr Juz's + auto-advance ONLY students who do NOT have graded sessions AFTER cutoffIso!
   let syncedProfiles = 0;
-  const pc = isPointsEnabled(h) ? ensurePointsConfig(h) : null;
+  const pc = isPointsEnabled(h) ? pcAll : null;
   h.students.forEach(st => {
     const b = cleanedStudents[st.id];
     if (!b) return;
     let changed = false;
-    if (b.sabrJuz && st.track !== "rashidi") {
-      const jObj = getJuzByName(b.sabrJuz);
-      if (jObj) {
-        if (!Array.isArray(st.extraMemJuzIds)) st.extraMemJuzIds = [];
-        if (!st.extraMemJuzIds.includes(jObj.id)) {
-          st.extraMemJuzIds.push(jObj.id);
-          st.extraMemJuzIds.sort((a, c) => a - c);
-          changed = true;
+    if (st.track !== "rashidi") {
+      getBaselineSabrEntries(b).forEach(ent => {
+        const jObj = getJuzByName(ent.juz);
+        if (jObj) {
+          if (!Array.isArray(st.extraMemJuzIds)) st.extraMemJuzIds = [];
+          if (!st.extraMemJuzIds.includes(jObj.id)) {
+            st.extraMemJuzIds.push(jObj.id);
+            st.extraMemJuzIds.sort((a, c) => a - c);
+            changed = true;
+          }
         }
-      }
+      });
     }
     const bPts = Math.max(0, Math.round(parseArabicNum(b.points, 0)));
     if (pc) {
@@ -24336,6 +24663,7 @@ function saveMonthlyBaseline() {
   }
 
   saveState();
+  populateMonthFilters();
   updateDrawerQuickStates();
   closeModal("monthBaselineModal");
   renderMonthlyReport();
@@ -24352,6 +24680,7 @@ async function clearCurrentMonthBaseline() {
   if (!h || !_mbMonthLabel || !(await makinConfirm(`مسح الرصيد السابق المُدخل لشهر ${_mbMonthLabel} وإزالة علامات ✓ الخاصة به؟`, { title: "🗑️ مسح الرصيد السابق", danger: true, okText: "مسح" }))) return;
   if (h.monthlyBaselines) delete h.monthlyBaselines[_mbMonthLabel];
   saveState();
+  populateMonthFilters();
   updateDrawerQuickStates();
   closeModal("monthBaselineModal");
   renderMonthlyReport();
@@ -28323,12 +28652,30 @@ function formatPosterPages(n) {
   return `${str} ${v >= 3 && v <= 10 && Number.isInteger(v) ? "صفحات" : "صفحة"}`;
 }
 
+function getActivePointsCycleMonthsLabel(h) {
+  if (!h) return "";
+  const mSet = new Set();
+  (h.sessions || []).forEach(s => {
+    if (isSessionInActivePointsCycle(s, h)) {
+      const ml = getSessionReportMonth(s);
+      if (ml) mSet.add(ml);
+    }
+  });
+  getActiveCycleBaselineMonths(h).forEach(ml => mSet.add(ml));
+  const arr = Array.from(mSet);
+  if (arr.length === 1) return `شهر ${arr[0]} هـ`;
+  if (arr.length > 1) return `${arr.length} أشهر`;
+  return `شهر ${getExactHijriInfo(todayISO()).monthLabel} هـ`;
+}
+
 function getPointsPeriodLabel(h, m) {
   if (m === "POINTS_CYCLE") {
     const cyc = getPointsCycleStatus(h);
-    return cyc.pc.cycleName || "الدورة الحالية";
+    const cycName = cyc.pc.cycleName || "الدورة الحالية";
+    const mHint = getActivePointsCycleMonthsLabel(h);
+    return mHint ? `${cycName} • ${mHint}` : cycName;
   }
-  return m === "ALL" ? "جميع الجلسات" : `شهر ${m} هـ`;
+  return m === "ALL" ? "جميع الأشهر مجتمعة" : `شهر ${m} هـ`;
 }
 
 function getMedalSvgBadge(rank) {
@@ -28539,6 +28886,23 @@ function renderPointsReportModal() {
 
   const modalTitleEl = document.getElementById("prModalTitle");
   if (modalTitleEl) modalTitleEl.textContent = `${ds.title} — تصدير HD`;
+
+  const prPerBtn = document.getElementById("prPeriodTrigger");
+  if (prPerBtn) {
+    const isCyc = m === "POINTS_CYCLE";
+    const isAll = m === "ALL";
+    const icoCls = isCyc ? "gold" : (isAll ? "slate" : "green");
+    const icoTxt = isCyc ? "⭐" : (isAll ? "📊" : "📅");
+    const subTxt = `${formatArabicSessionCount(totals.sessionsCount)}${totals.extraDays > 0 ? ' (شامل الرصيد السابق ✓)' : ''}`;
+    prPerBtn.innerHTML = `<span class="ept-left">
+      <span class="ept-ico ${icoCls}">${icoTxt}</span>
+      <span class="ept-txt">
+        <span class="ept-main">${escapeHtml(periodLbl)}</span>
+        <span class="ept-sub">${escapeHtml(subTxt)}</span>
+      </span>
+    </span>
+    <span class="ept-right"><span class="ept-pill ${isCyc ? 'gold' : 'ok'}">تغيير الشهر</span><span class="ept-chev">▾</span></span>`;
+  }
 
   document.getElementById("prTabTableBtn")?.classList.toggle("on", _prMode === "table");
   document.getElementById("prTabPodiumBtn")?.classList.toggle("on", _prMode === "podium");
@@ -32892,36 +33256,39 @@ function syncExecPickerTriggers() {
   if (stBtn && stSel) {
     const val = stSel.value || "ALL";
     const realSessions = h.sessions.filter(s => !s.noClass);
+    const mdStats = computeMonthlyData(val);
+    const totDaysLbl = formatArabicSessionCount(mdStats.totals.sessionsCount);
+    const hasBaseTag = mdStats.totals.extraDays > 0 ? " • شامل الرصيد السابق ✓" : "";
     if (val === "POINTS_CYCLE") {
       const cycSt = getPointsCycleStatus(h);
-      const cycSub = cycSt.hasDuration ? (cycSt.expired ? "انتهت مدة الدورة" : `متبقٍ ${cycSt.daysLeft} يوم`) : "الدورة النشطة للتحفيز";
+      const mHint = getActivePointsCycleMonthsLabel(h);
+      const cycSub = `${mHint ? mHint + ' • ' : ''}${totDaysLbl}${hasBaseTag}`;
       stBtn.innerHTML = `<span class="ept-left">
         <span class="ept-ico gold">⭐</span>
         <span class="ept-txt">
-          <span class="ept-main">دورة النقاط الحالية</span>
+          <span class="ept-main">${escapeHtml(cycSt.pc.cycleName || 'دورة النقاط الحالية')}</span>
           <span class="ept-sub">${escapeHtml(cycSub)}</span>
         </span>
       </span>
-      <span class="ept-right"><span class="ept-pill gold">النقاط</span><span class="ept-chev">▾</span></span>`;
+      <span class="ept-right"><span class="ept-pill gold">تغيير الشهر</span><span class="ept-chev">▾</span></span>`;
     } else if (val === "ALL") {
       stBtn.innerHTML = `<span class="ept-left">
         <span class="ept-ico slate">📊</span>
         <span class="ept-txt">
           <span class="ept-main">جميع الأشهر مجتمعة</span>
-          <span class="ept-sub">${formatArabicSessionCount(realSessions.length)}</span>
+          <span class="ept-sub">${escapeHtml(totDaysLbl + hasBaseTag)}</span>
         </span>
       </span>
       <span class="ept-right"><span class="ept-pill">شامل</span><span class="ept-chev">▾</span></span>`;
     } else {
-      const cnt = realSessions.filter(s => getSessionReportMonth(s) === val).length;
       stBtn.innerHTML = `<span class="ept-left">
         <span class="ept-ico green">📅</span>
         <span class="ept-txt">
-          <span class="ept-main">${escapeHtml(val)}</span>
-          <span class="ept-sub">${formatArabicSessionCount(cnt)}</span>
+          <span class="ept-main">شهر ${escapeHtml(val)} هـ</span>
+          <span class="ept-sub">${escapeHtml(totDaysLbl + hasBaseTag)}</span>
         </span>
       </span>
-      <span class="ept-right"><span class="ept-pill">شهري</span><span class="ept-chev">▾</span></span>`;
+      <span class="ept-right"><span class="ept-pill ok">شهري</span><span class="ept-chev">▾</span></span>`;
     }
   }
 }
@@ -32969,6 +33336,9 @@ function selectExecPickerOption(val) {
     if (sel) sel.value = val;
     syncExecPickerTriggers();
     renderStats();
+    if (document.getElementById("pointsReportModal")?.classList.contains("show")) {
+      renderPointsReportModal();
+    }
   } else if (_epsMode === "mpMonth") {
     onMonthlyPlanMonthChange(val);
   }
@@ -33051,12 +33421,25 @@ function renderExecPickerSheet() {
     const curKey = `${todayHj.year}-${String(todayHj.month).padStart(2, "0")}`;
     map.set(todayHj.monthLabel, { label: todayHj.monthLabel, sortKey: curKey, count: 0 });
     h.sessions.forEach(s => {
-      if (s.noClass) return;
+      if (s.noClass || !isSessionHasRealActivity(s)) return;
       const lbl = getSessionReportMonth(s);
       const mk = getHijriMonthSortKey(lbl) || getSessionHijriKey(s);
       if (!lbl) return;
-      if (!map.has(lbl)) map.set(lbl, { label: lbl, sortKey: mk || lbl, count: 0 });
+      if (!map.has(lbl)) map.set(lbl, { label: lbl, sortKey: mk || lbl, count: 0, hasBase: false });
       map.get(lbl).count++;
+    });
+    Object.keys(h.monthlyBaselines || {}).forEach(lbl => {
+      if (!lbl || lbl === "ALL") return;
+      const rng = getMonthEffectiveBaselineRange(h, lbl);
+      const extra = getBaselineExtraDays(h, lbl);
+      if (rng.filledCount > 0 || rng.toDate || extra > 0) {
+        if (!map.has(lbl)) {
+          const mk = getHijriMonthSortKey(lbl) || lbl;
+          map.set(lbl, { label: lbl, sortKey: mk, count: 0, hasBase: true });
+        }
+        map.get(lbl).count += extra;
+        map.get(lbl).hasBase = true;
+      }
     });
     return Array.from(map.values()).sort((a, b) => b.sortKey.localeCompare(a.sortKey));
   };
@@ -33099,6 +33482,7 @@ function renderExecPickerSheet() {
             <span class="eps-title">${escapeHtml(m.label)}</span>
             <span class="eps-meta">
               <span class="eps-tag daily">${formatArabicSessionCount(m.count)}</span>
+              ${m.hasBase ? `<span class="eps-tag sat">شامل رصيد سابق ✓</span>` : ''}
               ${isSub ? `<span class="eps-tag ok">تم رفع التقرير ✓</span>` : ''}
             </span>
           </span>
@@ -34541,7 +34925,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v163";
+const TIBYAN_APP_VERSION = "v164";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -37651,5 +38035,5 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 
-<!-- Makin App v163 -->
+<!-- Makin App v164 -->
 </html>
