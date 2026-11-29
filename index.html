@@ -3346,7 +3346,7 @@ body:not(.printing-cert) .st-card:not(.open),body:not(.printing-cert) .archive-c
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v162</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v163</span>
         </button>
       </div>
     </div>
@@ -4236,6 +4236,29 @@ body:not(.printing-cert) .st-card:not(.open),body:not(.printing-cert) .archive-c
               <label style="font-size:10.5px;">غياب غير مبرر</label>
               <input type="text" inputmode="numeric" id="stPriorAbsentDays" style="padding:7px 8px; text-align:center; font-weight:800; font-size:14px;" placeholder="0" oninput="onStPriorManualFieldChange()">
             </div>
+          </div>
+        </div>
+
+        <!-- Sard & Sabr during Prior Period (v163) -->
+        <div id="stPriorSardSabrBox" class="exec-card" style="margin-bottom:8px; border-right:3.5px solid #16794c;">
+          <div class="mb-sec-ttl"><span>🎓 السبر و 📚 السرد خلال الفترة (اختياري)</span></div>
+          <div class="field" style="margin-bottom:7px;">
+            <label style="font-size:10.5px;">📚 سرد جزء كامل (تُضاف صفحاته للمراجعة تلقائياً)</label>
+            <select id="stPriorSardJuz" style="padding:6px 8px; font-size:12.5px; font-weight:800;" onchange="onStPriorSardOrSabrChange()"></select>
+            <div id="stPriorSardHint" style="font-size:10.5px; font-weight:700; color:var(--blue); margin-top:3px;"></div>
+          </div>
+          <div class="mb-sabr-row" style="margin-bottom:4px;">
+            <div class="field">
+              <label style="font-size:10.5px;">🎓 سبر جزء (لا يُضاف لصفحات الحفظ أو المراجعة)</label>
+              <select id="stPriorSabrJuz" style="padding:6px 8px; font-size:12.5px; font-weight:800;" onchange="onStPriorSardOrSabrChange()"></select>
+            </div>
+            <div class="field">
+              <label style="font-size:10.5px;">العلامة %</label>
+              <input type="text" inputmode="numeric" id="stPriorSabrScore" style="padding:6px 7px; font-size:13.5px; text-align:center; font-weight:800; direction:ltr;" placeholder="98" oninput="onStPriorManualFieldChange()">
+            </div>
+          </div>
+          <div style="font-size:10.2px; color:var(--ink-500); font-weight:700; line-height:1.45;">
+            ✓ <b>السرد</b> يضيف صفحات الجزء لصفحات المراجعة تلقائياً • <b>السبر</b> يُسجّل بعمود «أجزاء مسبورة» مع علامته (0 صفحات للحفظ والمراجعة).
           </div>
         </div>
       </div>
@@ -11588,6 +11611,14 @@ function juzOptionsHtml(selectedVal) {
   return html;
 }
 
+function sardJuzOptionsHtml(selectedVal) {
+  let html = `<option value="">بدون سرد</option>`;
+  JUZ_PAGES.forEach(j => {
+    html += `<option value="${j.name}" ${selectedVal === j.name ? "selected" : ""}>${j.name} (${j.pages} ص مراجعة)</option>`;
+  });
+  return html;
+}
+
 
 // ==================== MODERN PRO SURAH, AYAH & SABR JUZ ENGINE (v35 — 60FPS ZERO-LAG) ====================
 let spState = {
@@ -15360,9 +15391,11 @@ function syncStPriorTrackUI() {
   const revPtsGrid = document.getElementById("stPriorRevPtsGrid");
   const revPtsTtl = document.getElementById("stPriorRevPtsTitle");
 
+  const ssBox = document.getElementById("stPriorSardSabrBox");
   if (qBox) qBox.style.display = isRashidi ? "none" : "block";
   if (rBox) rBox.style.display = isRashidi ? "block" : "none";
   if (revCol) revCol.style.display = isRashidi ? "none" : "block";
+  if (ssBox) ssBox.style.display = isRashidi ? "none" : "block";
   if (ptsCol) ptsCol.style.display = ptsOn ? "block" : "none";
   if (revPtsGrid) {
     const showBoth = !isRashidi && ptsOn;
@@ -15405,7 +15438,11 @@ function _readStPriorFormObj() {
   const fromMem = isRashidi ? (rf ? `الرشيدي ص ${rf}` : "") : (s1 ? `${s1.n} - ${fA}` : "");
   const toMem = isRashidi ? (rt ? `الرشيدي ص ${rt}` : (rf ? `الرشيدي ص ${rf}` : "")) : (s2 ? `${s2.n} - ${tA}` : "");
 
-  // Preserve legacy sabrJuz/note if student already had them stored previously
+  const sardJuz = isRashidi ? "" : (document.getElementById("stPriorSardJuz")?.value || "");
+  const sabrJuz = isRashidi ? "" : (document.getElementById("stPriorSabrJuz")?.value || "");
+  const scRaw = toAsciiDigits(document.getElementById("stPriorSabrScore")?.value || "").replace(/[^0-9.]/g, "");
+  const sabrScore = (sabrJuz && scRaw !== "") ? Math.max(0, Math.min(100, Math.round(Number(scRaw)))) : "";
+
   const stId = (document.getElementById("stEditId")?.value || "").trim();
   const prevStored = (stId && h?.monthlyBaselines?.[monthLbl]?.students?.[stId]) || {};
 
@@ -15424,8 +15461,9 @@ function _readStPriorFormObj() {
     presentDays: pres,
     excusedDays: exc,
     absentDays: abs,
-    sabrJuz: prevStored.sabrJuz || "",
-    sabrScore: prevStored.sabrScore !== undefined ? prevStored.sabrScore : "",
+    sardJuz,
+    sabrJuz,
+    sabrScore,
     note: prevStored.note || "",
     fromDate, toDate
   };
@@ -15512,6 +15550,21 @@ function loadStPriorMonthFields(stId, monthLbl, forcedDir = "") {
   setVal("stPriorPoints", rawB.points || "");
   setVal("stPriorExcusedDays", rawB.excusedDays || "");
   setVal("stPriorAbsentDays", rawB.absentDays || "");
+  setVal("stPriorSabrScore", rawB.sabrScore !== undefined && rawB.sabrScore !== "" ? rawB.sabrScore : "");
+
+  const sardSel = document.getElementById("stPriorSardJuz");
+  if (sardSel) {
+    sardSel.innerHTML = sardJuzOptionsHtml(rawB.sardJuz || "");
+    sardSel.value = rawB.sardJuz || "";
+    _syncStPriorSelectLabel(sardSel);
+  }
+  const sabrSel = document.getElementById("stPriorSabrJuz");
+  if (sabrSel) {
+    sabrSel.innerHTML = juzOptionsHtml(rawB.sabrJuz || "");
+    sabrSel.value = rawB.sabrJuz || "";
+    _syncStPriorSelectLabel(sabrSel);
+  }
+  onStPriorSardOrSabrChange();
 
   const hintEl = document.getElementById("stPriorCalcHint");
   if (hintEl) {
@@ -15602,6 +15655,16 @@ function onStPriorAyahOrRashidiChange() {
   _refreshStPriorTabDot();
 }
 
+function onStPriorSardOrSabrChange() {
+  const sardName = document.getElementById("stPriorSardJuz")?.value || "";
+  const sardHint = document.getElementById("stPriorSardHint");
+  if (sardHint) {
+    const jObj = sardName ? getJuzByName(sardName) : null;
+    sardHint.textContent = jObj ? `✓ يُضاف تلقائياً +${jObj.pages} ص فوق صفحات المراجعة` : "";
+  }
+  _refreshStPriorTabDot();
+}
+
 function onStPriorManualFieldChange() {
   _refreshStPriorTabDot();
 }
@@ -15614,10 +15677,16 @@ function clearStModalPriorData() {
   if (tSel) { tSel.innerHTML = surahOptionsHtml("", "-- اختر سورة النهاية --", dir); _syncStPriorSelectLabel(tSel); }
   const tdSel = document.getElementById("stPriorToDateSelect");
   if (tdSel) { tdSel.value = ""; _syncStPriorSelectLabel(tdSel); }
-  ["stPriorFromAyah","stPriorToAyah","stPriorMemPages","stPriorRashidiFrom","stPriorRashidiTo","stPriorRashidiPages","stPriorRevPages","stPriorPoints","stPriorExcusedDays","stPriorAbsentDays"].forEach(id => {
+  ["stPriorFromAyah","stPriorToAyah","stPriorMemPages","stPriorRashidiFrom","stPriorRashidiTo","stPriorRashidiPages","stPriorRevPages","stPriorPoints","stPriorExcusedDays","stPriorAbsentDays","stPriorSabrScore"].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.value = "";
   });
+  const sardS = document.getElementById("stPriorSardJuz");
+  if (sardS) { sardS.value = ""; _syncStPriorSelectLabel(sardS); }
+  const sabrS = document.getElementById("stPriorSabrJuz");
+  if (sabrS) { sabrS.value = ""; _syncStPriorSelectLabel(sabrS); }
+  const sardH = document.getElementById("stPriorSardHint");
+  if (sardH) sardH.textContent = "";
   const h1 = document.getElementById("stPriorCalcHint");
   if (h1) h1.textContent = "اختر «من» و«إلى» ليحسب الصفحات تلقائياً";
   const h2 = document.getElementById("stPriorRashidiHint");
@@ -15799,6 +15868,17 @@ function saveStudentModal() {
           if (!bMonthObj.toDate || priorObj.toDate > bMonthObj.toDate) bMonthObj.toDate = priorObj.toDate;
           const stC = _countClassDaysInRange(h, bMonthObj.fromDate, bMonthObj.toDate);
           if (stC) bMonthObj.extraDays = stC.unrecorded;
+        }
+        // Sync Sabr Juz to memorized Juz list (0 pages added to Hifz or Review!)
+        if (priorObj.sabrJuz && savedSt.track !== "rashidi") {
+          const jObj = getJuzByName(priorObj.sabrJuz);
+          if (jObj) {
+            if (!Array.isArray(savedSt.extraMemJuzIds)) savedSt.extraMemJuzIds = [];
+            if (!savedSt.extraMemJuzIds.includes(jObj.id)) {
+              savedSt.extraMemJuzIds.push(jObj.id);
+              savedSt.extraMemJuzIds.sort((a, c) => a - c);
+            }
+          }
         }
         // Sync prior points into active Points Cycle so Stats/Leaderboard include them seamlessly
         if (isPointsEnabled(h)) {
@@ -23343,7 +23423,9 @@ function getStudentBaselineTotals(h, monthFilter, stId) {
     if (sb.toMem) res.toMem = sb.toMem.trim();
     res.memPages += parseArabicNum(sb.memPages, 0);
     res.rashidiPages += parseArabicNum(sb.rashidiPages, 0);
-    res.revPages += parseArabicNum(sb.revPages, 0);
+    const baseSardPg = sb.sardJuz ? (getJuzByName(sb.sardJuz)?.pages || 20) : 0;
+    // STRICT RULE: Sard counts in Review pages; Sabr NEVER adds pages to Memorization or Review!
+    res.revPages += parseArabicNum(sb.revPages, 0) + baseSardPg;
     res.points += parseArabicNum(sb.points, 0);
     const exc = Math.max(0, Math.round(parseArabicNum(sb.excusedDays, 0)));
     const abs = Math.max(0, Math.round(parseArabicNum(sb.absentDays, 0)));
@@ -23540,7 +23622,7 @@ function _isMbStudentFilled(b) {
     b.fromMem || b.toMem || b.fromSurahId || b.toSurahId ||
     parseArabicNum(b.memPages, 0) > 0 || parseArabicNum(b.rashidiPages, 0) > 0 ||
     parseArabicNum(b.revPages, 0) > 0 || parseArabicNum(b.points, 0) > 0 ||
-    b.sabrJuz || parseArabicNum(b.excusedDays, 0) > 0 ||
+    b.sardJuz || b.sabrJuz || parseArabicNum(b.excusedDays, 0) > 0 ||
     parseArabicNum(b.absentDays, 0) > 0 || (b.note && String(b.note).trim())
   );
 }
@@ -23552,7 +23634,7 @@ function _ensureMbStudentObj(stId) {
       rashidiFrom: "", rashidiTo: "", rashidiPages: 0,
       memPages: 0, revPages: 0, points: 0,
       presentDays: 0, excusedDays: 0, absentDays: 0,
-      sabrJuz: "", sabrScore: "", note: "",
+      sardJuz: "", sabrJuz: "", sabrScore: "", note: "",
       fromDate: "", toDate: ""
     };
   }
@@ -23712,8 +23794,9 @@ function renderMbLiveSummaryUI() {
     const b = _mbDraft.students[st.id];
     if (_isMbStudentFilled(b)) filledCnt++;
     if (b) {
+      const bSardPg = (st.track !== "rashidi" && b.sardJuz) ? (getJuzByName(b.sardJuz)?.pages || 20) : 0;
       memSum += st.track === "rashidi" ? parseArabicNum(b.rashidiPages || b.memPages, 0) : parseArabicNum(b.memPages, 0);
-      revSum += parseArabicNum(b.revPages, 0);
+      revSum += parseArabicNum(b.revPages, 0) + bSardPg;
       ptsSum += parseArabicNum(b.points, 0);
       absSum += Math.round(parseArabicNum(b.excusedDays, 0) + parseArabicNum(b.absentDays, 0));
     }
@@ -23818,7 +23901,14 @@ function _buildMbMiniSummaryText(st, b, ptsOn) {
   } else if (mPg > 0) {
     parts.push(`📖 ${formatNum(mPg)} ص`);
   }
-  if (parseArabicNum(b.revPages, 0) > 0) parts.push(`📘 ${formatNum(b.revPages)} ص`);
+  const _sardPgMini = (!isRashidi && b.sardJuz) ? (getJuzByName(b.sardJuz)?.pages || 20) : 0;
+  const _totRevMini = parseArabicNum(b.revPages, 0) + _sardPgMini;
+  if (_totRevMini > 0) parts.push(`📘 ${formatNum(_totRevMini)} ص`);
+  if (!isRashidi && b.sardJuz) parts.push(`📚 سرد ${formatJuzCompactLabel(b.sardJuz)}`);
+  if (!isRashidi && b.sabrJuz) {
+    const _scM = (b.sabrScore !== "" && b.sabrScore !== undefined && b.sabrScore !== null && !isNaN(Number(b.sabrScore))) ? ` ${Math.round(Number(b.sabrScore))}%` : "";
+    parts.push(`🎓 سبر ${formatJuzCompactLabel(b.sabrJuz)}${_scM}`);
+  }
   if (ptsOn && parseArabicNum(b.points, 0) > 0) parts.push(`⭐ ${Math.round(parseArabicNum(b.points, 0))}`);
   const exc = Math.round(parseArabicNum(b.excusedDays, 0));
   const abs = Math.round(parseArabicNum(b.absentDays, 0));
@@ -23976,6 +24066,16 @@ function updateMbDraftField(stId, field, val) {
     if (field === "rashidiPages") b.memPages = b.rashidiPages;
   } else if (["points", "excusedDays", "absentDays"].includes(field)) {
     b[field] = Math.max(0, Math.round(parseArabicNum(val, 0)));
+  } else if (field === "sabrScore") {
+    const rawSc = toAsciiDigits(val || "").replace(/[^0-9.]/g, "");
+    b.sabrScore = rawSc !== "" ? Math.max(0, Math.min(100, Math.round(Number(rawSc)))) : "";
+  } else if (field === "sardJuz") {
+    b.sardJuz = String(val || "").trim();
+    const sh = document.getElementById(`mbSardHint_${stId}`);
+    if (sh) {
+      const jObj = b.sardJuz ? getJuzByName(b.sardJuz) : null;
+      sh.textContent = jObj ? `✓ يُضاف تلقائياً +${jObj.pages} ص فوق صفحات المراجعة` : "";
+    }
   } else if (field === "rashidiFrom" || field === "rashidiTo") {
     b[field] = val;
     _recalcMbStudentPages(stId, true);
@@ -24118,6 +24218,31 @@ function renderMonthlyBaselineList() {
           </div>
         </div>
 
+        ${!isRashidi ? (() => {
+          const _sardJObj = b.sardJuz ? getJuzByName(b.sardJuz) : null;
+          return `<div class="mb-sec-box opt">
+            <div class="mb-sec-ttl"><span>🎓 السبر و 📚 السرد خلال الفترة (اختياري)</span></div>
+            <div class="field" style="margin-bottom:7px;">
+              <label style="font-size:10.5px;">📚 سرد جزء كامل (تُضاف صفحاته للمراجعة تلقائياً)</label>
+              <select style="padding:6px 8px; font-size:12.5px; font-weight:800;" onchange="updateMbDraftField('${st.id}','sardJuz',this.value)">${sardJuzOptionsHtml(b.sardJuz || '')}</select>
+              <div id="mbSardHint_${st.id}" style="font-size:10.5px; font-weight:700; color:var(--blue); margin-top:3px;">${_sardJObj ? `✓ يُضاف تلقائياً +${_sardJObj.pages} ص فوق صفحات المراجعة` : ''}</div>
+            </div>
+            <div class="mb-sabr-row" style="margin-bottom:4px;">
+              <div class="field">
+                <label style="font-size:10.5px;">🎓 سبر جزء (لا يُضاف لصفحات الحفظ أو المراجعة)</label>
+                <select style="padding:6px 8px; font-size:12.5px; font-weight:800;" onchange="updateMbDraftField('${st.id}','sabrJuz',this.value)">${juzOptionsHtml(b.sabrJuz || '')}</select>
+              </div>
+              <div class="field">
+                <label style="font-size:10.5px;">العلامة %</label>
+                <input type="text" inputmode="numeric" style="padding:6px 7px; font-size:13.5px; text-align:center; font-weight:800; direction:ltr;" value="${b.sabrScore !== undefined && b.sabrScore !== '' ? b.sabrScore : ''}" placeholder="98" oninput="updateMbDraftField('${st.id}','sabrScore',this.value)">
+              </div>
+            </div>
+            <div style="font-size:10.2px; color:var(--ink-500); font-weight:700; line-height:1.45;">
+              ✓ <b>السرد</b> يُضاف لصفحات المراجعة تلقائياً • <b>السبر</b> يُسجّل بعمود «أجزاء مسبورة» فقط (0 صفحات للحفظ والمراجعة).
+            </div>
+          </div>`;
+        })() : ''}
+
         <div class="mb-st-foot">
           ${filled ? `<button type="button" class="mb-clr-st-btn" onclick="mbClearOneStudent('${st.id}')">🗑️ مسح</button>` : ''}
           <button type="button" class="mb-next-st-btn" onclick="mbGoNextStudent('${st.id}')">${nextItem ? `التالي: ${escapeHtml(nextItem.st.name)} ←` : '✓ تم هذا الطالب'}</button>
@@ -24125,6 +24250,7 @@ function renderMonthlyBaselineList() {
       </div>
     </div>`;
   }).join("");
+  if (typeof enhanceAllVisibleSelects === "function") { try { enhanceAllVisibleSelects(wrap); } catch {} }
 }
 
 function saveMonthlyBaseline() {
@@ -24163,6 +24289,17 @@ function saveMonthlyBaseline() {
     const b = cleanedStudents[st.id];
     if (!b) return;
     let changed = false;
+    if (b.sabrJuz && st.track !== "rashidi") {
+      const jObj = getJuzByName(b.sabrJuz);
+      if (jObj) {
+        if (!Array.isArray(st.extraMemJuzIds)) st.extraMemJuzIds = [];
+        if (!st.extraMemJuzIds.includes(jObj.id)) {
+          st.extraMemJuzIds.push(jObj.id);
+          st.extraMemJuzIds.sort((a, c) => a - c);
+          changed = true;
+        }
+      }
+    }
     const bPts = Math.max(0, Math.round(parseArabicNum(b.points, 0)));
     if (pc) {
       if (bPts > 0) { pc.pastPoints[st.id] = bPts; changed = true; }
@@ -34404,7 +34541,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v162";
+const TIBYAN_APP_VERSION = "v163";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -37514,5 +37651,5 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 
-<!-- Makin App v162 -->
+<!-- Makin App v163 -->
 </html>
