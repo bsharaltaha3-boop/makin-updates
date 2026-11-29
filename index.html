@@ -2793,57 +2793,161 @@ body:not(.printing-cert) .st-card:not(.open),body:not(.printing-cert) .archive-c
 .mb-multi-sub-hdr{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;font-size:10.8px;font-weight:800;color:var(--ink-700)}
 .mb-multi-badge{font-size:10.2px;font-weight:800;padding:1.5px 7px;border-radius:99px;background:var(--blue-bg);color:var(--blue);white-space:nowrap}
 .mb-multi-badge.g{background:var(--green-bg);color:var(--green)}
-/* MAKIN v165: ELITE YOUTH MODULE (شباب النخبة — Phase 1) */
-#eliteHubModal .exec-modal-box{max-width:640px!important;max-height:93vh!important}
-.el-lock-card{background:var(--white);border:1px solid var(--line);border-top:4px solid #142a46;border-radius:16px;padding:18px 16px;text-align:center;box-shadow:var(--shadow)}
-[data-theme="dark"] .el-lock-card{border-top-color:#c8a14b}
-.el-lock-crest{width:56px;height:56px;margin:0 auto 10px;border-radius:16px;background:linear-gradient(145deg,#102540 0%,#1d3d64 100%);color:#f6dc93;border:2px solid #c8a14b;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 6px 18px rgba(16,37,64,0.2)}
-.el-lock-card h4{font-size:16px;font-weight:800;color:var(--ink-900);margin-bottom:5px}
-.el-lock-card p{font-size:12px;color:var(--ink-500);line-height:1.6;margin-bottom:13px}
-.el-room-card{background:var(--white);border:1px solid var(--line);border-right:4px solid #142a46;border-radius:13px;padding:10px 12px;margin-bottom:8px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:9px;text-align:right;width:100%;transition:transform 0.08s ease,border-color 0.14s ease,background 0.14s ease;box-shadow:0 1px 5px rgba(16,42,73,0.04)}
-.el-room-card:active{transform:scale(0.985);background:var(--brand-tint)}
-.el-room-card.is-owner{border-right-color:#c8a14b}
-.el-room-card.is-admin{border-right-color:var(--green)}
-.el-room-name{font-size:14px;font-weight:800;color:var(--ink-900);line-height:1.3}
-.el-room-sub{font-size:11.2px;color:var(--ink-500);font-weight:700;margin-top:2px}
-.el-tabs-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--white);padding:7px 11px;border-bottom:1px solid var(--line);flex-shrink:0}
-.el-tab-btn{border:1px solid transparent;background:var(--bg);color:var(--ink-700);border-radius:10px;padding:6.5px 2px;font-size:11px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.el-tab-btn .et-i{font-size:14.5px;line-height:1}
-.el-tab-btn.on{background:#142a46;color:#f6dc93;box-shadow:0 2px 8px rgba(20,42,70,0.2)}
+/* MAKIN v166: ELITE YOUTH EXECUTIVE STUDIO (شباب النخبة — Ultra-Modern Precision UI) */
+#eliteHubModal{padding:10px!important}
+@media (max-width: 680px){#eliteHubModal{padding:0!important;align-items:flex-end!important}}
+#eliteHubModal .exec-modal-box{max-width:680px!important;max-height:94vh!important;border-radius:22px!important;border:1px solid rgba(200,161,75,0.4)!important}
+@media (max-width: 680px){#eliteHubModal .exec-modal-box{max-width:100%!important;height:95vh!important;max-height:95vh!important;border-radius:20px 20px 0 0!important}}
+.el-hdr-v166{background:linear-gradient(155deg,#0d2038 0%,#153154 65%,#102744 100%)!important;padding:8px 14px 12px!important;border-bottom:2px solid #c8a14b!important}
+.el-hdr-v166 .exec-modal-hdr-row{gap:9px!important}
+.el-hdr-emblem{width:34px;height:34px;border-radius:10px;background:rgba(200,161,75,0.16);border:1px solid rgba(244,217,141,0.42);color:#f4d98d;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.el-hdr-emblem .mk-ico{width:18px;height:18px;stroke-width:2.1}
+.el-hdr-icon-btn{width:34px;height:34px;border-radius:10px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.09);color:#e8f1fb;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.14s ease,transform 0.08s ease}
+.el-hdr-icon-btn:active{transform:scale(0.92);background:rgba(255,255,255,0.2)}
+.el-hdr-icon-btn .mk-ico{width:17px;height:17px;stroke-width:2.1}
+#eliteHubModal .exec-modal-body{padding:12px 13px 16px!important;background:var(--bg)}
+/* Lobby Executive Hero & Two Primary Action Cards */
+.el-hero-banner{background:linear-gradient(145deg,#102540 0%,#1a3a61 100%);color:#ffffff;border-radius:16px;padding:15px 16px;margin-bottom:12px;border:1px solid rgba(200,161,75,0.35);border-right:4px solid #c8a14b;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 6px 20px rgba(13,32,56,0.14)}
+.el-hero-txt{min-width:0;flex:1}
+.el-hero-kicker{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:#f4d98d;background:rgba(200,161,75,0.16);border:1px solid rgba(244,217,141,0.3);padding:2px 9px;border-radius:99px;margin-bottom:6px}
+.el-hero-txt h4{font-size:15.5px;font-weight:800;color:#ffffff;line-height:1.35;margin-bottom:3px}
+.el-hero-txt p{font-size:11.8px;color:#cbdced;line-height:1.5}
+.el-hero-seal{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,0.08);border:1.5px solid rgba(244,217,141,0.42);color:#f4d98d;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.el-hero-seal .mk-ico{width:24px;height:24px;stroke-width:1.9}
+.el-choice-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:13px}
+@media (max-width: 420px){.el-choice-grid-2{grid-template-columns:1fr;gap:8px}}
+.el-choice-card{position:relative;border:1.5px solid var(--line);background:var(--white);color:var(--ink-900);border-radius:16px;padding:14px 13px;cursor:pointer;text-align:right;display:flex;flex-direction:column;gap:9px;box-shadow:0 2px 10px rgba(16,42,73,0.05);transition:transform 0.1s ease,border-color 0.16s ease,box-shadow 0.16s ease}
+.el-choice-card:active{transform:scale(0.98)}
+.el-choice-card.is-create{border-top:3.5px solid #142a46}
+.el-choice-card.is-join{border-top:3.5px solid #16794c}
+[data-theme="dark"] .el-choice-card.is-create{border-top-color:#c8a14b}
+.el-cc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.el-cc-ico{width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.el-choice-card.is-create .el-cc-ico{background:#eef3f9;color:#142a46}
+.el-choice-card.is-join .el-cc-ico{background:var(--green-bg);color:var(--green)}
+[data-theme="dark"] .el-choice-card.is-create .el-cc-ico{background:#1c324d;color:#f4d98d}
+.el-cc-ico .mk-ico{width:20px;height:20px;stroke-width:2.1}
+.el-cc-pill{font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.el-cc-pill.navy{background:#edf2f7;color:#142a46;border:1px solid #cbd5e1}
+.el-cc-pill.green{background:var(--green-bg);color:var(--green);border:1px solid rgba(22,121,76,0.24)}
+[data-theme="dark"] .el-cc-pill.navy{background:#1f344d;color:#f4d98d;border-color:rgba(200,161,75,0.32)}
+.el-cc-title{font-size:14.2px;font-weight:800;color:var(--ink-900);line-height:1.3}
+.el-cc-desc{font-size:11.5px;color:var(--ink-500);line-height:1.5;font-weight:600}
+.el-cc-cta{display:inline-flex;align-items:center;justify-content:space-between;width:100%;padding-top:8px;margin-top:auto;border-top:1px dashed var(--line);font-size:12px;font-weight:800;color:#142a46}
+.el-choice-card.is-join .el-cc-cta{color:var(--green)}
+[data-theme="dark"] .el-choice-card.is-create .el-cc-cta{color:#f4d98d}
+/* Section Headers & Sarh Cards */
+.el-sec-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 2px 8px}
+.el-sec-ttl{font-size:13px;font-weight:800;color:var(--brand-slate);display:inline-flex;align-items:center;gap:6px}
+[data-theme="dark"] .el-sec-ttl{color:#dce7f2}
+.el-sec-ttl .mk-ico{width:15px;height:15px;color:#c8a14b}
+.el-sarh-card{width:100%;background:var(--white);border:1px solid var(--line);border-right:4px solid #142a46;border-radius:14px;padding:11px 12px;margin-bottom:8px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:right;box-shadow:0 2px 8px rgba(16,42,73,0.04);transition:transform 0.08s ease,border-color 0.14s ease,background 0.14s ease}
+.el-sarh-card:active{transform:scale(0.985);background:var(--brand-tint)}
+.el-sarh-card.is-owner{border-right-color:#c8a14b}
+.el-sarh-card.is-admin{border-right-color:var(--green)}
+.el-sarh-card.is-pending{border-right-color:var(--orange);background:linear-gradient(90deg,var(--white) 86%,rgba(184,86,16,0.05) 100%)}
+.el-sarh-ico{width:38px;height:38px;border-radius:11px;background:var(--brand-tint);color:var(--brand-slate);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.el-sarh-card.is-owner .el-sarh-ico{background:#142a46;color:#f4d98d}
+.el-sarh-card.is-admin .el-sarh-ico{background:var(--green-bg);color:var(--green)}
+.el-sarh-card.is-pending .el-sarh-ico{background:var(--orange-bg);color:var(--orange)}
+.el-sarh-ico .mk-ico{width:18px;height:18px}
+.el-sarh-info{min-width:0;flex:1}
+.el-sarh-name{font-size:13.8px;font-weight:800;color:var(--ink-900);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.el-sarh-meta{font-size:11.2px;font-weight:700;color:var(--ink-500);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.el-sarh-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+/* Forms & Precision Buttons */
+.el-form-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 2px 10px rgba(16,42,73,0.04)}
+.el-form-card.accent-navy{border-top:3.5px solid #142a46}
+.el-form-card.accent-green{border-top:3.5px solid #16794c}
+.el-form-card.accent-gold{border-top:3.5px solid #c8a14b}
+.el-form-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.el-form-hdr-l{display:flex;align-items:center;gap:8px;min-width:0}
+.el-form-hdr-l b{font-size:14px;font-weight:800;color:var(--ink-900)}
+.el-form-hdr-l small{display:block;font-size:11px;font-weight:600;color:var(--ink-500)}
+.el-info-strip{display:flex;align-items:flex-start;gap:8px;background:var(--brand-tint);border:1px solid var(--line);border-right:3.5px solid #15629a;border-radius:11px;padding:8px 10px;margin-bottom:11px;font-size:11.5px;font-weight:700;color:var(--ink-700);line-height:1.55}
+.el-info-strip.gold{border-right-color:#c8a14b;background:#fdfaf2;color:#6b4b0e}
+.el-info-strip.green{border-right-color:var(--green);background:var(--green-bg);color:var(--green)}
+[data-theme="dark"] .el-info-strip.gold{background:#231e12;color:#f4d98d;border-color:rgba(200,161,75,0.3)}
+.el-field-v166{margin-bottom:10px}
+.el-field-v166 label{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.8px;font-weight:800;color:var(--ink-700);margin-bottom:5px}
+.el-field-v166 input,.el-field-v166 select,.el-field-v166 textarea{width:100%;height:40px;padding:0 11px;border:1.5px solid var(--line-strong);border-radius:11px;background:var(--bg);color:var(--ink-900);font-size:13px;font-weight:700;transition:border-color 0.14s ease,background 0.14s ease,box-shadow 0.14s ease}
+.el-field-v166 textarea{height:auto;padding:9px 11px}
+.el-field-v166 input:focus,.el-field-v166 select:focus,.el-field-v166 textarea:focus{outline:none;border-color:#142a46;background:var(--white);box-shadow:0 0 0 3px rgba(20,42,70,0.1)}
+[data-theme="dark"] .el-field-v166 input:focus{border-color:#c8a14b;box-shadow:0 0 0 3px rgba(200,161,75,0.16)}
+.el-btn{border:1px solid transparent;border-radius:11px;height:40px;padding:0 14px;font-size:12.8px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:transform 0.08s ease,filter 0.14s ease,background 0.14s ease,border-color 0.14s ease}
+.el-btn:active{transform:scale(0.97)}
+.el-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+.el-btn .mk-ico{width:15px;height:15px;stroke-width:2.2}
+.el-btn-sm{height:34px;padding:0 11px;font-size:11.8px;border-radius:9px}
+.el-btn-xs{height:30px;padding:0 9px;font-size:11.2px;border-radius:8px}
+.el-btn-navy{background:linear-gradient(135deg,#102540 0%,#1b3c64 100%);color:#ffffff;box-shadow:0 3px 10px rgba(16,37,64,0.2)}
+.el-btn-green{background:linear-gradient(135deg,#137949 0%,#168a54 100%);color:#ffffff;box-shadow:0 3px 10px rgba(22,121,76,0.2)}
+.el-btn-soft{background:var(--brand-tint);color:var(--brand-slate);border-color:var(--line)}
+.el-btn-outline{background:var(--white);color:var(--ink-700);border-color:var(--line-strong)}
+.el-btn-danger{background:var(--red-bg);color:var(--red);border-color:rgba(185,34,34,0.22)}
+.el-btn-gold{background:linear-gradient(135deg,#c8a14b 0%,#b48b35 100%);color:#0f233c}
+.el-btn-icon{width:34px;height:34px;padding:0;border-radius:9px;flex-shrink:0}
+/* Inside Sarh: Tabs Bar + Pending Alert Banner + KPI Strip */
+.el-tabs-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;background:var(--white);padding:8px 11px;border-bottom:1px solid var(--line);flex-shrink:0}
+.el-tab-btn{position:relative;border:1px solid transparent;background:var(--bg);color:var(--ink-700);border-radius:11px;padding:7px 2px 6px;font-size:11px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:all 0.14s ease}
+.el-tab-btn .mk-ico{width:16px;height:16px;stroke-width:2.1}
+.el-tab-btn.on{background:#142a46;color:#f6dc93;box-shadow:0 3px 9px rgba(20,42,70,0.22)}
 [data-theme="dark"] .el-tab-btn.on{background:#c8a14b;color:#0f233c}
-.el-act-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
-.el-act-chip{border:1.5px solid var(--line-strong);background:var(--bg);color:var(--ink-700);border-radius:9px;padding:5px 9px;font-size:11.5px;font-weight:800;cursor:pointer;transition:all 0.12s ease}
-.el-act-chip.on{background:#142a46;border-color:#142a46;color:#f6dc93}
+.el-tab-badge{position:absolute;top:4px;left:6px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#dc2626;color:#ffffff;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.el-pend-alert-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--orange-bg);border:1.5px solid rgba(184,86,16,0.34);border-right:4px solid var(--orange);border-radius:13px;padding:9px 11px;margin-bottom:10px}
+.el-pend-alert-bar span{font-size:12px;font-weight:800;color:var(--orange);line-height:1.4}
+.el-kpi-strip-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.el-kpi-tile{background:var(--white);border:1px solid var(--line);border-top:3px solid #142a46;border-radius:12px;padding:8px 4px;text-align:center;box-shadow:0 1px 4px rgba(16,42,73,0.03)}
+.el-kpi-tile.g{border-top-color:var(--green)}
+.el-kpi-tile.gold{border-top-color:#c8a14b}
+.el-kpi-tile.b{border-top-color:var(--blue)}
+.el-kpi-tile b{display:block;font-size:16px;font-weight:800;color:var(--ink-900);line-height:1.15}
+.el-kpi-tile span{display:block;font-size:10px;font-weight:700;color:var(--ink-500);margin-top:2px;white-space:nowrap}
+/* Activity Chips & Meeting Cards */
+.el-act-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.el-act-chip{border:1.5px solid var(--line-strong);background:var(--bg);color:var(--ink-700);border-radius:9px;padding:5.5px 10px;font-size:11.5px;font-weight:800;cursor:pointer;transition:all 0.12s ease}
+.el-act-chip.on{background:#142a46;border-color:#142a46;color:#f6dc93;box-shadow:0 2px 6px rgba(20,42,70,0.18)}
 [data-theme="dark"] .el-act-chip.on{background:#c8a14b;border-color:#c8a14b;color:#0f233c}
-.el-meet-card{background:var(--white);border:1px solid var(--line);border-right:4px solid #142a46;border-radius:13px;padding:10px 11px;margin-bottom:8px;box-shadow:0 1px 5px rgba(16,42,73,0.04)}
+.el-meet-card{background:var(--white);border:1px solid var(--line);border-right:4px solid #142a46;border-radius:14px;padding:11px 12px;margin-bottom:9px;box-shadow:0 2px 8px rgba(16,42,73,0.04)}
 [data-theme="dark"] .el-meet-card{border-right-color:#c8a14b}
-.el-meet-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:5px}
-.el-meet-title{font-size:13.8px;font-weight:800;color:var(--ink-900);line-height:1.3}
+.el-meet-top{display:flex;align-items:flex-start;justify-content:space-between;gap:9px;margin-bottom:6px}
+.el-meet-title{font-size:14px;font-weight:800;color:var(--ink-900);line-height:1.3}
+.el-meet-date{font-size:11px;color:var(--ink-500);font-weight:700;margin-top:2px;display:inline-flex;align-items:center;gap:4px}
 .el-meet-tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:7px}
-.el-meet-tag{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:7px;background:var(--brand-tint);color:var(--brand-slate);border:1px solid var(--line)}
-.el-meet-acts{display:flex;gap:6px;flex-wrap:wrap;padding-top:7px;border-top:1px dashed var(--line)}
-.el-eval-card{background:var(--white);border:1px solid var(--line);border-right:3.5px solid var(--line-strong);border-radius:11px;padding:8px 9px;margin-bottom:7px}
+.el-meet-tag{font-size:10.5px;font-weight:800;padding:2.5px 8px;border-radius:7px;background:var(--brand-tint);color:var(--brand-slate);border:1px solid var(--line)}
+.el-meet-prog-track{width:100%;height:5px;border-radius:99px;background:var(--bg);overflow:hidden;margin-bottom:8px}
+.el-meet-prog-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#142a46 0%,#16794c 100%);transition:width 0.25s ease}
+.el-meet-acts{display:flex;gap:6px;align-items:center;padding-top:8px;border-top:1px dashed var(--line)}
+/* Evaluation Cards */
+.el-eval-card{background:var(--white);border:1px solid var(--line);border-right:4px solid var(--line-strong);border-radius:13px;padding:9px 10px;margin-bottom:8px;box-shadow:0 1px 5px rgba(16,42,73,0.04)}
 .el-eval-card.att-pres{border-right-color:var(--green)}
 .el-eval-card.att-late{border-right-color:var(--orange)}
 .el-eval-card.att-abs{border-right-color:var(--red)}
 .el-eval-card.att-exc{border-right-color:var(--brand-slate)}
-.el-eval-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
-.el-eval-name{font-size:13px;font-weight:800;color:var(--ink-900);min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.el-seg-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:6px}
-.el-seg-btn{border:1px solid var(--line-strong);background:var(--bg);color:var(--ink-700);border-radius:8px;padding:5.5px 2px;font-size:11px;font-weight:800;cursor:pointer;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.el-seg-btn.on-g{background:var(--green);border-color:var(--green);color:#ffffff}
-.el-seg-btn.on-b{background:var(--blue);border-color:var(--blue);color:#ffffff}
-.el-seg-btn.on-o{background:var(--orange);border-color:var(--orange);color:#ffffff}
-.el-seg-btn.on-r{background:var(--red);border-color:var(--red);color:#ffffff}
-.el-seg-btn.on-s{background:var(--brand-slate);border-color:var(--brand-slate);color:#ffffff}
-.el-eval-extra{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}
-.el-eval-extra input{padding:5.5px 8px;border:1px solid var(--line-strong);border-radius:8px;background:var(--bg);color:var(--ink-900);font-size:11.5px;width:100%}
-.el-pts-mini{display:inline-flex;align-items:center;gap:3px;direction:ltr}
-.el-pts-mini button{width:26px;height:28px;border-radius:7px;border:1px solid var(--line-strong);background:var(--brand-tint);color:var(--brand-slate);font-size:13px;font-weight:800;cursor:pointer}
-.el-pts-mini span{min-width:26px;text-align:center;font-size:12.5px;font-weight:800;color:var(--brand-slate)}
-.el-member-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:7px;padding:9px 10px;border:1px solid var(--line);border-right:3.5px solid #142a46;border-radius:11px;background:var(--bg);margin-bottom:7px}
+.el-eval-top{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:7px}
+.el-eval-name{font-size:13.2px;font-weight:800;color:var(--ink-900);min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.el-seg-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:7px}
+.el-seg-btn{border:none;background:transparent;color:var(--ink-700);border-radius:7px;padding:6.5px 2px;font-size:11.2px;font-weight:800;cursor:pointer;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:all 0.12s ease}
+.el-seg-btn.on-g{background:var(--green);color:#ffffff;box-shadow:0 2px 5px rgba(22,121,76,0.22)}
+.el-seg-btn.on-b{background:var(--blue);color:#ffffff;box-shadow:0 2px 5px rgba(21,98,154,0.22)}
+.el-seg-btn.on-o{background:var(--orange);color:#ffffff}
+.el-seg-btn.on-r{background:var(--red);color:#ffffff;box-shadow:0 2px 5px rgba(185,34,34,0.22)}
+.el-seg-btn.on-s{background:var(--brand-slate);color:#ffffff}
+.el-eval-extra{display:grid;grid-template-columns:1fr auto;gap:7px;align-items:center}
+.el-eval-extra input{height:32px;padding:0 9px;border:1px solid var(--line-strong);border-radius:8px;background:var(--bg);color:var(--ink-900);font-size:11.8px;width:100%}
+.el-pts-mini{display:inline-flex;align-items:center;gap:4px;direction:ltr;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px}
+.el-pts-mini button{width:26px;height:26px;border-radius:6px;border:none;background:var(--white);color:var(--brand-slate);font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,0.06)}
+.el-pts-mini span{min-width:24px;text-align:center;font-size:12.5px;font-weight:800;color:var(--ink-900)}
+/* Members & Pending Request Cards */
+.el-member-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 11px;border:1px solid var(--line);border-right:4px solid #142a46;border-radius:12px;background:var(--bg);margin-bottom:7px}
+.el-member-row:last-child{margin-bottom:0}
 .el-member-row.is-owner{border-right-color:#c8a14b}
 .el-member-row.is-admin{border-right-color:var(--green)}
+.el-member-row.is-req{border-right-color:var(--orange);background:var(--orange-bg);border-color:rgba(184,86,16,0.28)}
+.el-stu-avatar{width:34px;height:34px;border-radius:10px;background:#142a46;color:#f4d98d;font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.el-code-box{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:linear-gradient(135deg,#102540 0%,#1a3960 100%);color:#ffffff;border-radius:13px;padding:11px 13px;margin-bottom:8px;border:1px solid rgba(200,161,75,0.4)}
+.el-code-val{font-family:monospace;font-size:16px;font-weight:800;letter-spacing:1.4px;color:#f6dc93;background:rgba(255,255,255,0.1);border:1px solid rgba(244,217,141,0.35);padding:5px 12px;border-radius:9px;direction:ltr}
+/* Official Print-Friendly Elite Report Paper */
 .el-rep-paper,.el-rep-paper *{letter-spacing:0!important;font-kerning:none;box-sizing:border-box}
 .el-rep-paper{width:820px;min-width:820px;background:#ffffff;color:#102a49;padding:22px 24px;font-family:'Tajawal',Arial,sans-serif;border:4px solid #142a46}
 .el-rep-hdr{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:12px;margin-bottom:12px;border-bottom:2.5px solid #c8a14b}
@@ -2933,6 +3037,14 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
   <symbol id="ico-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="ico-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
   <symbol id="ico-file-pdf" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6"/><path d="M12 12v6"/></symbol>
+  <symbol id="ico-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="ico-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="ico-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol>
+  <symbol id="ico-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="ico-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></symbol>
+  <symbol id="ico-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="ico-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="ico-chevron-left" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
 </svg>
 
 <!-- Floating WhatsApp/Instagram-Style Notification Banner (v55) -->
@@ -3380,7 +3492,7 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); openEliteHubModal();">
           <span class="drawer-item-l"><span class="drawer-ico-box gold"><svg class="mk-ico" aria-hidden="true"><use href="#ico-crown"/></svg></span><span>شباب النخبة</span></span>
-          <span class="badge b-slate" id="drawerEliteBadge" style="font-size:10px;">🔒 مقفل</span>
+          <span class="badge b-blue" id="drawerEliteBadge" style="font-size:10px;">النخبة</span>
         </button>
       </div>
 
@@ -3449,7 +3561,7 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v165</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v166</span>
         </button>
       </div>
     </div>
@@ -3763,21 +3875,22 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
   </nav>
 </div>
 
-<!-- ===== MODAL: ELITE YOUTH HUB (شباب النخبة — Phase 1 v165) ===== -->
+<!-- ===== MODAL: ELITE YOUTH EXECUTIVE STUDIO (شباب النخبة — v166) ===== -->
 <div class="modal-backdrop exec-modal-backdrop" id="eliteHubModal" style="z-index:156;" onclick="if(event.target===this) closeModal('eliteHubModal')">
   <div class="modal-box exec-modal-box">
-    <div class="exec-modal-hdr">
+    <div class="exec-modal-hdr el-hdr-v166">
       <div class="es-handle"></div>
       <div class="exec-modal-hdr-row">
-        <button type="button" id="elHeaderBackBtn" class="modal-back-btn on-dark" style="display:none;" onclick="eliteGoBack()" title="رجوع" aria-label="رجوع">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        <button type="button" id="elHeaderBackBtn" class="el-hdr-icon-btn" style="display:none;" onclick="eliteGoBack()" title="رجوع" aria-label="رجوع">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
         </button>
+        <span id="elHeaderEmblem" class="el-hdr-emblem"><svg class="mk-ico" aria-hidden="true"><use href="#ico-crown"/></svg></span>
         <div style="min-width:0; flex:1;">
-          <h3 id="elModalTitle">👑 شباب النخبة</h3>
-          <div class="exec-modal-sub" id="elModalSub">مساحة خاصة لرعاية ومتابعة شباب النخبة</div>
+          <h3 id="elModalTitle">شباب النخبة</h3>
+          <div class="exec-modal-sub" id="elModalSub">منصّة رعاية ومتابعة شباب النخبة</div>
         </div>
-        <button type="button" id="elRefreshBtn" class="exec-modal-close" style="font-size:14px; display:none;" onclick="eliteRefreshCurrentView(true)" title="تحديث من السحابة" aria-label="تحديث">🔄</button>
-        <button type="button" class="exec-modal-close" onclick="closeModal('eliteHubModal')" aria-label="إغلاق">×</button>
+        <button type="button" id="elRefreshBtn" class="el-hdr-icon-btn" style="display:none;" onclick="eliteRefreshCurrentView(true)" title="تحديث من السحابة" aria-label="تحديث"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></button>
+        <button type="button" class="el-hdr-icon-btn" onclick="closeModal('eliteHubModal')" aria-label="إغلاق"><svg class="mk-ico" aria-hidden="true"><use href="#ico-x"/></svg></button>
       </div>
     </div>
     <div id="elRoomTabsBar" class="el-tabs-4" style="display:none;"></div>
@@ -35041,7 +35154,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v165";
+const TIBYAN_APP_VERSION = "v166";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -36308,13 +36421,14 @@ async function refreshOwnerData(notify = false) {
     return;
   }
   _lastOwnerRefreshAt = now;
-  const [users, invites, announcement, masterKey, latestVersion, elitePasscode] = await Promise.all([
+  const [users, invites, announcement, masterKey, latestVersion, elitePasscode, eliteInvites] = await Promise.all([
     fbDbGet("users"),
     fbDbGet("supervisor_invites"),
     fbDbGet("config/announcement"),
     fbDbGet("config/supervisorMasterKey"),
     fbDbGet("config/latestVersion"),
-    fbDbGet("config/elitePasscode")
+    fbDbGet("config/elitePasscode"),
+    fbDbGet("elite_invites")
   ]);
   const usersObj = users || {};
   const sups = Object.values(usersObj).filter(u => u && (u.role === "supervisor" || u.role === "owner"));
@@ -36347,7 +36461,8 @@ async function refreshOwnerData(notify = false) {
     announcement: announcement || null,
     masterKey: masterKey || DEFAULT_FOUNDER_PASSCODE,
     latestVersion: latestVersion || TIBYAN_APP_VERSION,
-    elitePasscode: elitePasscode || ""
+    elitePasscode: elitePasscode || "",
+    eliteInvites: eliteInvites || {}
   };
   switchOwnerTab(_activeOwnerTab);
   if (notify) showToast("تم تحديث بيانات جميع الصروح والمشرفين من السحابة ☁️");
@@ -36517,17 +36632,41 @@ function renderOwnerInvitesTab() {
     </div>
 
     <div class="card" style="border-right:4px solid #c8a14b;">
-      <div class="card-title"><span>👑 كلمة سر خانة «شباب النخبة»</span><span class="badge ${_ownerDataCache.elitePasscode ? 'b-green' : 'b-orange'}">${_ownerDataCache.elitePasscode ? 'مفعّلة ✓' : 'غير مضبوطة'}</span></div>
-      <div style="display:flex; gap:6px; align-items:center; margin-bottom:7px;">
-        <input type="text" id="ownElitePassInp" value="${escapeHtml(_ownerDataCache.elitePasscode || '')}" placeholder="أدخل كلمة سر دخول المعلمين لخانة شباب النخبة..." dir="ltr" style="flex:1; padding:8px 10px; border:1px solid var(--line-strong); border-radius:8px; font-family:monospace; font-weight:800; text-align:right;">
-        <button type="button" class="btn btn-primary btn-sm" onclick="ownerSaveElitePasscode()">✓ حفظ</button>
+      <div class="card-title">
+        <span>👑 أكواد إنشاء صرح «شباب النخبة» (للمشرفين حصراً)</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="openEliteHubModal()">فتح القسم</button>
       </div>
-      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:6px;">
-        <button type="button" class="btn btn-soft btn-sm" onclick="ownerGenerateRandomElitePass()">🎲 توليد قوية</button>
-        ${_ownerDataCache.elitePasscode ? `<button type="button" class="btn btn-outline btn-sm" onclick="copyTextQuick('${escapeHtml(_ownerDataCache.elitePasscode)}','تم نسخ كلمة سر شباب النخبة ✓')">📋 نسخ الكلمة</button>` : ''}
-        <button type="button" class="btn btn-outline btn-sm" onclick="openEliteHubModal()">👑 دخول شباب النخبة</button>
+      <div class="form-grid" style="grid-template-columns:1.5fr 1fr; margin-bottom:8px; align-items:end;">
+        <div class="field"><label>المنطقة / الصرح (اختياري)</label><input type="text" id="ownNewEliteBranch" list="branchesList" placeholder="مثال: صرح إدلب"></div>
+        <button type="button" class="btn btn-primary" onclick="ownerGenerateEliteInviteCode()">✨ توليد كود (لمرة واحدة)</button>
       </div>
-      <div style="font-size:11px; color:var(--ink-500); line-height:1.5;">* تمنح هذه الكلمة لمن تختاره من المعلمين لفتح خانة «شباب النخبة»، ويمكنك تبديلها بأي وقت فيُقفل القسم تلقائياً حتى إدخال الكلمة الجديدة.</div>
+      ${(() => {
+        const elList = Object.entries(_ownerDataCache.eliteInvites || {})
+          .map(([code, obj]) => ({ code, ...obj }))
+          .sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+        if (!elList.length) return `<div style="font-size:11.5px; color:var(--ink-500); margin-bottom:8px;">لا توجد أكواد إنشاء صرح نخبة صادرة بعد — اضغط «توليد كود» لإصدار كود يُستخدم لمرة واحدة فقط.</div>`;
+        return `<div style="margin-bottom:9px;">${elList.map(inv => `
+          <div class="invite-code-row ${inv.usedBy ? 'used' : ''}">
+            <div>
+              <span class="invite-code-mono">${escapeHtml(inv.code)}</span>
+              ${inv.branchHint ? `<span class="badge b-slate" style="margin-right:6px;">${escapeHtml(inv.branchHint)}</span>` : ''}
+              <div style="font-size:11px; color:var(--ink-500); margin-top:3px;">
+                ${inv.usedBy ? `✅ استُخدم لإنشاء صرح بواسطة: <b>${escapeHtml(inv.usedByName || '')}</b>` : '🟢 متاح لإنشاء صرح نخبة (لمرة واحدة)'}
+              </div>
+            </div>
+            <div style="display:flex; gap:5px;">
+              ${!inv.usedBy ? `<button type="button" class="btn btn-soft btn-sm" onclick="copyTextQuick('${escapeHtml(inv.code)}','تم نسخ كود إنشاء صرح النخبة 📋')">📋 نسخ</button>` : ''}
+              <button type="button" class="btn btn-danger btn-sm" onclick="ownerDeleteEliteInviteCode('${escapeHtml(inv.code)}')">🗑️</button>
+            </div>
+          </div>`).join("")}</div>`;
+      })()}
+      <details style="border-top:1px dashed var(--line); padding-top:7px;">
+        <summary style="cursor:pointer; font-size:11.5px; font-weight:800; color:var(--ink-500);">🔐 كود إنشاء عام احتياطي (اختياري وقابل للتبديل أو التعطيل)</summary>
+        <div style="display:flex; gap:6px; align-items:center; margin-top:7px;">
+          <input type="text" id="ownElitePassInp" value="${escapeHtml(_ownerDataCache.elitePasscode || '')}" placeholder="اتركه فارغاً لحصر الإنشاء بأكواد المرة الواحدة فقط..." dir="ltr" style="flex:1; padding:7px 9px; border:1px solid var(--line-strong); border-radius:8px; font-family:monospace; font-weight:800; text-align:right;">
+          <button type="button" class="btn btn-soft btn-sm" onclick="ownerSaveElitePasscode()">✓ حفظ</button>
+        </div>
+      </details>
     </div>
 
     <div class="card">
@@ -38173,19 +38312,20 @@ function installAutoOnlineCloudSync() {
 
 
 // ==============================================================================
-// MAKIN v165: ELITE YOUTH MODULE (شباب النخبة — PHASE 1)
-// Founder Gate Lock + Independent Rooms + Role Promotion (Owner/Admin/Viewer) +
-// Independent Students & Meetings (Lessons/Activities/Preaching) + HD/PDF/WA Reports
+// MAKIN v166: ELITE YOUTH EXECUTIVE STUDIO (شباب النخبة — PHASE 1 UPGRADED)
+// 1) Two-Choice Entry: Create Elite Sarh (Founder Code Exclusive) OR Join Sarh (Supervisor Approval)
+// 2) Strict Role Hierarchy: مشرف الصرح (owner) | مساعد مشرف (admin) | عضو متفرج (viewer)
+// 3) Ultra-Modern Precision UI with Crisp SVG Icons & HD/PDF/WhatsApp Reports
 // ==============================================================================
 const ELITE_ACTIVITY_TYPES = [
-  { id: "lesson", label: "📖 درس علمي" },
-  { id: "tarbawi", label: "🤝 لقاء تربوي" },
-  { id: "mawiza", label: "🕌 موعظة وإيمانية" },
-  { id: "activity", label: "⚽ نشاط رياضي / ترفيهي" },
-  { id: "course", label: "🎯 دورة مهارية" },
-  { id: "book", label: "📚 مدارسة كتاب" },
-  { id: "dialogue", label: "💬 حوار ونقاش" },
-  { id: "trip", label: "🏕️ رحلة / نشاط خارجي" }
+  { id: "lesson", label: "درس علمي" },
+  { id: "tarbawi", label: "لقاء تربوي" },
+  { id: "mawiza", label: "موعظة وإيمانية" },
+  { id: "activity", label: "نشاط رياضي / ترفيهي" },
+  { id: "course", label: "دورة مهارية" },
+  { id: "book", label: "مدارسة كتاب" },
+  { id: "dialogue", label: "حوار ونقاش" },
+  { id: "trip", label: "رحلة / نشاط خارجي" }
 ];
 
 const ELITE_INTERACTION_OPTS = [
@@ -38195,10 +38335,9 @@ const ELITE_INTERACTION_OPTS = [
   { val: "ضعيف", pts: 0, cls: "on-o" }
 ];
 
-let _elScreen = "gate"; // "gate" | "lobby" | "room"
+let _elScreen = "lobby"; // "lobby" | "create" | "join" | "all_owner" | "room"
 let _elRoomTab = "meetings"; // "meetings" | "students" | "summary" | "members"
 let _elSubView = "list"; // "list" | "meeting" | "report" | "student"
-let _elLobbyMode = "rooms"; // "rooms" | "create" | "join" | "all_owner"
 let _elUserRooms = [];
 let _elOwnerAllRooms = [];
 let _elActiveRoom = null;
@@ -38206,16 +38345,20 @@ let _elActiveMeetingId = "";
 let _elActiveStudentId = "";
 let _elMeetingSearch = "";
 let _elStudentsSearch = "";
+let _elShowNewMeetForm = false;
 let _elBusy = false;
-let _elServerPassCache = null;
+
+function _elSvg(id, cls = "") {
+  return `<svg class="mk-ico ${cls}" aria-hidden="true"><use href="#ico-${id}"/></svg>`;
+}
 
 function _isElitePlatformOwner(u = null) {
   const usr = u || getCurrentAccountUser();
   return Boolean(usr && (usr.role === "owner" || usr.isOwner || (tibyanAccounts.ownerUid && usr.id === tibyanAccounts.ownerUid)));
 }
 
-function _elitePassToIndexKey(rawPass) {
-  const norm = String(rawPass || "").trim().toLowerCase();
+function _eliteCodeToIndexKey(rawCode) {
+  const norm = String(rawCode || "").trim().toLowerCase();
   if (!norm) return "";
   const h1 = fastStrHashV97(norm);
   let h2 = 2166136261;
@@ -38226,12 +38369,14 @@ function _elitePassToIndexKey(rawPass) {
   return `ep_${h1}_${(h2 >>> 0).toString(36)}`;
 }
 
-function _eliteGateStorageKey(uidStr) {
-  return `makin_elite_gate_v1_${uidStr || "guest"}`;
+function _genEliteJoinCode() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const part = n => Array.from({ length: n }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+  return `EL-${part(4)}-${part(4)}`;
 }
 
 function _eliteCacheStorageKey(uidStr) {
-  return `makin_elite_cache_v1_${uidStr || "guest"}`;
+  return `makin_elite_cache_v2_${uidStr || "guest"}`;
 }
 
 function _loadEliteLocalCache(uidStr) {
@@ -38275,10 +38420,24 @@ function _canManageEliteRoles(room, u = null) {
   return _getMyEliteRoomRole(room, u) === "owner";
 }
 
-function _eliteRoleBadgeHtml(role) {
-  if (role === "owner") return `<span class="badge" style="background:#fef7e0; color:#8a5e10; border:1px solid #e6c66b;">👑 مدير الغرفة</span>`;
-  if (role === "admin") return `<span class="badge b-green">🛡️ مشرف</span>`;
-  return `<span class="badge b-slate">👁️ مُطّلع</span>`;
+function _getElitePendingList(room) {
+  if (!room || !room.pendingRequests || typeof room.pendingRequests !== "object") return [];
+  return Object.values(room.pendingRequests)
+    .filter(x => x && x.uid)
+    .sort((a, b) => (b.requestedAt || "").localeCompare(a.requestedAt || ""));
+}
+
+function _eliteRoleBadgeHtml(role, status = "approved") {
+  if (status === "pending") {
+    return `<span class="badge b-orange">بانتظار الموافقة</span>`;
+  }
+  if (role === "owner") {
+    return `<span class="badge" style="background:#fef7e0; color:#8a5e10; border:1px solid #e6c66b;">مشرف الصرح</span>`;
+  }
+  if (role === "admin") {
+    return `<span class="badge b-green">مساعد مشرف</span>`;
+  }
+  return `<span class="badge b-slate">عضو متفرج</span>`;
 }
 
 function updateEliteDrawerBadgeUI() {
@@ -38286,46 +38445,61 @@ function updateEliteDrawerBadgeUI() {
   if (!bdg) return;
   const u = getCurrentAccountUser();
   if (!u) {
-    bdg.textContent = "🔒 مقفل";
-    bdg.className = "badge b-slate";
+    bdg.textContent = "النخبة";
+    bdg.className = "badge b-blue";
     return;
   }
-  if (_isElitePlatformOwner(u)) {
-    bdg.textContent = "👑 المؤسس";
+  const c = _loadEliteLocalCache(u.id);
+  const rooms = Array.isArray(c.rooms) ? c.rooms : [];
+  const approvedCnt = rooms.filter(r => r.status !== "pending").length;
+  const pendingCnt = rooms.filter(r => r.status === "pending").length;
+  if (approvedCnt > 0) {
+    bdg.textContent = approvedCnt === 1 ? "صرح واحد" : `${approvedCnt} صروح`;
     bdg.className = "badge b-green";
-    return;
-  }
-  const savedHash = localStorage.getItem(_eliteGateStorageKey(u.id)) || "";
-  if (savedHash) {
-    const c = _loadEliteLocalCache(u.id);
-    const cnt = Array.isArray(c.rooms) ? c.rooms.length : 0;
-    bdg.textContent = cnt > 0 ? `${cnt} غرفة ✓` : "مفتوح ✓";
-    bdg.className = "badge b-green";
+  } else if (pendingCnt > 0) {
+    bdg.textContent = "طلب معلّق";
+    bdg.className = "badge b-orange";
   } else {
-    bdg.textContent = "🔒 مقفل";
-    bdg.className = "badge b-slate";
+    bdg.textContent = _isElitePlatformOwner(u) ? "المؤسس" : "دخول";
+    bdg.className = "badge b-blue";
   }
+}
+
+// ===== FOUNDER PANEL: GENERATE & MANAGE ELITE SARH CREATION CODES =====
+async function ownerGenerateEliteInviteCode() {
+  if (!navigator.onLine) { showToast("⚠️ يلزم الاتصال بالإنترنت"); return; }
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const part = n => Array.from({ length: n }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+  const code = `EN-${part(4)}-${part(4)}`;
+  const branchHint = (document.getElementById("ownNewEliteBranch")?.value || "").trim();
+  const obj = { code, branchHint, createdAt: new Date().toISOString() };
+  const ok = await fbDbSet(`elite_invites/${code}`, obj);
+  if (!ok) { showToast("❌ تعذّر إصدار الكود — تأكد من نشر قواعد Firebase الجديدة"); return; }
+  if (!_ownerDataCache.eliteInvites) _ownerDataCache.eliteInvites = {};
+  _ownerDataCache.eliteInvites[code] = obj;
+  copyTextQuick(code, `✨ تم إصدار ونسخ كود إنشاء صرح النخبة: ${code}`);
+  renderOwnerInvitesTab();
+}
+
+async function ownerDeleteEliteInviteCode(code) {
+  if (!(await makinConfirm(`حذف كود إنشاء صرح النخبة ${code}؟`, { title: "حذف الكود", danger: true, okText: "حذف" }))) return;
+  await fbDbSet(`elite_invites/${code}`, null);
+  if (_ownerDataCache.eliteInvites) delete _ownerDataCache.eliteInvites[code];
+  renderOwnerInvitesTab();
+  showToast("تم حذف الكود ✓");
 }
 
 async function ownerSaveElitePasscode() {
   const val = (document.getElementById("ownElitePassInp")?.value || "").trim();
-  if (val.length < 4) { showToast("أدخل كلمة سر من 4 رموز على الأقل"); return; }
-  const ok = await fbDbSet("config/elitePasscode", val);
-  if (!ok) { showToast("⚠️ تعذّر حفظ كلمة السر — تأكد من الاتصال وصلاحيات Firebase"); return; }
+  if (val && val.length < 4) { showToast("أدخل كوداً من 4 رموز على الأقل، أو اتركه فارغاً لتعطيله"); return; }
+  const ok = await fbDbSet("config/elitePasscode", val || null);
+  if (!ok) { showToast("⚠️ تعذّر الحفظ — تأكد من الاتصال وقواعد Firebase"); return; }
   _ownerDataCache.elitePasscode = val;
-  _elServerPassCache = val;
   renderOwnerInvitesTab();
-  showToast("👑 تم تحديث كلمة سر خانة «شباب النخبة» بنجاح ✓");
+  showToast(val ? "✓ تم حفظ كود الإنشاء العام الاحتياطي" : "✓ تم تعطيل الكود العام (حصر الإنشاء بأكواد المرة الواحدة)");
 }
 
-function ownerGenerateRandomElitePass() {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  const part = n => Array.from({ length: n }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
-  const code = `ELITE-${part(4)}`;
-  const inp = document.getElementById("ownElitePassInp");
-  if (inp) inp.value = code;
-}
-
+// ===== OPEN ELITE YOUTH STUDIO =====
 async function openEliteHubModal() {
   const u = getCurrentAccountUser();
   if (!u || !_fbAuth?.currentUser) {
@@ -38334,109 +38508,52 @@ async function openEliteHubModal() {
     return;
   }
   openModal("eliteHubModal");
+  _elScreen = "lobby";
+  _elActiveRoom = null;
+  _elSubView = "list";
+  _elShowNewMeetForm = false;
   const body = document.getElementById("elModalBody");
-  if (body) body.innerHTML = `<div class="empty-state" style="padding:36px 14px;"><h3>⏳ جاري فتح شباب النخبة...</h3><p>التحقق من الصلاحية والمزامنة السحابية</p></div>`;
+  if (body) body.innerHTML = `<div class="empty-state" style="padding:40px 14px;"><h3>جاري تحميل شباب النخبة...</h3><p>مزامنة صروحك وطلبات الانضمام</p></div>`;
   document.getElementById("elRoomTabsBar").style.display = "none";
   document.getElementById("elModalFooter").style.display = "none";
-  document.getElementById("elHeaderBackBtn").style.display = "none";
-  document.getElementById("elRefreshBtn").style.display = "none";
-
-  const isOwner = _isElitePlatformOwner(u);
-  if (isOwner) {
-    _elScreen = "lobby";
-    _elLobbyMode = "rooms";
-    await _eliteLoadLobbyData(u);
-    renderEliteModal();
-    return;
-  }
-
-  // Check Founder's gate passcode on server (if online)
-  let serverPass = null;
-  if (navigator.onLine) {
-    serverPass = await fbDbGet("config/elitePasscode");
-    if (serverPass !== null) _elServerPassCache = String(serverPass || "").trim();
-  }
-  const savedHash = localStorage.getItem(_eliteGateStorageKey(u.id)) || "";
-  const effectivePass = _elServerPassCache !== null ? _elServerPassCache : "";
-
-  if (navigator.onLine) {
-    if (!effectivePass) {
-      _elScreen = "gate";
-      renderEliteModal();
-      return;
-    }
-    const expectedHash = _elitePassToIndexKey(effectivePass);
-    if (savedHash && savedHash === expectedHash) {
-      _elScreen = "lobby";
-      _elLobbyMode = "rooms";
-      await _eliteLoadLobbyData(u);
-      renderEliteModal();
-      return;
-    } else {
-      if (savedHash) localStorage.removeItem(_eliteGateStorageKey(u.id));
-      _elScreen = "gate";
-      updateEliteDrawerBadgeUI();
-      renderEliteModal();
-      return;
-    }
-  } else {
-    // Offline fallback: allow entry if previously unlocked
-    if (savedHash) {
-      _elScreen = "lobby";
-      _elLobbyMode = "rooms";
-      const c = _loadEliteLocalCache(u.id);
-      _elUserRooms = Array.isArray(c.rooms) ? c.rooms : [];
-      renderEliteModal();
-    } else {
-      _elScreen = "gate";
-      renderEliteModal();
-    }
-  }
-}
-
-async function eliteSubmitGatePasscode() {
-  const u = getCurrentAccountUser();
-  if (!u) return;
-  const typed = (document.getElementById("elGatePassInp")?.value || "").trim();
-  if (!typed) { showToast("أدخل كلمة السر الصادرة عن المؤسس"); return; }
-  if (!navigator.onLine) { showToast("⚠️ يلزم الاتصال بالإنترنت للتحقق من كلمة السر لأول مرة"); return; }
-
-  const btn = document.getElementById("elGateSubmitBtn");
-  if (btn) { btn.disabled = true; btn.textContent = "⏳ جاري التحقق..."; }
-  try {
-    const serverPass = await fbDbGet("config/elitePasscode");
-    const cleanServer = String(serverPass || "").trim();
-    _elServerPassCache = cleanServer;
-    if (!cleanServer) {
-      showToast("⚠️ لم يقم المؤسس بتعيين كلمة سر «شباب النخبة» بعد");
-      return;
-    }
-    if (typed.toLowerCase() !== cleanServer.toLowerCase()) {
-      showToast("❌ كلمة السر غير صحيحة — راجع المؤسس للحصول على الكلمة الحالية");
-      return;
-    }
-    localStorage.setItem(_eliteGateStorageKey(u.id), _elitePassToIndexKey(cleanServer));
-    updateEliteDrawerBadgeUI();
-    _elScreen = "lobby";
-    _elLobbyMode = "rooms";
-    await _eliteLoadLobbyData(u);
-    renderEliteModal();
-    showToast("👑 تم فتح خانة «شباب النخبة» بنجاح ✓");
-  } finally {
-    if (btn) { btn.disabled = false; btn.textContent = "🔓 فتح شباب النخبة"; }
-  }
+  await _eliteLoadLobbyData(u);
+  renderEliteModal();
 }
 
 async function _eliteLoadLobbyData(u) {
   if (!u) return;
   const cached = _loadEliteLocalCache(u.id);
   _elUserRooms = Array.isArray(cached.rooms) ? cached.rooms : [];
-  if (!navigator.onLine) return;
+  if (!navigator.onLine) {
+    updateEliteDrawerBadgeUI();
+    return;
+  }
   const remoteMap = await fbDbGet(`elite_user_rooms/${u.id}`);
   if (remoteMap && typeof remoteMap === "object") {
-    _elUserRooms = Object.values(remoteMap)
-      .filter(x => x && x.roomId)
-      .sort((a, b) => (b.joinedAt || "").localeCompare(a.joinedAt || ""));
+    const arr = Object.values(remoteMap).filter(x => x && x.roomId);
+    // Live-sync any pending request to see if the Sarh Supervisor approved or rejected it!
+    await Promise.all(arr.map(async item => {
+      if (item.status === "pending") {
+        const memObj = await fbDbGet(`elite_rooms/${item.roomId}/members/${u.id}`);
+        if (memObj && memObj.uid) {
+          item.status = "approved";
+          item.role = memObj.role || "viewer";
+          await fbDbUpdate(`elite_user_rooms/${u.id}/${item.roomId}`, { status: "approved", role: item.role }).catch(() => {});
+        } else {
+          const pendObj = await fbDbGet(`elite_rooms/${item.roomId}/pendingRequests/${u.id}`);
+          if (!pendObj) {
+            item._rejected = true;
+            await fbDbSet(`elite_user_rooms/${u.id}/${item.roomId}`, null).catch(() => {});
+          }
+        }
+      }
+    }));
+    _elUserRooms = arr
+      .filter(x => !x._rejected)
+      .sort((a, b) => {
+        if ((a.status === "pending") !== (b.status === "pending")) return a.status === "pending" ? 1 : -1;
+        return (b.joinedAt || b.requestedAt || "").localeCompare(a.joinedAt || a.requestedAt || "");
+      });
     _saveEliteLocalCache(u.id, _elUserRooms);
   } else {
     _elUserRooms = [];
@@ -38448,9 +38565,9 @@ async function _eliteLoadLobbyData(u) {
 async function eliteLoadOwnerAllRooms() {
   const u = getCurrentAccountUser();
   if (!_isElitePlatformOwner(u) || !navigator.onLine) return;
-  _elLobbyMode = "all_owner";
+  _elScreen = "all_owner";
   const body = document.getElementById("elModalBody");
-  if (body) body.innerHTML = `<div class="empty-state" style="padding:30px 14px;"><h3>⏳ جاري جلب جميع غرف شباب النخبة...</h3></div>`;
+  if (body) body.innerHTML = `<div class="empty-state" style="padding:36px 14px;"><h3>جاري جلب جميع صروح شباب النخبة...</h3></div>`;
   const allObj = await fbDbGet("elite_rooms");
   _elOwnerAllRooms = (allObj && typeof allObj === "object")
     ? Object.values(allObj).filter(r => r && r.id).sort((a, b) => (b.updatedAt || b.createdAt || "").localeCompare(a.updatedAt || a.createdAt || ""))
@@ -38472,6 +38589,11 @@ function eliteGoBack() {
     renderEliteModal();
     return;
   }
+  if (_elScreen === "create" || _elScreen === "join" || _elScreen === "all_owner") {
+    _elScreen = "lobby";
+    renderEliteModal();
+    return;
+  }
   closeModal("eliteHubModal");
 }
 
@@ -38485,24 +38607,29 @@ async function eliteRefreshCurrentView(notify = false) {
       _elActiveRoom = _normalizeEliteRoom(fresh);
       _saveEliteLocalCache(u.id, null, _elActiveRoom);
       renderEliteModal();
-      if (notify) showToast("✓ تم تحديث بيانات الغرفة من السحابة ☁️");
+      if (notify) showToast("✓ تم تحديث بيانات الصرح من السحابة");
     } else {
-      showToast("⚠️ تعذّر جلب الغرفة أو تم حذفها");
+      await fbDbSet(`elite_user_rooms/${u.id}/${_elActiveRoom.id}`, null).catch(() => {});
+      _elActiveRoom = null;
+      _elScreen = "lobby";
+      await _eliteLoadLobbyData(u);
+      renderEliteModal();
+      showToast("⚠️ لم تعد عضواً في هذا الصرح أو تم حذفه");
     }
-  } else if (_elScreen === "lobby") {
+  } else if (_elScreen === "all_owner" && _isElitePlatformOwner(u)) {
+    await eliteLoadOwnerAllRooms();
+    if (notify) showToast("✓ تم تحديث جميع صروح النخبة");
+  } else {
     await _eliteLoadLobbyData(u);
-    if (_elLobbyMode === "all_owner" && _isElitePlatformOwner(u)) {
-      await eliteLoadOwnerAllRooms();
-      return;
-    }
     renderEliteModal();
-    if (notify) showToast("✓ تم تحديث قائمة الغرف ☁️");
+    if (notify) showToast("✓ تم تحديث قائمة الصروح والطلبات");
   }
 }
 
 function _normalizeEliteRoom(r) {
   const room = r ? JSON.parse(JSON.stringify(r)) : {};
   if (!room.members || typeof room.members !== "object") room.members = {};
+  if (!room.pendingRequests || typeof room.pendingRequests !== "object") room.pendingRequests = {};
   if (!Array.isArray(room.students)) {
     room.students = (room.students && typeof room.students === "object") ? Object.values(room.students).filter(Boolean) : [];
   }
@@ -38516,59 +38643,104 @@ function _normalizeEliteRoom(r) {
   return room;
 }
 
-async function eliteCreateRoom() {
+// ===== CREATE NEW ELITE SARH (REQUIRES FOUNDER CODE EXCLUSIVELY) =====
+async function eliteCreateSarh() {
   const u = getCurrentAccountUser();
   if (!u || _elBusy) return;
-  if (!navigator.onLine) { showToast("⚠️ يلزم الاتصال بالإنترنت لإنشاء غرفة جديدة"); return; }
+  if (!navigator.onLine) { showToast("⚠️ يلزم الاتصال بالإنترنت لإنشاء صرح جديد"); return; }
+
+  const isOwner = _isElitePlatformOwner(u);
+  const founderCode = (document.getElementById("elCreateFounderCode")?.value || "").trim();
   const name = (document.getElementById("elNewRoomName")?.value || "").trim();
   const branch = (document.getElementById("elNewRoomBranch")?.value || "").trim() || getBrandMeta().branch || "صرح إدلب";
-  const passcode = (document.getElementById("elNewRoomPass")?.value || "").trim();
-  if (!name) { showToast("أدخل اسم مجموعة شباب النخبة (مثال: شباب النخبة - صرح إدلب)"); return; }
-  if (passcode.length < 4) { showToast("اختر كلمة سر للغرفة من 4 رموز على الأقل"); return; }
+  const joinCode = ((document.getElementById("elNewRoomPass")?.value || "").trim() || _genEliteJoinCode()).toUpperCase();
 
-  const passKey = _elitePassToIndexKey(passcode);
+  if (!isOwner && !founderCode) {
+    showToast("🔐 إنشاء صرح شباب النخبة يتطلب كوداً صادراً عن المؤسس حصراً");
+    return;
+  }
+  if (!name) { showToast("أدخل اسم صرح شباب النخبة (مثال: شباب النخبة – صرح إدلب)"); return; }
+  if (joinCode.length < 4) { showToast("كود الانضمام للصرح يجب أن يكون 4 رموز على الأقل"); return; }
+
   _elBusy = true;
   const btn = document.getElementById("elCreateRoomBtn");
-  if (btn) { btn.disabled = true; btn.textContent = "⏳ جاري الإنشاء..."; }
+  if (btn) { btn.disabled = true; btn.innerHTML = `${_elSvg("refresh")} جاري التحقق والإنشاء...`; }
+
   try {
+    let usedOneTimeCode = "";
+    if (!isOwner) {
+      // 1) Check single-use Founder invite code first (case-insensitive uppercase)
+      const normCode = founderCode.toUpperCase();
+      const invObj = await fbDbGet(`elite_invites/${normCode}`);
+      if (invObj && invObj.code && !invObj.usedBy) {
+        usedOneTimeCode = normCode;
+      } else if (invObj && invObj.usedBy) {
+        showToast("❌ هذا الكود تم استخدامه مسبقاً — اطلب كوداً جديداً من المؤسس");
+        return;
+      } else {
+        // 2) Fallback: check Founder's optional general creation code
+        const srvPass = String((await fbDbGet("config/elitePasscode")) || "").trim();
+        if (!srvPass || founderCode.toLowerCase() !== srvPass.toLowerCase()) {
+          showToast("❌ كود المؤسس غير صحيح — يرجى الحصول على كود إنشاء صرح من المؤسس");
+          return;
+        }
+      }
+    }
+
+    const passKey = _eliteCodeToIndexKey(joinCode);
     const existingIdx = await fbDbGet(`elite_pass_index/${passKey}`);
     if (existingIdx && existingIdx.roomId) {
-      showToast("⚠️ كلمة السر مستخدمة لغرفة أخرى — اختر كلمة سر مميزة (مثلاً أضف اسم الصرح أو السنة)");
+      showToast("⚠️ كود الانضمام مستخدم لصرح آخر — اضغط زر التوليد لاختيار كود مختلف");
       return;
     }
+
     const roomId = uid("elr");
     const nowIso = new Date().toISOString();
     const roomObj = {
       id: roomId,
       name,
       branch,
-      passcode,
+      passcode: joinCode,
       passKey,
       createdBy: u.id,
-      createdByName: u.name || "المعلم",
+      createdByName: u.name || "المشرف",
       createdAt: nowIso,
       updatedAt: nowIso,
       members: {
         [u.id]: {
           uid: u.id,
-          name: u.name || "المعلم",
+          name: u.name || "المشرف",
           email: u.email || "",
           role: "owner",
           joinedAt: nowIso
         }
       },
+      pendingRequests: {},
       students: [],
       meetings: []
     };
+
     const ok1 = await fbDbSet(`elite_rooms/${roomId}`, roomObj);
     if (!ok1) {
-      showToast("❌ تعذّر إنشاء الغرفة — تأكد من نشر قواعد الأمان الجديدة في Firebase");
+      showToast("❌ تعذّر إنشاء الصرح — تأكد من نشر قواعد Firebase المحدّثة");
       return;
     }
-    await Promise.all([
-      fbDbSet(`elite_pass_index/${passKey}`, { roomId, roomName: name, branch, createdBy: u.id, createdAt: nowIso }),
-      fbDbSet(`elite_user_rooms/${u.id}/${roomId}`, { roomId, roomName: name, branch, role: "owner", joinedAt: nowIso })
-    ]);
+
+    const tasks = [
+      fbDbSet(`elite_pass_index/${passKey}`, {
+        roomId, roomName: name, branch, createdBy: u.id, createdByName: u.name || "", createdAt: nowIso
+      }),
+      fbDbSet(`elite_user_rooms/${u.id}/${roomId}`, {
+        roomId, roomName: name, branch, ownerName: u.name || "", role: "owner", status: "approved", joinedAt: nowIso
+      })
+    ];
+    if (usedOneTimeCode) {
+      tasks.push(fbDbUpdate(`elite_invites/${usedOneTimeCode}`, {
+        usedBy: u.id, usedByName: u.name || u.email || "", usedAt: nowIso, roomId, roomName: name
+      }));
+    }
+    await Promise.all(tasks);
+
     await _eliteLoadLobbyData(u);
     _elActiveRoom = _normalizeEliteRoom(roomObj);
     _saveEliteLocalCache(u.id, _elUserRooms, _elActiveRoom);
@@ -38576,69 +38748,130 @@ async function eliteCreateRoom() {
     _elRoomTab = "students";
     _elSubView = "list";
     renderEliteModal();
-    showToast(`👑 تم إنشاء غرفة «${name}» بنجاح ✓`);
+    showToast(`✓ تم إنشاء «${name}» بنجاح وأصبحت مشرفاً عليه`);
   } finally {
     _elBusy = false;
-    if (btn) { btn.disabled = false; btn.textContent = "✨ إنشاء الغرفة الآن"; }
+    if (btn) { btn.disabled = false; btn.innerHTML = `${_elSvg("check")} إنشاء الصرح والبدء كمشرف`; }
   }
 }
 
-async function eliteJoinRoomByPasscode() {
+// ===== JOIN EXISTING ELITE SARH (SENDS APPROVAL REQUEST TO SARH SUPERVISOR) =====
+async function eliteRequestJoinSarh() {
   const u = getCurrentAccountUser();
   if (!u || _elBusy) return;
-  if (!navigator.onLine) { showToast("⚠️ يلزم الاتصال بالإنترنت للانضمام لغرفة"); return; }
-  const passcode = (document.getElementById("elJoinRoomPass")?.value || "").trim();
-  if (!passcode) { showToast("أدخل كلمة سر الغرفة التي أعطاك إياها منشئ الغرفة"); return; }
+  if (!navigator.onLine) { showToast("⚠️ يلزم الاتصال بالإنترنت لإرسال طلب الانضمام"); return; }
 
-  const passKey = _elitePassToIndexKey(passcode);
+  const rawCode = (document.getElementById("elJoinRoomPass")?.value || "").trim();
+  if (!rawCode) { showToast("أدخل كود الصرح الذي أعطاك إياه مشرف الصرح"); return; }
+
+  const passKey = _eliteCodeToIndexKey(rawCode);
   _elBusy = true;
   const btn = document.getElementById("elJoinRoomBtn");
-  if (btn) { btn.disabled = true; btn.textContent = "⏳ جاري الدخول..."; }
+  if (btn) { btn.disabled = true; btn.innerHTML = `${_elSvg("refresh")} جاري إرسال الطلب...`; }
+
   try {
     const idx = await fbDbGet(`elite_pass_index/${passKey}`);
     if (!idx || !idx.roomId) {
-      showToast("❌ لم يتم العثور على غرفة بهذه الكلمة — تأكد من كلمة سر الغرفة");
+      showToast("❌ لم يتم العثور على صرح بهذا الكود — تأكد من الكود الصحيح");
       return;
     }
     const roomId = idx.roomId;
     const nowIso = new Date().toISOString();
-    // Register self as viewer if not already in members (Firebase rule permits self-join as viewer!)
+
+    // Check if user is already an approved member or Founder
     const existingMember = await fbDbGet(`elite_rooms/${roomId}/members/${u.id}`);
-    const effRole = existingMember?.role || (idx.createdBy === u.id ? "owner" : "viewer");
-    if (!existingMember) {
-      const okJoin = await fbDbSet(`elite_rooms/${roomId}/members/${u.id}`, {
-        uid: u.id,
-        name: u.name || "معلم",
-        email: u.email || "",
-        role: "viewer",
-        joinedAt: nowIso
+    if (_isElitePlatformOwner(u) || (existingMember && existingMember.uid) || idx.createdBy === u.id) {
+      const effRole = _isElitePlatformOwner(u) || idx.createdBy === u.id ? "owner" : (existingMember?.role || "viewer");
+      await fbDbSet(`elite_user_rooms/${u.id}/${roomId}`, {
+        roomId, roomName: idx.roomName || "صرح شباب النخبة", branch: idx.branch || "",
+        ownerName: idx.createdByName || "", role: effRole, status: "approved", joinedAt: existingMember?.joinedAt || nowIso
       });
-      if (!okJoin) {
-        showToast("❌ تعذّر الانضمام للغرفة — تحقق من قواعد Firebase");
-        return;
-      }
+      await _eliteLoadLobbyData(u);
+      await eliteOpenRoom(roomId);
+      showToast(`✓ تم الدخول إلى «${idx.roomName || 'الصرح'}» بنجاح`);
+      return;
+    }
+
+    // Submit pending join request awaiting Sarh Supervisor's approval!
+    const okReq = await fbDbSet(`elite_rooms/${roomId}/pendingRequests/${u.id}`, {
+      uid: u.id,
+      name: u.name || "معلم",
+      email: u.email || "",
+      requestedAt: nowIso,
+      status: "pending"
+    });
+    if (!okReq) {
+      showToast("❌ تعذّر إرسال الطلب — تأكد من نشر قواعد Firebase المحدّثة");
+      return;
     }
     await fbDbSet(`elite_user_rooms/${u.id}/${roomId}`, {
       roomId,
-      roomName: idx.roomName || "غرفة شباب النخبة",
+      roomName: idx.roomName || "صرح شباب النخبة",
       branch: idx.branch || "",
-      role: effRole,
-      joinedAt: existingMember?.joinedAt || nowIso
+      ownerName: idx.createdByName || "",
+      role: "viewer",
+      status: "pending",
+      requestedAt: nowIso
     });
     await _eliteLoadLobbyData(u);
-    await eliteOpenRoom(roomId);
-    showToast(`✓ تم الدخول إلى غرفة «${_elActiveRoom?.name || idx.roomName}» بنجاح`);
+    _elScreen = "lobby";
+    renderEliteModal();
+    showToast(`✓ تم إرسال طلب انضمامك إلى «${idx.roomName || 'الصرح'}» بانتظار موافقة المشرف`);
   } finally {
     _elBusy = false;
-    if (btn) { btn.disabled = false; btn.textContent = "🔑 دخول للغرفة"; }
+    if (btn) { btn.disabled = false; btn.innerHTML = `${_elSvg("user-plus")} إرسال طلب الانضمام`; }
   }
+}
+
+async function eliteCancelPendingRequest(roomId) {
+  const u = getCurrentAccountUser();
+  if (!u || !roomId) return;
+  if (!(await makinConfirm("هل تريد إلغاء طلب الانضمام المعلّق؟", { title: "إلغاء الطلب", danger: true, okText: "إلغاء الطلب" }))) return;
+  await Promise.all([
+    fbDbSet(`elite_rooms/${roomId}/pendingRequests/${u.id}`, null).catch(() => {}),
+    fbDbSet(`elite_user_rooms/${u.id}/${roomId}`, null).catch(() => {})
+  ]);
+  await _eliteLoadLobbyData(u);
+  renderEliteModal();
+  showToast("تم إلغاء طلب الانضمام ✓");
+}
+
+async function eliteHandleSarhCardTap(roomId, status) {
+  const u = getCurrentAccountUser();
+  if (!u || !roomId) return;
+  if (status === "pending") {
+    if (!navigator.onLine) {
+      showToast("⏳ طلبك بانتظار موافقة مشرف الصرح — اتصل بالإنترنت للتحقق");
+      return;
+    }
+    showToast("⏳ جاري التحقق من موافقة مشرف الصرح...");
+    const memObj = await fbDbGet(`elite_rooms/${roomId}/members/${u.id}`);
+    if (memObj && memObj.uid) {
+      await fbDbUpdate(`elite_user_rooms/${u.id}/${roomId}`, { status: "approved", role: memObj.role || "viewer" }).catch(() => {});
+      await _eliteLoadLobbyData(u);
+      await eliteOpenRoom(roomId);
+      showToast("✓ تمت الموافقة على انضمامك! مرحباً بك في الصرح");
+      return;
+    }
+    const stillPend = await fbDbGet(`elite_rooms/${roomId}/pendingRequests/${u.id}`);
+    if (!stillPend) {
+      await fbDbSet(`elite_user_rooms/${u.id}/${roomId}`, null).catch(() => {});
+      await _eliteLoadLobbyData(u);
+      renderEliteModal();
+      showToast("تم رفض أو إلغاء طلب الانضمام من قبل مشرف الصرح");
+      return;
+    }
+    showToast("⏳ طلبك ما زال بانتظار موافقة مشرف الصرح");
+    return;
+  }
+  await eliteOpenRoom(roomId);
 }
 
 async function eliteOpenRoom(roomId) {
   const u = getCurrentAccountUser();
   if (!u || !roomId) return;
   const body = document.getElementById("elModalBody");
-  if (body) body.innerHTML = `<div class="empty-state" style="padding:36px 14px;"><h3>⏳ جاري تحميل الغرفة...</h3></div>`;
+  if (body) body.innerHTML = `<div class="empty-state" style="padding:36px 14px;"><h3>جاري فتح الصرح...</h3></div>`;
 
   let roomObj = null;
   if (navigator.onLine) {
@@ -38649,28 +38882,28 @@ async function eliteOpenRoom(roomId) {
     if (cached.roomMap?.[roomId] && !navigator.onLine) {
       roomObj = cached.roomMap[roomId];
     } else if (navigator.onLine) {
-      // Removed from room or room deleted -> clean user's index
-      await fbDbSet(`elite_user_rooms/${u.id}/${roomId}`, null);
+      await fbDbSet(`elite_user_rooms/${u.id}/${roomId}`, null).catch(() => {});
       await _eliteLoadLobbyData(u);
       _elScreen = "lobby";
       renderEliteModal();
-      showToast("⚠️ لم تعد عضواً في هذه الغرفة أو تم حذفها");
+      showToast("⚠️ لم تعد عضواً في هذا الصرح أو تم حذفه");
       return;
     }
   }
   if (!roomObj || !roomObj.id) {
-    showToast("⚠️ تعذّر فتح الغرفة — تأكد من الاتصال بالإنترنت");
+    showToast("⚠️ تعذّر فتح الصرح — تحقق من الاتصال بالإنترنت");
     _elScreen = "lobby";
     renderEliteModal();
     return;
   }
 
   _elActiveRoom = _normalizeEliteRoom(roomObj);
-  // Keep user's room entry metadata synced (name/role)
   const myRole = _getMyEliteRoomRole(_elActiveRoom, u);
   const myIdxEntry = _elUserRooms.find(x => x.roomId === roomId);
-  if (navigator.onLine && myIdxEntry && (myIdxEntry.roomName !== _elActiveRoom.name || myIdxEntry.role !== myRole)) {
-    fbDbUpdate(`elite_user_rooms/${u.id}/${roomId}`, { roomName: _elActiveRoom.name, branch: _elActiveRoom.branch || "", role: myRole }).catch(() => {});
+  if (navigator.onLine && myIdxEntry && (myIdxEntry.roomName !== _elActiveRoom.name || myIdxEntry.role !== myRole || myIdxEntry.status !== "approved")) {
+    fbDbUpdate(`elite_user_rooms/${u.id}/${roomId}`, {
+      roomName: _elActiveRoom.name, branch: _elActiveRoom.branch || "", role: myRole, status: "approved"
+    }).catch(() => {});
   }
   _saveEliteLocalCache(u.id, null, _elActiveRoom);
   _elScreen = "room";
@@ -38680,6 +38913,7 @@ async function eliteOpenRoom(roomId) {
   _elActiveStudentId = "";
   _elMeetingSearch = "";
   _elStudentsSearch = "";
+  _elShowNewMeetForm = false;
   renderEliteModal();
 }
 
@@ -38687,11 +38921,11 @@ async function _elitePersistActiveRoom(toastMsg = "") {
   const u = getCurrentAccountUser();
   const room = _elActiveRoom;
   if (!u || !room || !room.id) return false;
-  if (!_canEditEliteRoom(room, u)) { showToast("صلاحيتك في هذه الغرفة «مُطّلع» فقط"); return false; }
+  if (!_canEditEliteRoom(room, u)) { showToast("صلاحيتك «عضو متفرج» فقط — التعديل يتطلب ترقيتك لمساعد مشرف"); return false; }
   room.updatedAt = new Date().toISOString();
   _saveEliteLocalCache(u.id, null, room);
   if (!navigator.onLine) {
-    showToast("⚠️ محفوظ محلياً — يرجى الاتصال بالإنترنت للمزامنة مع بقية المشرفين");
+    showToast("⚠️ محفوظ محلياً — يرجى الاتصال بالإنترنت للمزامنة");
     return false;
   }
   const ok = await fbDbUpdate(`elite_rooms/${room.id}`, {
@@ -38702,17 +38936,18 @@ async function _elitePersistActiveRoom(toastMsg = "") {
   if (ok) {
     if (toastMsg) showToast(toastMsg);
   } else {
-    showToast("⚠️ تعذّر الحفظ على السحابة — تحقق من الإنترنت");
+    showToast("⚠️ تعذّر الحفظ على السحابة — تحقق من الإنترنت والصلاحية");
   }
   return ok;
 }
 
-// ===== MAIN MODAL RENDER DISPATCHER =====
+// ===== MAIN MODAL RENDERER (v166 EXECUTIVE DESIGN) =====
 function renderEliteModal() {
   const u = getCurrentAccountUser();
   const titleEl = document.getElementById("elModalTitle");
   const subEl = document.getElementById("elModalSub");
   const backBtn = document.getElementById("elHeaderBackBtn");
+  const emblem = document.getElementById("elHeaderEmblem");
   const refBtn = document.getElementById("elRefreshBtn");
   const tabsBar = document.getElementById("elRoomTabsBar");
   const body = document.getElementById("elModalBody");
@@ -38721,147 +38956,254 @@ function renderEliteModal() {
 
   footer.style.display = "none";
   footer.innerHTML = "";
+  const isOwner = _isElitePlatformOwner(u);
 
-  if (_elScreen === "gate") {
-    titleEl.textContent = "👑 شباب النخبة";
-    subEl.textContent = "قسم محمي بكلمة سر صادرة عن مؤسس التطبيق";
-    backBtn.style.display = "none";
-    refBtn.style.display = "none";
-    tabsBar.style.display = "none";
-    const noPassSet = navigator.onLine && _elServerPassCache === "";
-    body.innerHTML = `
-      <div class="el-lock-card">
-        <div class="el-lock-crest">👑</div>
-        <h4>خانة شباب النخبة مقفلة</h4>
-        <p>${noPassSet
-          ? "لم يقم المؤسس بتعيين كلمة سر دخول لهذا القسم بعد. تواصل مع المؤسس لتفعيله."
-          : "أدخل كلمة السر التي يمنحها المؤسس للمعلمين المصرّح لهم بالدخول إلى قسم «شباب النخبة»."}</p>
-        <div class="field" style="margin-bottom:10px; text-align:right;">
-          <label>كلمة سر الدخول (من المؤسس)</label>
-          <div class="pwd-field-wrap">
-            <input type="password" id="elGatePassInp" placeholder="أدخل كلمة السر..." dir="ltr" style="text-align:center; font-weight:800; font-size:15px;" onkeydown="if(event.key==='Enter') eliteSubmitGatePasscode();">
-            <button type="button" class="pwd-eye-btn" onclick="togglePasswordVisibility('elGatePassInp', this)" aria-label="إظهار">👁️</button>
-          </div>
-        </div>
-        <button type="button" id="elGateSubmitBtn" class="btn btn-primary" style="width:100%; padding:10px;" onclick="eliteSubmitGatePasscode()">🔓 فتح شباب النخبة</button>
-      </div>`;
-    return;
-  }
-
+  // ===== SCREEN 1: LOBBY (TWO-CHOICE EXECUTIVE HUB) =====
   if (_elScreen === "lobby") {
-    const isOwner = _isElitePlatformOwner(u);
-    titleEl.textContent = "👑 شباب النخبة";
-    subEl.textContent = isOwner ? "وضع المؤسس • وصول كامل لجميع المزايا والغرف" : `مرحباً ${u.name || ''} • أنشئ غرفتك أو ادخل بكلمة سر`;
+    titleEl.textContent = "شباب النخبة";
+    subEl.textContent = isOwner ? "وضع المؤسس • إدارة كاملة لجميع صروح النخبة" : `مرحباً ${u.name || ''} • اختر إنشاء صرح أو الانضمام لصرح`;
     backBtn.style.display = "none";
+    if (emblem) emblem.style.display = "inline-flex";
     refBtn.style.display = "inline-flex";
     tabsBar.style.display = "none";
 
-    const defBranch = getBrandMeta().branch || "صرح إدلب";
-    const roomsHtml = _elUserRooms.length
-      ? _elUserRooms.map(r => `
-          <button type="button" class="el-room-card is-${r.role || 'viewer'}" onclick="eliteOpenRoom('${escapeHtml(r.roomId)}')">
-            <div style="min-width:0; flex:1;">
-              <div class="el-room-name">👑 ${escapeHtml(r.roomName || 'غرفة شباب النخبة')}</div>
-              <div class="el-room-sub">${escapeHtml(r.branch || 'صروح مكين')}</div>
-            </div>
-            <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-              ${_eliteRoleBadgeHtml(r.role || 'viewer')}
-              <span style="color:var(--ink-500); font-weight:800;">‹</span>
-            </div>
-          </button>`).join("")
-      : `<div class="empty-state" style="padding:20px 10px;">
-           <h3>لا توجد غرف شباب النخبة لديك بعد</h3>
-           <p style="font-size:12px;">اضغط <b>«✨ إنشاء غرفة»</b> لتأسيس مجموعة خاصة بصرحك، أو <b>«🔑 دخول بكلمة سر»</b> للانضمام لغرفة معلم آخر.</p>
-         </div>`;
+    const approvedRooms = _elUserRooms.filter(r => r.status !== "pending");
+    const pendingRooms = _elUserRooms.filter(r => r.status === "pending");
 
-    const ownerAllHtml = _elOwnerAllRooms.length
-      ? _elOwnerAllRooms.map(r => `
-          <button type="button" class="el-room-card is-owner" onclick="eliteOpenRoom('${escapeHtml(r.id)}')">
-            <div style="min-width:0; flex:1;">
-              <div class="el-room-name">👑 ${escapeHtml(r.name)}</div>
-              <div class="el-room-sub">${escapeHtml(r.branch || '')} • المدير: ${escapeHtml(r.createdByName || '—')} • ${(Array.isArray(r.students) ? r.students.length : 0)} شاب • ${(Array.isArray(r.meetings) ? r.meetings.length : 0)} لقاء</div>
-            </div>
-            <span style="color:var(--ink-500); font-weight:800;">‹</span>
-          </button>`).join("")
-      : `<div class="empty-state" style="padding:18px 10px;"><h3>لا توجد غرف مُنشأة على المنصة بعد</h3></div>`;
+    const approvedHtml = approvedRooms.length ? approvedRooms.map(r => {
+      const role = r.role || "viewer";
+      const ico = role === "owner" ? "crown" : (role === "admin" ? "shield" : "eye");
+      return `
+        <button type="button" class="el-sarh-card is-${role}" onclick="eliteHandleSarhCardTap('${escapeHtml(r.roomId)}','approved')">
+          <span class="el-sarh-ico">${_elSvg(ico)}</span>
+          <div class="el-sarh-info">
+            <div class="el-sarh-name">${escapeHtml(r.roomName || 'صرح شباب النخبة')}</div>
+            <div class="el-sarh-meta">${escapeHtml(r.branch || 'صروح مكين')}${r.ownerName ? ' • المشرف: ' + escapeHtml(r.ownerName) : ''}</div>
+          </div>
+          <div class="el-sarh-right">
+            ${_eliteRoleBadgeHtml(role, "approved")}
+            <span style="color:var(--ink-500);">${_elSvg("chevron-left")}</span>
+          </div>
+        </button>`;
+    }).join("") : "";
+
+    const pendingHtml = pendingRooms.length ? `
+      <div class="el-sec-hdr" style="margin-top:10px;">
+        <span class="el-sec-ttl">${_elSvg("clock")} طلبات الانضمام المعلّقة (${pendingRooms.length})</span>
+      </div>
+      ${pendingRooms.map(r => `
+        <div class="el-sarh-card is-pending" style="cursor:default;">
+          <span class="el-sarh-ico">${_elSvg("clock")}</span>
+          <div class="el-sarh-info" style="cursor:pointer;" onclick="eliteHandleSarhCardTap('${escapeHtml(r.roomId)}','pending')">
+            <div class="el-sarh-name">${escapeHtml(r.roomName || 'صرح شباب النخبة')}</div>
+            <div class="el-sarh-meta">بانتظار موافقة مشرف الصرح • اضغط للتحقق</div>
+          </div>
+          <div class="el-sarh-right">
+            <button type="button" class="el-btn el-btn-xs el-btn-soft" onclick="eliteHandleSarhCardTap('${escapeHtml(r.roomId)}','pending')">تحقق</button>
+            <button type="button" class="el-btn el-btn-xs el-btn-danger" onclick="eliteCancelPendingRequest('${escapeHtml(r.roomId)}')" title="إلغاء الطلب">${_elSvg("x")}</button>
+          </div>
+        </div>`).join("")}` : "";
 
     body.innerHTML = `
-      <div class="sp-mode-tabs ${isOwner ? 'cols-4' : 'cols-3'}" style="margin-bottom:10px; ${isOwner ? 'grid-template-columns:repeat(4,minmax(0,1fr));' : 'grid-template-columns:repeat(3,minmax(0,1fr));'}">
-        <button type="button" class="sp-mode-tab ${_elLobbyMode==='rooms'?'on':''}" onclick="_elLobbyMode='rooms'; renderEliteModal();">🏠 غرفي (${_elUserRooms.length})</button>
-        <button type="button" class="sp-mode-tab ${_elLobbyMode==='create'?'on':''}" onclick="_elLobbyMode='create'; renderEliteModal();">✨ إنشاء غرفة</button>
-        <button type="button" class="sp-mode-tab ${_elLobbyMode==='join'?'on':''}" onclick="_elLobbyMode='join'; renderEliteModal();">🔑 دخول غرفة</button>
-        ${isOwner ? `<button type="button" class="sp-mode-tab ${_elLobbyMode==='all_owner'?'on':''}" onclick="eliteLoadOwnerAllRooms()">👑 كل الغرف</button>` : ''}
+      <div class="el-hero-banner">
+        <div class="el-hero-txt">
+          <span class="el-hero-kicker">${_elSvg("crown", "sm")} برنامج رعاية النخبة</span>
+          <h4>بوابة صروح شباب النخبة</h4>
+          <p>إدارة مستقلة لشباب النخبة، اللقاءات التربوية والعلمية، تقييم التفاعل، والتقارير الرسمية.</p>
+        </div>
+        <div class="el-hero-seal">${_elSvg("shield")}</div>
       </div>
 
-      ${_elLobbyMode === "rooms" ? `
-        <div class="exec-card">
-          <div class="exec-card-ttl"><span>📋 مجموعات شباب النخبة الخاصة بي</span><span class="badge b-blue">${_elUserRooms.length}</span></div>
-          ${roomsHtml}
-        </div>
-      ` : ''}
+      <div class="el-choice-grid-2">
+        <button type="button" class="el-choice-card is-create" onclick="_elScreen='create'; renderEliteModal();">
+          <div class="el-cc-top">
+            <span class="el-cc-ico">${_elSvg("building")}</span>
+            <span class="el-cc-pill navy">${isOwner ? 'وصول المؤسس' : 'بكود المؤسس حصراً'}</span>
+          </div>
+          <div>
+            <div class="el-cc-title">إنشاء صرح شباب النخبة</div>
+            <div class="el-cc-desc">أسّس صرح نخبة خاص بمنطقتك (مثل إدلب) وتولّ الإشراف الكامل على أعضائه وبرامجه.</div>
+          </div>
+          <div class="el-cc-cta"><span>ابدأ كمشرف صرح</span>${_elSvg("chevron-left")}</div>
+        </button>
 
-      ${_elLobbyMode === "create" ? `
-        <div class="exec-card" style="border-right:4px solid #c8a14b;">
-          <div class="exec-card-ttl"><span>✨ إنشاء مجموعة «شباب النخبة» جديدة</span></div>
-          <div class="field" style="margin-bottom:8px;">
-            <label>اسم المجموعة *</label>
-            <input type="text" id="elNewRoomName" value="${escapeHtml('شباب النخبة - ' + defBranch)}" placeholder="مثال: شباب النخبة - صرح إدلب">
+        <button type="button" class="el-choice-card is-join" onclick="_elScreen='join'; renderEliteModal();">
+          <div class="el-cc-top">
+            <span class="el-cc-ico">${_elSvg("user-plus")}</span>
+            <span class="el-cc-pill green">بموافقة المشرف</span>
           </div>
-          <div class="field" style="margin-bottom:8px;">
-            <label>الصرح / المركز</label>
-            <input type="text" id="elNewRoomBranch" list="branchesList" value="${escapeHtml(defBranch)}" placeholder="مثال: صرح إدلب">
+          <div>
+            <div class="el-cc-title">الانضمام إلى صرح (كعضو)</div>
+            <div class="el-cc-desc">أدخل كود الصرح لإرسال طلب انضمام كعضو متفرج حتى يقبلك أو يرقّيك مشرف الصرح.</div>
           </div>
-          <div class="field" style="margin-bottom:10px;">
-            <label>كلمة سر الغرفة * <small style="color:var(--ink-500); font-weight:600;">(تعطيها لأي معلم ليدخل ويطّلع على الأعمال)</small></label>
-            <input type="text" id="elNewRoomPass" placeholder="مثال: نخبة-إدلب-2026" dir="ltr" style="text-align:center; font-weight:800;">
-          </div>
-          <button type="button" id="elCreateRoomBtn" class="btn btn-primary" style="width:100%; padding:10px;" onclick="eliteCreateRoom()">✨ إنشاء الغرفة الآن</button>
-        </div>
-      ` : ''}
+          <div class="el-cc-cta"><span>أرسل طلب انضمام</span>${_elSvg("chevron-left")}</div>
+        </button>
+      </div>
 
-      ${_elLobbyMode === "join" ? `
-        <div class="exec-card" style="border-right:4px solid #15629a;">
-          <div class="exec-card-ttl"><span>🔑 الدخول إلى غرفة «شباب النخبة» موجودة</span></div>
-          <div style="font-size:11.5px; color:var(--ink-500); margin-bottom:9px; line-height:1.55;">
-            أدخل كلمة سر الغرفة التي أعطاك إياها منشئ الغرفة لتدخل وتطّلع على الأعمال واللقاءات والتقارير (ويمكن لمدير الغرفة ترقيتك لمشرف للتحكم بالغرفة).
-          </div>
-          <div class="field" style="margin-bottom:10px;">
-            <label>كلمة سر الغرفة *</label>
-            <input type="text" id="elJoinRoomPass" placeholder="أدخل كلمة سر الغرفة..." dir="ltr" style="text-align:center; font-weight:800; font-size:14.5px;" onkeydown="if(event.key==='Enter') eliteJoinRoomByPasscode();">
-          </div>
-          <button type="button" id="elJoinRoomBtn" class="btn btn-primary" style="width:100%; padding:10px;" onclick="eliteJoinRoomByPasscode()">🔑 دخول للغرفة</button>
+      ${approvedRooms.length ? `
+        <div class="el-sec-hdr">
+          <span class="el-sec-ttl">${_elSvg("building")} صروحي في شباب النخبة (${approvedRooms.length})</span>
         </div>
-      ` : ''}
+        ${approvedHtml}` : ''}
 
-      ${(_elLobbyMode === "all_owner" && isOwner) ? `
-        <div class="exec-card" style="border-right:4px solid #c8a14b;">
-          <div class="exec-card-ttl"><span>👑 جميع غرف «شباب النخبة» بالمنصة</span><span class="badge b-green">${_elOwnerAllRooms.length}</span></div>
-          ${ownerAllHtml}
-        </div>
-      ` : ''}
+      ${pendingHtml}
+
+      ${isOwner ? `
+        <div style="margin-top:12px;">
+          <button type="button" class="el-btn el-btn-navy" style="width:100%;" onclick="eliteLoadOwnerAllRooms()">
+            ${_elSvg("crown")} استعراض جميع صروح شباب النخبة في المنصة
+          </button>
+        </div>` : ''}
     `;
     return;
   }
 
-  // ===== SCREEN C: INSIDE ROOM =====
+  // ===== SCREEN 2: CREATE NEW ELITE SARH =====
+  if (_elScreen === "create") {
+    titleEl.textContent = "إنشاء صرح شباب النخبة";
+    subEl.textContent = isOwner ? "إنشاء مباشر بصلاحية المؤسس" : "يتطلب كود إنشاء صادر عن المؤسس حصراً";
+    backBtn.style.display = "inline-flex";
+    if (emblem) emblem.style.display = "none";
+    refBtn.style.display = "none";
+    tabsBar.style.display = "none";
+
+    const defBranch = getBrandMeta().branch || "صرح إدلب";
+    const autoJoinCode = _genEliteJoinCode();
+
+    body.innerHTML = `
+      <div class="el-form-card accent-navy">
+        <div class="el-form-hdr">
+          <div class="el-form-hdr-l">
+            <span class="el-cc-ico" style="background:#eef3f9; color:#142a46; width:36px; height:36px; border-radius:10px;">${_elSvg("building")}</span>
+            <div>
+              <b>تأسيس صرح جديد كمشرف</b>
+              <small>ستكون مشرف الصرح وتتحكم بالموافقات والترقيات والبرامج</small>
+            </div>
+          </div>
+        </div>
+
+        ${isOwner
+          ? `<div class="el-info-strip green">${_elSvg("crown")} <span>أنت مسجّل كـ <b>مؤسس المنصة</b> — يمكنك إنشاء صرح شباب النخبة مباشرة دون الحاجة لإدخال كود.</span></div>`
+          : `<div class="el-info-strip gold">${_elSvg("key")} <span>يتطلب إنشاء صرح جديد <b>كوداً حصرياً من المؤسس</b>. إذا كنت تريد الانضمام لصرح قائم، ارجع واختر «الانضمام إلى صرح».</span></div>
+             <div class="el-field-v166">
+               <label><span>كود إنشاء الصرح (من المؤسس حصراً) *</span></label>
+               <input type="text" id="elCreateFounderCode" placeholder="مثال: EN-7K4M-9Q2X" dir="ltr" style="text-align:center; font-family:monospace; letter-spacing:1px;">
+             </div>`}
+
+        <div class="el-field-v166">
+          <label><span>اسم صرح شباب النخبة *</span></label>
+          <input type="text" id="elNewRoomName" value="${escapeHtml('شباب النخبة – ' + defBranch)}" placeholder="مثال: شباب النخبة – صرح إدلب">
+        </div>
+
+        <div class="el-field-v166">
+          <label><span>المنطقة / الصرح</span></label>
+          <input type="text" id="elNewRoomBranch" list="branchesList" value="${escapeHtml(defBranch)}" placeholder="مثال: صرح إدلب">
+        </div>
+
+        <div class="el-field-v166" style="margin-bottom:14px;">
+          <label>
+            <span>كود الانضمام للصرح (تُعطيه للمعلمين)</span>
+            <button type="button" class="el-btn el-btn-xs el-btn-soft" style="height:24px; padding:0 8px; font-size:10.5px;" onclick="document.getElementById('elNewRoomPass').value=_genEliteJoinCode();">توليد كود جديد</button>
+          </label>
+          <input type="text" id="elNewRoomPass" value="${autoJoinCode}" dir="ltr" style="text-align:center; font-family:monospace; letter-spacing:1.2px;">
+        </div>
+
+        <button type="button" id="elCreateRoomBtn" class="el-btn el-btn-navy" style="width:100%;" onclick="eliteCreateSarh()">
+          ${_elSvg("check")} إنشاء الصرح والبدء كمشرف
+        </button>
+      </div>`;
+    return;
+  }
+
+  // ===== SCREEN 3: JOIN EXISTING ELITE SARH =====
+  if (_elScreen === "join") {
+    titleEl.textContent = "الانضمام إلى صرح";
+    subEl.textContent = "إرسال طلب انضمام لمشرف الصرح كعضو متفرج";
+    backBtn.style.display = "inline-flex";
+    if (emblem) emblem.style.display = "none";
+    refBtn.style.display = "none";
+    tabsBar.style.display = "none";
+
+    body.innerHTML = `
+      <div class="el-form-card accent-green">
+        <div class="el-form-hdr">
+          <div class="el-form-hdr-l">
+            <span class="el-cc-ico" style="background:var(--green-bg); color:var(--green); width:36px; height:36px; border-radius:10px;">${_elSvg("user-plus")}</span>
+            <div>
+              <b>طلب الانضمام كعضو إلى صرح</b>
+              <small>أدخل كود الصرح الذي يزوّدك به مشرف الصرح</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="el-info-strip">
+          ${_elSvg("shield")}
+          <span>عند إرسال الطلب يحتاج إلى <b>موافقة مشرف الصرح</b> لضمّك. بعد القبول تدخل بصفة <b>عضو متفرج</b> للاطلاع على الأعمال والتقارير، ولا يمكنك التعديل إلا إذا رقّاك المشرف إلى <b>مساعد مشرف</b>.</span>
+        </div>
+
+        <div class="el-field-v166" style="margin-bottom:14px;">
+          <label><span>كود الصرح *</span></label>
+          <input type="text" id="elJoinRoomPass" placeholder="مثال: EL-7K4M-9Q2X" dir="ltr" style="text-align:center; font-family:monospace; font-size:15px; letter-spacing:1.2px;" onkeydown="if(event.key==='Enter') eliteRequestJoinSarh();">
+        </div>
+
+        <button type="button" id="elJoinRoomBtn" class="el-btn el-btn-green" style="width:100%;" onclick="eliteRequestJoinSarh()">
+          ${_elSvg("user-plus")} إرسال طلب الانضمام
+        </button>
+      </div>`;
+    return;
+  }
+
+  // ===== SCREEN 4: OWNER ALL ELITE SARHS DIRECTORY =====
+  if (_elScreen === "all_owner" && isOwner) {
+    titleEl.textContent = "جميع صروح شباب النخبة";
+    subEl.textContent = `إشراف المؤسس المركزي • ${_elOwnerAllRooms.length} صرح`;
+    backBtn.style.display = "inline-flex";
+    if (emblem) emblem.style.display = "none";
+    refBtn.style.display = "inline-flex";
+    tabsBar.style.display = "none";
+
+    body.innerHTML = _elOwnerAllRooms.length ? _elOwnerAllRooms.map(r => {
+      const stuCnt = Array.isArray(r.students) ? r.students.length : 0;
+      const meetCnt = Array.isArray(r.meetings) ? r.meetings.length : 0;
+      const pendCnt = _getElitePendingList(r).length;
+      return `
+        <button type="button" class="el-sarh-card is-owner" onclick="eliteOpenRoom('${escapeHtml(r.id)}')">
+          <span class="el-sarh-ico">${_elSvg("crown")}</span>
+          <div class="el-sarh-info">
+            <div class="el-sarh-name">${escapeHtml(r.name)}</div>
+            <div class="el-sarh-meta">${escapeHtml(r.branch || '')} • المشرف: ${escapeHtml(r.createdByName || '—')} • ${stuCnt} شاب • ${meetCnt} لقاء</div>
+          </div>
+          <div class="el-sarh-right">
+            ${pendCnt > 0 ? `<span class="badge b-orange">${pendCnt} طلب</span>` : ''}
+            <span style="color:var(--ink-500);">${_elSvg("chevron-left")}</span>
+          </div>
+        </button>`;
+    }).join("") : `<div class="empty-state" style="padding:28px 12px;"><h3>لا توجد صروح شباب نخبة مُنشأة بعد</h3></div>`;
+    return;
+  }
+
+  // ===== SCREEN 5: INSIDE ELITE SARH WORKSPACE =====
   const room = _elActiveRoom;
   if (!room) { _elScreen = "lobby"; renderEliteModal(); return; }
   const myRole = _getMyEliteRoomRole(room, u);
   const canEdit = _canEditEliteRoom(room, u);
-  const roleWord = myRole === "owner" ? "مدير الغرفة" : (myRole === "admin" ? "مشرف" : "مُطّلع");
+  const canManage = _canManageEliteRoles(room, u);
+  const pendCount = canManage ? _getElitePendingList(room).length : 0;
+  const roleWord = myRole === "owner" ? "مشرف الصرح" : (myRole === "admin" ? "مساعد مشرف" : "عضو متفرج");
 
-  titleEl.textContent = `👑 ${room.name}`;
-  subEl.textContent = `${room.branch || 'صروح مكين'} • صفتك: ${roleWord} • ${room.students.length} شاب • ${room.meetings.length} لقاء`;
+  titleEl.textContent = room.name;
+  subEl.textContent = `${room.branch || 'صروح مكين'} • ${roleWord} • ${room.students.length} شاب • ${room.meetings.length} لقاء`;
   backBtn.style.display = "inline-flex";
+  if (emblem) emblem.style.display = "none";
   refBtn.style.display = "inline-flex";
 
   if (_elSubView === "list") {
     tabsBar.style.display = "grid";
     tabsBar.innerHTML = `
-      <button type="button" class="el-tab-btn ${_elRoomTab==='meetings'?'on':''}" onclick="_elRoomTab='meetings'; renderEliteModal();"><span class="et-i">📅</span><span>اللقاءات (${room.meetings.length})</span></button>
-      <button type="button" class="el-tab-btn ${_elRoomTab==='students'?'on':''}" onclick="_elRoomTab='students'; renderEliteModal();"><span class="et-i">👥</span><span>الشباب (${room.students.length})</span></button>
-      <button type="button" class="el-tab-btn ${_elRoomTab==='summary'?'on':''}" onclick="_elRoomTab='summary'; renderEliteModal();"><span class="et-i">📊</span><span>الملخص</span></button>
-      <button type="button" class="el-tab-btn ${_elRoomTab==='members'?'on':''}" onclick="_elRoomTab='members'; renderEliteModal();"><span class="et-i">🛡️</span><span>الإدارة</span></button>`;
+      <button type="button" class="el-tab-btn ${_elRoomTab==='meetings'?'on':''}" onclick="_elRoomTab='meetings'; renderEliteModal();">${_elSvg("calendar")}<span>اللقاءات (${room.meetings.length})</span></button>
+      <button type="button" class="el-tab-btn ${_elRoomTab==='students'?'on':''}" onclick="_elRoomTab='students'; renderEliteModal();">${_elSvg("users")}<span>الشباب (${room.students.length})</span></button>
+      <button type="button" class="el-tab-btn ${_elRoomTab==='summary'?'on':''}" onclick="_elRoomTab='summary'; renderEliteModal();">${_elSvg("bar-chart")}<span>الملخص</span></button>
+      <button type="button" class="el-tab-btn ${_elRoomTab==='members'?'on':''}" onclick="_elRoomTab='members'; renderEliteModal();">${pendCount > 0 ? `<span class="el-tab-badge">${pendCount}</span>` : ''}${_elSvg("shield")}<span>الإدارة</span></button>`;
   } else {
     tabsBar.style.display = "none";
   }
@@ -38873,7 +39215,7 @@ function renderEliteModal() {
   } else if (_elSubView === "student") {
     _renderEliteStudentProfileView(body, footer, room, canEdit);
   } else if (_elRoomTab === "meetings") {
-    _renderEliteMeetingsListTab(body, room, canEdit);
+    _renderEliteMeetingsListTab(body, room, canEdit, pendCount);
   } else if (_elRoomTab === "students") {
     _renderEliteStudentsTab(body, room, canEdit);
   } else if (_elRoomTab === "summary") {
@@ -38883,7 +39225,7 @@ function renderEliteModal() {
   }
 }
 
-// ===== TAB 1: MEETINGS LIST =====
+// ===== TAB 1: MEETINGS TIMELINE =====
 function _eliteActivityLabel(idOrTxt) {
   const found = ELITE_ACTIVITY_TYPES.find(a => a.id === idOrTxt);
   return found ? found.label : String(idOrTxt || "");
@@ -38906,25 +39248,57 @@ function _computeEliteMeetingStats(room, m) {
   return { total: sts.length, pres, late, exc, abs, topInt, totalPts, pct };
 }
 
-function _renderEliteMeetingsListTab(body, room, canEdit) {
+function _renderEliteMeetingsListTab(body, room, canEdit, pendCount = 0) {
   const sorted = [...room.meetings].sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.createdAt || "").localeCompare(a.createdAt || ""));
-  const createCard = canEdit ? `
-    <div class="exec-card" style="border-right:4px solid #16794c; padding:10px 11px;">
-      <div class="exec-card-ttl" style="margin-bottom:7px;"><span>➕ تسجيل لقاء / يوم دوام جديد للنخبة</span><span class="badge b-green">جدول مستقل</span></div>
-      <div class="exec-grid-2" style="margin-bottom:7px;">
-        <div class="field"><label>عنوان اللقاء *</label><input type="text" id="elNewMeetTitle" placeholder="مثال: اللقاء التربوي الأسبوعي"></div>
-        <div class="field"><label>التاريخ</label><input type="date" id="elNewMeetDate" value="${todayISO()}" style="direction:ltr; text-align:center;"></div>
-      </div>
-      <div style="font-size:11px; font-weight:800; color:var(--ink-700); margin-bottom:5px;">ماذا تخلّل هذا اليوم؟ (يمكنك اختيار أكثر من فقرة):</div>
-      <div class="el-act-chips" id="elNewMeetActChips">
-        ${ELITE_ACTIVITY_TYPES.map((a, idx) => `<button type="button" class="el-act-chip ${idx === 0 ? 'on' : ''}" data-act="${a.id}" onclick="this.classList.toggle('on')">${a.label}</button>`).join("")}
-      </div>
-      <div class="field" style="margin-bottom:8px;">
-        <input type="text" id="elNewMeetTopic" placeholder="تفاصيل الفقرات / موضوع الدرس أو النشاط (اختياري)..." style="padding:7px 9px; font-size:12px;">
-      </div>
-      <button type="button" class="btn btn-primary btn-sm" style="width:100%; padding:9px;" onclick="eliteCreateMeeting()">📅 فتح اللقاء والبدء بالتقييم</button>
-    </div>` : `
-    <div class="stm-prior-hint" style="margin-bottom:9px;">👁️ أنت تتصفح الغرفة بصفة <b>مُطّلع</b> — يمكنك معاينة وتصدير جميع تقارير اللقاءات.</div>`;
+  let totalPresAll = 0, totalSlotsAll = 0, totalTopAll = 0;
+  sorted.forEach(m => {
+    const s = _computeEliteMeetingStats(room, m);
+    totalPresAll += s.pres;
+    totalSlotsAll += s.total;
+    totalTopAll += s.topInt;
+  });
+  const avgPct = totalSlotsAll > 0 ? Math.round((totalPresAll / totalSlotsAll) * 100) : 0;
+
+  const pendBanner = pendCount > 0 ? `
+    <div class="el-pend-alert-bar">
+      <span>لديك ${pendCount === 1 ? 'طلب انضمام واحد' : pendCount + ' طلبات انضمام'} بانتظار موافقتك</span>
+      <button type="button" class="el-btn el-btn-xs el-btn-navy" onclick="_elRoomTab='members'; renderEliteModal();">مراجعة الطلبات</button>
+    </div>` : "";
+
+  const kpiStrip = `
+    <div class="el-kpi-strip-4">
+      <div class="el-kpi-tile"><b>${sorted.length}</b><span>اللقاءات</span></div>
+      <div class="el-kpi-tile b"><b>${room.students.length}</b><span>الشباب</span></div>
+      <div class="el-kpi-tile g"><b>${avgPct}%</b><span>متوسط الحضور</span></div>
+      <div class="el-kpi-tile gold"><b>${totalTopAll}</b><span>تفاعل متميز</span></div>
+    </div>`;
+
+  const actionArea = canEdit ? (
+    _elShowNewMeetForm ? `
+      <div class="el-form-card accent-green" style="padding:12px;">
+        <div class="el-form-hdr" style="margin-bottom:9px; padding-bottom:7px;">
+          <div class="el-form-hdr-l"><b>تسجيل لقاء جديد للنخبة</b></div>
+          <button type="button" class="el-btn el-btn-xs el-btn-outline" onclick="_elShowNewMeetForm=false; renderEliteModal();">${_elSvg("x")} إلغاء</button>
+        </div>
+        <div class="exec-grid-2" style="margin-bottom:8px;">
+          <div class="el-field-v166" style="margin-bottom:0;"><label>عنوان اللقاء *</label><input type="text" id="elNewMeetTitle" placeholder="مثال: اللقاء التربوي الأسبوعي"></div>
+          <div class="el-field-v166" style="margin-bottom:0;"><label>التاريخ</label><input type="date" id="elNewMeetDate" value="${todayISO()}" style="direction:ltr; text-align:center;"></div>
+        </div>
+        <div style="font-size:11.2px; font-weight:800; color:var(--ink-700); margin:8px 0 5px;">فقرات اللقاء (اختر فقرة أو أكثر):</div>
+        <div class="el-act-chips" id="elNewMeetActChips">
+          ${ELITE_ACTIVITY_TYPES.map((a, idx) => `<button type="button" class="el-act-chip ${idx === 0 ? 'on' : ''}" data-act="${a.id}" onclick="this.classList.toggle('on')">${a.label}</button>`).join("")}
+        </div>
+        <div class="el-field-v166" style="margin-bottom:10px;">
+          <input type="text" id="elNewMeetTopic" placeholder="موضوع الدرس أو تفاصيل النشاط (اختياري)...">
+        </div>
+        <button type="button" class="el-btn el-btn-green" style="width:100%;" onclick="eliteCreateMeeting()">${_elSvg("check")} فتح اللقاء والبدء بالتقييم</button>
+      </div>` : `
+      <div style="margin-bottom:10px;">
+        <button type="button" class="el-btn el-btn-navy" style="width:100%;" onclick="_elShowNewMeetForm=true; renderEliteModal();">
+          ${_elSvg("plus")} تسجيل لقاء / يوم دوام جديد
+        </button>
+      </div>`
+  ) : `<div class="el-info-strip">${_elSvg("eye")} <span>أنت تتصفح الصرح بصفة <b>عضو متفرج</b> — يمكنك الاطلاع وتصدير جميع التقارير، والتعديل متاح بعد الترقية لـ «مساعد مشرف».</span></div>`;
 
   const listHtml = sorted.length ? sorted.map(m => {
     const st = _computeEliteMeetingStats(room, m);
@@ -38935,21 +39309,22 @@ function _renderEliteMeetingsListTab(body, room, canEdit) {
         <div class="el-meet-top">
           <div style="min-width:0; flex:1;">
             <div class="el-meet-title">${escapeHtml(m.title || 'لقاء شباب النخبة')}</div>
-            <div style="font-size:11px; color:var(--ink-500); font-weight:700; margin-top:2px;">📅 ${escapeHtml(dayN)} ${escapeHtml(hj)} (${escapeHtml(m.date || '')})</div>
+            <div class="el-meet-date">${_elSvg("calendar", "sm")} ${escapeHtml(dayN)} ${escapeHtml(hj)} • ${escapeHtml(m.date || '')}</div>
           </div>
-          <span class="badge ${st.pct >= 75 ? 'b-green' : 'b-orange'}">${st.pres}/${st.total} (${st.pct}%)</span>
+          <span class="badge ${st.pct >= 75 ? 'b-green' : (st.pct >= 40 ? 'b-orange' : 'b-slate')}">${st.pres}/${st.total} (${st.pct}%)</span>
         </div>
         ${(m.activities && m.activities.length) ? `<div class="el-meet-tags">${m.activities.map(a => `<span class="el-meet-tag">${escapeHtml(_eliteActivityLabel(a))}</span>`).join("")}</div>` : ''}
-        ${m.topic ? `<div style="font-size:11.5px; color:var(--ink-700); background:var(--bg); border-radius:8px; padding:5px 8px; margin-bottom:7px; line-height:1.45;">📌 ${escapeHtml(m.topic)}</div>` : ''}
+        ${m.topic ? `<div style="font-size:11.8px; color:var(--ink-700); background:var(--bg); border-radius:9px; padding:6px 9px; margin-bottom:7px; line-height:1.45;">${escapeHtml(m.topic)}</div>` : ''}
+        <div class="el-meet-prog-track"><div class="el-meet-prog-fill" style="width:${st.pct}%;"></div></div>
         <div class="el-meet-acts">
-          ${canEdit ? `<button type="button" class="btn btn-primary btn-sm" style="flex:1;" onclick="eliteOpenMeeting('${m.id}','meeting')">✏️ الحضور والتفاعل</button>` : ''}
-          <button type="button" class="btn btn-soft btn-sm" style="flex:1;" onclick="eliteOpenMeeting('${m.id}','report')">📄 التقرير والتصدير</button>
-          ${canEdit ? `<button type="button" class="btn btn-danger btn-sm" onclick="eliteDeleteMeeting('${m.id}')" title="حذف اللقاء">🗑️</button>` : ''}
+          ${canEdit ? `<button type="button" class="el-btn el-btn-sm el-btn-navy" style="flex:1;" onclick="eliteOpenMeeting('${m.id}','meeting')">${_elSvg("edit")} التقييم والحضور</button>` : ''}
+          <button type="button" class="el-btn el-btn-sm el-btn-soft" style="flex:1;" onclick="eliteOpenMeeting('${m.id}','report')">${_elSvg("file-text")} تقرير اللقاء</button>
+          ${canEdit ? `<button type="button" class="el-btn el-btn-icon el-btn-danger" onclick="eliteDeleteMeeting('${m.id}')" title="حذف اللقاء">${_elSvg("trash")}</button>` : ''}
         </div>
       </div>`;
-  }).join("") : `<div class="empty-state" style="padding:20px 10px;"><h3>لا توجد لقاءات مسجّلة بعد</h3><p style="font-size:12px;">${canEdit ? 'أضف أول لقاء من الأعلى ثم قيّم الحضور والمشاركة بضغطة زر.' : 'سيظهر هنا سجل اللقاءات فور إضافتها من مشرفي الغرفة.'}</p></div>`;
+  }).join("") : `<div class="empty-state" style="padding:24px 12px;"><h3>لا توجد لقاءات مسجّلة بعد</h3><p style="font-size:12px;">${canEdit ? 'اضغط «تسجيل لقاء جديد» بالأعلى للبدء بتوثيق أعمال الصرح.' : 'ستظهر اللقاءات هنا فور تسجيلها من مشرف الصرح.'}</p></div>`;
 
-  body.innerHTML = createCard + listHtml;
+  body.innerHTML = pendBanner + kpiStrip + actionArea + listHtml;
 }
 
 async function eliteCreateMeeting() {
@@ -38972,6 +39347,7 @@ async function eliteCreateMeeting() {
     createdAt: new Date().toISOString()
   };
   room.meetings.unshift(mObj);
+  _elShowNewMeetForm = false;
   await _elitePersistActiveRoom("✓ تم إنشاء اللقاء بنجاح");
   _elActiveMeetingId = mObj.id;
   _elSubView = "meeting";
@@ -38990,7 +39366,7 @@ async function eliteDeleteMeeting(meetingId) {
   const room = _elActiveRoom;
   if (!room || !_canEditEliteRoom(room)) return;
   const m = room.meetings.find(x => x.id === meetingId);
-  if (!m || !(await makinConfirm(`حذف لقاء «${m.title}» وتقييماته نهائياً؟`, { title: "🗑️ حذف اللقاء", danger: true, okText: "حذف" }))) return;
+  if (!m || !(await makinConfirm(`حذف لقاء «${m.title}» وتقييماته نهائياً؟`, { title: "حذف اللقاء", danger: true, okText: "حذف" }))) return;
   room.meetings = room.meetings.filter(x => x.id !== meetingId);
   await _elitePersistActiveRoom("تم حذف اللقاء ✓");
   renderEliteModal();
@@ -39005,34 +39381,34 @@ function _renderEliteMeetingEvalView(body, footer, room, canEdit) {
   const list = room.students.filter(s => !nq || matchesArabicQuery(normalizeSearchArabic(s.name), nq));
 
   body.innerHTML = `
-    <div class="exec-card" style="border-right:4px solid #c8a14b; padding:10px 11px;">
-      <div class="exec-card-ttl" style="margin-bottom:7px;">
-        <span>📋 تفاصيل اللقاء</span>
-        <span class="badge b-green">${st.pres}/${st.total} حاضر (${st.pct}%)</span>
+    <div class="el-form-card accent-gold" style="padding:11px 12px;">
+      <div class="el-form-hdr" style="margin-bottom:8px; padding-bottom:7px;">
+        <div class="el-form-hdr-l"><b>بيانات اللقاء والفقرات</b></div>
+        <span class="badge b-green">حضور ${st.pres}/${st.total} (${st.pct}%)</span>
       </div>
-      <div class="exec-grid-2" style="margin-bottom:7px;">
-        <div class="field"><label>عنوان اللقاء</label><input type="text" id="elEditMeetTitle" value="${escapeHtml(m.title || '')}" ${canEdit ? '' : 'disabled'} onchange="eliteUpdateMeetingMeta()"></div>
-        <div class="field"><label>التاريخ</label><input type="date" id="elEditMeetDate" value="${escapeHtml(m.date || todayISO())}" style="direction:ltr; text-align:center;" ${canEdit ? '' : 'disabled'} onchange="eliteUpdateMeetingMeta()"></div>
+      <div class="exec-grid-2" style="margin-bottom:8px;">
+        <div class="el-field-v166" style="margin-bottom:0;"><label>عنوان اللقاء</label><input type="text" id="elEditMeetTitle" value="${escapeHtml(m.title || '')}" ${canEdit ? '' : 'disabled'} onchange="eliteUpdateMeetingMeta()"></div>
+        <div class="el-field-v166" style="margin-bottom:0;"><label>التاريخ</label><input type="date" id="elEditMeetDate" value="${escapeHtml(m.date || todayISO())}" style="direction:ltr; text-align:center;" ${canEdit ? '' : 'disabled'} onchange="eliteUpdateMeetingMeta()"></div>
       </div>
-      <div class="el-act-chips" id="elEditMeetActChips">
+      <div class="el-act-chips" id="elEditMeetActChips" style="margin-top:8px;">
         ${ELITE_ACTIVITY_TYPES.map(a => `<button type="button" class="el-act-chip ${(m.activities || []).includes(a.id) ? 'on' : ''}" data-act="${a.id}" ${canEdit ? `onclick="this.classList.toggle('on'); eliteUpdateMeetingMeta();"` : 'disabled'}>${a.label}</button>`).join("")}
       </div>
-      <div class="field" style="margin-bottom:0;">
-        <input type="text" id="elEditMeetTopic" value="${escapeHtml(m.topic || '')}" placeholder="عنوان الدرس / تفاصيل اللقاء / ملاحظات عامة..." ${canEdit ? '' : 'disabled'} onchange="eliteUpdateMeetingMeta()">
+      <div class="el-field-v166" style="margin-bottom:0;">
+        <input type="text" id="elEditMeetTopic" value="${escapeHtml(m.topic || '')}" placeholder="موضوع الدرس أو ملاحظات عامة على اللقاء..." ${canEdit ? '' : 'disabled'} onchange="eliteUpdateMeetingMeta()">
       </div>
     </div>
 
-    <div class="exec-card" style="padding:8px 10px; margin-bottom:8px;">
-      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-        <input type="text" value="${escapeHtml(_elMeetingSearch)}" placeholder="🔍 ابحث باسم الشاب..." oninput="_elMeetingSearch=this.value; renderEliteModal();" style="flex:1; min-width:140px; padding:7px 9px; border:1px solid var(--line-strong); border-radius:9px; background:var(--bg); color:var(--ink-900); font-size:12.5px;">
-        ${canEdit ? `<button type="button" class="btn btn-success btn-sm" onclick="eliteMarkAllPresent()">✓ تعيين الكل حاضر</button>` : ''}
+    <div class="el-form-card" style="padding:9px 10px;">
+      <div style="display:flex; gap:6px; align-items:center;">
+        <input type="text" value="${escapeHtml(_elMeetingSearch)}" placeholder="بحث سريع باسم الشاب..." oninput="_elMeetingSearch=this.value; renderEliteModal();" style="flex:1; min-width:0; height:36px; padding:0 10px; border:1px solid var(--line-strong); border-radius:9px; background:var(--bg); color:var(--ink-900); font-size:12.5px; font-weight:700;">
+        ${canEdit ? `<button type="button" class="el-btn el-btn-sm el-btn-green" onclick="eliteMarkAllPresent()">${_elSvg("check")} الكل حاضر</button>` : ''}
       </div>
     </div>
 
     ${room.students.length === 0 ? `
-      <div class="empty-state" style="padding:20px 10px;">
+      <div class="empty-state" style="padding:22px 10px;">
         <h3>لم تُضف أسماء شباب النخبة بعد</h3>
-        ${canEdit ? `<button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" onclick="_elSubView='list'; _elRoomTab='students'; renderEliteModal();">➕ إضافة أسماء الشباب الآن</button>` : ''}
+        ${canEdit ? `<button type="button" class="el-btn el-btn-sm el-btn-navy" style="margin-top:9px;" onclick="_elSubView='list'; _elRoomTab='students'; renderEliteModal();">${_elSvg("plus")} إضافة أسماء الشباب</button>` : ''}
       </div>
     ` : list.map((stu, idx) => {
       const r = m.records[stu.id] || {};
@@ -39045,13 +39421,13 @@ function _renderEliteMeetingEvalView(body, footer, room, canEdit) {
         <div class="el-eval-card ${cardCls}">
           <div class="el-eval-top">
             <span class="el-eval-name">${idx + 1}. ${escapeHtml(stu.name)}</span>
-            ${pts > 0 ? `<span class="badge b-green">${pts} ⭐</span>` : ''}
+            ${pts > 0 ? `<span class="badge b-green">${pts} نقطة</span>` : ''}
           </div>
           <div class="el-seg-4">
-            <button type="button" class="el-seg-btn ${att==='حاضر'?'on-g':''}" ${canEdit ? `onclick="eliteSetStudentField('${stu.id}','attendance','حاضر')"` : 'disabled'}>✓ حاضر</button>
-            <button type="button" class="el-seg-btn ${att==='متأخر'?'on-o':''}" ${canEdit ? `onclick="eliteSetStudentField('${stu.id}','attendance','متأخر')"` : 'disabled'}>⏱️ متأخر</button>
+            <button type="button" class="el-seg-btn ${att==='حاضر'?'on-g':''}" ${canEdit ? `onclick="eliteSetStudentField('${stu.id}','attendance','حاضر')"` : 'disabled'}>حاضر</button>
+            <button type="button" class="el-seg-btn ${att==='متأخر'?'on-o':''}" ${canEdit ? `onclick="eliteSetStudentField('${stu.id}','attendance','متأخر')"` : 'disabled'}>متأخر</button>
             <button type="button" class="el-seg-btn ${att==='غياب مبرر'?'on-s':''}" ${canEdit ? `onclick="eliteSetStudentField('${stu.id}','attendance','غياب مبرر')"` : 'disabled'}>مبرر</button>
-            <button type="button" class="el-seg-btn ${att==='غياب غير مبرر'?'on-r':''}" ${canEdit ? `onclick="eliteSetStudentField('${stu.id}','attendance','غياب غير مبرر')"` : 'disabled'}>✗ غائب</button>
+            <button type="button" class="el-seg-btn ${att==='غياب غير مبرر'?'on-r':''}" ${canEdit ? `onclick="eliteSetStudentField('${stu.id}','attendance','غياب غير مبرر')"` : 'disabled'}>غائب</button>
           </div>
           ${!isAbs ? `
             <div style="font-size:10.5px; font-weight:800; color:var(--ink-500); margin-bottom:4px;">المشاركة والتفاعل:</div>
@@ -39073,8 +39449,8 @@ function _renderEliteMeetingEvalView(body, footer, room, canEdit) {
 
   footer.style.display = "flex";
   footer.innerHTML = `
-    <button type="button" class="btn btn-soft btn-sm" style="flex:1; padding:9px;" onclick="eliteOpenMeeting('${m.id}','report')">📄 عرض وتصدير التقرير</button>
-    ${canEdit ? `<button type="button" class="btn btn-primary btn-sm" style="flex:1; padding:9px;" onclick="eliteSaveMeetingNow()">☁️ حفظ اللقاء سحابياً</button>` : ''}`;
+    <button type="button" class="el-btn el-btn-soft" style="flex:1;" onclick="eliteOpenMeeting('${m.id}','report')">${_elSvg("file-text")} عرض التقرير</button>
+    ${canEdit ? `<button type="button" class="el-btn el-btn-navy" style="flex:1.15;" onclick="eliteSaveMeetingNow()">${_elSvg("cloud-up")} حفظ اللقاء سحابياً</button>` : ''}`;
 }
 
 function eliteUpdateMeetingMeta() {
@@ -39144,10 +39520,10 @@ function eliteMarkAllPresent() {
 
 async function eliteSaveMeetingNow() {
   eliteUpdateMeetingMeta();
-  await _elitePersistActiveRoom("✅ تم حفظ تقييمات اللقاء على السحابة ☁️");
+  await _elitePersistActiveRoom("✓ تم حفظ تقييمات اللقاء على السحابة");
 }
 
-// ===== SUB-VIEW: OFFICIAL MEETING REPORT (HD PNG / PDF / WHATSAPP) =====
+// ===== SUB-VIEW: OFFICIAL MEETING REPORT =====
 function _fitEliteReportPreview(hostId, paperId) {
   const host = document.getElementById(hostId);
   const paper = document.getElementById(paperId);
@@ -39168,7 +39544,7 @@ function _renderEliteMeetingReportView(body, footer, room) {
   const bm = getBrandMeta();
   const actsHtml = (m.activities && m.activities.length)
     ? m.activities.map(a => `<span class="el-rep-act-pill">${escapeHtml(_eliteActivityLabel(a))}</span>`).join("")
-    : `<span class="el-rep-act-pill">🤝 لقاء شباب النخبة</span>`;
+    : `<span class="el-rep-act-pill">لقاء شباب النخبة</span>`;
 
   const rowsHtml = room.students.map((stu, idx) => {
     const r = m.records?.[stu.id] || {};
@@ -39188,11 +39564,11 @@ function _renderEliteMeetingReportView(body, footer, room) {
   }).join("");
 
   body.innerHTML = `
-    <div class="rep-export-strip-4" style="margin-bottom:9px;">
-      <button type="button" class="rep-exp-tile t-xls" onclick="eliteShareMeetingReportWA()"><span class="ret-ico">📲</span><span class="ret-lbl">واتساب HD</span></button>
-      <button type="button" class="rep-exp-tile t-png" onclick="exportHighResPNG('eliteMeetingReportPaper', eliteMeetingFileName())"><span class="ret-ico">📸</span><span class="ret-lbl">صورة HD</span></button>
-      <button type="button" class="rep-exp-tile t-pdf" onclick="exportHighResPDF('eliteMeetingReportPaper', eliteMeetingFileName())"><span class="ret-ico">📑</span><span class="ret-lbl">ملف PDF</span></button>
-      <button type="button" class="rep-exp-tile t-txt" onclick="eliteCopyMeetingReportText()"><span class="ret-ico">💬</span><span class="ret-lbl">نص</span></button>
+    <div class="rep-export-strip-4" style="margin-bottom:10px;">
+      <button type="button" class="rep-exp-tile t-xls" onclick="eliteShareMeetingReportWA()"><span class="ret-ico">${_elSvg("share")}</span><span class="ret-lbl">واتساب HD</span></button>
+      <button type="button" class="rep-exp-tile t-png" onclick="exportHighResPNG('eliteMeetingReportPaper', eliteMeetingFileName())"><span class="ret-ico">${_elSvg("image")}</span><span class="ret-lbl">صورة HD</span></button>
+      <button type="button" class="rep-exp-tile t-pdf" onclick="exportHighResPDF('eliteMeetingReportPaper', eliteMeetingFileName())"><span class="ret-ico">${_elSvg("file-pdf")}</span><span class="ret-lbl">ملف PDF</span></button>
+      <button type="button" class="rep-exp-tile t-txt" onclick="eliteCopyMeetingReportText()"><span class="ret-ico">${_elSvg("copy")}</span><span class="ret-lbl">نسخ نص</span></button>
     </div>
 
     <div class="ir-preview-scroll">
@@ -39210,7 +39586,7 @@ function _renderEliteMeetingReportView(body, footer, room) {
           <div class="el-rep-meta-3">
             <div class="el-rep-meta-cell"><span>اليوم والتاريخ الهجري</span>${escapeHtml(m.dayName || '')} ${escapeHtml(m.hijriDate || '')}</div>
             <div class="el-rep-meta-cell"><span>التاريخ الميلادي</span>${escapeHtml(m.date || '')}</div>
-            <div class="el-rep-meta-cell"><span>المشرف / مدير الغرفة</span>${escapeHtml(room.createdByName || '')}</div>
+            <div class="el-rep-meta-cell"><span>مشرف الصرح</span>${escapeHtml(room.createdByName || '')}</div>
           </div>
 
           <div class="el-rep-prog-box">
@@ -39232,12 +39608,12 @@ function _renderEliteMeetingReportView(body, footer, room) {
             <thead>
               <tr><th>م</th><th>اسم الشاب</th><th>الحضور</th><th>المشاركة والتفاعل</th><th class="gold-th">النقاط</th><th>الملاحظات</th></tr>
             </thead>
-            <tbody>${rowsHtml || `<tr><td colspan="6">لا يوجد طلاب مسجّلون في الغرفة</td></tr>`}</tbody>
+            <tbody>${rowsHtml || `<tr><td colspan="6">لا يوجد شباب مسجّلون في الصرح</td></tr>`}</tbody>
           </table>
 
           <div class="el-rep-foot">
-            <div><span>مدير المجموعة</span>${escapeHtml(room.createdByName || '')}</div>
-            <div><span>الصرح</span>${escapeHtml(room.branch || bm.branch)}</div>
+            <div><span>مشرف الصرح</span>${escapeHtml(room.createdByName || '')}</div>
+            <div><span>الصرح / المنطقة</span>${escapeHtml(room.branch || bm.branch)}</div>
             <div><span>تاريخ الإصدار</span>${escapeHtml(getExactHijriInfo(todayISO()).formatted)}</div>
           </div>
         </div>
@@ -39282,7 +39658,7 @@ function eliteCopyMeetingReportText() {
     const note = r.note ? ` — ${r.note}` : "";
     txt += `${i + 1}. *${stu.name}*: ${att}${intr}${pts}${note}\n`;
   });
-  copyText(txt, "تم نسخ تقرير اللقاء للواتساب 💬");
+  copyText(txt, "تم نسخ تقرير اللقاء للواتساب ✓");
 }
 
 // ===== TAB 2: ELITE STUDENTS =====
@@ -39314,36 +39690,36 @@ function _renderEliteStudentsTab(body, room, canEdit) {
 
   body.innerHTML = `
     ${canEdit ? `
-      <div class="exec-card" style="border-right:4px solid #15629a; padding:10px 11px;">
-        <div class="exec-card-ttl" style="margin-bottom:7px;"><span>➕ إضافة شباب النخبة</span></div>
-        <div style="display:flex; gap:6px; margin-bottom:7px;">
-          <input type="text" id="elAddStuName" placeholder="اسم الشاب الثلاثي..." style="flex:1; padding:7px 9px; border:1px solid var(--line-strong); border-radius:9px;" onkeydown="if(event.key==='Enter') eliteAddSingleStudent();">
-          <button type="button" class="btn btn-primary btn-sm" onclick="eliteAddSingleStudent()">+ إضافة</button>
+      <div class="el-form-card accent-navy" style="padding:11px 12px;">
+        <div style="display:flex; gap:6px; margin-bottom:8px;">
+          <input type="text" id="elAddStuName" placeholder="أدخل اسم الشاب الثلاثي..." style="flex:1; height:38px; padding:0 11px; border:1.5px solid var(--line-strong); border-radius:10px; background:var(--bg); color:var(--ink-900); font-weight:700;" onkeydown="if(event.key==='Enter') eliteAddSingleStudent();">
+          <button type="button" class="el-btn el-btn-sm el-btn-navy" style="height:38px;" onclick="eliteAddSingleStudent()">${_elSvg("plus")} إضافة</button>
         </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-soft btn-sm" style="flex:1;" onclick="elitePromptBulkAddStudents()">📋 لصق قائمة أسماء</button>
-          ${canImportFromHal ? `<button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="eliteImportFromActiveHalaqa()">📥 استيراد من حلقة ${escapeHtml(activeHal.name)}</button>` : ''}
+        <div style="display:grid; grid-template-columns:${canImportFromHal ? '1fr 1fr' : '1fr'}; gap:6px;">
+          <button type="button" class="el-btn el-btn-xs el-btn-soft" onclick="elitePromptBulkAddStudents()">${_elSvg("clipboard")} لصق قائمة أسماء</button>
+          ${canImportFromHal ? `<button type="button" class="el-btn el-btn-xs el-btn-outline" onclick="eliteImportFromActiveHalaqa()">${_elSvg("users")} استيراد من حلقة ${escapeHtml(activeHal.name)}</button>` : ''}
         </div>
       </div>` : ''}
 
-    <div class="exec-card" style="padding:8px 10px; margin-bottom:8px;">
-      <input type="text" value="${escapeHtml(_elStudentsSearch)}" placeholder="🔍 ابحث باسم الشاب..." oninput="_elStudentsSearch=this.value; renderEliteModal();" style="width:100%; padding:7px 10px; border:1px solid var(--line-strong); border-radius:9px; background:var(--bg); color:var(--ink-900); font-size:12.5px;">
+    <div class="el-form-card" style="padding:8px 10px;">
+      <input type="text" value="${escapeHtml(_elStudentsSearch)}" placeholder="بحث باسم الشاب..." oninput="_elStudentsSearch=this.value; renderEliteModal();" style="width:100%; height:36px; padding:0 10px; border:1px solid var(--line-strong); border-radius:9px; background:var(--bg); color:var(--ink-900); font-size:12.5px; font-weight:700;">
     </div>
 
     ${list.length ? list.map((stu, idx) => {
       const s = _computeEliteStudentSummary(room, stu.id);
       return `
-        <div class="el-room-card" style="cursor:default; border-right-color:${s.pct >= 75 ? 'var(--green)' : '#142a46'};">
-          <div style="min-width:0; flex:1; cursor:pointer;" onclick="_elActiveStudentId='${stu.id}'; _elSubView='student'; renderEliteModal();">
-            <div class="el-room-name">${idx + 1}. ${escapeHtml(stu.name)}</div>
-            <div class="el-room-sub">حضور: ${s.pres}/${s.totalMeetings} (${s.pct}%) • تميّز تفاعل: ${s.topInt} • نقاط: ${s.pts} ⭐</div>
+        <div class="el-sarh-card" style="cursor:default; border-right-color:${s.pct >= 75 ? 'var(--green)' : '#142a46'};">
+          <span class="el-stu-avatar">${idx + 1}</span>
+          <div class="el-sarh-info" style="cursor:pointer;" onclick="_elActiveStudentId='${stu.id}'; _elSubView='student'; renderEliteModal();">
+            <div class="el-sarh-name">${escapeHtml(stu.name)}</div>
+            <div class="el-sarh-meta">حضور ${s.pres}/${s.totalMeetings} (${s.pct}%) • تميّز: ${s.topInt} • نقاط: ${s.pts}</div>
           </div>
-          <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
-            <button type="button" class="btn btn-soft btn-sm" style="padding:5px 8px; font-size:11px;" onclick="_elActiveStudentId='${stu.id}'; _elSubView='student'; renderEliteModal();">الملف</button>
-            ${canEdit ? `<button type="button" class="st-del-icon-btn" onclick="eliteDeleteStudent('${stu.id}')" title="حذف">🗑️</button>` : ''}
+          <div class="el-sarh-right">
+            <button type="button" class="el-btn el-btn-xs el-btn-soft" onclick="_elActiveStudentId='${stu.id}'; _elSubView='student'; renderEliteModal();">الملف</button>
+            ${canEdit ? `<button type="button" class="el-btn el-btn-icon el-btn-danger" style="width:30px; height:30px;" onclick="eliteDeleteStudent('${stu.id}')" title="حذف">${_elSvg("trash")}</button>` : ''}
           </div>
         </div>`;
-    }).join("") : `<div class="empty-state" style="padding:20px 10px;"><h3>لا يوجد شباب مسجّلون بعد</h3></div>`}
+    }).join("") : `<div class="empty-state" style="padding:22px 10px;"><h3>لا يوجد شباب مسجّلون بعد</h3></div>`}
   `;
 }
 
@@ -39354,7 +39730,7 @@ async function eliteAddSingleStudent() {
   const name = (inp?.value || "").trim();
   if (!name) { showToast("أدخل اسم الشاب أولاً"); return; }
   if (room.students.some(s => normalizeSearchArabic(s.name) === normalizeSearchArabic(name))) {
-    showToast("هذا الاسم موجود بالفعل في الغرفة");
+    showToast("هذا الاسم موجود بالفعل في الصرح");
     return;
   }
   room.students.push({ id: uid("els"), name, phone: "", note: "", addedAt: new Date().toISOString() });
@@ -39367,7 +39743,7 @@ async function elitePromptBulkAddStudents() {
   const room = _elActiveRoom;
   if (!room || !_canEditEliteRoom(room)) return;
   const raw = await makinPrompt("ألصق أسماء الشباب (مفصولة بسطر جديد أو فاصلة):", {
-    title: "📋 لصق أسماء شباب النخبة",
+    title: "لصق أسماء شباب النخبة",
     placeholder: "أحمد علي، محمد خالد...",
     okText: "إضافة الكل"
   });
@@ -39381,7 +39757,7 @@ async function elitePromptBulkAddStudents() {
     }
   });
   if (!added) { showToast("لم تُضف أسماء جديدة"); return; }
-  await _elitePersistActiveRoom(`✓ تمت إضافة ${added} شاب إلى الغرفة`);
+  await _elitePersistActiveRoom(`✓ تمت إضافة ${added} شاب إلى الصرح`);
   renderEliteModal();
 }
 
@@ -39390,8 +39766,8 @@ async function eliteImportFromActiveHalaqa() {
   const h = getActiveHalaqa();
   if (!room || !h || !_canEditEliteRoom(room)) return;
   const toAdd = (h.students || []).filter(st => !room.students.some(es => normalizeSearchArabic(es.name) === normalizeSearchArabic(st.name)));
-  if (!toAdd.length) { showToast("جميع طلاب حلقتك موجودون مسبقاً في هذه الغرفة ✓"); return; }
-  const ok = await makinConfirm(`استيراد ${toAdd.length} طالب من «حلقة ${h.name}» إلى غرفة «${room.name}»؟\n(يمكنك حذف أي طالب لا تريده بعدها).`, { title: "📥 استيراد طلاب الحلقة", okText: `استيراد (${toAdd.length})` });
+  if (!toAdd.length) { showToast("جميع طلاب حلقتك موجودون مسبقاً في هذا الصرح ✓"); return; }
+  const ok = await makinConfirm(`استيراد ${toAdd.length} طالب من «حلقة ${h.name}» إلى «${room.name}»؟`, { title: "استيراد طلاب الحلقة", okText: `استيراد (${toAdd.length})` });
   if (!ok) return;
   toAdd.forEach(st => {
     room.students.push({ id: uid("els"), name: st.name, phone: st.phone || "", note: "", addedAt: new Date().toISOString() });
@@ -39404,7 +39780,7 @@ async function eliteDeleteStudent(stId) {
   const room = _elActiveRoom;
   if (!room || !_canEditEliteRoom(room)) return;
   const st = room.students.find(x => x.id === stId);
-  if (!st || !(await makinConfirm(`إزالة «${st.name}» من غرفة شباب النخبة؟`, { title: "🗑️ حذف شاب", danger: true, okText: "حذف" }))) return;
+  if (!st || !(await makinConfirm(`إزالة «${st.name}» من صرح شباب النخبة؟`, { title: "حذف شاب", danger: true, okText: "حذف" }))) return;
   room.students = room.students.filter(x => x.id !== stId);
   await _elitePersistActiveRoom("تم الحذف ✓");
   renderEliteModal();
@@ -39418,33 +39794,33 @@ function _renderEliteStudentProfileView(body, footer, room, canEdit) {
   const cleanPh = String(stu.phone || "").replace(/[^0-9]/g, "");
 
   body.innerHTML = `
-    <div class="profile-hero" style="background:linear-gradient(135deg,#102540 0%,#1d3d64 100%); border-right:4px solid #c8a14b;">
-      <div>
-        <h4>👑 ${escapeHtml(stu.name)}</h4>
+    <div class="el-hero-banner" style="padding:13px 15px;">
+      <div class="el-hero-txt">
+        <h4 style="margin-bottom:2px;">${escapeHtml(stu.name)}</h4>
         <p>${escapeHtml(room.name)} • ${escapeHtml(room.branch || '')}</p>
       </div>
-      ${cleanPh ? `<a href="https://wa.me/${cleanPh}" target="_blank" rel="noopener" class="btn btn-success btn-sm" style="text-decoration:none;">💬 واتساب</a>` : ''}
+      ${cleanPh ? `<a href="https://wa.me/${cleanPh}" target="_blank" rel="noopener" class="el-btn el-btn-sm el-btn-green" style="text-decoration:none;">${_elSvg("message")} واتساب</a>` : ''}
     </div>
 
-    <div class="profile-stat-grid">
-      <div class="pstat-box"><div class="pstat-v">${s.pct}%</div><div class="pstat-l">نسبة الحضور (${s.pres}/${s.totalMeetings})</div></div>
-      <div class="pstat-box"><div class="pstat-v">${s.topInt}</div><div class="pstat-l">تفاعل متميز</div></div>
-      <div class="pstat-box"><div class="pstat-v">${s.pts} ⭐</div><div class="pstat-l">إجمالي النقاط</div></div>
+    <div class="el-kpi-strip-4" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+      <div class="el-kpi-tile g"><b>${s.pct}%</b><span>الحضور (${s.pres}/${s.totalMeetings})</span></div>
+      <div class="el-kpi-tile gold"><b>${s.topInt}</b><span>تفاعل متميز</span></div>
+      <div class="el-kpi-tile"><b>${s.pts}</b><span>إجمالي النقاط</span></div>
     </div>
 
     ${canEdit ? `
-      <div class="exec-card">
-        <div class="exec-card-ttl"><span>✏️ تعديل بيانات الشاب</span></div>
-        <div class="exec-grid-2" style="margin-bottom:7px;">
-          <div class="field"><label>الاسم</label><input type="text" id="elStuEditName" value="${escapeHtml(stu.name)}"></div>
-          <div class="field"><label>واتساب (اختياري)</label><input type="tel" id="elStuEditPhone" value="${escapeHtml(stu.phone || '')}" dir="ltr" style="text-align:right;" placeholder="9639XXXXXXXX"></div>
+      <div class="el-form-card">
+        <div class="el-form-hdr"><div class="el-form-hdr-l"><b>تعديل بيانات الشاب</b></div></div>
+        <div class="exec-grid-2" style="margin-bottom:8px;">
+          <div class="el-field-v166" style="margin-bottom:0;"><label>الاسم</label><input type="text" id="elStuEditName" value="${escapeHtml(stu.name)}"></div>
+          <div class="el-field-v166" style="margin-bottom:0;"><label>واتساب (اختياري)</label><input type="tel" id="elStuEditPhone" value="${escapeHtml(stu.phone || '')}" dir="ltr" style="text-align:right;" placeholder="9639XXXXXXXX"></div>
         </div>
-        <div class="field" style="margin-bottom:8px;"><label>ملاحظات تربوية</label><input type="text" id="elStuEditNote" value="${escapeHtml(stu.note || '')}" placeholder="ملاحظة خاصة عن الشاب..."></div>
-        <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="eliteSaveStudentDetails('${stu.id}')">✓ حفظ التعديلات</button>
+        <div class="el-field-v166" style="margin-top:8px;"><label>ملاحظات تربوية</label><input type="text" id="elStuEditNote" value="${escapeHtml(stu.note || '')}" placeholder="ملاحظة خاصة عن الشاب..."></div>
+        <button type="button" class="el-btn el-btn-sm el-btn-navy" style="width:100%;" onclick="eliteSaveStudentDetails('${stu.id}')">${_elSvg("check")} حفظ التعديلات</button>
       </div>` : ''}
 
-    <div class="exec-card">
-      <div class="exec-card-ttl"><span>📅 سجل اللقاءات (${s.logs.length})</span></div>
+    <div class="el-form-card">
+      <div class="el-form-hdr"><div class="el-form-hdr-l"><b>سجل اللقاءات (${s.logs.length})</b></div></div>
       ${s.logs.length ? s.logs.map(({ m, r }) => `
         <div class="profile-log-item">
           <div style="min-width:0; flex:1;">
@@ -39490,11 +39866,11 @@ function _renderEliteSummaryTab(body, room) {
     .map(([k, c]) => `<span class="el-rep-act-pill">${escapeHtml(_eliteActivityLabel(k))} (${c})</span>`).join("");
 
   body.innerHTML = `
-    <div class="rep-export-strip-4" style="margin-bottom:9px;">
-      <button type="button" class="rep-exp-tile t-xls" onclick="eliteShareSummaryReportWA()"><span class="ret-ico">📲</span><span class="ret-lbl">واتساب HD</span></button>
-      <button type="button" class="rep-exp-tile t-png" onclick="exportHighResPNG('eliteSummaryReportPaper', eliteSummaryFileName())"><span class="ret-ico">📸</span><span class="ret-lbl">صورة HD</span></button>
-      <button type="button" class="rep-exp-tile t-pdf" onclick="exportHighResPDF('eliteSummaryReportPaper', eliteSummaryFileName())"><span class="ret-ico">📑</span><span class="ret-lbl">ملف PDF</span></button>
-      <button type="button" class="rep-exp-tile t-txt" onclick="eliteCopySummaryReportText()"><span class="ret-ico">💬</span><span class="ret-lbl">نص</span></button>
+    <div class="rep-export-strip-4" style="margin-bottom:10px;">
+      <button type="button" class="rep-exp-tile t-xls" onclick="eliteShareSummaryReportWA()"><span class="ret-ico">${_elSvg("share")}</span><span class="ret-lbl">واتساب HD</span></button>
+      <button type="button" class="rep-exp-tile t-png" onclick="exportHighResPNG('eliteSummaryReportPaper', eliteSummaryFileName())"><span class="ret-ico">${_elSvg("image")}</span><span class="ret-lbl">صورة HD</span></button>
+      <button type="button" class="rep-exp-tile t-pdf" onclick="exportHighResPDF('eliteSummaryReportPaper', eliteSummaryFileName())"><span class="ret-ico">${_elSvg("file-pdf")}</span><span class="ret-lbl">ملف PDF</span></button>
+      <button type="button" class="rep-exp-tile t-txt" onclick="eliteCopySummaryReportText()"><span class="ret-ico">${_elSvg("copy")}</span><span class="ret-lbl">نسخ نص</span></button>
     </div>
 
     <div class="ir-preview-scroll">
@@ -39539,8 +39915,8 @@ function _renderEliteSummaryTab(body, room) {
           </table>
 
           <div class="el-rep-foot">
-            <div><span>مدير المجموعة</span>${escapeHtml(room.createdByName || '')}</div>
-            <div><span>الصرح</span>${escapeHtml(room.branch || bm.branch)}</div>
+            <div><span>مشرف الصرح</span>${escapeHtml(room.createdByName || '')}</div>
+            <div><span>الصرح / المنطقة</span>${escapeHtml(room.branch || bm.branch)}</div>
             <div><span>تاريخ الإصدار</span>${escapeHtml(getExactHijriInfo(todayISO()).formatted)}</div>
           </div>
         </div>
@@ -39569,13 +39945,14 @@ function eliteCopySummaryReportText() {
   rows.forEach(({ stu, s }, i) => {
     txt += `${i + 1}. *${stu.name}* — حضور: ${s.pres}/${s.totalMeetings} (${s.pct}%) • تميّز: ${s.topInt} • نقاط: ${s.pts}⭐\n`;
   });
-  copyText(txt, "تم نسخ التقرير الشامل للواتساب 💬");
+  copyText(txt, "تم نسخ التقرير الشامل للواتساب ✓");
 }
 
-// ===== TAB 4: MEMBERS, ROLE PROMOTION & ROOM SETTINGS =====
+// ===== TAB 4: ADMINISTRATION — JOIN APPROVALS, ROLE PROMOTION & SARH SETTINGS =====
 function _renderEliteMembersTab(body, room, u) {
   const canManage = _canManageEliteRoles(room, u);
-  const canSeePass = _canEditEliteRoom(room, u);
+  const canSeeCode = _canEditEliteRoom(room, u);
+  const pendingList = canManage ? _getElitePendingList(room) : [];
   const membersArr = Object.values(room.members || {})
     .filter(m => m && m.uid)
     .sort((a, b) => {
@@ -39583,63 +39960,127 @@ function _renderEliteMembersTab(body, room, u) {
       return (ord[a.role] ?? 2) - (ord[b.role] ?? 2);
     });
 
-  const inviteText = `👑 دعوة للانضمام إلى مجموعة «${room.name}» في خانة شباب النخبة بتطبيق صروح مكين:\n🔑 كلمة سر الغرفة: ${room.passcode || ''}`;
+  const inviteText = `👑 دعوة للانضمام إلى «${room.name}» في قسم شباب النخبة بتطبيق صروح مكين:\n🔑 كود الصرح: ${room.passcode || ''}`;
 
   body.innerHTML = `
-    ${canSeePass ? `
-      <div class="exec-card" style="border-right:4px solid #c8a14b;">
-        <div class="exec-card-ttl"><span>🔑 كلمة سر الغرفة (للمعلمين)</span><span class="badge b-green">${membersArr.length} عضو</span></div>
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-          <span class="invite-code-mono" style="font-size:15px;">${escapeHtml(room.passcode || '—')}</span>
-          <div style="display:flex; gap:5px;">
-            <button type="button" class="btn btn-soft btn-sm" onclick="copyTextQuick('${escapeHtml(room.passcode || '')}','تم نسخ كلمة سر الغرفة ✓')">📋 نسخ</button>
-            <button type="button" class="btn btn-success btn-sm" onclick="copyText('${escapeHtml(inviteText.replace(/\n/g,'\\n'))}','تم نسخ رسالة الدعوة للواتساب 💬')">💬 دعوة</button>
+    ${pendingList.length ? `
+      <div class="el-form-card" style="border-top:3.5px solid var(--orange);">
+        <div class="el-form-hdr">
+          <div class="el-form-hdr-l"><b>طلبات الانضمام بانتظار موافقتك</b></div>
+          <span class="badge b-orange">${pendingList.length}</span>
+        </div>
+        ${pendingList.map(req => `
+          <div class="el-member-row is-req">
+            <div style="min-width:0; flex:1;">
+              <div style="font-size:13.2px; font-weight:800; color:var(--ink-900);">${escapeHtml(req.name || 'معلم')}</div>
+              <div style="font-size:11px; color:var(--ink-500); direction:ltr; text-align:right;">${escapeHtml(req.email || '')}</div>
+            </div>
+            <div style="display:flex; gap:5px; align-items:center;">
+              <button type="button" class="el-btn el-btn-xs el-btn-green" onclick="eliteApproveJoinRequest('${req.uid}')">${_elSvg("check")} قبول (متفرج)</button>
+              <button type="button" class="el-btn el-btn-xs el-btn-danger" onclick="eliteRejectJoinRequest('${req.uid}')">${_elSvg("x")} رفض</button>
+            </div>
+          </div>`).join("")}
+      </div>` : ''}
+
+    ${canSeeCode ? `
+      <div class="el-form-card accent-gold">
+        <div class="el-form-hdr" style="margin-bottom:9px; padding-bottom:7px;">
+          <div class="el-form-hdr-l"><b>كود الانضمام للصرح</b></div>
+          <span class="badge b-green">${membersArr.length} عضو</span>
+        </div>
+        <div class="el-code-box">
+          <span class="el-code-val">${escapeHtml(room.passcode || '—')}</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="el-btn el-btn-xs el-btn-gold" onclick="copyTextQuick('${escapeHtml(room.passcode || '')}','تم نسخ كود الصرح ✓')">${_elSvg("copy")} نسخ</button>
+            <button type="button" class="el-btn el-btn-xs el-btn-green" onclick="copyText('${escapeHtml(inviteText.replace(/\n/g,'\\n'))}','تم نسخ رسالة الدعوة للواتساب ✓')">${_elSvg("share")} دعوة</button>
           </div>
         </div>
-        <div style="font-size:11px; color:var(--ink-500); line-height:1.5;">
-          أي معلم يدخل بهذه الكلمة يدخل بصفة <b>مُطّلع</b>، ويمكن لمدير الغرفة ترقيته أدناه إلى <b>مشرف</b> للتحكم الكامل بالغرفة.
+        <div style="font-size:11.2px; color:var(--ink-500); line-height:1.55;">
+          عندما يُدخل المعلم هذا الكود يصلك <b>طلب انضمام</b> للموافقة عليه، ثم يدخل كـ <b>عضو متفرج</b> ويمكنك ترقيته أدناه إلى <b>مساعد مشرف</b> للتعديل داخل الصرح.
         </div>
       </div>` : ''}
 
-    <div class="exec-card">
-      <div class="exec-card-ttl"><span>👥 المعلمون والمشرفون في الغرفة (${membersArr.length})</span></div>
+    <div class="el-form-card">
+      <div class="el-form-hdr">
+        <div class="el-form-hdr-l"><b>أعضاء ومشرفو الصرح (${membersArr.length})</b></div>
+      </div>
       ${membersArr.map(m => {
         const isCreator = m.uid === room.createdBy || m.role === "owner";
         const isSelf = m.uid === u.id;
         return `
           <div class="el-member-row is-${isCreator ? 'owner' : (m.role || 'viewer')}">
             <div style="min-width:0; flex:1;">
-              <div style="font-size:13px; font-weight:800; color:var(--ink-900);">${escapeHtml(m.name || 'معلم')} ${isSelf ? '<small style="color:var(--blue);">(أنت)</small>' : ''}</div>
+              <div style="font-size:13.2px; font-weight:800; color:var(--ink-900);">${escapeHtml(m.name || 'معلم')} ${isSelf ? '<small style="color:var(--blue);">(أنت)</small>' : ''}</div>
               <div style="font-size:11px; color:var(--ink-500); direction:ltr; text-align:right;">${escapeHtml(m.email || '')}</div>
             </div>
             <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
               ${_eliteRoleBadgeHtml(isCreator ? 'owner' : (m.role || 'viewer'))}
               ${(canManage && !isCreator) ? (
                 m.role === "admin"
-                  ? `<button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px; font-size:11px;" onclick="eliteSetMemberRole('${m.uid}','viewer')">⬇️ مُطّلع</button>`
-                  : `<button type="button" class="btn btn-primary btn-sm" style="padding:4px 8px; font-size:11px;" onclick="eliteSetMemberRole('${m.uid}','admin')">⬆️ ترقية لمشرف</button>`
+                  ? `<button type="button" class="el-btn el-btn-xs el-btn-outline" onclick="eliteSetMemberRole('${m.uid}','viewer')">إعادة لمتفرج</button>`
+                  : `<button type="button" class="el-btn el-btn-xs el-btn-navy" onclick="eliteSetMemberRole('${m.uid}','admin')">ترقية لمساعد</button>`
               ) : ''}
-              ${(canManage && !isCreator) ? `<button type="button" class="btn btn-danger btn-sm" style="padding:4px 7px; font-size:11px;" onclick="eliteRemoveMember('${m.uid}')">✕</button>` : ''}
+              ${(canManage && !isCreator) ? `<button type="button" class="el-btn el-btn-icon el-btn-danger" style="width:30px; height:30px;" onclick="eliteRemoveMember('${m.uid}')" title="إزالة">${_elSvg("x")}</button>` : ''}
             </div>
           </div>`;
       }).join("")}
     </div>
 
     ${canManage ? `
-      <div class="exec-card">
-        <div class="exec-card-ttl"><span>⚙️ إعدادات الغرفة</span></div>
-        <div class="field" style="margin-bottom:8px;"><label>اسم الغرفة</label><input type="text" id="elSetRoomName" value="${escapeHtml(room.name || '')}"></div>
-        <div class="field" style="margin-bottom:8px;"><label>الصرح / المركز</label><input type="text" id="elSetRoomBranch" list="branchesList" value="${escapeHtml(room.branch || '')}"></div>
-        <div class="field" style="margin-bottom:9px;"><label>تغيير كلمة سر الغرفة</label><input type="text" id="elSetRoomPass" value="${escapeHtml(room.passcode || '')}" dir="ltr" style="text-align:center; font-weight:800;"></div>
+      <div class="el-form-card">
+        <div class="el-form-hdr"><div class="el-form-hdr-l"><b>إعدادات الصرح</b></div></div>
+        <div class="el-field-v166"><label>اسم الصرح</label><input type="text" id="elSetRoomName" value="${escapeHtml(room.name || '')}"></div>
+        <div class="el-field-v166"><label>المنطقة / الصرح</label><input type="text" id="elSetRoomBranch" list="branchesList" value="${escapeHtml(room.branch || '')}"></div>
+        <div class="el-field-v166">
+          <label>
+            <span>تغيير كود الانضمام للصرح</span>
+            <button type="button" class="el-btn el-btn-xs el-btn-soft" style="height:24px; padding:0 8px; font-size:10.5px;" onclick="document.getElementById('elSetRoomPass').value=_genEliteJoinCode();">توليد جديد</button>
+          </label>
+          <input type="text" id="elSetRoomPass" value="${escapeHtml(room.passcode || '')}" dir="ltr" style="text-align:center; font-family:monospace; letter-spacing:1.2px;">
+        </div>
         <div style="display:flex; gap:7px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-sm" style="flex:1; padding:9px;" onclick="eliteSaveRoomSettings()">✓ حفظ إعدادات الغرفة</button>
-          <button type="button" class="btn btn-danger btn-sm" onclick="eliteDeleteActiveRoom()">🗑️ حذف الغرفة</button>
+          <button type="button" class="el-btn el-btn-sm el-btn-navy" style="flex:1;" onclick="eliteSaveRoomSettings()">${_elSvg("check")} حفظ الإعدادات</button>
+          <button type="button" class="el-btn el-btn-sm el-btn-danger" onclick="eliteDeleteActiveRoom()">${_elSvg("trash")} حذف الصرح</button>
         </div>
       </div>` : `
-      <div class="exec-card" style="text-align:center;">
-        <button type="button" class="btn btn-danger btn-sm" style="width:100%;" onclick="eliteLeaveActiveRoom()">🚪 مغادرة هذه الغرفة</button>
+      <div class="el-form-card" style="text-align:center;">
+        <button type="button" class="el-btn el-btn-sm el-btn-danger" style="width:100%;" onclick="eliteLeaveActiveRoom()">${_elSvg("logout")} مغادرة هذا الصرح</button>
       </div>`}
   `;
+}
+
+async function eliteApproveJoinRequest(reqUid) {
+  const room = _elActiveRoom;
+  const req = room?.pendingRequests?.[reqUid];
+  if (!room || !req || !_canManageEliteRoles(room)) return;
+  if (!navigator.onLine) { showToast("⚠️ يلزم الاتصال بالإنترنت"); return; }
+  const nowIso = new Date().toISOString();
+  const memberObj = {
+    uid: req.uid,
+    name: req.name || "معلم",
+    email: req.email || "",
+    role: "viewer",
+    joinedAt: nowIso
+  };
+  const ok1 = await fbDbSet(`elite_rooms/${room.id}/members/${reqUid}`, memberObj);
+  if (!ok1) { showToast("❌ تعذّر قبول الطلب — تحقق من الاتصال وقواعد Firebase"); return; }
+  await fbDbSet(`elite_rooms/${room.id}/pendingRequests/${reqUid}`, null);
+  room.members[reqUid] = memberObj;
+  delete room.pendingRequests[reqUid];
+  renderEliteModal();
+  showToast(`✓ تم قبول «${memberObj.name}» كعضو متفرج في الصرح`);
+}
+
+async function eliteRejectJoinRequest(reqUid) {
+  const room = _elActiveRoom;
+  const req = room?.pendingRequests?.[reqUid];
+  if (!room || !req || !_canManageEliteRoles(room)) return;
+  if (!(await makinConfirm(`رفض طلب انضمام «${req.name || 'المعلم'}»؟`, { title: "رفض الطلب", danger: true, okText: "رفض" }))) return;
+  const ok = await fbDbSet(`elite_rooms/${room.id}/pendingRequests/${reqUid}`, null);
+  if (!ok) { showToast("❌ تعذّر رفض الطلب"); return; }
+  delete room.pendingRequests[reqUid];
+  renderEliteModal();
+  showToast("تم رفض طلب الانضمام ✓");
 }
 
 async function eliteSetMemberRole(memberUid, newRole) {
@@ -39647,22 +40088,22 @@ async function eliteSetMemberRole(memberUid, newRole) {
   if (!room || !_canManageEliteRoles(room) || !room.members?.[memberUid]) return;
   if (!navigator.onLine) { showToast("⚠️ يلزم الاتصال بالإنترنت لتعديل الصلاحيات"); return; }
   const ok = await fbDbSet(`elite_rooms/${room.id}/members/${memberUid}/role`, newRole);
-  if (!ok) { showToast("❌ تعذّر تعديل الصلاحية — تحقق من الاتصال"); return; }
+  if (!ok) { showToast("❌ تعذّر تعديل الصلاحية"); return; }
   room.members[memberUid].role = newRole;
   renderEliteModal();
-  showToast(newRole === "admin" ? "🛡️ تمت ترقية المعلم إلى مشرف للغرفة ✓" : "تمت إعادة الصلاحية إلى مُطّلع ✓");
+  showToast(newRole === "admin" ? "✓ تمت ترقية المعلم إلى «مساعد مشرف» (يستطيع التعديل الآن)" : "✓ تمت إعادة العضو إلى صفة «متفرج»");
 }
 
 async function eliteRemoveMember(memberUid) {
   const room = _elActiveRoom;
   const m = room?.members?.[memberUid];
   if (!room || !m || !_canManageEliteRoles(room)) return;
-  if (!(await makinConfirm(`إزالة «${m.name}» من غرفة «${room.name}»؟`, { title: "🗑️ إزالة عضو", danger: true, okText: "إزالة" }))) return;
+  if (!(await makinConfirm(`إزالة «${m.name}» من صرح «${room.name}»؟`, { title: "إزالة عضو", danger: true, okText: "إزالة" }))) return;
   const ok = await fbDbSet(`elite_rooms/${room.id}/members/${memberUid}`, null);
   if (!ok) { showToast("❌ تعذّر إزالة العضو"); return; }
   delete room.members[memberUid];
   renderEliteModal();
-  showToast("تمت إزالة المعلم من الغرفة ✓");
+  showToast("تمت إزالة العضو من الصرح ✓");
 }
 
 async function eliteSaveRoomSettings() {
@@ -39672,22 +40113,22 @@ async function eliteSaveRoomSettings() {
   if (!navigator.onLine) { showToast("⚠️ يلزم الاتصال بالإنترنت لتعديل الإعدادات"); return; }
   const name = (document.getElementById("elSetRoomName")?.value || "").trim();
   const branch = (document.getElementById("elSetRoomBranch")?.value || "").trim();
-  const newPass = (document.getElementById("elSetRoomPass")?.value || "").trim();
-  if (!name) { showToast("أدخل اسم الغرفة"); return; }
-  if (newPass.length < 4) { showToast("كلمة سر الغرفة يجب أن تكون 4 رموز على الأقل"); return; }
+  const newPass = (document.getElementById("elSetRoomPass")?.value || "").trim().toUpperCase();
+  if (!name) { showToast("أدخل اسم الصرح"); return; }
+  if (newPass.length < 4) { showToast("كود الصرح يجب أن يكون 4 رموز على الأقل"); return; }
 
-  const oldPassKey = room.passKey || _elitePassToIndexKey(room.passcode || "");
-  const newPassKey = _elitePassToIndexKey(newPass);
+  const oldPassKey = room.passKey || _eliteCodeToIndexKey(room.passcode || "");
+  const newPassKey = _eliteCodeToIndexKey(newPass);
   if (newPassKey !== oldPassKey) {
     const clash = await fbDbGet(`elite_pass_index/${newPassKey}`);
     if (clash && clash.roomId && clash.roomId !== room.id) {
-      showToast("⚠️ كلمة السر الجديدة مستخدمة لغرفة أخرى — اختر كلمة مميزة");
+      showToast("⚠️ هذا الكود مستخدم لصرح آخر — اختر كوداً مختلفاً");
       return;
     }
     if (oldPassKey) await fbDbSet(`elite_pass_index/${oldPassKey}`, null);
   }
   await fbDbSet(`elite_pass_index/${newPassKey}`, {
-    roomId: room.id, roomName: name, branch, createdBy: room.createdBy, updatedAt: new Date().toISOString()
+    roomId: room.id, roomName: name, branch, createdBy: room.createdBy, createdByName: room.createdByName || "", updatedAt: new Date().toISOString()
   });
   const ok = await fbDbUpdate(`elite_rooms/${room.id}`, {
     name, branch, passcode: newPass, passKey: newPassKey, updatedAt: new Date().toISOString()
@@ -39697,15 +40138,15 @@ async function eliteSaveRoomSettings() {
   await fbDbUpdate(`elite_user_rooms/${u.id}/${room.id}`, { roomName: name, branch });
   await _eliteLoadLobbyData(u);
   renderEliteModal();
-  showToast("✅ تم تحديث إعدادات الغرفة وكلمة السر ✓");
+  showToast("✓ تم تحديث إعدادات الصرح بنجاح");
 }
 
 async function eliteDeleteActiveRoom() {
   const u = getCurrentAccountUser();
   const room = _elActiveRoom;
   if (!u || !room || !_canManageEliteRoles(room)) return;
-  if (!(await makinConfirm(`حذف غرفة «${room.name}» بالكامل مع جميع شبابها ولقاءاتها وتقاريرها؟\nلا يمكن التراجع عن هذا الإجراء.`, { title: "🗑️ حذف الغرفة نهائياً", danger: true, okText: "نعم، حذف الغرفة" }))) return;
-  const oldKey = room.passKey || _elitePassToIndexKey(room.passcode || "");
+  if (!(await makinConfirm(`حذف صرح «${room.name}» بالكامل مع جميع شبابه ولقاءاته وتقاريره؟\nلا يمكن التراجع عن هذا الإجراء.`, { title: "حذف الصرح نهائياً", danger: true, okText: "نعم، حذف الصرح" }))) return;
+  const oldKey = room.passKey || _eliteCodeToIndexKey(room.passcode || "");
   await Promise.all([
     oldKey ? fbDbSet(`elite_pass_index/${oldKey}`, null) : Promise.resolve(),
     fbDbSet(`elite_rooms/${room.id}`, null),
@@ -39713,17 +40154,16 @@ async function eliteDeleteActiveRoom() {
   ]);
   _elActiveRoom = null;
   _elScreen = "lobby";
-  _elLobbyMode = "rooms";
   await _eliteLoadLobbyData(u);
   renderEliteModal();
-  showToast("تم حذف الغرفة نهائياً ✓");
+  showToast("تم حذف الصرح نهائياً ✓");
 }
 
 async function eliteLeaveActiveRoom() {
   const u = getCurrentAccountUser();
   const room = _elActiveRoom;
   if (!u || !room) return;
-  if (!(await makinConfirm(`هل تريد مغادرة غرفة «${room.name}»؟`, { title: "🚪 مغادرة الغرفة", danger: true, okText: "مغادرة" }))) return;
+  if (!(await makinConfirm(`هل تريد مغادرة صرح «${room.name}»؟`, { title: "مغادرة الصرح", danger: true, okText: "مغادرة" }))) return;
   await Promise.all([
     fbDbSet(`elite_rooms/${room.id}/members/${u.id}`, null),
     fbDbSet(`elite_user_rooms/${u.id}/${room.id}`, null)
@@ -39732,12 +40172,12 @@ async function eliteLeaveActiveRoom() {
   _elScreen = "lobby";
   await _eliteLoadLobbyData(u);
   renderEliteModal();
-  showToast("تمت مغادرة الغرفة ✓");
+  showToast("تمت مغادرة الصرح ✓");
 }
 
 window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 
-<!-- Makin App v165 -->
+<!-- Makin App v166 -->
 </html>
