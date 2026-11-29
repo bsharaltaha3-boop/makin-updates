@@ -3098,33 +3098,146 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
 .el-mark-stepper{display:inline-flex;align-items:center;gap:4px;direction:ltr;background:var(--bg);border:1px solid var(--line-strong);border-radius:9px;padding:2.5px}
 .el-mark-stepper button{width:30px;height:30px;border-radius:7px;border:none;background:var(--white);color:var(--brand-slate);font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,0.06)}
 .el-mark-stepper input{width:56px;height:30px;text-align:center;font-weight:800;font-size:14.5px;border:1.5px solid #142a46;border-radius:7px;background:var(--white);color:var(--ink-900);direction:ltr}
-/* Printable Official Exam Paper Sheet (A4 Print-Friendly Institutional Navy) */
+/* Printable Official Exam Paper Sheet (v171: Refined Formal A4 Academic Institutional Navy) */
 .el-paper-sheet,.el-paper-sheet *{letter-spacing:0!important;font-kerning:none;box-sizing:border-box}
-.el-paper-sheet{width:820px;min-width:820px;background:#ffffff;color:#0f243e;padding:22px 26px;font-family:'Cairo','Tajawal',Arial,sans-serif;border:3.5px solid #142a46}
-.eps-sheet-hdr{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:12px;margin-bottom:12px;border-bottom:2.5px solid #c8a14b}
-.eps-sheet-mid{flex:1;text-align:center}
-.eps-sheet-mid h2{font-size:22px;font-weight:900;color:#0f243e;margin-bottom:3px}
-.eps-sheet-mid p{font-size:13px;font-weight:700;color:#475569}
-.eps-key-ribbon{display:inline-block;background:#16794c;color:#ffffff;font-size:11.5px;font-weight:800;padding:2px 12px;border-radius:99px;margin-top:4px}
-.eps-stu-strip{display:grid;grid-template-columns:1.8fr 1fr 0.85fr;gap:8px;margin-bottom:12px}
-.eps-stu-cell{background:#f7f9fb;border:1.25px solid #cbd5e1;border-right:3.5px solid #142a46;border-radius:8px;padding:7px 11px;font-size:13px;font-weight:800;color:#0f243e}
-.eps-stu-cell span{color:#64748b;font-weight:700;margin-left:5px}
-.eps-note-bar{background:#fdfbf4;border:1.25px solid #d4c494;border-right:4px solid #c8a14b;border-radius:8px;padding:7px 12px;margin-bottom:12px;font-size:12.5px;font-weight:700;color:#1e293b;line-height:1.55}
-.eps-q-block{border:1.25px solid #cbd5e1;border-right:4px solid #142a46;border-radius:10px;padding:10px 13px;margin-bottom:10px;background:#ffffff}
-.eps-q-block-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
-.eps-q-block-txt{font-size:14.2px;font-weight:800;color:#0f243e;line-height:1.5;flex:1}
-.eps-q-block-m{background:#eef3f9;border:1px solid #cbd5e1;color:#142a46;border-radius:99px;padding:2px 10px;font-size:11.5px;font-weight:800;white-space:nowrap;flex-shrink:0}
-.eps-opts-2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.eps-opt-pill{display:flex;align-items:center;gap:8px;border:1.15px solid #cbd5e1;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700;color:#1e293b;background:#f8fafc}
-.eps-opt-pill.is-key{background:#dcfce7;border-color:#16794c;color:#064e3b;font-weight:800}
-.eps-opt-circ{width:22px;height:22px;border-radius:6px;border:1.25px solid #64748b;background:#ffffff;color:#142a46;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
-.eps-opt-pill.is-key .eps-opt-circ{background:#16794c;border-color:#16794c;color:#ffffff}
-.eps-lines-wrap{padding-top:4px}
-.eps-write-line{height:24px;border-bottom:1.25px dotted #94a3b8;width:100%}
-.eps-model-ans{background:#e7f6ee;border:1px solid #86efac;border-right:3.5px solid #16794c;border-radius:8px;padding:7px 10px;font-size:12.5px;font-weight:700;color:#064e3b;line-height:1.55}
+.el-paper-sheet{width:820px;min-width:820px;background:#ffffff;color:#0f243e;padding:0;font-family:'Cairo','Tajawal',Arial,sans-serif;border:2.5px solid #142a46;overflow:hidden}
+.eps-top-bar{height:7px;background:#142a46;border-bottom:2px solid #c8a14b}
+.eps-sheet-inner{padding:22px 30px 24px}
+.eps-sheet-hdr{display:grid;grid-template-columns:165px 1fr 165px;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:14px;border-bottom:2px solid #142a46;position:relative}
+.eps-hdr-brand{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.eps-hdr-brand img{height:48px;width:auto;max-width:155px;object-fit:contain;display:block}
+.eps-hdr-branch{font-size:12.5px;font-weight:800;color:#142a46;padding-right:2px}
+.eps-hdr-elite{display:flex;justify-content:flex-end;align-items:center}
+.eps-hdr-elite img{height:64px;width:auto;max-width:155px;object-fit:contain;display:block}
+.eps-sheet-mid{text-align:center}
+.eps-basmala{font-family:'Amiri','Cairo',serif;font-size:17.5px;font-weight:700;color:#142a46;margin-bottom:4px;line-height:1.3}
+.eps-sheet-mid h2{font-size:25px;font-weight:900;color:#0f243e;line-height:1.28;margin-bottom:5px}
+.eps-meta-sub{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:12.8px;font-weight:700;color:#475569;background:#f4f7fb;border:1px solid #d5e0ec;padding:3px 14px;border-radius:99px}
+.eps-key-ribbon{display:inline-block;background:#16794c;color:#ffffff;font-size:12px;font-weight:800;padding:3px 15px;border-radius:99px;margin-top:7px}
+.eps-info-table{width:100%;border-collapse:collapse;margin-bottom:13px;border:1.5px solid #142a46;border-radius:8px;overflow:hidden;table-layout:fixed}
+.eps-info-table td{border:1px solid #cbd5e1;padding:9px 12px;vertical-align:middle;font-size:13.5px;font-weight:800;color:#0f243e;background:#ffffff}
+.eps-info-lbl{color:#475569;font-size:12.5px;font-weight:700;margin-left:7px;white-space:nowrap}
+.eps-info-line{display:inline-block;width:68%;border-bottom:1.25px dotted #94a3b8;height:14px;vertical-align:bottom}
+.eps-score-box-wrap{display:inline-flex;align-items:center;gap:6px;vertical-align:middle}
+.eps-score-blank{display:inline-block;width:44px;height:24px;border:1.25px solid #94a3b8;border-radius:5px;background:#f8fafc}
+.eps-score-slash{font-weight:900;color:#64748b;font-size:14px}
+.eps-score-max{font-weight:900;color:#142a46;font-size:15px}
+.eps-note-bar{display:flex;align-items:center;gap:9px;background:#f4f7fb;border:1px solid #cbd5e1;border-radius:8px;padding:7px 12px;margin-bottom:15px;font-size:13px;font-weight:700;color:#1e293b;line-height:1.55}
+.eps-note-tag{background:#142a46;color:#ffffff;font-size:11.5px;font-weight:800;padding:2px 10px;border-radius:6px;white-space:nowrap;flex-shrink:0}
+.eps-q-list{margin-bottom:14px}
+.eps-q-item{padding:12px 4px 14px;border-bottom:1px dashed #cbd5e1}
+.eps-q-item:first-child{padding-top:4px}
+.eps-q-item:last-child{border-bottom:none;padding-bottom:6px}
+.eps-q-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.eps-q-head-r{display:flex;align-items:flex-start;gap:10px;flex:1;min-width:0}
+.eps-q-badge{min-width:34px;height:27px;padding:0 7px;border-radius:7px;background:#142a46;color:#ffffff;font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.eps-q-txt{font-size:15.5px;font-weight:800;color:#0f243e;line-height:1.55;flex:1}
+.eps-q-marks{background:#f4f7fb;border:1px solid #cbd5e1;color:#142a46;border-radius:6px;padding:2px 10px;font-size:12px;font-weight:800;white-space:nowrap;flex-shrink:0;margin-top:2px}
+.eps-q-body{padding-right:44px}
+.eps-opts-2{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.eps-opts-1{display:grid;grid-template-columns:1fr;gap:7px}
+.eps-tf-row{display:flex;align-items:center;gap:16px}
+.eps-opt-item{display:flex;align-items:center;gap:9px;border:1px solid #d5e0ec;border-radius:8px;padding:7px 11px;font-size:14px;font-weight:700;color:#1e293b;background:#ffffff}
+.eps-tf-row .eps-opt-item{min-width:145px;padding:7px 14px}
+.eps-opt-item.is-key{background:#e7f6ee;border-color:#16794c;color:#064e3b;font-weight:800}
+.eps-opt-mark{width:23px;height:23px;border-radius:50%;border:1.5px solid #475569;background:#ffffff;color:#142a46;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.eps-opt-mark.is-box{border-radius:5px;width:20px;height:20px;border-color:#142a46}
+.eps-opt-item.is-key .eps-opt-mark{background:#16794c;border-color:#16794c;color:#ffffff}
+.eps-lines-wrap{padding-top:2px}
+.eps-write-line{height:28px;border-bottom:1.25px dotted #94a3b8;width:100%}
+.eps-model-ans{background:#e7f6ee;border:1px solid #86efac;border-right:3.5px solid #16794c;border-radius:8px;padding:8px 12px;font-size:13.2px;font-weight:700;color:#064e3b;line-height:1.55}
+.eps-closing-strip{text-align:center;font-size:13.5px;font-weight:800;color:#142a46;background:#f4f7fb;border:1px solid #d5e0ec;border-radius:8px;padding:7px 12px;margin-bottom:12px}
+.eps-foot-line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1.75px solid #142a46;font-size:12.5px;font-weight:800;color:#334155}
+.eps-foot-line b{color:#0f243e}
 .eop-exam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .eop-exam-item{background:#f8fafc;border:1.25px solid #dce5ef;border-right:3.5px solid #16794c;border-radius:10px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-#hdExportStage.is-indiv-stage .el-paper-sheet{width:100%!important;min-width:0!important;padding:24px 28px!important}
+#hdExportStage.is-indiv-stage .el-paper-sheet{width:100%!important;min-width:0!important}
+#hdExportStage.is-indiv-stage .eps-sheet-inner{padding:26px 34px 28px!important}
+/* MAKIN v172: LIBRARY & MANDATORY CURRICULUM STUDIO (المكتبة والمناهج — Flat Institutional Navy) */
+#libraryModal{padding:10px!important}
+@media (max-width: 680px){#libraryModal{padding:0!important;align-items:flex-end!important}}
+#libraryModal .exec-modal-box{max-width:680px!important;max-height:94vh!important;border-radius:22px!important;border:1px solid rgba(200,161,75,0.4)!important}
+@media (max-width: 680px){#libraryModal .exec-modal-box{max-width:100%!important;height:95vh!important;max-height:95vh!important;border-radius:20px 20px 0 0!important}}
+#libraryModal .exec-modal-body{padding:12px 13px 16px!important;background:var(--bg)}
+.lib-tabs-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;background:var(--white);padding:7px 10px;border-bottom:1px solid var(--line);flex-shrink:0}
+.lib-tab-btn{border:1px solid transparent;background:var(--bg);color:var(--ink-700);border-radius:10px;padding:7.5px 4px;font-size:11.6px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:all 0.14s ease}
+.lib-tab-btn .mk-ico{width:14px;height:14px}
+.lib-tab-btn.on{background:#142a46;color:#f6dc93;box-shadow:0 2px 8px rgba(20,42,70,0.2)}
+[data-theme="dark"] .lib-tab-btn.on{background:#c8a14b;color:#0f233c}
+.lib-cat-strip{display:flex;gap:5px;overflow-x:auto;padding:2px 0 8px;margin-bottom:4px;scrollbar-width:none}
+.lib-cat-strip::-webkit-scrollbar{display:none}
+.lib-cat-pill{border:1px solid var(--line-strong);background:var(--white);color:var(--ink-700);border-radius:99px;padding:4.5px 11px;font-size:11.2px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all 0.12s ease}
+.lib-cat-pill.on{background:#142a46;border-color:#142a46;color:#f6dc93}
+[data-theme="dark"] .lib-cat-pill.on{background:#c8a14b;border-color:#c8a14b;color:#0f233c}
+.lib-item-card{background:var(--white);border:1px solid var(--line);border-right:4px solid #142a46;border-radius:14px;padding:11px 12px;margin-bottom:9px;box-shadow:0 2px 8px rgba(16,42,73,0.04);transition:border-color 0.14s ease}
+.lib-item-card.is-sup{border-right-color:#c8a14b;background:linear-gradient(90deg,var(--white) 86%,rgba(200,161,75,0.07) 100%)}
+.lib-item-card.is-mandatory{border-right-color:#16794c;background:linear-gradient(90deg,var(--white) 84%,rgba(22,121,76,0.07) 100%)}
+.lib-item-top{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.lib-type-ico{width:42px;height:42px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;background:#edf3f9;color:#142a46;font-weight:900;font-size:11px;flex-direction:column;gap:1px}
+.lib-type-ico.pdf{background:#fdeaea;color:#b92222}
+.lib-type-ico.images{background:#e6f2fb;color:#15629a}
+.lib-type-ico.text{background:#e7f6ee;color:#16794c}
+.lib-type-ico.link{background:#fdf6e3;color:#9a6e17}
+[data-theme="dark"] .lib-type-ico.pdf{background:#3d181a;color:#f87171}
+[data-theme="dark"] .lib-type-ico.images{background:#152d48;color:#60a5fa}
+[data-theme="dark"] .lib-type-ico.text{background:#12362a;color:#34d399}
+[data-theme="dark"] .lib-type-ico.link{background:#332610;color:#f4d98d}
+.lib-type-ico .mk-ico{width:19px;height:19px}
+.lib-item-info{min-width:0;flex:1}
+.lib-item-title{font-size:14px;font-weight:800;color:var(--ink-900);line-height:1.35;margin-bottom:3px;word-break:break-word}
+.lib-item-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--ink-500)}
+.lib-item-note{font-size:11.5px;color:var(--ink-700);margin-top:5px;line-height:1.5;background:var(--bg);padding:5px 8px;border-radius:8px;border:1px solid var(--line)}
+.lib-item-acts{display:flex;align-items:center;gap:6px;padding-top:8px;margin-top:8px;border-top:1px dashed var(--line)}
+.lib-kind-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:10px}
+.lib-kind-btn{border:1.5px solid var(--line-strong);background:var(--bg);color:var(--ink-700);border-radius:11px;padding:8px 3px 7px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:800;transition:all 0.13s ease}
+.lib-kind-btn .mk-ico{width:17px;height:17px}
+.lib-kind-btn.on{background:#142a46;border-color:#142a46;color:#f6dc93;box-shadow:0 3px 9px rgba(20,42,70,0.2)}
+[data-theme="dark"] .lib-kind-btn.on{background:#c8a14b;border-color:#c8a14b;color:#0f233c}
+.lib-drop-zone{width:100%;border:1.5px dashed #142a46;background:var(--brand-tint);color:var(--ink-900);border-radius:13px;padding:15px 12px;text-align:center;cursor:pointer;margin-bottom:10px;display:flex;flex-direction:column;align-items:center;gap:4px}
+[data-theme="dark"] .lib-drop-zone{border-color:#c8a14b}
+.lib-drop-zone b{font-size:13px;font-weight:800;color:var(--brand-slate)}
+[data-theme="dark"] .lib-drop-zone b{color:#f4d98d}
+.lib-drop-zone small{font-size:11px;color:var(--ink-500);font-weight:600}
+.lib-thumb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.lib-thumb-item{position:relative;border:1.5px solid var(--line-strong);border-radius:9px;overflow:hidden;aspect-ratio:3/4;background:#0f172a}
+.lib-thumb-item img{width:100%;height:100%;object-fit:cover;display:block}
+.lib-thumb-del{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(185,34,34,0.9);color:#ffffff;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.lib-thumb-num{position:absolute;bottom:3px;right:3px;background:rgba(16,37,64,0.86);color:#f6dc93;font-size:10px;font-weight:800;padding:1px 6px;border-radius:99px}
+/* Fullscreen In-App Library Viewer Modal (PDF Canvas + Multi-Image + Text + Drive) */
+#libraryViewerModal{padding:0!important;background:rgba(8,18,32,0.92)!important;align-items:stretch!important;justify-content:center!important}
+.libv-shell{width:100%;max-width:960px;height:100vh;height:100dvh;display:flex;flex-direction:column;background:#101822;color:#eef4fa;overflow:hidden}
+.libv-shell.light-read{background:#f4f6f9;color:#0f243e}
+.libv-hdr{background:#112642;color:#ffffff;padding:8px 12px;border-bottom:2px solid #c8a14b;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
+.libv-hdr-info{min-width:0;flex:1}
+.libv-hdr-info b{display:block;font-size:14px;font-weight:800;color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.libv-hdr-info small{display:block;font-size:11px;color:#cde0f2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.libv-stage{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:12px 10px 18px;position:relative}
+.libv-canvas-wrap{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;max-width:100%}
+.libv-canvas-wrap canvas,.libv-img-view{max-width:100%;height:auto;border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,0.42);background:#ffffff;display:block}
+.libv-text-paper{width:100%;max-width:720px;background:#ffffff;color:#0f243e;border-radius:14px;padding:18px 20px;border:1px solid #d5e0ec;line-height:1.9;white-space:pre-wrap;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,0.18)}
+.libv-shell:not(.light-read) .libv-text-paper{background:#182433;color:#eef4fa;border-color:#2a3e54}
+.libv-dock{background:#112642;color:#ffffff;border-top:1.5px solid rgba(200,161,75,0.45);padding:8px 11px calc(env(safe-area-inset-bottom,4px) + 8px);display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;flex-shrink:0}
+.libv-dock-grp{display:inline-flex;align-items:center;gap:5px}
+.libv-btn{border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.1);color:#ffffff;height:34px;padding:0 10px;border-radius:9px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.libv-btn:active{transform:scale(0.95);background:rgba(255,255,255,0.22)}
+.libv-btn:disabled{opacity:0.4;cursor:not-allowed}
+.libv-btn.gold{background:#c8a14b;border-color:#c8a14b;color:#0f233c}
+.libv-page-inp{width:48px;height:34px;text-align:center;font-weight:800;font-size:13.5px;border:1.5px solid rgba(244,217,141,0.55);border-radius:8px;background:rgba(255,255,255,0.12);color:#ffffff;direction:ltr}
+.libv-iframe{width:100%;max-width:860px;height:calc(100vh - 130px);border:none;border-radius:10px;background:#ffffff}
+.lib-sup-banner-card{background:linear-gradient(135deg,#102540 0%,#1a3a61 100%);color:#ffffff;border-radius:15px;padding:13px 14px;margin-bottom:11px;border:1px solid rgba(200,161,75,0.4);border-right:4px solid #c8a14b;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;box-shadow:0 4px 14px rgba(16,37,64,0.16)}
+.lib-sup-banner-card h4{font-size:14.5px;font-weight:800;color:#f6dc93;margin-bottom:3px}
+.lib-sup-banner-card p{font-size:11.8px;color:#d6e4f2;line-height:1.5}
+.lib-drive-steps{background:var(--brand-tint);border:1px solid var(--line);border-right:3.5px solid #16794c;border-radius:11px;padding:9px 11px;margin-bottom:10px;font-size:11.5px;color:var(--ink-700);line-height:1.65}
+.lib-drive-steps b{color:var(--ink-900)}
+.lib-url-row{display:flex;gap:6px;align-items:center}
+.lib-url-row input{flex:1;min-width:0}
+.lib-url-status{margin-top:6px;font-size:11.2px;font-weight:800;padding:5px 9px;border-radius:8px;display:flex;align-items:center;gap:6px}
+.lib-url-status.ok{background:var(--green-bg);color:var(--green);border:1px solid rgba(22,121,76,0.26)}
+.lib-url-status.warn{background:var(--orange-bg);color:var(--orange);border:1px solid rgba(184,86,16,0.28)}
+.lib-type-ico.folder{background:#fef3c7;color:#92400e}
+[data-theme="dark"] .lib-type-ico.folder{background:#332610;color:#fcd34d}
+.libv-iframe-wrap{width:100%;max-width:900px;flex:1;min-height:calc(100vh - 135px);min-height:calc(100dvh - 135px);position:relative;border-radius:10px;overflow:hidden;background:#ffffff;box-shadow:0 8px 28px rgba(0,0,0,0.35)}
+.libv-iframe-wrap iframe{width:100%;height:100%;min-height:calc(100vh - 135px);min-height:calc(100dvh - 135px);border:none;display:block;background:#ffffff}
 </style>
 </head>
 <body>
@@ -3635,6 +3748,10 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
           <span class="drawer-item-l"><span class="drawer-ico-box gold"><svg class="mk-ico" aria-hidden="true"><use href="#ico-crown"/></svg></span><span>شباب النخبة</span></span>
           <span class="badge b-blue" id="drawerEliteBadge" style="font-size:10px;">النخبة</span>
         </button>
+        <button type="button" class="drawer-item" onclick="closeRightDrawer(); openLibraryModal('teacher');">
+          <span class="drawer-item-l"><span class="drawer-ico-box gold"><svg class="mk-ico" aria-hidden="true"><use href="#ico-book-open"/></svg></span><span>المكتبة والمناهج</span></span>
+          <span class="badge b-green" id="drawerLibraryBadge" style="font-size:10px;">المكتبة</span>
+        </button>
       </div>
 
       <div class="drawer-group-lbl">الحساب والتواصل</div>
@@ -3702,7 +3819,7 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v170</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v173</span>
         </button>
       </div>
     </div>
@@ -3926,6 +4043,7 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
       </div>
       <div class="header-actions">
         <button type="button" class="hdr-owner-btn" id="btnOwnerReturnSupHdr" onclick="switchOwnerWorkspace('owner')" style="display:none;" title="العودة للوحة المؤسس"><svg class="mk-ico" aria-hidden="true"><use href="#ico-crown"/></svg> <span class="txt">المؤسس</span></button>
+        <button type="button" class="hdr-btn" onclick="openLibraryModal('supervisor')" title="مكتبة الصرح والمناهج"><svg class="mk-ico" aria-hidden="true"><use href="#ico-book-open"/></svg> <span class="txt">المكتبة</span></button>
         <button type="button" class="hdr-btn" id="supNotifBtn" onclick="openNotifCenterModal()" title="مركز الإشعارات والصوت"><svg class="mk-ico" aria-hidden="true"><use href="#ico-bell"/></svg></button>
         <button type="button" class="hdr-btn" onclick="refreshSupervisorData(true)" title="تحديث بيانات المعلمين"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg> <span class="txt">تحديث</span></button>
         <button type="button" class="hdr-btn" onclick="toggleTheme()" title="الوضع الليلي"><svg class="mk-ico" aria-hidden="true"><use href="#ico-moon"/></svg></button>
@@ -4037,6 +4155,49 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
     <div id="elRoomTabsBar" class="el-tabs-5" style="display:none;"></div>
     <div id="elModalBody" class="exec-modal-body"></div>
     <div id="elModalFooter" class="exec-modal-footer" style="display:none;"></div>
+  </div>
+</div>
+
+<!-- ===== MODAL: MAKIN LIBRARY & MANDATORY CURRICULUM STUDIO (v172) ===== -->
+<div class="modal-backdrop exec-modal-backdrop" id="libraryModal">
+  <div class="exec-modal-box">
+    <div class="exec-modal-hdr el-hdr-v166">
+      <div class="es-handle" style="margin:0 auto 7px;"></div>
+      <div class="exec-modal-hdr-row">
+        <button type="button" id="libHeaderBackBtn" class="el-hdr-icon-btn" style="display:none;" onclick="libGoBack()" title="رجوع" aria-label="رجوع">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </button>
+        <span id="libHeaderEmblem" class="el-hdr-emblem"><svg class="mk-ico" aria-hidden="true"><use href="#ico-book-open"/></svg></span>
+        <div style="min-width:0; flex:1;">
+          <h3 id="libModalTitle">المكتبة والمناهج</h3>
+          <div class="exec-modal-sub" id="libModalSub">ملفات الدروس والمناهج المعتمدة</div>
+        </div>
+        <button type="button" id="libRefreshBtn" class="el-hdr-icon-btn" onclick="libRefreshFromCloud(true)" title="تحديث من السحابة" aria-label="تحديث"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></button>
+        <button type="button" class="el-hdr-icon-btn" onclick="closeModal('libraryModal')" aria-label="إغلاق"><svg class="mk-ico" aria-hidden="true"><use href="#ico-x"/></svg></button>
+      </div>
+    </div>
+    <div id="libTabsBar" class="lib-tabs-3" style="display:none;"></div>
+    <div id="libModalBody" class="exec-modal-body"></div>
+    <div id="libModalFooter" class="exec-modal-footer" style="display:none;"></div>
+  </div>
+</div>
+
+<!-- ===== MODAL: FULLSCREEN IN-APP DOCUMENT & IMAGE VIEWER (v172) ===== -->
+<div class="modal-backdrop" id="libraryViewerModal" style="z-index:225;">
+  <div class="libv-shell" id="libViewerShell">
+    <div class="libv-hdr">
+      <div class="libv-hdr-info">
+        <b id="libvTitle">عرض الملف</b>
+        <small id="libvSub">...</small>
+      </div>
+      <div style="display:inline-flex; gap:5px; align-items:center; flex-shrink:0;">
+        <button type="button" class="libv-btn" id="libvNightBtn" onclick="libViewerToggleLight()" title="وضع القراءة">☀️</button>
+        <button type="button" class="libv-btn" id="libvSaveExtBtn" onclick="libViewerSaveExternal()" title="حفظ أو فتح خارجياً"><svg class="mk-ico" aria-hidden="true"><use href="#ico-share"/></svg></button>
+        <button type="button" class="libv-btn" onclick="closeLibraryViewer()" aria-label="إغلاق">✕</button>
+      </div>
+    </div>
+    <div class="libv-stage" id="libvStage"></div>
+    <div class="libv-dock" id="libvDock"></div>
   </div>
 </div>
 
@@ -14525,6 +14686,7 @@ function updateDrawerQuickStates() {
     pab.textContent = String(flg.length);
     pab.className = "badge " + (flg.length > 0 ? "b-red" : "b-muted");
   }
+  if (typeof updateLibraryDrawerBadge === "function") updateLibraryDrawerBadge();
   if (typeof updateEliteDrawerBadgeUI === "function") updateEliteDrawerBadgeUI();
 }
 
@@ -32583,6 +32745,14 @@ function renderSupProgramsTab() {
   const existingKeys = new Set(custom.map(x => x.key));
 
   wrap.innerHTML = `
+    <div class="lib-sup-banner-card">
+      <div style="flex:1; min-width:200px;">
+        <h4>📚 مكتبة الصرح والمناهج (Google Drive)</h4>
+        <p>أضف روابط الكتب (PDF) أو صور الدروس أو مجلدات Google Drive لتعميمها وإلزام جميع معلمي الصرح بها تلقائياً بدون أي تأثير على حصة السحابة.</p>
+      </div>
+      <button type="button" class="el-btn el-btn-sm el-btn-gold" onclick="openLibraryModal('supervisor')">${mkIcon("book-open")}<span>فتح مكتبة الصرح</span></button>
+    </div>
+
     <div class="prog-hero">
       <div>
         <h4>📚 برامج الصرح (${escapeHtml(sup.branchName)})</h4>
@@ -35295,7 +35465,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v170";
+const TIBYAN_APP_VERSION = "v173";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -41277,6 +41447,16 @@ function eliteOpenExamPaper(examId) {
   renderEliteModal();
 }
 
+function _fmtArabicMarks(val) {
+  const n = Math.round((Number(val) || 0) * 10) / 10;
+  if (n === 0.5) return "نصف درجة";
+  if (n === 1) return "درجة واحدة";
+  if (n === 1.5) return "درجة ونصف";
+  if (n === 2) return "درجتان";
+  if (Number.isInteger(n) && n >= 3 && n <= 10) return `${n} درجات`;
+  return `${n} درجة`;
+}
+
 function _renderEliteExamPaperView(body, footer, room) {
   const ex = (room.exams || []).find(x => x.id === _elActiveExamId);
   if (!ex) { _elSubView = "list"; renderEliteModal(); return; }
@@ -41284,6 +41464,8 @@ function _renderEliteExamPaperView(body, footer, room) {
   const maxScore = _computeExamTotalMarks(ex);
   const letters = ["أ", "ب", "ج", "د", "هـ"];
   const showKey = Boolean(_elExamPaperShowKey);
+  const branchLbl = room.branch || bm.branch || "";
+  const dateDisplay = ex.hijriDate || (ex.date ? getExactHijriInfo(ex.date).formatted : "");
 
   body.innerHTML = `
     <div class="el-rep-mode-seg">
@@ -41291,66 +41473,106 @@ function _renderEliteExamPaperView(body, footer, room) {
       <button type="button" class="el-rep-mode-btn ${showKey ? 'on' : ''}" onclick="_elExamPaperShowKey=true; renderEliteModal();">${_elSvg("check-circle")}<span>نموذج الإجابة (للمشرف)</span></button>
     </div>
 
-    <div class="rep-export-strip-4" style="margin-bottom:10px;">
+    <div class="rep-export-strip-4" style="margin-bottom:9px;">
       <button type="button" class="rep-exp-tile t-xls" onclick="eliteShareExamPaperWA('${ex.id}')"><span class="ret-ico">${_elSvg("share")}</span><span class="ret-lbl">واتساب HD</span></button>
       <button type="button" class="rep-exp-tile t-png" onclick="exportHighResPNG('eliteExamPaperSheet', eliteExamPaperFileName('${ex.id}'))"><span class="ret-ico">${_elSvg("image")}</span><span class="ret-lbl">صورة HD</span></button>
       <button type="button" class="rep-exp-tile t-pdf" onclick="exportHighResPDF('eliteExamPaperSheet', eliteExamPaperFileName('${ex.id}'))"><span class="ret-ico">${_elSvg("file-pdf")}</span><span class="ret-lbl">ملف PDF</span></button>
       <button type="button" class="rep-exp-tile t-txt" onclick="eliteCopyExamPaperText('${ex.id}')"><span class="ret-ico">${_elSvg("copy")}</span><span class="ret-lbl">نسخ نص</span></button>
     </div>
 
-    <div class="ir-preview-scroll">
+    <div class="ir-preview-scroll" style="padding:4px; background:#e2e8f0;">
       <div class="ir-scale-host" id="elExPaperHost">
         <div class="el-paper-sheet" id="eliteExamPaperSheet">
-          <div class="eps-sheet-hdr">
-            <div class="el-rep-brand-col">
-              <img src="${bm.logoSrc}" alt="شعار صروح مكين">
-              <div class="el-rep-org">${escapeHtml(bm.org)}<br>${escapeHtml(room.branch || bm.branch)}</div>
-            </div>
-            <div class="eps-sheet-mid">
-              <h2>${escapeHtml(ex.title || 'ورقة امتحان')}</h2>
-              <p>${escapeHtml(room.name)} • ${escapeHtml(ex.hijriDate || ex.date || '')}${ex.durationMin > 0 ? ` • المدة: ${ex.durationMin} دقيقة` : ''}</p>
-              ${showKey ? `<span class="eps-key-ribbon">نموذج الإجابة المعتمد — خاص بالمشرف</span>` : ''}
-            </div>
-            <div class="el-rep-elite-logo">
-              <img src="${ELITE_YOUTH_LOGO_SRC}" alt="شعار شباب النخبة">
-            </div>
-          </div>
-
-          ${!showKey ? `
-            <div class="eps-stu-strip">
-              <div class="eps-stu-cell"><span>اسم الشاب:</span></div>
-              <div class="eps-stu-cell"><span>التاريخ:</span>${escapeHtml(ex.date || '')}</div>
-              <div class="eps-stu-cell" style="text-align:center;"><span>الدرجة:</span>&nbsp;&nbsp;&nbsp;&nbsp; / ${maxScore}</div>
-            </div>` : ''}
-
-          ${ex.desc ? `<div class="eps-note-bar"><b>تعليمات الامتحان:</b> ${escapeHtml(ex.desc)}</div>` : ''}
-
-          ${(ex.questions || []).map((q, qi) => `
-            <div class="eps-q-block">
-              <div class="eps-q-block-top">
-                <div class="eps-q-block-txt">${qi + 1}. ${escapeHtml(q.text)}</div>
-                <span class="eps-q-block-m">${Number(q.marks) || 1} ${(Number(q.marks) || 1) === 1 ? 'درجة' : 'درجات'}</span>
+          <div class="eps-top-bar"></div>
+          <div class="eps-sheet-inner">
+            <div class="eps-sheet-hdr">
+              <div class="eps-hdr-brand">
+                <img src="${bm.logoSrc}" alt="شعار صروح مكين">
+                ${branchLbl ? `<div class="eps-hdr-branch">${escapeHtml(branchLbl)}</div>` : ''}
               </div>
-              ${q.type === "text" ? (
-                showKey
-                  ? `<div class="eps-model-ans"><b>الإجابة النموذجية:</b> ${escapeHtml(q.modelAnswer || 'تُقدّر من قبل المشرف')}</div>`
-                  : `<div class="eps-lines-wrap">${Array.from({ length: Math.max(1, Number(q.lines) || 2) }).map(() => `<div class="eps-write-line"></div>`).join("")}</div>`
-              ) : `
-                <div class="eps-opts-2">
-                  ${(q.options || []).map((opt, oi) => {
+              <div class="eps-sheet-mid">
+                <div class="eps-basmala">بسم الله الرحمن الرحيم</div>
+                <h2>${escapeHtml(ex.title || 'ورقة امتحان')}</h2>
+                <div class="eps-meta-sub">
+                  <span>${escapeHtml(room.name)}</span>
+                  ${dateDisplay ? `<span>•</span><span>${escapeHtml(dateDisplay)}</span>` : ''}
+                  ${ex.durationMin > 0 ? `<span>•</span><span>المدة: ${ex.durationMin} دقيقة</span>` : ''}
+                </div>
+                ${showKey ? `<div><span class="eps-key-ribbon">نموذج الإجابة المعتمد — خاص بالمشرف</span></div>` : ''}
+              </div>
+              <div class="eps-hdr-elite">
+                <img src="${ELITE_YOUTH_LOGO_SRC}" alt="شعار شباب النخبة">
+              </div>
+            </div>
+
+            ${!showKey ? `
+              <table class="eps-info-table">
+                <colgroup><col style="width:50%"><col style="width:26%"><col style="width:24%"></colgroup>
+                <tr>
+                  <td><span class="eps-info-lbl">اسم الشاب:</span><span class="eps-info-line"></span></td>
+                  <td style="text-align:center;"><span class="eps-info-lbl">التاريخ:</span>${escapeHtml(dateDisplay)}</td>
+                  <td style="text-align:center;">
+                    <span class="eps-info-lbl">الدرجة:</span>
+                    <span class="eps-score-box-wrap">
+                      <span class="eps-score-blank"></span>
+                      <span class="eps-score-slash">/</span>
+                      <span class="eps-score-max">${maxScore}</span>
+                    </span>
+                  </td>
+                </tr>
+              </table>` : ''}
+
+            ${ex.desc ? `<div class="eps-note-bar"><span class="eps-note-tag">تعليمات</span><span>${escapeHtml(ex.desc)}</span></div>` : ''}
+
+            <div class="eps-q-list">
+              ${(ex.questions || []).map((q, qi) => {
+                const mTxt = _fmtArabicMarks(Number(q.marks) || 1);
+                let bodyHtml = "";
+                if (q.type === "text") {
+                  bodyHtml = showKey
+                    ? `<div class="eps-model-ans"><b>الإجابة النموذجية:</b> ${escapeHtml(q.modelAnswer || 'تُقدّر من قبل المشرف')}</div>`
+                    : `<div class="eps-lines-wrap">${Array.from({ length: Math.max(1, Number(q.lines) || 2) }).map(() => `<div class="eps-write-line"></div>`).join("")}</div>`;
+                } else if (q.type === "tf") {
+                  const tfOpts = ["صح", "خطأ"];
+                  bodyHtml = `<div class="eps-tf-row">${tfOpts.map((lbl, oi) => {
                     const isKey = showKey && Number(q.correct) === oi;
-                    return `<div class="eps-opt-pill ${isKey ? 'is-key' : ''}">
-                      <span class="eps-opt-circ">${isKey ? '✓' : (q.type === 'tf' ? (oi === 0 ? 'صح' : 'خطأ') : (letters[oi] || (oi + 1)))}</span>
+                    return `<div class="eps-opt-item ${isKey ? 'is-key' : ''}">
+                      <span class="eps-opt-mark is-box">${isKey ? '✓' : ''}</span>
+                      <span>${lbl}</span>
+                    </div>`;
+                  }).join("")}</div>`;
+                } else {
+                  const opts = q.options || [];
+                  const useSingleCol = opts.some(o => String(o || "").length > 44);
+                  bodyHtml = `<div class="${useSingleCol ? 'eps-opts-1' : 'eps-opts-2'}">${opts.map((opt, oi) => {
+                    const isKey = showKey && Number(q.correct) === oi;
+                    return `<div class="eps-opt-item ${isKey ? 'is-key' : ''}">
+                      <span class="eps-opt-mark">${isKey ? '✓' : (letters[oi] || (oi + 1))}</span>
                       <span>${escapeHtml(opt)}</span>
                     </div>`;
-                  }).join("")}
-                </div>`}
-            </div>`).join("")}
+                  }).join("")}</div>`;
+                }
+                return `
+                  <div class="eps-q-item">
+                    <div class="eps-q-head">
+                      <div class="eps-q-head-r">
+                        <span class="eps-q-badge">س${qi + 1}</span>
+                        <div class="eps-q-txt">${escapeHtml(q.text)}</div>
+                      </div>
+                      <span class="eps-q-marks">${escapeHtml(mTxt)}</span>
+                    </div>
+                    <div class="eps-q-body">${bodyHtml}</div>
+                  </div>`;
+              }).join("")}
+            </div>
 
-          <div class="el-rep-foot" style="margin-top:12px;">
-            <div><span>مشرف الصرح</span>${escapeHtml(room.createdByName || '')}</div>
-            <div><span>الدرجة الكاملة</span>${maxScore} درجة</div>
-            <div><span>تمنياتنا لكم بالتوفيق والسداد</span>${escapeHtml(room.branch || bm.branch)}</div>
+            <div class="eps-closing-strip">انتهت الأسئلة — مع خالص التمنيات لكم بالتوفيق والسداد</div>
+
+            <div class="eps-foot-line">
+              <span>${escapeHtml(bm.org)}${branchLbl ? ` — ${escapeHtml(branchLbl)}` : ''}</span>
+              <span>الدرجة الكاملة: <b>${escapeHtml(_fmtArabicMarks(maxScore))}</b></span>
+              <span>إشراف: <b>${escapeHtml(room.createdByName || '')}</b></span>
+            </div>
           </div>
         </div>
       </div>
@@ -41391,7 +41613,7 @@ function eliteCopyExamPaperText(examId) {
   if (ex.desc) txt += `📌 ${ex.desc}\n`;
   txt += `━━━━━━━━━━━━\n`;
   (ex.questions || []).forEach((q, qi) => {
-    txt += `*${qi + 1}. ${q.text}* (${Number(q.marks) || 1} درجة)\n`;
+    txt += `*س${qi + 1}: ${q.text}* (${_fmtArabicMarks(Number(q.marks) || 1)})\n`;
     if (q.type === "text") {
       if (showKey && q.modelAnswer) txt += `   ✅ الإجابة: ${q.modelAnswer}\n`;
     } else {
@@ -41684,9 +41906,893 @@ function eliteCopyExamReportText(examId) {
   copyText(txt, "تم نسخ نتائج الامتحان للواتساب ✓");
 }
 
+
+// ==============================================================================
+// MAKIN v173: 100% GOOGLE DRIVE LIBRARY & MANDATORY CURRICULUM ENGINE
+// ZERO binary files/blobs in Firebase — stores ONLY lightweight metadata + Drive URLs!
+// Both Teacher Personal Library & Supervisor Branch Library sync seamlessly across devices.
+// ==============================================================================
+const LIB_CATEGORIES = [
+  "الكل",
+  "منهاج معتمد",
+  "تجويد وقرآن",
+  "آداب وسلوك",
+  "حديث وسيرة",
+  "فقه وعقيدة",
+  "عام"
+];
+
+let _libMode = "teacher"; // "teacher" | "supervisor"
+let _libView = "list";    // "list" | "add"
+let _libScopeTab = "all"; // "all" | "branch" | "personal"
+let _libCategory = "الكل";
+let _libSearch = "";
+let _libPersonalItems = []; // teacher_library/{uid}/items (metadata + Drive links only)
+let _libBranchItems = [];   // branch_library/{supId}/items (metadata + Drive links only)
+let _libBusy = false;
+let _libDraft = null;
+
+// In-App Fullscreen Viewer State
+let _libvItem = null;
+let _libvTextSize = 16;
+let _libvZoom = 1.0;
+let _libvLightRead = false;
+
+function _libGetPinnedSet() {
+  try {
+    const arr = JSON.parse(localStorage.getItem("makin_lib_pinned_v1") || "[]");
+    return new Set(Array.isArray(arr) ? arr : []);
+  } catch { return new Set(); }
+}
+
+function libTogglePin(itemId) {
+  const set = _libGetPinnedSet();
+  if (set.has(itemId)) set.delete(itemId);
+  else set.add(itemId);
+  try { localStorage.setItem("makin_lib_pinned_v1", JSON.stringify([...set])); } catch {}
+  renderLibraryModal();
+}
+
+function _libGetEffectiveSupId(u) {
+  if (!u) return "";
+  if (_libMode === "supervisor" && isUserSupervisorCapable(u)) return u.id;
+  if (u.supervisorId && u.supervisorStatus === "approved") return u.supervisorId;
+  if (isUserSupervisorCapable(u)) return u.id;
+  return "";
+}
+
+function _libLoadLocalCache(u) {
+  if (!u) return;
+  try {
+    const p = JSON.parse(localStorage.getItem(`makin_lib_personal_cache_${u.id}`) || "[]");
+    if (Array.isArray(p)) _libPersonalItems = p;
+  } catch { _libPersonalItems = []; }
+  try {
+    const supId = _libGetEffectiveSupId(u);
+    if (supId) {
+      const b = JSON.parse(localStorage.getItem(`makin_lib_branch_cache_${supId}`) || "[]");
+      if (Array.isArray(b)) _libBranchItems = b;
+    } else {
+      _libBranchItems = [];
+    }
+  } catch { _libBranchItems = []; }
+  updateLibraryDrawerBadge();
+}
+
+function _libSaveLocalCache(u) {
+  if (!u) return;
+  try { localStorage.setItem(`makin_lib_personal_cache_${u.id}`, JSON.stringify(_libPersonalItems)); } catch {}
+  const supId = _libGetEffectiveSupId(u);
+  if (supId) {
+    try { localStorage.setItem(`makin_lib_branch_cache_${supId}`, JSON.stringify(_libBranchItems)); } catch {}
+  }
+}
+
+function updateLibraryDrawerBadge() {
+  const b = document.getElementById("drawerLibraryBadge");
+  if (!b) return;
+  const total = (_libPersonalItems.length || 0) + (_libBranchItems.length || 0);
+  const mand = _libBranchItems.filter(x => x.mandatory).length;
+  if (mand > 0) {
+    b.textContent = `${mand} منهاج`;
+    b.className = "badge b-green";
+  } else if (total > 0) {
+    b.textContent = String(total);
+    b.className = "badge b-blue";
+  } else {
+    b.textContent = "Drive";
+    b.className = "badge b-green";
+  }
+}
+
+// ===== SMART GOOGLE DRIVE URL PARSER =====
+function _parseDriveUrl(rawUrl) {
+  const url = String(rawUrl || "").trim();
+  if (!url) return { valid: false, source: "none", embedUrl: "", downloadUrl: "", openUrl: "", isDirectImage: false, label: "" };
+  if (!/^https?:\/\//i.test(url)) {
+    return { valid: false, source: "invalid", embedUrl: "", downloadUrl: "", openUrl: url, isDirectImage: false, label: "الرابط يجب أن يبدأ بـ https://" };
+  }
+
+  // 1) Google Drive Folder
+  const mFolder = url.match(/drive\.google\.com\/(?:drive\/(?:u\/\d+\/)?folders\/|folderview\?id=)([A-Za-z0-9_-]{10,})/);
+  if (mFolder) {
+    const id = mFolder[1];
+    return {
+      valid: true,
+      source: "drive_folder",
+      driveId: id,
+      embedUrl: `https://drive.google.com/embeddedfolderview?id=${id}#list`,
+      downloadUrl: "",
+      openUrl: `https://drive.google.com/drive/folders/${id}`,
+      isDirectImage: false,
+      label: "رابط مجلد Google Drive صالح — ستظهر ملفات المجلد مباشرة داخل التطبيق ✓"
+    };
+  }
+
+  // 2) Google Drive File (PDF / Image / Word / PPT / Audio / Video)
+  const mFile = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=|thumbnail\?id=)([A-Za-z0-9_-]{10,})/);
+  if (mFile) {
+    const id = mFile[1];
+    return {
+      valid: true,
+      source: "drive_file",
+      driveId: id,
+      embedUrl: `https://drive.google.com/file/d/${id}/preview`,
+      downloadUrl: `https://drive.google.com/uc?export=download&id=${id}`,
+      openUrl: `https://drive.google.com/file/d/${id}/view`,
+      isDirectImage: false,
+      label: "رابط ملف Google Drive صالح — سيفتح مباشرة داخل التطبيق ✓"
+    };
+  }
+
+  // 3) Google Docs / Slides / Sheets
+  const mDocs = url.match(/docs\.google\.com\/(document|presentation|spreadsheets)\/d\/([A-Za-z0-9_-]{10,})/);
+  if (mDocs) {
+    const docType = mDocs[1], id = mDocs[2];
+    const suffix = docType === "presentation" ? "embed" : "preview";
+    return {
+      valid: true,
+      source: "google_docs",
+      driveId: id,
+      embedUrl: `https://docs.google.com/${docType}/d/${id}/${suffix}`,
+      downloadUrl: "",
+      openUrl: url,
+      isDirectImage: false,
+      label: "رابط مستند Google صالح — سيفتح مباشرة داخل التطبيق ✓"
+    };
+  }
+
+  // 4) Direct Image URL
+  if (/\.(jpe?g|png|webp|gif)(\?|#|$)/i.test(url)) {
+    return {
+      valid: true,
+      source: "direct_image",
+      embedUrl: url,
+      downloadUrl: url,
+      openUrl: url,
+      isDirectImage: true,
+      label: "رابط صورة مباشر — ستُعرض بالتكبير داخل التطبيق ✓"
+    };
+  }
+
+  // 5) Direct PDF URL
+  if (/\.pdf(\?|#|$)/i.test(url)) {
+    return {
+      valid: true,
+      source: "direct_pdf",
+      embedUrl: `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(url)}`,
+      downloadUrl: url,
+      openUrl: url,
+      isDirectImage: false,
+      label: "رابط ملف PDF مباشر — سيفتح داخل التطبيق ✓"
+    };
+  }
+
+  // 6) Generic HTTPS Link
+  return {
+    valid: true,
+    source: "web_link",
+    embedUrl: url,
+    downloadUrl: "",
+    openUrl: url,
+    isDirectImage: false,
+    label: "رابط خارجي صالح (لأفضل عرض داخل التطبيق يُفضّل رابط Google Drive)"
+  };
+}
+
+async function libRefreshFromCloud(notify = false) {
+  const u = getCurrentAccountUser();
+  if (!u) return;
+  _libLoadLocalCache(u);
+
+  if (!navigator.onLine || !_fbDb) {
+    renderLibraryModal();
+    if (notify) showToast("⚠️ وضع أوفلاين — تظهر آخر قائمة محفوظة لديك");
+    return;
+  }
+
+  const supId = _libGetEffectiveSupId(u);
+  const tasks = [];
+
+  // 1) Branch Library (Supervisor Curriculum — tiny text metadata only!)
+  if (supId) {
+    tasks.push((async () => {
+      const remoteObj = await fbDbGet(`branch_library/${supId}/items`);
+      if (remoteObj && typeof remoteObj === "object") {
+        _libBranchItems = Object.values(remoteObj)
+          .filter(x => x && x.id)
+          .map(x => Object.assign({}, x, { scope: "branch", supId }))
+          .sort((a, b) => (Number(b.mandatory ? 1 : 0) - Number(a.mandatory ? 1 : 0)) || (b.createdAt || "").localeCompare(a.createdAt || ""));
+      } else {
+        _libBranchItems = [];
+      }
+    })());
+  } else {
+    _libBranchItems = [];
+  }
+
+  // 2) Teacher Personal Library (tiny text metadata + Drive links only!)
+  if (_libMode === "teacher" && u.id) {
+    tasks.push((async () => {
+      const remPers = await fbDbGet(`teacher_library/${u.id}/items`);
+      if (remPers && typeof remPers === "object") {
+        _libPersonalItems = Object.values(remPers)
+          .filter(x => x && x.id)
+          .map(x => Object.assign({}, x, { scope: "personal", ownerId: u.id }))
+          .sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+      } else {
+        _libPersonalItems = [];
+      }
+    })());
+  }
+
+  await Promise.all(tasks);
+  _libSaveLocalCache(u);
+  updateLibraryDrawerBadge();
+  renderLibraryModal();
+  if (notify) showToast("✓ تم تحديث المكتبة والمناهج بنجاح");
+}
+
+async function openLibraryModal(mode = "teacher") {
+  const u = getCurrentAccountUser();
+  if (!u) { showToast("يرجى تسجيل الدخول أولاً"); return; }
+  _libMode = (mode === "supervisor" && isUserSupervisorCapable(u)) ? "supervisor" : "teacher";
+  _libView = "list";
+  _libDraft = null;
+  _libSearch = "";
+  _libCategory = "الكل";
+  _libScopeTab = _libMode === "supervisor" ? "branch" : "all";
+  openModal("libraryModal");
+  _libLoadLocalCache(u);
+  renderLibraryModal();
+  if (navigator.onLine) {
+    libRefreshFromCloud(false).catch(() => {});
+  }
+}
+
+function libGoBack() {
+  if (_libView !== "list") {
+    _libView = "list";
+    _libDraft = null;
+    renderLibraryModal();
+    return;
+  }
+  closeModal("libraryModal");
+}
+
+function _libKindInfo(kind) {
+  if (kind === "drive_file" || kind === "pdf" || kind === "link") return { ico: "file-pdf", cls: "pdf", label: "PDF / ملف" };
+  if (kind === "drive_image" || kind === "images") return { ico: "image", cls: "images", label: "صور درس" };
+  if (kind === "drive_folder") return { ico: "archive", cls: "folder", label: "مجلد" };
+  return { ico: "file-text", cls: "text", label: "ملخص" };
+}
+
+function renderLibraryModal() {
+  const u = getCurrentAccountUser();
+  const titleEl = document.getElementById("libModalTitle");
+  const subEl = document.getElementById("libModalSub");
+  const backBtn = document.getElementById("libHeaderBackBtn");
+  const emblem = document.getElementById("libHeaderEmblem");
+  const refBtn = document.getElementById("libRefreshBtn");
+  const tabsBar = document.getElementById("libTabsBar");
+  const body = document.getElementById("libModalBody");
+  const footer = document.getElementById("libModalFooter");
+  if (!u || !body || !tabsBar) return;
+
+  footer.style.display = "none";
+  footer.innerHTML = "";
+
+  const isSupMode = _libMode === "supervisor";
+  if (_libView === "add") {
+    const isEdit = Boolean(_libDraft?.editId);
+    titleEl.textContent = isEdit
+      ? "تعديل مادة في المكتبة"
+      : (isSupMode ? "إضافة منهاج لصرحك (Google Drive)" : "إضافة ملف أو درس لمكتبتي (Drive)");
+    subEl.textContent = isSupMode
+      ? `يُعمَّم تلقائياً على جميع معلمي ${u.branchName || 'الصرح'} • 0% استهلاك من Firebase`
+      : "يُحفظ الرابط بحسابك ويظهر على كل أجهزتك بدون استهلاك مساحة";
+    backBtn.style.display = "inline-flex";
+    if (emblem) emblem.style.display = "none";
+    refBtn.style.display = "none";
+    tabsBar.style.display = "none";
+    _renderLibAddView(body, footer, u, isSupMode);
+    return;
+  }
+
+  backBtn.style.display = "none";
+  if (emblem) emblem.style.display = "inline-flex";
+  refBtn.style.display = "inline-flex";
+
+  if (isSupMode) {
+    titleEl.textContent = `مكتبة ${u.branchName || 'الصرح'}`;
+    subEl.textContent = `مناهج Google Drive المعتمدة للمعلمين (${_libBranchItems.length} مادة)`;
+    tabsBar.style.display = "none";
+  } else {
+    const supName = u.supervisorBranchName || u.supervisorName || "الصرح";
+    titleEl.textContent = "المكتبة والمناهج";
+    subEl.textContent = u.supervisorId && u.supervisorStatus === "approved"
+      ? `منهاج ${supName} (${_libBranchItems.length}) • مكتبتي (${_libPersonalItems.length})`
+      : `ملفاتي ودروسي على Drive (${_libPersonalItems.length})`;
+    tabsBar.style.display = "grid";
+    tabsBar.innerHTML = `
+      <button type="button" class="lib-tab-btn ${_libScopeTab==='all'?'on':''}" onclick="_libScopeTab='all'; renderLibraryModal();"><span>الكل (${_libBranchItems.length + _libPersonalItems.length})</span></button>
+      <button type="button" class="lib-tab-btn ${_libScopeTab==='branch'?'on':''}" onclick="_libScopeTab='branch'; renderLibraryModal();">${mkIcon("building")}<span>منهاج الصرح (${_libBranchItems.length})</span></button>
+      <button type="button" class="lib-tab-btn ${_libScopeTab==='personal'?'on':''}" onclick="_libScopeTab='personal'; renderLibraryModal();">${mkIcon("file")}<span>مكتبتي (${_libPersonalItems.length})</span></button>`;
+  }
+
+  let items = [];
+  if (isSupMode || _libScopeTab === "branch") {
+    items = [..._libBranchItems];
+  } else if (_libScopeTab === "personal") {
+    items = [..._libPersonalItems];
+  } else {
+    items = [..._libBranchItems, ..._libPersonalItems];
+  }
+
+  const pinnedSet = _libGetPinnedSet();
+  const nq = normalizeSearchArabic(_libSearch);
+
+  items = items.filter(it => {
+    if (_libCategory !== "الكل" && (it.category || "عام") !== _libCategory) return false;
+    if (nq) {
+      const hay = normalizeSearchArabic(`${it.title || ''} ${it.category || ''} ${it.note || ''}`);
+      if (!matchesArabicQuery(hay, nq)) return false;
+    }
+    return true;
+  });
+
+  items.sort((a, b) => {
+    const pa = pinnedSet.has(a.id) ? 1 : 0;
+    const pb = pinnedSet.has(b.id) ? 1 : 0;
+    if (pb !== pa) return pb - pa;
+    const ma = (a.scope === "branch" && a.mandatory) ? 1 : 0;
+    const mb = (b.scope === "branch" && b.mandatory) ? 1 : 0;
+    if (mb !== ma) return mb - ma;
+    const sa = a.scope === "branch" ? 1 : 0;
+    const sb = b.scope === "branch" ? 1 : 0;
+    if (sb !== sa) return sb - sa;
+    return (b.createdAt || "").localeCompare(a.createdAt || "");
+  });
+
+  const mandCount = _libBranchItems.filter(x => x.mandatory).length;
+
+  body.innerHTML = `
+    ${isSupMode ? `
+      <div class="el-info-strip gold">
+        ${mkIcon("building")}
+        <span>تعمل المكتبة بالكامل عبر <b>Google Drive</b> بأحجام غير محدودة وبدون أي استهلاك من حصة Firebase. أي كتاب أو مجلد أو صور دروس تضيفها هنا تظهر تلقائياً في مكتبة جميع معلمي <b>${escapeHtml(u.branchName || 'صرحك')}</b>.</span>
+      </div>` : (mandCount > 0 && _libScopeTab !== "personal" ? `
+      <div class="el-info-strip green">
+        ${mkIcon("check-circle")}
+        <span>يوجد <b>${mandCount} ${mandCount === 1 ? 'منهاج معتمد' : 'مناهج معتمدة'}</b> من مشرف الصرح مثبّتة في أعلى مكتبتك — اضغط «فتح فوري» للعرض داخل البرنامج مباشرة.</span>
+      </div>` : `
+      <div class="el-info-strip">
+        ${mkIcon("cloud")}
+        <span>أضف روابط كتبك أو صور دروسك أو مجلداتك من <b>Google Drive</b> — تُحفظ على حسابك وتفتح فوراً داخل التطبيق مهما كان حجم الكتاب.</span>
+      </div>`)}
+
+    <div style="display:flex; gap:7px; margin-bottom:9px;">
+      <button type="button" class="el-btn el-btn-navy" style="flex:1;" onclick="libOpenAddForm()">
+        ${mkIcon("plus")}<span>${isSupMode ? 'إضافة منهاج / كتاب للصرح (Drive)' : 'إضافة كتاب أو صور درس (Drive)'}</span>
+      </button>
+    </div>
+
+    <div class="el-form-card" style="padding:8px 10px; margin-bottom:8px;">
+      <input type="text" value="${escapeHtml(_libSearch)}" placeholder="ابحث في المكتبة بعنوان الكتاب أو الدرس..." oninput="_libSearch=this.value; renderLibraryModal();" style="width:100%; height:36px; padding:0 10px; border:1px solid var(--line-strong); border-radius:9px; background:var(--bg); color:var(--ink-900); font-size:12.5px; font-weight:700;">
+    </div>
+
+    <div class="lib-cat-strip">
+      ${LIB_CATEGORIES.map(c => `<button type="button" class="lib-cat-pill ${_libCategory===c?'on':''}" onclick="_libCategory='${escapeHtml(c)}'; renderLibraryModal();">${escapeHtml(c)}</button>`).join("")}
+    </div>
+
+    ${items.length ? items.map(it => {
+      const k = _libKindInfo(it.kind);
+      const isBranch = it.scope === "branch";
+      const isMand = isBranch && Boolean(it.mandatory);
+      const isPinned = pinnedSet.has(it.id);
+      const canManage = isSupMode ? isBranch : !isBranch;
+      return `
+        <div class="lib-item-card ${isMand ? 'is-mandatory' : (isBranch ? 'is-sup' : '')}">
+          <div class="lib-item-top" onclick="libOpenItem('${it.id}','${it.scope}')">
+            <div class="lib-type-ico ${k.cls}">
+              ${mkIcon(k.ico)}
+              <span>${k.label}</span>
+            </div>
+            <div class="lib-item-info">
+              <div class="lib-item-title">${isPinned ? '📌 ' : ''}${escapeHtml(it.title || 'ملف')}</div>
+              <div class="lib-item-meta">
+                ${isMand ? `<span class="badge b-green">منهاج إلزامي من المشرف</span>` : (isBranch ? `<span class="badge b-orange">معتمد من المشرف</span>` : `<span class="badge b-slate">مكتبتي</span>`)}
+                <span class="badge b-blue">${escapeHtml(it.category || 'عام')}</span>
+                ${it.kind !== 'text' ? `<span style="color:var(--green);">• Google Drive</span>` : `<span style="color:var(--ink-500);">• درس نصّي</span>`}
+              </div>
+              ${it.note ? `<div class="lib-item-note">${escapeHtml(it.note)}</div>` : ''}
+            </div>
+          </div>
+
+          <div class="lib-item-acts">
+            <button type="button" class="el-btn el-btn-sm el-btn-navy" style="flex:1.4;" onclick="libOpenItem('${it.id}','${it.scope}')">${mkIcon("eye")}<span>فتح فوري</span></button>
+            <button type="button" class="el-btn el-btn-sm ${isPinned ? 'el-btn-gold' : 'el-btn-soft'}" onclick="libTogglePin('${it.id}')" title="تثبيت في الأعلى">${isPinned ? 'مثبّت' : 'تثبيت'}</button>
+            ${(isSupMode && isBranch) ? `<button type="button" class="el-btn el-btn-sm ${isMand ? 'el-btn-green' : 'el-btn-outline'}" onclick="libSupToggleMandatory('${it.id}')" title="تغيير حالة الإلزام">${isMand ? 'إلزامي ✓' : 'اختياري'}</button>` : ''}
+            ${canManage ? `<button type="button" class="el-btn el-btn-icon el-btn-soft" onclick="libEditItem('${it.id}','${it.scope}')" title="تعديل">${mkIcon("edit")}</button>` : ''}
+            ${canManage ? `<button type="button" class="el-btn el-btn-icon el-btn-danger" onclick="libDeleteItem('${it.id}','${it.scope}')" title="حذف">${mkIcon("trash")}</button>` : ''}
+          </div>
+        </div>`;
+    }).join("") : `
+      <div class="empty-state" style="padding:26px 12px;">
+        <h3>${_libSearch || _libCategory !== 'الكل' ? 'لا توجد نتائج مطابقة للبحث' : (isSupMode ? 'مكتبة الصرح فارغة حالياً' : 'لا توجد ملفات في المكتبة بعد')}</h3>
+        <p style="font-size:12px; line-height:1.65;">${isSupMode
+          ? 'ارفع كتب أو صور المنهاج على Google Drive ثم اضغط «إضافة منهاج / كتاب للصرح» والصق الرابط ليصل تلقائياً لجميع معلمي الصرح.'
+          : 'ارفع ملفاتك أو صور دروسك على Google Drive ثم اضغط «إضافة كتاب أو صور درس» والصق الرابط لتفتحها فوراً داخل البرنامج في كل جلسة.'}</p>
+      </div>`}
+  `;
+}
+
+// ===== ADD / EDIT LIBRARY ITEM FORM (100% GOOGLE DRIVE + LIGHT TEXT) =====
+function libOpenAddForm() {
+  _libDraft = {
+    editId: "",
+    kind: "drive_file", // "drive_file" | "drive_image" | "drive_folder" | "text"
+    title: "",
+    category: _libMode === "supervisor" ? "منهاج معتمد" : "تجويد وقرآن",
+    note: "",
+    mandatory: _libMode === "supervisor",
+    notifyTeachers: _libMode === "supervisor",
+    url: "",
+    textBody: ""
+  };
+  _libView = "add";
+  renderLibraryModal();
+}
+
+function libEditItem(itemId, scope) {
+  const list = scope === "branch" ? _libBranchItems : _libPersonalItems;
+  const it = list.find(x => x.id === itemId);
+  if (!it) return;
+  _libDraft = {
+    editId: it.id,
+    kind: (it.kind === "pdf" || it.kind === "link") ? "drive_file" : (it.kind === "images" ? "drive_image" : (it.kind || "drive_file")),
+    title: it.title || "",
+    category: it.category || "عام",
+    note: it.note || "",
+    mandatory: Boolean(it.mandatory),
+    notifyTeachers: false,
+    url: it.url || "",
+    textBody: it.textBody || ""
+  };
+  _libView = "add";
+  renderLibraryModal();
+}
+
+function _syncLibDraftFromDom() {
+  const d = _libDraft;
+  if (!d) return;
+  const t = document.getElementById("libAddTitle");
+  const c = document.getElementById("libAddCat");
+  const n = document.getElementById("libAddNote");
+  const tb = document.getElementById("libAddTextBody");
+  const u = document.getElementById("libAddUrl");
+  if (t) d.title = t.value.trim();
+  if (c) d.category = c.value;
+  if (n) d.note = n.value.trim();
+  if (tb) d.textBody = tb.value;
+  if (u) d.url = u.value.trim();
+}
+
+async function libPasteDriveUrl() {
+  _syncLibDraftFromDom();
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.readText === "function") {
+      const clip = String(await navigator.clipboard.readText() || "").trim();
+      if (clip) {
+        _libDraft.url = clip;
+        const p = _parseDriveUrl(clip);
+        if (p.source === "drive_folder") _libDraft.kind = "drive_folder";
+        renderLibraryModal();
+        showToast("✓ تم لصق الرابط من الحافظة");
+        return;
+      }
+    }
+  } catch {}
+  const inp = document.getElementById("libAddUrl");
+  if (inp) { inp.focus(); inp.select(); }
+  showToast("اضغط مطوّلاً داخل خانة الرابط واختر «لصق»");
+}
+
+function libOnUrlInput(val) {
+  if (!_libDraft) return;
+  _libDraft.url = String(val || "").trim();
+  const p = _parseDriveUrl(_libDraft.url);
+  if (p.source === "drive_folder" && _libDraft.kind !== "drive_folder") {
+    _libDraft.kind = "drive_folder";
+  }
+  const box = document.getElementById("libUrlStatusBox");
+  if (!box) return;
+  if (!_libDraft.url) { box.innerHTML = ""; return; }
+  box.innerHTML = `<div class="lib-url-status ${p.valid ? 'ok' : 'warn'}">${escapeHtml(p.label)}</div>`;
+}
+
+function libPreviewDraftUrl() {
+  _syncLibDraftFromDom();
+  const d = _libDraft;
+  if (!d || !d.url) { showToast("الصق رابط Google Drive أولاً"); return; }
+  const p = _parseDriveUrl(d.url);
+  if (!p.valid) { showToast(p.label || "الرابط غير صالح"); return; }
+  _libvItem = {
+    id: "_preview",
+    title: d.title || "معاينة الرابط",
+    category: d.category || "عام",
+    kind: d.kind,
+    url: d.url,
+    scope: _libMode === "supervisor" ? "branch" : "personal"
+  };
+  _libvZoom = 1.0;
+  document.getElementById("libvTitle").textContent = _libvItem.title;
+  openModal("libraryViewerModal");
+  _renderLibViewerStage();
+}
+
+function _renderLibAddView(body, footer, u, isSupMode) {
+  const d = _libDraft;
+  if (!d) { _libView = "list"; renderLibraryModal(); return; }
+  const isDriveKind = d.kind !== "text";
+  const parsed = isDriveKind ? _parseDriveUrl(d.url) : null;
+
+  body.innerHTML = `
+    <div class="el-form-card accent-navy">
+      <div class="el-form-hdr">
+        <div class="el-form-hdr-l"><b>نوع المادة التعليمية</b></div>
+        ${isDriveKind ? `<button type="button" class="el-btn el-btn-xs el-btn-soft" onclick="window.open('https://drive.google.com/drive/my-drive','_blank','noopener')">${mkIcon("cloud-up")}<span>فتح Google Drive</span></button>` : ''}
+      </div>
+
+      <div class="lib-kind-4">
+        <button type="button" class="lib-kind-btn ${d.kind==='drive_file'?'on':''}" onclick="_syncLibDraftFromDom(); _libDraft.kind='drive_file'; renderLibraryModal();">${mkIcon("file-pdf")}<span>كتاب / PDF</span></button>
+        <button type="button" class="lib-kind-btn ${d.kind==='drive_image'?'on':''}" onclick="_syncLibDraftFromDom(); _libDraft.kind='drive_image'; renderLibraryModal();">${mkIcon("image")}<span>صور درس</span></button>
+        <button type="button" class="lib-kind-btn ${d.kind==='drive_folder'?'on':''}" onclick="_syncLibDraftFromDom(); _libDraft.kind='drive_folder'; renderLibraryModal();">${mkIcon("archive")}<span>مجلد Drive</span></button>
+        <button type="button" class="lib-kind-btn ${d.kind==='text'?'on':''}" onclick="_syncLibDraftFromDom(); _libDraft.kind='text'; renderLibraryModal();">${mkIcon("file-text")}<span>ملخص نصّي</span></button>
+      </div>
+
+      ${isDriveKind ? `
+        <div class="lib-drive-steps">
+          <b>خطوات الإضافة من Google Drive (أي حجم مجاناً وبدون تأثير على Firebase):</b><br>
+          1) ارفع ${d.kind==='drive_folder' ? 'ملفاتك أو صورك داخل مجلد' : (d.kind==='drive_image' ? 'الصورة أو مجلد الصور' : 'الكتاب أو الملف')} على <b>Google Drive</b>.<br>
+          2) اضغط <b>مشاركة</b> ← اختر <b>«أي شخص لديه الرابط (عارض)»</b> ← <b>نسخ الرابط</b>.<br>
+          3) الصق الرابط هنا واضغط حفظ ليفتح فوراً داخل البرنامج.
+        </div>` : ''}
+
+      <div class="el-field-v166">
+        <label><span>عنوان الكتاب أو الدرس *</span></label>
+        <input type="text" id="libAddTitle" value="${escapeHtml(d.title)}" placeholder="مثال: كتاب أحكام التجويد الميسّر">
+      </div>
+
+      <div class="el-field-v166">
+        <label><span>التصنيف</span></label>
+        <select id="libAddCat">
+          ${LIB_CATEGORIES.filter(x => x !== "الكل").map(c => `<option value="${escapeHtml(c)}" ${d.category===c?'selected':''}>${escapeHtml(c)}</option>`).join("")}
+        </select>
+      </div>
+
+      ${isDriveKind ? `
+        <div class="el-field-v166">
+          <label>
+            <span>رابط Google Drive *</span>
+            <button type="button" class="el-btn el-btn-xs el-btn-outline" style="height:26px;" onclick="libPreviewDraftUrl()">${mkIcon("eye")}<span>اختبار الفتح</span></button>
+          </label>
+          <div class="lib-url-row">
+            <input type="url" id="libAddUrl" value="${escapeHtml(d.url)}" dir="ltr" style="text-align:right;" placeholder="https://drive.google.com/file/d/..." oninput="libOnUrlInput(this.value)">
+            <button type="button" class="el-btn el-btn-soft" style="flex-shrink:0;" onclick="libPasteDriveUrl()">${mkIcon("copy")}<span>لصق</span></button>
+          </div>
+          <div id="libUrlStatusBox">${d.url ? `<div class="lib-url-status ${parsed.valid ? 'ok' : 'warn'}">${escapeHtml(parsed.label)}</div>` : ''}</div>
+        </div>` : `
+        <div class="el-field-v166">
+          <label><span>محتوى الملخص النصّي *</span><span style="font-size:10.5px; color:var(--ink-500);">حتى 8,000 حرف</span></label>
+          <textarea id="libAddTextBody" rows="6" maxlength="8000" placeholder="اكتب أو الصق نص الدرس أو الملخص هنا ليُقرأ بوضوح أثناء الحلقة...">${escapeHtml(d.textBody)}</textarea>
+        </div>`}
+
+      <div class="el-field-v166" style="margin-bottom:${isSupMode ? '10px' : '0'};">
+        <label><span>ملاحظة أو توجيه (اختياري)</span></label>
+        <input type="text" id="libAddNote" value="${escapeHtml(d.note)}" placeholder="مثال: يُعطى درس واحد كل أربعاء — ص 12 إلى 18">
+      </div>
+
+      ${isSupMode ? `
+        <button type="button" class="el-toggle-card" style="margin-bottom:7px;" onclick="_syncLibDraftFromDom(); _libDraft.mandatory=!_libDraft.mandatory; renderLibraryModal();">
+          <div>
+            <b>فرض كمنهاج إلزامي ومعتمد على جميع معلمي الصرح</b>
+            <small>يظهر مثبّتاً في أعلى مكتبة كل معلم تحت إشرافك بشارة «منهاج إلزامي»</small>
+          </div>
+          <span class="m-switch ${d.mandatory ? 'on' : ''}"></span>
+        </button>
+        ${!d.editId ? `
+        <button type="button" class="el-toggle-card" style="margin-bottom:0;" onclick="_syncLibDraftFromDom(); _libDraft.notifyTeachers=!_libDraft.notifyTeachers; renderLibraryModal();">
+          <div>
+            <b>إرسال إشعار تلقائي لمعلمي الصرح بالمنهاج الجديد</b>
+            <small>يصلهم تنبيه مباشر في رسائل المشرف بوجود المادة الجديدة في المكتبة</small>
+          </div>
+          <span class="m-switch ${d.notifyTeachers ? 'on' : ''}"></span>
+        </button>` : ''}` : ''}
+    </div>`;
+
+  footer.style.display = "flex";
+  footer.innerHTML = `
+    <button type="button" class="el-btn el-btn-outline" onclick="libGoBack()">إلغاء</button>
+    <button type="button" id="libSaveItemBtn" class="el-btn el-btn-green" style="flex:1;" onclick="libSaveDraftItem()">${mkIcon("check")}<span>${d.editId ? 'حفظ التعديلات' : (isSupMode ? 'حفظ وتعميم على معلمي الصرح' : 'حفظ في مكتبتي')}</span></button>`;
+}
+
+async function libSaveDraftItem() {
+  const u = getCurrentAccountUser();
+  const d = _libDraft;
+  if (!u || !d || _libBusy) return;
+  _syncLibDraftFromDom();
+
+  if (!d.title) { showToast("أدخل عنوان الكتاب أو الدرس أولاً"); return; }
+  if (d.kind === "text") {
+    if (!String(d.textBody || "").trim()) { showToast("اكتب محتوى الملخص النصّي أولاً"); return; }
+    if (d.textBody.length > 8000) { showToast("⚠️ النص طويل جداً — للكتب الكبيرة ارفعها على Google Drive وأضف الرابط"); return; }
+  } else {
+    const p = _parseDriveUrl(d.url);
+    if (!p.valid) { showToast(p.label || "أدخل رابط Google Drive صحيحاً يبدأ بـ https://"); return; }
+    if (p.source === "drive_folder") d.kind = "drive_folder";
+  }
+
+  if (!navigator.onLine) {
+    showToast("⚠️ يلزم الاتصال بالإنترنت لحفظ الرابط ومزامنته على حسابك");
+    return;
+  }
+
+  const isSupMode = _libMode === "supervisor";
+  _libBusy = true;
+  const btn = document.getElementById("libSaveItemBtn");
+  if (btn) { btn.disabled = true; btn.innerHTML = `${mkIcon("refresh")}<span>جاري الحفظ...</span>`; }
+
+  try {
+    const isEdit = Boolean(d.editId);
+    const itemId = isEdit ? d.editId : uid("lib");
+    const nowIso = new Date().toISOString();
+
+    // Lightweight JSON metadata ONLY — ZERO binary files or blobs ever sent to Firebase!
+    const meta = {
+      id: itemId,
+      scope: isSupMode ? "branch" : "personal",
+      ownerId: u.id,
+      supId: isSupMode ? u.id : "",
+      title: d.title,
+      category: d.category || "عام",
+      kind: d.kind,
+      note: d.note || "",
+      mandatory: isSupMode ? Boolean(d.mandatory) : false,
+      url: d.kind === "text" ? "" : d.url,
+      textBody: d.kind === "text" ? String(d.textBody || "").slice(0, 8000) : "",
+      authorName: u.name || "",
+      branchName: u.branchName || getBrandMeta().branch || "",
+      createdAt: isEdit
+        ? ((isSupMode ? _libBranchItems : _libPersonalItems).find(x => x.id === itemId)?.createdAt || nowIso)
+        : nowIso,
+      updatedAt: nowIso
+    };
+
+    const fbPath = isSupMode
+      ? `branch_library/${u.id}/items/${itemId}`
+      : `teacher_library/${u.id}/items/${itemId}`;
+    const ok = await fbDbSet(fbPath, meta);
+    if (!ok) {
+      showToast("❌ تعذّر الحفظ — تأكد من نشر قواعد Firebase المحدّثة للمكتبة");
+      return;
+    }
+
+    if (isSupMode) {
+      _libBranchItems = _libBranchItems.filter(x => x.id !== itemId);
+      _libBranchItems.unshift(meta);
+      if (!isEdit && d.notifyTeachers) {
+        try {
+          const msgObj = {
+            id: uid("msg"),
+            text: `📚 ${meta.mandatory ? 'منهاج إلزامي جديد في المكتبة' : 'مادة جديدة في مكتبة الصرح'}: «${meta.title}» (${meta.category})${meta.note ? '\n📌 ' + meta.note : ''}\nافتح القائمة ← المكتبة والمناهج للاطلاع عليها فوراً.`,
+            targetTeacherId: "ALL",
+            targetName: "جميع المعلمين",
+            createdAt: nowIso,
+            readBy: {}
+          };
+          const arr = Array.isArray(tibyanAccounts.messages?.[u.id]) ? tibyanAccounts.messages[u.id] : [];
+          arr.unshift(msgObj);
+          if (!tibyanAccounts.messages) tibyanAccounts.messages = {};
+          tibyanAccounts.messages[u.id] = arr;
+          saveAccountsState();
+          fbDbSet(`messages/${u.id}`, arr).catch(() => {});
+        } catch {}
+      }
+    } else {
+      _libPersonalItems = _libPersonalItems.filter(x => x.id !== itemId);
+      _libPersonalItems.unshift(meta);
+    }
+
+    _libSaveLocalCache(u);
+    _libDraft = null;
+    _libView = "list";
+    if (!isSupMode) _libScopeTab = "all";
+    updateLibraryDrawerBadge();
+    renderLibraryModal();
+    showToast(isEdit
+      ? "✓ تم حفظ التعديلات بنجاح"
+      : (isSupMode ? `✓ تم نشر «${meta.title}» وتعميمه على جميع معلمي الصرح` : `✓ تم حفظ «${meta.title}» في مكتبتك ومزامنته على حسابك`));
+  } finally {
+    _libBusy = false;
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function libSupToggleMandatory(itemId) {
+  const u = getCurrentAccountUser();
+  const it = _libBranchItems.find(x => x.id === itemId);
+  if (!u || !it || _libMode !== "supervisor") return;
+  if (!navigator.onLine) { showToast("⚠️ يلزم الاتصال بالإنترنت"); return; }
+  const nextVal = !it.mandatory;
+  const ok = await fbDbSet(`branch_library/${u.id}/items/${itemId}/mandatory`, nextVal);
+  if (!ok) { showToast("❌ تعذّر تحديث الحالة"); return; }
+  it.mandatory = nextVal;
+  _libSaveLocalCache(u);
+  renderLibraryModal();
+  showToast(nextVal ? "✓ تم تثبيت المادة كمنهاج إلزامي للمعلمين" : "تم تحويل المادة إلى منهاج اختياري");
+}
+
+async function libDeleteItem(itemId, scope) {
+  const u = getCurrentAccountUser();
+  if (!u) return;
+  const list = scope === "branch" ? _libBranchItems : _libPersonalItems;
+  const it = list.find(x => x.id === itemId);
+  if (!it) return;
+  if (scope === "branch" && _libMode !== "supervisor") {
+    showToast("هذا المنهاج معتمد من المشرف ولا يمكن حذفه من حساب المعلم");
+    return;
+  }
+  const msg = scope === "branch"
+    ? `حذف «${it.title}» من مكتبة الصرح ومن جميع المعلمين؟`
+    : `حذف «${it.title}» من مكتبتك؟`;
+  if (!(await makinConfirm(msg, { title: "حذف من المكتبة", danger: true, okText: "حذف" }))) return;
+
+  if (scope === "branch") {
+    await fbDbSet(`branch_library/${u.id}/items/${itemId}`, null).catch(() => {});
+    _libBranchItems = _libBranchItems.filter(x => x.id !== itemId);
+  } else {
+    await fbDbSet(`teacher_library/${u.id}/items/${itemId}`, null).catch(() => {});
+    _libPersonalItems = _libPersonalItems.filter(x => x.id !== itemId);
+  }
+  _libSaveLocalCache(u);
+  updateLibraryDrawerBadge();
+  renderLibraryModal();
+  showToast("تم الحذف من المكتبة ✓");
+}
+
+// ==============================================================================
+// BUILT-IN INSTANT GOOGLE DRIVE & TEXT FULLSCREEN VIEWER
+// ==============================================================================
+function libOpenItem(itemId, scope) {
+  const list = scope === "branch" ? _libBranchItems : _libPersonalItems;
+  const item = list.find(x => x.id === itemId);
+  if (!item) return;
+
+  _libvItem = item;
+  _libvZoom = 1.0;
+  document.getElementById("libvTitle").textContent = item.title || "عرض الملف";
+  openModal("libraryViewerModal");
+  _renderLibViewerStage();
+}
+
+function _renderLibViewerStage() {
+  const item = _libvItem;
+  const stage = document.getElementById("libvStage");
+  const dock = document.getElementById("libvDock");
+  const shell = document.getElementById("libViewerShell");
+  if (!item || !stage || !dock) return;
+
+  shell.classList.toggle("light-read", _libvLightRead);
+  const nightBtn = document.getElementById("libvNightBtn");
+  if (nightBtn) nightBtn.textContent = _libvLightRead ? "🌙" : "☀️";
+
+  if (item.kind === "text") {
+    document.getElementById("libvSub").textContent = `${item.category || 'ملخص نصّي'} • حجم الخط ${_libvTextSize}`;
+    stage.innerHTML = `<div class="libv-text-paper" style="font-size:${_libvTextSize}px;">${escapeHtml(item.textBody || '')}</div>`;
+    dock.innerHTML = `
+      <div class="libv-dock-grp">
+        <button type="button" class="libv-btn" onclick="_libvTextSize=Math.max(13,_libvTextSize-2); _renderLibViewerStage();">A−</button>
+        <button type="button" class="libv-btn" onclick="_libvTextSize=16; _renderLibViewerStage();">عادي</button>
+        <button type="button" class="libv-btn" onclick="_libvTextSize=Math.min(28,_libvTextSize+2); _renderLibViewerStage();">A+</button>
+      </div>
+      <div class="libv-dock-grp">
+        <button type="button" class="libv-btn gold" onclick="copyText(_libvItem?.textBody || '', 'تم نسخ نص الدرس ✓')">نسخ النص</button>
+      </div>`;
+    return;
+  }
+
+  const parsed = _parseDriveUrl(item.url || "");
+  if (!parsed.valid) {
+    document.getElementById("libvSub").textContent = "رابط غير صالح";
+    stage.innerHTML = `<div style="margin:auto; text-align:center; padding:26px;"><b style="color:#fca5a5;">الرابط المحفوظ غير صالح</b></div>`;
+    dock.innerHTML = "";
+    return;
+  }
+
+  if (parsed.isDirectImage) {
+    document.getElementById("libvSub").textContent = `${item.category || 'صورة درس'} • تكبير ${Math.round(_libvZoom * 100)}%`;
+    stage.innerHTML = `<div class="libv-canvas-wrap"><img class="libv-img-view" src="${escapeHtml(parsed.embedUrl)}" alt="${escapeHtml(item.title)}" style="width:${Math.round(_libvZoom * 100)}%; max-width:${_libvZoom <= 1.01 ? '100%' : 'none'};"></div>`;
+    dock.innerHTML = `
+      <div class="libv-dock-grp">
+        <button type="button" class="libv-btn" onclick="libViewerZoom(-0.25)">−</button>
+        <button type="button" class="libv-btn" onclick="libViewerZoom(0)">100%</button>
+        <button type="button" class="libv-btn" onclick="libViewerZoom(0.25)">+</button>
+      </div>
+      <div class="libv-dock-grp">
+        <button type="button" class="libv-btn gold" onclick="libViewerSaveExternal()">فتح / تحميل</button>
+      </div>`;
+    return;
+  }
+
+  document.getElementById("libvSub").textContent = `${item.category || 'عام'}${item.scope === 'branch' ? ' • منهاج الصرح' : ' • مكتبتي'} • Google Drive`;
+  stage.innerHTML = `
+    <div class="libv-iframe-wrap">
+      <iframe src="${escapeHtml(parsed.embedUrl)}" allow="autoplay; fullscreen" allowfullscreen loading="eager"></iframe>
+    </div>`;
+  dock.innerHTML = `
+    <div class="libv-dock-grp">
+      ${parsed.downloadUrl ? `<button type="button" class="libv-btn" onclick="window.open('${escapeHtml(parsed.downloadUrl)}','_blank','noopener')">⬇️ تحميل الملف</button>` : ''}
+      <button type="button" class="libv-btn" onclick="copyText(_libvItem?.url || '', 'تم نسخ رابط Google Drive ✓')">نسخ الرابط</button>
+    </div>
+    <div class="libv-dock-grp">
+      <button type="button" class="libv-btn gold" onclick="libViewerSaveExternal()">فتح في Google Drive</button>
+    </div>`;
+}
+
+function libViewerZoom(delta) {
+  if (delta === 0) _libvZoom = 1.0;
+  else _libvZoom = Math.max(0.7, Math.min(2.4, Math.round((_libvZoom + delta) * 10) / 10));
+  _renderLibViewerStage();
+}
+
+function libViewerToggleLight() {
+  _libvLightRead = !_libvLightRead;
+  _renderLibViewerStage();
+}
+
+function libViewerSaveExternal() {
+  const item = _libvItem;
+  if (!item) return;
+  if (item.kind === "text") {
+    copyText(item.textBody || "", "تم نسخ نص الدرس ✓");
+    return;
+  }
+  const parsed = _parseDriveUrl(item.url || "");
+  const target = parsed.openUrl || item.url;
+  if (target) window.open(target, "_blank", "noopener");
+}
+
+function closeLibraryViewer() {
+  _libvItem = null;
+  const stage = document.getElementById("libvStage");
+  if (stage) stage.innerHTML = "";
+  closeModal("libraryViewerModal");
+}
+
 window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 
-<!-- Makin App v170 -->
+<!-- Makin App v173 -->
 </html>
