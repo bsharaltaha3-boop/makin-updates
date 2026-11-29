@@ -3172,6 +3172,51 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
 .eps-hb-pill{background:#f4f7fb;border:1.25px solid #cbd5e1;border-right:3.5px solid #142a46;border-radius:8px;padding:5px 11px;text-align:center;min-width:136px}
 .eps-hb-pill b{display:block;font-size:13px;font-weight:800;color:#0f243e;line-height:1.3}
 .eps-hb-pill span{display:block;font-size:11px;font-weight:700;color:#475569;margin-top:1px}
+/* MAKIN v175: EXECUTIVE INDIVIDUAL FOLLOW-UP REPORT MODAL (#indivReportModal) */
+#indivReportModal{padding:10px!important}
+@media (max-width: 680px){#indivReportModal{padding:0!important;align-items:flex-end!important}}
+#indivReportModal .exec-modal-box{max-width:680px!important;max-height:94vh!important;border-radius:22px!important;border:1px solid rgba(200,161,75,0.42)!important}
+@media (max-width: 680px){#indivReportModal .exec-modal-box{max-width:100%!important;height:94vh!important;max-height:94vh!important;border-radius:20px 20px 0 0!important}}
+#indivReportModal .exec-modal-body{padding:10px 12px 14px!important;background:var(--bg)}
+#indivReportModal .ir-tabs-bar-v175{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;background:var(--white);padding:8px 12px;border-bottom:1px solid var(--line);flex-shrink:0}
+#indivReportModal .ir-tab-btn-v175{border:1px solid transparent;background:var(--bg);color:var(--ink-700);border-radius:10px;padding:8px 4px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;transition:all 0.14s ease}
+#indivReportModal .ir-tab-btn-v175 .mk-ico{width:14.5px;height:14.5px}
+#indivReportModal .ir-tab-btn-v175.on{background:#142a46;color:#f6dc93;box-shadow:0 2px 8px rgba(20,42,70,0.2)}
+#indivReportModal .ir-tab-btn-v175.on-cmp{background:linear-gradient(135deg,#142a46 0%,#16794c 100%);color:#ffffff;box-shadow:0 2px 8px rgba(22,121,76,0.22)}
+[data-theme="dark"] #indivReportModal .ir-tab-btn-v175.on{background:#c8a14b;color:#0f233c}
+#indivReportModal .ir-controls-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:10px 11px;margin-bottom:10px;box-shadow:0 1px 6px rgba(16,42,73,0.04);overflow:hidden}
+#indivReportModal .ir-selectors-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:8px;margin-bottom:9px}
+#indivReportModal .ir-selectors-grid .field{min-width:0;overflow:hidden}
+#indivReportModal .ir-selectors-grid .field label{font-size:11.2px;font-weight:800;color:var(--ink-500);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#indivReportModal .ir-selectors-grid .exec-picker-trigger{width:100%!important;max-width:100%!important;min-width:0!important;height:38px;padding:0 9px!important;border-radius:10px!important;background:var(--bg);border:1.5px solid var(--line-strong)}
+#indivReportModal .ir-selectors-grid .ept-left{min-width:0!important;flex:1!important;overflow:hidden!important}
+#indivReportModal .ir-selectors-grid .ept-txt{min-width:0!important;flex:1!important;overflow:hidden!important}
+#indivReportModal .ir-selectors-grid .ept-main{font-size:12.2px!important;font-weight:800!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#indivReportModal .ir-note-section{border-top:1px dashed var(--line);padding-top:9px}
+#indivReportModal .ir-note-lbl-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px}
+#indivReportModal .ir-note-lbl-row label{font-size:11.5px;font-weight:800;color:var(--ink-700);margin:0}
+#indivReportModal .ir-note-saved-tag{font-size:10px;font-weight:800;color:var(--green);background:var(--green-bg);padding:1.5px 7px;border-radius:99px;white-space:nowrap}
+#indivReportModal .ir-note-inp-wrap{position:relative;display:flex;align-items:center;margin-bottom:7px}
+#indivReportModal .ir-note-inp-wrap input{width:100%;height:38px;padding:0 11px 0 32px;border:1.5px solid var(--line-strong);border-radius:10px;background:var(--bg);color:var(--ink-900);font-size:12.5px;font-weight:700}
+#indivReportModal .ir-note-inp-wrap input:focus{outline:none;border-color:#142a46;background:var(--white);box-shadow:0 0 0 3px rgba(20,42,70,0.09)}
+[data-theme="dark"] #indivReportModal .ir-note-inp-wrap input:focus{border-color:#c8a14b}
+#indivReportModal .ir-note-clr-btn{position:absolute;left:5px;width:24px;height:24px;border-radius:50%;border:none;background:var(--line);color:var(--ink-700);font-size:14px;font-weight:800;cursor:pointer;display:none;align-items:center;justify-content:center}
+#indivReportModal .ir-qnotes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#indivReportModal .ir-qnote-btn{border:1px solid var(--line-strong);background:var(--bg);color:var(--brand-slate);border-radius:9px;padding:6.5px 6px;font-size:11.3px;font-weight:800;cursor:pointer;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:all 0.12s ease}
+#indivReportModal .ir-qnote-btn:active{transform:scale(0.97);background:#142a46;color:#f6dc93;border-color:#142a46}
+[data-theme="dark"] #indivReportModal .ir-qnote-btn{color:#dce7f2}
+#indivReportModal .ir-cmp-subbar{background:var(--white);border:1px solid var(--line);border-radius:11px;padding:3.5px;margin-bottom:9px}
+#indivReportModal .ir-cmp-subbar button{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 4px;font-size:11.6px}
+#indivReportModal .ir-cmp-subbar button .mk-ico{width:13.5px;height:13.5px}
+#indivReportModal .ir-preview-scroll{margin-bottom:0;border:1.5px solid var(--line-strong);border-radius:14px;background:#e4ebf2;padding:7px}
+[data-theme="dark"] #indivReportModal .ir-preview-scroll{background:#0f1924}
+#indivReportModal .ir-footer-v175{display:grid;grid-template-columns:1.5fr 0.85fr 0.75fr 0.75fr;gap:6px;padding:9px 11px calc(env(safe-area-inset-bottom,4px) + 9px)}
+#indivReportModal .ir-footer-v175 .el-btn{height:39px;padding:0 6px;font-size:11.8px;border-radius:10px}
+@media (max-width: 380px){
+#indivReportModal .ir-footer-v175{gap:4.5px;padding:8px 9px calc(env(safe-area-inset-bottom,4px) + 8px)}
+#indivReportModal .ir-footer-v175 .el-btn{font-size:11px;padding:0 4px;gap:3.5px}
+#indivReportModal .ir-selectors-grid{gap:6px}
+}
 </style>
 </head>
 <body>
@@ -3742,7 +3787,7 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v174</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v175</span>
         </button>
       </div>
     </div>
@@ -5236,67 +5281,83 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
   </div>
 </div>
 
-<!-- ===== MODAL: INDIVIDUAL MONTHLY & WEEKLY FOLLOW-UP REPORT CARD (v44) ===== -->
-<div class="modal-backdrop" id="indivReportModal" style="z-index:139;">
-  <div class="modal-box" style="max-width:660px;">
-    <div class="modal-header">
-      <h3 id="irModalHeading">📋 كشف المتابعة الفردي للطالب</h3>
-      <button class="close-x" onclick="closeModal('indivReportModal')">×</button>
-    </div>
-
-    <div class="ir-tabs-3">
-      <button type="button" class="sp-mode-tab on" id="irPeriodMonthlyBtn" onclick="setIndivReportPeriod('monthly')">📅 شهري</button>
-      <button type="button" class="sp-mode-tab" id="irPeriodWeeklyBtn" onclick="setIndivReportPeriod('weekly')">📆 أسبوعي</button>
-      <button type="button" class="sp-mode-tab" id="irPeriodCompareBtn" onclick="setIndivReportPeriod('compare')">📈 المقارنة</button>
-    </div>
-
-    <div id="irCompareSubBar" class="ir-cmp-subbar" style="display:none;">
-      <button type="button" class="on" id="irCmpSubWeekly" onclick="setIrCompareBasis('weekly')">📆 أسبوع مقابل السابق</button>
-      <button type="button" id="irCmpSubMonthly" onclick="setIrCompareBasis('monthly')">📅 شهر مقابل السابق</button>
-    </div>
-
-    <div class="form-grid" style="grid-template-columns:1.25fr 1fr; margin-bottom:8px;">
-      <div class="field">
-        <label>اسم الطالب</label>
-        <select id="irStudentSelect" onchange="onIndivReportFilterChange()"></select>
-      </div>
-      <div class="field" id="irMonthSelectWrap">
-        <label>الشهر الهجري</label>
-        <select id="irMonthSelect" onchange="onIndivReportFilterChange()"></select>
-      </div>
-      <div class="field" id="irWeekSelectWrap" style="display:none;">
-        <label>الأسبوع</label>
-        <select id="irWeekSelect" onchange="onIndivReportFilterChange()"></select>
+<!-- ===== MODAL: INDIVIDUAL MONTHLY & WEEKLY FOLLOW-UP REPORT CARD (v175 EXECUTIVE STUDIO) ===== -->
+<div class="modal-backdrop exec-modal-backdrop" id="indivReportModal" style="z-index:139;">
+  <div class="exec-modal-box">
+    <div class="exec-modal-hdr el-hdr-v166">
+      <div class="es-handle" style="margin:0 auto 7px;"></div>
+      <div class="exec-modal-hdr-row">
+        <button type="button" class="modal-back-btn on-dark" onclick="goBackFromModal('indivReportModal')" title="رجوع خطوة للخلف" aria-label="رجوع">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </button>
+        <div style="min-width:0; flex:1;">
+          <h3 id="irModalHeading">كشف المتابعة الفردي</h3>
+          <div class="exec-modal-sub" id="irModalSub">متابعة الحفظ والمراجعة والحضور</div>
+        </div>
+        <button type="button" class="el-hdr-icon-btn" onclick="closeModal('indivReportModal')" aria-label="إغلاق"><svg class="mk-ico" aria-hidden="true"><use href="#ico-x"/></svg></button>
       </div>
     </div>
 
-    <div id="irWeekDaysPickerWrap" class="ir-wk-days-box" style="display:none;"></div>
+    <div class="ir-tabs-bar-v175">
+      <button type="button" class="ir-tab-btn-v175 on" id="irPeriodMonthlyBtn" onclick="setIndivReportPeriod('monthly')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-calendar"/></svg><span>شهري</span></button>
+      <button type="button" class="ir-tab-btn-v175" id="irPeriodWeeklyBtn" onclick="setIndivReportPeriod('weekly')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-clock"/></svg><span>أسبوعي</span></button>
+      <button type="button" class="ir-tab-btn-v175" id="irPeriodCompareBtn" onclick="setIndivReportPeriod('compare')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-trending"/></svg><span>المقارنة</span></button>
+    </div>
 
-    <div class="field" style="margin-bottom:9px;">
-      <label id="irSheikhNoteLbl">توصية المعلم لولي الأمر (تُحفظ تلقائياً)</label>
-      <input type="text" id="irSheikhNoteInput" placeholder="مثال: أحسنت بارك الله في همتك وتلاوتك المتقنة..." oninput="onIndivReportNoteInput(this.value)">
-      <div class="cert-phrase-chips">
-        <button type="button" class="qn-chip" onclick="setIndivQuickNote('ما شاء الله، همة عالية وانضباط متميّز، بارك الله فيه وجعله من أهل القرآن.')">✨ تميّز وهمّة</button>
-        <button type="button" class="qn-chip" onclick="setIndivQuickNote('مستوى طيّب وتقدّم ملحوظ، نرجو الاستمرار على نفس الوتيرة المباركة.')">✨ تقدّم طيّب</button>
-        <button type="button" class="qn-chip" onclick="setIndivQuickNote('نرجو من ولي الأمر متابعة المراجعة اليومية بالمنزل لتثبيت المحفوظ ورفع الإتقان.')">✨ توصية مراجعة</button>
-        <button type="button" class="qn-chip" onclick="setIndivQuickNote('نأمل الحرص على الانتظام في الحضور وعدم الغياب لتعويض ما فات من الحفظ.')">✨ حثّ على الحضور</button>
+    <div class="exec-modal-body">
+      <div id="irCompareSubBar" class="ir-cmp-subbar" style="display:none;">
+        <button type="button" class="on" id="irCmpSubWeekly" onclick="setIrCompareBasis('weekly')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-clock"/></svg><span>أسبوع مقابل السابق</span></button>
+        <button type="button" id="irCmpSubMonthly" onclick="setIrCompareBasis('monthly')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-calendar"/></svg><span>شهر مقابل السابق</span></button>
+      </div>
+
+      <div class="ir-controls-card">
+        <div class="ir-selectors-grid">
+          <div class="field">
+            <label>الطالب</label>
+            <select id="irStudentSelect" onchange="onIndivReportFilterChange()"></select>
+          </div>
+          <div class="field" id="irMonthSelectWrap">
+            <label>الشهر الهجري</label>
+            <select id="irMonthSelect" onchange="onIndivReportFilterChange()"></select>
+          </div>
+          <div class="field" id="irWeekSelectWrap" style="display:none;">
+            <label>الأسبوع</label>
+            <select id="irWeekSelect" onchange="onIndivReportFilterChange()"></select>
+          </div>
+        </div>
+
+        <div id="irWeekDaysPickerWrap" class="ir-wk-days-box" style="display:none; margin-bottom:9px;"></div>
+
+        <div class="ir-note-section">
+          <div class="ir-note-lbl-row">
+            <label id="irSheikhNoteLbl" for="irSheikhNoteInput">توصية المعلم لولي الأمر</label>
+            <span class="ir-note-saved-tag">حفظ تلقائي</span>
+          </div>
+          <div class="ir-note-inp-wrap">
+            <input type="text" id="irSheikhNoteInput" placeholder="اكتب توصية مختصرة لولي الأمر..." oninput="onIndivReportNoteInput(this.value)">
+            <button type="button" id="irNoteClearBtn" class="ir-note-clr-btn" onclick="setIndivQuickNote('')" title="مسح التوصية" aria-label="مسح">×</button>
+          </div>
+          <div class="ir-qnotes-grid">
+            <button type="button" class="ir-qnote-btn" onclick="setIndivQuickNote('ما شاء الله، همة عالية وانضباط متميّز، بارك الله فيه وجعله من أهل القرآن.')">تميّز وهمّة</button>
+            <button type="button" class="ir-qnote-btn" onclick="setIndivQuickNote('مستوى طيّب وتقدّم ملحوظ، نرجو الاستمرار على نفس الوتيرة المباركة.')">تقدّم طيّب</button>
+            <button type="button" class="ir-qnote-btn" onclick="setIndivQuickNote('نرجو من ولي الأمر متابعة المراجعة اليومية بالمنزل لتثبيت المحفوظ ورفع الإتقان.')">توصية مراجعة</button>
+            <button type="button" class="ir-qnote-btn" onclick="setIndivQuickNote('نأمل الحرص على الانتظام في الحضور وعدم الغياب لتعويض ما فات من الحفظ.')">حثّ على الحضور</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ir-preview-scroll" id="irPreviewScroll">
+        <div class="ir-scale-host" id="irScaleHost">
+          <div id="irPaperWrap"></div>
+        </div>
       </div>
     </div>
 
-    <div class="ir-preview-scroll" id="irPreviewScroll">
-      <div class="ir-scale-host" id="irScaleHost">
-        <div id="irPaperWrap"></div>
-      </div>
-    </div>
-
-    <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:space-between; align-items:center;">
-      <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('indivReportModal')">إغلاق</button>
-      <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-success btn-sm" onclick="shareIndivReportImageToWhatsApp()">📲 إرسال صورة للواتساب</button>
-        <button type="button" class="btn btn-soft btn-sm" onclick="shareIndivReportParentWA()">💬 نص واتساب</button>
-        <button type="button" class="btn btn-soft btn-sm" onclick="exportIndivReportPDF()">📑 PDF</button>
-        <button type="button" class="btn btn-primary btn-sm" onclick="exportIndivReportPNG()">📸 حفظ</button>
-      </div>
+    <div class="exec-modal-footer ir-footer-v175">
+      <button type="button" class="el-btn el-btn-green" onclick="shareIndivReportImageToWhatsApp()"><svg class="mk-ico" aria-hidden="true"><use href="#ico-share"/></svg><span>إرسال واتساب</span></button>
+      <button type="button" class="el-btn el-btn-navy" onclick="exportIndivReportPNG()"><svg class="mk-ico" aria-hidden="true"><use href="#ico-image"/></svg><span>صورة</span></button>
+      <button type="button" class="el-btn el-btn-soft" onclick="exportIndivReportPDF()"><svg class="mk-ico" aria-hidden="true"><use href="#ico-file-pdf"/></svg><span>PDF</span></button>
+      <button type="button" class="el-btn el-btn-outline" onclick="shareIndivReportParentWA()"><svg class="mk-ico" aria-hidden="true"><use href="#ico-copy"/></svg><span>نص</span></button>
     </div>
   </div>
 </div>
@@ -27101,9 +27162,11 @@ function setIndivReportPeriod(mode) {
 
   const hd = document.getElementById("irModalHeading");
   if (hd) {
+    const _irH = getActiveHalaqa();
+    const _irStuWord = _irH?.gender === "female" ? "الطالبة" : "الطالب";
     hd.textContent = _irPeriodMode === "compare"
-      ? "📈 بطاقة مقارنة تقدّم الطالب"
-      : (_irPeriodMode === "weekly" ? "📆 كشف المتابعة الأسبوعي للطالب" : "📅 كشف المتابعة الشهري للطالب");
+      ? `مقارنة أداء ${_irStuWord}`
+      : (_irPeriodMode === "weekly" ? "كشف المتابعة الأسبوعي" : "كشف المتابعة الشهري");
   }
   if (_irPeriodMode === "compare") {
     document.getElementById("irCmpSubWeekly")?.classList.toggle("on", _irCmpBasis === "weekly");
@@ -27181,12 +27244,32 @@ function getIndivNoteKey(studentId, monthVal) {
   return `${monthVal || "ALL"}__${studentId}`;
 }
 
+function _syncIrModalHeaderSub() {
+  const sub = document.getElementById("irModalSub");
+  const h = getActiveHalaqa();
+  if (!sub || !h) return;
+  const st = h.students.find(x => x.id === _irStudentId);
+  const useWeek = _irPeriodMode === "weekly" || (_irPeriodMode === "compare" && _irCmpBasis === "weekly");
+  const periodTxt = useWeek
+    ? (getWeekDisplayRange(_irWeekKey || getWeekSatKeyForISO(todayISO())).label || "")
+    : (_irMonthFilter === "ALL" ? "جميع الجلسات" : `شهر ${_irMonthFilter} هـ`);
+  sub.textContent = `${st?.name || ""} • ${periodTxt}`;
+}
+
+function _syncIrNoteClearBtn() {
+  const inp = document.getElementById("irSheikhNoteInput");
+  const clr = document.getElementById("irNoteClearBtn");
+  if (clr) clr.style.display = (inp && inp.value.trim()) ? "inline-flex" : "none";
+}
+
 function loadIndivReportNoteInput() {
   const h = getActiveHalaqa();
   const inp = document.getElementById("irSheikhNoteInput");
   if (!inp || !h || !_irStudentId) return;
   const key = getIndivNoteKey(_irStudentId, _irMonthFilter);
   inp.value = h.monthlyNotes?.[key] || "";
+  _syncIrNoteClearBtn();
+  _syncIrModalHeaderSub();
 }
 
 function onIndivReportFilterChange() {
@@ -27203,6 +27286,7 @@ function onIndivReportFilterChange() {
 }
 
 function onIndivReportNoteInput(val) {
+  _syncIrNoteClearBtn();
   const h = getActiveHalaqa();
   if (!h || !_irStudentId) return;
   if (!h.monthlyNotes) h.monthlyNotes = {};
@@ -27325,6 +27409,7 @@ function renderStandaloneCompareCardPaper(st, h, bm, ptsOn) {
 }
 
 function renderIndivReportPaper() {
+  _syncIrModalHeaderSub();
   const wrap = document.getElementById("irPaperWrap");
   if (!wrap) return;
   try {
@@ -35382,7 +35467,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v174";
+const TIBYAN_APP_VERSION = "v175";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -43253,5 +43338,5 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 
-<!-- Makin App v174 -->
+<!-- Makin App v175 -->
 </html>
