@@ -3778,7 +3778,7 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v176</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v177</span>
         </button>
       </div>
     </div>
@@ -5241,12 +5241,7 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
       </div>
     </div>
 
-    <div class="prog-tabs-bar-v139">
-      <button type="button" class="prog-tab-btn on" id="progTab_istihda" onclick="switchProgramTab('istihda')"><span class="stb-ico">🌿</span><span class="stb-lbl">استهداء</span></button>
-      <button type="button" class="prog-tab-btn" id="progTab_hadith" onclick="switchProgramTab('hadith')"><span class="stb-ico">📜</span><span class="stb-lbl">الحديث</span></button>
-      <button type="button" class="prog-tab-btn" id="progTab_activities" onclick="switchProgramTab('activities')"><span class="stb-ico">⚽</span><span class="stb-lbl">النشاطات</span></button>
-      <button type="button" class="prog-tab-btn" id="progTab_points" onclick="switchProgramTab('points')"><span class="stb-ico">⭐</span><span class="stb-lbl">النقاط</span></button>
-    </div>
+
 
     <div class="exec-modal-body" id="programsModalBody"></div>
     <div class="exec-modal-footer" id="programsModalFooter" style="display:none;"></div>
@@ -26245,7 +26240,7 @@ function ensureHalaqaPrograms(h) {
   return hal.programs;
 }
 
-function openProgramsModal(tabKey = "istihda") {
+function openProgramsModal(tabKey = "points") {
   ensureHalaqaPrograms();
   _editingProgItemId = null;
   switchProgramTab(tabKey);
@@ -26253,7 +26248,7 @@ function openProgramsModal(tabKey = "istihda") {
 }
 
 function switchProgramTab(tabKey) {
-  _activeProgTab = tabKey || "istihda";
+  _activeProgTab = tabKey || "points";
   _editingProgItemId = null;
   ["istihda", "hadith", "activities", "points"].forEach(k => {
     document.getElementById("progTab_" + k)?.classList.toggle("on", k === _activeProgTab);
@@ -30547,7 +30542,7 @@ function restoreModalById(id, meta) {
     openSettingsModal();
     if (meta?.settingsTab && typeof switchSettingsTab === "function") switchSettingsTab(meta.settingsTab);
   } else if (id === "programsModal") {
-    openProgramsModal(meta?.progTab || "istihda");
+    openProgramsModal(meta?.progTab || "points");
   } else if (id === "classDaysModal") {
     openClassDaysModal();
   } else if (id === "monthlyPlanModal") {
@@ -30653,6 +30648,8 @@ function handleUniversalStepBack() {
   if (openModals.length) {
     const top = openModals[0];
     if (top.id === "makinDialogModal") { resolveMakinDialog(false); return true; }
+    if (top.id === "eliteHubModal") { eliteGoBack(); return true; }
+    if (top.id === "halaqaExamsModal") { hxGoBack(); return true; }
     goBackFromModal(top.id);
     return true;
   }
@@ -30684,7 +30681,7 @@ function ensureAllModalBackButtons() {
   const backIconSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
   document.querySelectorAll(".modal-backdrop[id]").forEach(backdrop => {
     const id = backdrop.id;
-    if (!id || id === "makinDialogModal" || id === "studentEvalSheet" || id === "eliteHubModal") return;
+    if (!id || id === "makinDialogModal" || id === "studentEvalSheet" || id === "eliteHubModal" || id === "halaqaExamsModal") return;
     const hdrRow = backdrop.querySelector(".exec-modal-hdr-row, .sp-exec-hdr-row, .modal-header");
     if (!hdrRow || hdrRow.querySelector(".modal-back-btn")) return;
     const isDarkHdr = hdrRow.classList.contains("exec-modal-hdr-row") || hdrRow.classList.contains("sp-exec-hdr-row");
@@ -35439,7 +35436,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v176";
+const TIBYAN_APP_VERSION = "v177";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -35760,6 +35757,44 @@ function mergeRemoteHalaqaIntoLocal(localH, remoteH) {
       localH.monthlyGoals = { ...(localH.monthlyGoals || {}), ...remoteH.monthlyGoals };
       changed = true;
     }
+  }
+  // Merge Halaqa Exams & Results across multiple devices safely (v177)
+  if (Array.isArray(remoteH.exams) && remoteH.exams.length) {
+    if (!Array.isArray(localH.exams)) localH.exams = [];
+    const locExById = new Map(localH.exams.map(e => [e?.id, e]));
+    remoteH.exams.forEach(re => {
+      if (!re || !re.id) return;
+      const le = locExById.get(re.id);
+      if (!le) {
+        localH.exams.push(JSON.parse(JSON.stringify(re)));
+        changed = true;
+      } else if ((remoteH.lastModifiedAt || "") > (localH.lastModifiedAt || "")) {
+        const idx = localH.exams.indexOf(le);
+        if (idx >= 0) {
+          localH.exams[idx] = JSON.parse(JSON.stringify(re));
+          changed = true;
+        }
+      }
+    });
+  }
+  if (remoteH.examResults && typeof remoteH.examResults === "object") {
+    if (!localH.examResults || typeof localH.examResults !== "object") localH.examResults = {};
+    Object.entries(remoteH.examResults).forEach(([exId, remSubs]) => {
+      if (!remSubs || typeof remSubs !== "object") return;
+      if (!localH.examResults[exId] || typeof localH.examResults[exId] !== "object") {
+        localH.examResults[exId] = JSON.parse(JSON.stringify(remSubs));
+        changed = true;
+        return;
+      }
+      Object.entries(remSubs).forEach(([stId, rSub]) => {
+        if (!rSub) return;
+        const lSub = localH.examResults[exId][stId];
+        if (!lSub || (rSub.gradedAt || remoteH.lastModifiedAt || "") > (lSub.gradedAt || localH.lastModifiedAt || "")) {
+          localH.examResults[exId][stId] = JSON.parse(JSON.stringify(rSub));
+          changed = true;
+        }
+      });
+    });
   }
   return changed;
 }
@@ -38932,7 +38967,7 @@ function eliteGoBack() {
     renderEliteModal();
     return;
   }
-  closeModal("eliteHubModal");
+  goBackFromModal("eliteHubModal");
 }
 
 async function eliteRefreshCurrentView(notify = false) {
@@ -41713,7 +41748,7 @@ function _renderEliteExamResultsView(body, footer, room, canEdit) {
 
   // Fast In-App Grade Entry Screen
   const nq = normalizeSearchArabic(_elExamGradeSearch);
-  const list = room.students.filter(s => !nq || matchesArabicQuery(normalizeSearchArabic(s.name), nq));
+  let visibleCount = 0;
 
   body.innerHTML = `
     ${modeSegHtml}
@@ -41725,7 +41760,7 @@ function _renderEliteExamResultsView(body, footer, room, canEdit) {
     </div>
 
     <div class="el-form-card" style="padding:8px 10px;">
-      <input type="text" value="${escapeHtml(_elExamGradeSearch)}" placeholder="بحث سريع باسم الشاب..." oninput="_elExamGradeSearch=this.value; renderEliteModal();" style="width:100%; height:36px; padding:0 10px; border:1px solid var(--line-strong); border-radius:9px; background:var(--bg); color:var(--ink-900); font-size:12.5px; font-weight:700;">
+      <input type="text" id="elExamGradeSearchInp" value="${escapeHtml(_elExamGradeSearch)}" placeholder="بحث سريع باسم الشاب..." oninput="eliteFilterExamGradeCards(this.value)" style="width:100%; height:36px; padding:0 10px; border:1px solid var(--line-strong); border-radius:9px; background:var(--bg); color:var(--ink-900); font-size:12.5px; font-weight:700;">
     </div>
 
     ${room.students.length === 0 ? `
@@ -41733,7 +41768,7 @@ function _renderEliteExamResultsView(body, footer, room, canEdit) {
         <h3>لم تُضف أسماء شباب النخبة بعد</h3>
         <button type="button" class="el-btn el-btn-sm el-btn-navy" style="margin-top:9px;" onclick="_elSubView='list'; _elRoomTab='students'; renderEliteModal();">${_elSvg("plus")}<span>إضافة أسماء الشباب</span></button>
       </div>
-    ` : list.map((stu, idx) => {
+    ` : `<div id="elExamGradeCardsWrap">${room.students.map((stu, idx) => {
       const sub = subsObj[stu.id] || null;
       const isAbs = Boolean(sub && sub.absent);
       const hasScore = Boolean(sub && !isAbs && sub.finalScore !== undefined && sub.finalScore !== null && sub.finalScore !== "");
@@ -41741,8 +41776,11 @@ function _renderEliteExamResultsView(body, footer, room, canEdit) {
       const pct = hasScore ? Number(sub.pct) || 0 : 0;
       const gr = hasScore ? _eliteExamGradeLabel(pct) : null;
       const cardCls = isAbs ? "is-abs" : (hasScore ? (pct >= 50 ? "is-pass" : "is-low") : "");
+      const normNm = normalizeSearchArabic(stu.name);
+      const isMatch = !nq || matchesArabicQuery(normNm, nq);
+      if (isMatch) visibleCount++;
       return `
-        <div class="el-grade-card ${cardCls}">
+        <div class="el-grade-card ${cardCls}" data-el-sname="${escapeHtml(normNm)}" style="${isMatch ? '' : 'display:none;'}">
           <div class="el-grade-top">
             <span class="el-eval-name">${idx + 1}. ${escapeHtml(stu.name)}</span>
             ${isAbs ? `<span class="badge b-red">غائب</span>` : (hasScore ? `<span class="badge ${gr.cls}">${pct}% • ${gr.label}</span>` : `<span class="badge b-slate">لم يُرصد</span>`)}
@@ -41759,13 +41797,28 @@ function _renderEliteExamResultsView(body, footer, room, canEdit) {
           </div>
           <input type="text" value="${escapeHtml(sub?.note || '')}" placeholder="ملاحظة (اختياري)..." onchange="eliteSetStudentExamNote('${ex.id}','${stu.id}',this.value)" style="width:100%; height:31px; padding:0 9px; border:1px solid var(--line-strong); border-radius:8px; background:var(--bg); color:var(--ink-900); font-size:11.8px;">
         </div>`;
-    }).join("")}
+    }).join("")}<div id="elExamGradeNoMatch" class="empty-state" style="padding:18px 10px; ${visibleCount > 0 ? 'display:none;' : ''}"><p style="font-size:12.5px;">لا توجد نتائج مطابقة للبحث.</p></div></div>`}
   `;
 
   footer.style.display = "flex";
   footer.innerHTML = `
     <button type="button" class="el-btn el-btn-soft" style="flex:1;" onclick="_elExamResultsSubTab='report'; renderEliteModal();">${_elSvg("file-text")}<span>تقرير النتائج</span></button>
     <button type="button" class="el-btn el-btn-navy" style="flex:1.2;" onclick="eliteSaveExamGradesNow()">${_elSvg("cloud-up")}<span>حفظ العلامات سحابياً</span></button>`;
+}
+
+function eliteFilterExamGradeCards(val) {
+  _elExamGradeSearch = String(val || "");
+  const nq = normalizeSearchArabic(_elExamGradeSearch);
+  const wrap = document.getElementById("elExamGradeCardsWrap");
+  if (!wrap) return;
+  let shown = 0;
+  wrap.querySelectorAll(".el-grade-card[data-el-sname]").forEach(card => {
+    const ok = !nq || matchesArabicQuery(card.dataset.elSname || "", nq);
+    card.style.display = ok ? "" : "none";
+    if (ok) shown++;
+  });
+  const emptyEl = document.getElementById("elExamGradeNoMatch");
+  if (emptyEl) emptyEl.style.display = shown > 0 ? "none" : "";
 }
 
 function _ensureExamSubObj(room, examId, stId) {
@@ -41913,10 +41966,11 @@ function hxGoBack() {
   if (_hxSubView !== "list") {
     _hxSubView = "list";
     _hxDraft = null;
+    _hxGradeSearch = "";
     renderHalaqaExamsModal();
     return;
   }
-  closeModal("halaqaExamsModal");
+  goBackFromModal("halaqaExamsModal");
 }
 
 function renderHalaqaExamsModal() {
@@ -42602,7 +42656,7 @@ function _renderHalaqaExamResultsView(body, footer, h) {
   }
 
   const nq = normalizeSearchArabic(_hxGradeSearch);
-  const filteredStus = (h.students || []).filter(stu => !nq || matchesArabicQuery(normalizeSearchArabic(stu.name), nq));
+  let visibleCount = 0;
 
   body.innerHTML = `
     ${switcherHtml}
@@ -42615,10 +42669,11 @@ function _renderHalaqaExamResultsView(body, footer, h) {
     </div>
 
     <div class="el-form-card" style="padding:8px 10px; margin-bottom:8px;">
-      <input type="text" value="${escapeHtml(_hxGradeSearch)}" placeholder="ابحث باسم ${stuWord}..." oninput="_hxGradeSearch=this.value; renderHalaqaExamsModal();" style="width:100%; height:35px; padding:0 10px; border:1px solid var(--line-strong); border-radius:9px; background:var(--bg); color:var(--ink-900); font-size:12.5px; font-weight:700;">
+      <input type="text" id="hxGradeSearchInp" value="${escapeHtml(_hxGradeSearch)}" placeholder="ابحث باسم ${stuWord}..." oninput="hxFilterGradeCards(this.value)" style="width:100%; height:35px; padding:0 10px; border:1px solid var(--line-strong); border-radius:9px; background:var(--bg); color:var(--ink-900); font-size:12.5px; font-weight:700;">
     </div>
 
-    ${filteredStus.map((stu, idx) => {
+    <div id="hxGradeCardsWrap">
+    ${(h.students || []).map((stu, idx) => {
       const sub = subsObj[stu.id] || null;
       const isAbs = Boolean(sub && sub.absent);
       const hasVal = Boolean(sub && !isAbs && sub.finalScore !== undefined && sub.finalScore !== null && sub.finalScore !== "");
@@ -42626,8 +42681,11 @@ function _renderHalaqaExamResultsView(body, footer, h) {
       const pct = hasVal ? (Number(sub.pct) || 0) : 0;
       const g = hasVal ? _eliteExamGradeLabel(pct) : null;
       const cardCls = isAbs ? "is-abs" : (hasVal ? (pct >= 50 ? "is-pass" : "is-low") : "");
+      const normNm = normalizeSearchArabic(stu.name);
+      const isMatch = !nq || matchesArabicQuery(normNm, nq);
+      if (isMatch) visibleCount++;
       return `
-        <div class="el-grade-card ${cardCls}">
+        <div class="el-grade-card ${cardCls}" data-hx-sname="${escapeHtml(normNm)}" style="${isMatch ? '' : 'display:none;'}">
           <div class="el-grade-top">
             <div class="el-eval-name">${idx + 1}. ${escapeHtml(stu.name)}</div>
             ${isAbs ? `<span class="badge b-red">غائب</span>` : (hasVal ? `<span class="badge ${g.cls}">${pct}% • ${g.label}</span>` : `<span class="badge b-muted">لم يُرصد</span>`)}
@@ -42645,12 +42703,29 @@ function _renderHalaqaExamResultsView(body, footer, h) {
           <input type="text" value="${escapeHtml(sub?.note || '')}" placeholder="ملاحظة عن أداء ${stuWord} (اختياري)..." onchange="hxSetGradeNote('${ex.id}','${stu.id}',this.value)" style="width:100%; height:31px; padding:0 9px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--ink-900); font-size:11.8px;">
         </div>`;
     }).join("")}
+    <div id="hxGradeNoMatch" class="empty-state" style="padding:18px 10px; ${visibleCount > 0 ? 'display:none;' : ''}"><p style="font-size:12.5px;">لا توجد نتائج مطابقة للبحث.</p></div>
+    </div>
   `;
 
   footer.style.display = "flex";
   footer.innerHTML = `
     <button type="button" class="el-btn el-btn-soft" style="flex:1;" onclick="_hxResultsSubTab='report'; renderHalaqaExamsModal();">${mkIcon("bar-chart")}<span>معاينة التقرير الرسمي</span></button>
     <button type="button" class="el-btn el-btn-green" style="flex:1;" onclick="saveState(); showToast('✓ تم حفظ جميع العلامات');">${mkIcon("check")}<span>حفظ العلامات</span></button>`;
+}
+
+function hxFilterGradeCards(val) {
+  _hxGradeSearch = String(val || "");
+  const nq = normalizeSearchArabic(_hxGradeSearch);
+  const wrap = document.getElementById("hxGradeCardsWrap");
+  if (!wrap) return;
+  let shown = 0;
+  wrap.querySelectorAll(".el-grade-card[data-hx-sname]").forEach(card => {
+    const ok = !nq || matchesArabicQuery(card.dataset.hxSname || "", nq);
+    card.style.display = ok ? "" : "none";
+    if (ok) shown++;
+  });
+  const emptyEl = document.getElementById("hxGradeNoMatch");
+  if (emptyEl) emptyEl.style.display = shown > 0 ? "none" : "";
 }
 
 function hxSetGrade(examId, stuId, rawVal) {
@@ -42767,5 +42842,5 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 
-<!-- Makin App v176 -->
+<!-- Makin App v177 -->
 </html>
