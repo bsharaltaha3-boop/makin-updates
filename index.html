@@ -3106,6 +3106,74 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
 #indivReportModal .ir-footer-v175 .el-btn{font-size:11px;padding:0 4px;gap:3.5px}
 #indivReportModal .ir-selectors-grid{gap:6px}
 }
+
+/* MAKIN v179: 3-TAB REPORTS BAR + STANDALONE MONTHLY LESSONS & ACTIVITIES REPORT + POLISH */
+.rep-subtab-pill.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important}
+.rep-subtab-pill.cols-3 .subtab-btn{padding:8px 3px!important;font-size:12px!important;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+@media (max-width: 390px){
+.rep-subtab-pill.cols-3 .subtab-btn{font-size:10.8px!important;padding:7.5px 2px!important;gap:3px}
+.rep-subtab-pill.cols-3 .subtab-btn .mk-ico{width:13px;height:13px}
+}
+.mlr-paper,.mlr-paper *{letter-spacing:0!important;font-kerning:none;box-sizing:border-box}
+.mlr-paper{width:820px;min-width:820px;background:#ffffff;color:#0f243e;font-family:'Cairo','Tajawal',Arial,sans-serif;border:2.5px solid #142a46;overflow:hidden}
+.mlr-top-accent{height:7px;background:#142a46;border-bottom:2.5px solid #c8a14b}
+.mlr-inner{padding:22px 26px 24px}
+.mlr-hdr{display:grid;grid-template-columns:155px 1fr 155px;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:13px;border-bottom:2px solid #142a46}
+.mlr-hdr-logo{display:flex;align-items:center;justify-content:flex-start}
+.mlr-hdr-logo img{height:54px;width:auto;max-width:152px;object-fit:contain;display:block}
+.mlr-hdr-mid{text-align:center}
+.mlr-hdr-mid h2{font-size:23px;font-weight:900;color:#0f243e;line-height:1.25;margin-bottom:5px}
+.mlr-month-pill{display:inline-block;background:#142a46;color:#f6dc93;font-size:13px;font-weight:800;padding:3px 16px;border-radius:99px}
+.mlr-hdr-badge{display:flex;justify-content:flex-end}
+.mlr-org-chip{background:#f4f7fb;border:1.25px solid #cbd5e1;border-right:3.5px solid #c8a14b;border-radius:8px;padding:5px 10px;text-align:center;min-width:138px}
+.mlr-org-chip b{display:block;font-size:12.5px;font-weight:800;color:#0f243e;line-height:1.35}
+.mlr-org-chip span{display:block;font-size:11px;font-weight:700;color:#475569;margin-top:1px}
+.mlr-info-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:13px}
+.mlr-info-cell{background:#f4f7fb;border:1.2px solid #cbd5e1;border-right:3.5px solid #142a46;border-radius:8px;padding:6px 10px;text-align:center}
+.mlr-info-cell span{display:block;font-size:10.5px;font-weight:700;color:#64748b}
+.mlr-info-cell b{display:block;font-size:13.5px;font-weight:800;color:#0f243e;margin-top:1px}
+.mlr-kpi-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:15px}
+.mlr-kpi{background:#ffffff;border:1.25px solid #cbd5e1;border-top:3.5px solid #142a46;border-radius:9px;padding:8px 6px;text-align:center}
+.mlr-kpi.k-ist{border-top-color:#16794c;background:#f4fbf7}
+.mlr-kpi.k-had{border-top-color:#15629a;background:#f4f9fd}
+.mlr-kpi.k-act{border-top-color:#c8a14b;background:#fdfaf2}
+.mlr-kpi b{display:block;font-size:21px;font-weight:900;color:#0f243e;line-height:1.1}
+.mlr-kpi span{display:block;font-size:11px;font-weight:700;color:#475569;margin-top:3px}
+.mlr-sec{margin-bottom:16px}
+.mlr-sec-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#142a46;color:#ffffff;padding:7.5px 13px;border-radius:9px 9px 0 0;border-bottom:2.5px solid #c8a14b}
+.mlr-sec-hdr.is-act{background:#243547;border-bottom-color:#c8a14b}
+.mlr-sec-hdr h3{font-size:15px;font-weight:800;color:#ffffff;margin:0}
+.mlr-sec-cnt{background:rgba(246,220,147,0.2);border:1px solid rgba(246,220,147,0.45);color:#f6dc93;font-size:11.5px;font-weight:800;padding:1.5px 10px;border-radius:99px;white-space:nowrap}
+.mlr-cat-strip{display:flex;flex-wrap:wrap;gap:6px;padding:7px 11px;background:#f8fafc;border:1.2px solid #cbd5e1;border-top:none;font-size:11.8px;font-weight:800}
+.mlr-cat-pill{display:inline-flex;align-items:center;gap:5px;padding:2.5px 10px;border-radius:99px;border:1px solid transparent}
+.mlr-cat-pill.ist{background:#e7f6ee;color:#0f5c39;border-color:#a7e3c4}
+.mlr-cat-pill.had{background:#e6f2fb;color:#104a78;border-color:#b3d4f0}
+.mlr-cat-pill.ext{background:#f3e8ff;color:#5b21b6;border-color:#d8b4fe}
+.mlr-cat-pill.act{background:#fef7e0;color:#8a5e10;border-color:#ecd189}
+table.t-lessons{width:100%;border-collapse:collapse;font-size:12.8px;table-layout:fixed}
+table.t-lessons th,table.t-lessons td{border:1.15px solid #94a3b8;padding:6.5px 8px;text-align:center;vertical-align:middle;color:#0f243e;overflow-wrap:break-word}
+table.t-lessons th{background:#edf2f7;color:#0f243e;font-weight:800;font-size:12px}
+table.t-lessons tbody tr:nth-child(even){background:#f8fafc}
+table.t-lessons td.txt-right{text-align:right;font-weight:700}
+.mlr-type-tag{display:inline-block;padding:2px 9px;border-radius:6px;font-size:11.2px;font-weight:800;white-space:nowrap}
+.mlr-type-tag.ist{background:#e7f6ee;color:#0f5c39;border:1px solid #a7e3c4}
+.mlr-type-tag.had{background:#e6f2fb;color:#104a78;border:1px solid #b3d4f0}
+.mlr-type-tag.ext{background:#f3e8ff;color:#5b21b6;border:1px solid #d8b4fe}
+.mlr-type-tag.act{background:#fef7e0;color:#8a5e10;border:1px solid #ecd189}
+.mlr-empty-row{text-align:center;padding:15px 10px;color:#64748b;font-size:12.5px;font-weight:700;background:#fbfcfd;border:1.15px solid #cbd5e1;border-top:none;border-radius:0 0 8px 8px}
+.mlr-note-box{background:#fdfaf2;border:1.2px solid #dfd0a2;border-right:4px solid #c8a14b;border-radius:8px;padding:8px 12px;margin-bottom:13px;font-size:12.5px;color:#1e293b}
+.mlr-note-box label{display:block;font-size:11.5px;font-weight:800;color:#7a5308;margin-bottom:4px}
+.mlr-footer{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding-top:10px;border-top:1.75px solid #142a46;text-align:center;font-size:12.8px;font-weight:800;color:#0f243e}
+.mlr-footer span{display:block;font-size:10.5px;font-weight:600;color:#64748b}
+#hdExportStage.is-indiv-stage .mlr-paper{width:100%!important;min-width:0!important}
+#hdExportStage.is-indiv-stage .mlr-inner{padding:24px 28px 26px!important}
+#hdExportStage.is-indiv-stage table.t-lessons{font-size:13.4px!important}
+#hdExportStage.is-indiv-stage table.t-lessons th,#hdExportStage.is-indiv-stage table.t-lessons td{padding:7px 9px!important}
+.mlr-add-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:7px}
+.mlr-manual-row{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:6px 8px;border:1px solid var(--line);border-right:3.5px solid #142a46;border-radius:9px;background:var(--bg);margin-bottom:5px;font-size:11.8px}
+[data-theme="dark"] .mlr-manual-row{border-right-color:#c8a14b}
+#notifCenterModal .exec-modal-box{max-width:500px!important}
+.hdr-btn.notif-muted{opacity:0.55}
 </style>
 </head>
 <body>
@@ -3172,7 +3240,7 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
 <!-- Floating WhatsApp/Instagram-Style Notification Banner (v55) -->
 <div id="liveNotifBanner" class="live-notif-banner no-print" onclick="handleLiveNotifClick()">
   <div class="lnb-avatar">
-    <img id="lnbLogoImg" alt="تبيان">
+    <img id="lnbLogoImg" alt="صروح مكين">
     <span class="lnb-avatar-badge" id="lnbIco">🔔</span>
   </div>
   <div class="lnb-body">
@@ -3204,7 +3272,7 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
         <span class="ob-util-btn" id="authServerPill" style="cursor:default; background:rgba(22,163,74,0.22); border-color:rgba(134,239,172,0.4); color:#dcfce7;">☁️ حفظ سحابي تلقائي</span>
         <button type="button" class="ob-util-btn" onclick="toggleTheme()">🌙 المظهر</button>
       </div>
-      <div class="welcome-logo-box"><img id="authLogoImg" alt="شعار تبيان"></div>
+      <div class="welcome-logo-box"><img id="authLogoImg" alt="شعار صروح مكين"></div>
       <h1>منصّة صروح مكين لإدارة الحلقات</h1>
       <p>دخول فوري • مزامنة تلقائية لحسابك • تقارير رسمية مطابقة</p>
       <div class="welcome-hijri-pill" id="authTodayHijri">...</div>
@@ -3347,7 +3415,7 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
         <span id="obUtilSpacer"></span>
         <button type="button" class="ob-util-btn" onclick="toggleTheme()" title="تبديل المظهر">🌙 المظهر</button>
       </div>
-      <div class="welcome-logo-box"><img id="obLogoImg" alt="شعار تبيان"></div>
+      <div class="welcome-logo-box"><img id="obLogoImg" alt="شعار صروح مكين"></div>
       <h1>منصّة صروح مكين لإدارة الحلقات</h1>
       <p>التسميع التلقائي • الأرشيف • تقارير PDF وصور وإكسل مطابقة 100%</p>
       <div class="welcome-hijri-pill" id="obTodayHijri">...</div>
@@ -3556,7 +3624,7 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
       <div class="brand">
         <button type="button" class="menu-burger-btn" onclick="openRightDrawer()" title="القائمة والإعدادات" aria-label="القائمة"><svg class="mk-ico" aria-hidden="true"><use href="#ico-menu"/></svg></button>
         <button type="button" class="hdr-back-btn" id="btnAppHeaderBack" onclick="goBackMainView()" title="رجوع خطوة للخلف" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
-        <div class="brand-logo-pill" onclick="openSettingsModal()" style="cursor:pointer;"><img id="hdrLogoImg" alt="تبيان"></div>
+        <div class="brand-logo-pill" onclick="openSettingsModal()" style="cursor:pointer;"><img id="hdrLogoImg" alt="صروح مكين"></div>
         <div style="min-width:0; cursor:pointer;" onclick="openSettingsModal()">
           <div class="brand-title" id="hdrHalaqaName">حلقة ...</div>
           <div class="brand-sub" id="hdrSheikhInfo">...</div>
@@ -3672,7 +3740,7 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v178</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v179</span>
         </button>
       </div>
     </div>
@@ -3745,9 +3813,10 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
 
     <!-- TAB 4: REPORTS (v119 CLEAN EXECUTIVE STUDIO) -->
     <section id="view-reports" class="view">
-      <div class="rep-subtab-pill no-print">
-        <button class="subtab-btn active" id="subtabDailyBtn" onclick="switchReportSubtab('daily')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-file-text"/></svg> التقرير اليومي</button>
-        <button class="subtab-btn" id="subtabMonthlyBtn" onclick="switchReportSubtab('monthly')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-bar-chart"/></svg> التقرير الشهري</button>
+      <div class="rep-subtab-pill cols-3 no-print">
+        <button type="button" class="subtab-btn active" id="subtabDailyBtn" onclick="switchReportSubtab('daily')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-file-text"/></svg><span>اليومي</span></button>
+        <button type="button" class="subtab-btn" id="subtabMonthlyBtn" onclick="switchReportSubtab('monthly')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-bar-chart"/></svg><span>الشهري</span></button>
+        <button type="button" class="subtab-btn" id="subtabLessonsBtn" onclick="switchReportSubtab('lessons')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-book-open"/></svg><span>الدروس والنشاطات</span></button>
       </div>
 
       <!-- Daily Report Panel -->
@@ -3846,6 +3915,71 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
           <div id="monthlyReportPaper" class="report-paper"></div>
         </div>
       </div>
+
+      <!-- Standalone Monthly Lessons & Activities Report Panel (v179) -->
+      <div id="panelLessonsReport" style="display:none;">
+        <div class="rep-studio-card v119 no-print">
+          <div class="rep-select-full">
+            <select id="lessonsHijriFilter" onchange="renderLessonsMonthlyReport()" style="display:none;"></select>
+            <button type="button" id="lessonsHijriTrigger" class="exec-picker-trigger" onclick="openExecPicker('lessonsReport')">
+              <span class="ept-left"><span class="ept-ico gold">📚</span><span class="ept-txt"><span class="ept-main">اختر الشهر...</span><span class="ept-sub">التقرير الشهري للدروس والنشاطات</span></span></span>
+              <span class="ept-right"><span class="ept-chev">▾</span></span>
+            </button>
+          </div>
+
+          <button type="button" class="rep-wa-direct-btn" onclick="shareLessonsReportImageToWhatsApp()">
+            <svg class="mk-ico" aria-hidden="true"><use href="#ico-share"/></svg> إرسال تقرير الدروس والنشاطات عبر واتساب HD
+          </button>
+
+          <div class="rep-export-strip-4">
+            <button type="button" class="rep-exp-tile t-pdf" onclick="exportHighResPDF('lessonsReportPaper', getLessonsReportFileName())"><span class="ret-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-file-pdf"/></svg></span><span class="ret-lbl">PDF</span></button>
+            <button type="button" class="rep-exp-tile t-png" onclick="exportHighResPNG('lessonsReportPaper', getLessonsReportFileName())"><span class="ret-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-image"/></svg></span><span class="ret-lbl">صورة</span></button>
+            <button type="button" class="rep-exp-tile t-xls" onclick="exportLessonsExcelStyled()"><span class="ret-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-table"/></svg></span><span class="ret-lbl">Excel</span></button>
+            <button type="button" class="rep-exp-tile t-txt" onclick="copyLessonsMonthlyWhatsApp()"><span class="ret-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-copy"/></svg></span><span class="ret-lbl">نص</span></button>
+          </div>
+
+          <details class="rep-month-extra-drawer" id="lessonsManualDrawer">
+            <summary>
+              <span class="rep-mtools-sum-l">
+                <span>➕ إضافة درس أو نشاط يدوي للشهر</span>
+                <span id="lessonsExtraCntBadge" class="badge b-blue" style="display:none; font-size:10px; padding:1px 7px;">0</span>
+              </span>
+              <span>▾</span>
+            </summary>
+            <div style="margin-top:8px;">
+              <div class="mlr-add-grid">
+                <div class="field" style="margin-bottom:0;">
+                  <label>التصنيف</label>
+                  <select id="mlrAddType">
+                    <option value="istihda">🌿 درس استهداء</option>
+                    <option value="hadith">📜 الحديث النبوي</option>
+                    <option value="extra">📚 درس إضافي</option>
+                    <option value="activities">⚽ نشاط / مسابقة</option>
+                  </select>
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label>التاريخ (اختياري)</label>
+                  <input type="date" id="mlrAddDate" dir="ltr">
+                </div>
+              </div>
+              <div class="field" style="margin-bottom:7px;">
+                <label>عنوان الدرس أو النشاط *</label>
+                <input type="text" id="mlrAddTitle" placeholder="مثال: درس بر الوالدين / الحديث الرابع / رحلة ترفيهية...">
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="addManualMonthlyLessonOrActivity()">✓ إضافة إلى تقرير الشهر</button>
+              <div id="mlrManualItemsList" style="margin-top:8px;"></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="rep-preview-bar no-print">
+          <span>👁️ معاينة ورقة الدروس والنشاطات</span>
+          <button type="button" class="pill pill-sm" id="btnFitLessonsPreview" onclick="toggleReportPreviewFit('lessons')">🔍 عرض كامل الصفحة</button>
+        </div>
+        <div class="rep-paper-shell" id="lessonsPaperShell">
+          <div id="lessonsReportPaper" class="report-paper"></div>
+        </div>
+      </div>
     </section>
 
     <!-- TAB 5: STATS -->
@@ -3888,7 +4022,7 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
     <div class="header-inner">
       <div class="brand">
         <button type="button" class="hdr-back-btn" id="btnSupHeaderBack" onclick="goBackSupView()" title="رجوع خطوة للخلف" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
-        <div class="brand-logo-pill"><img id="supHdrLogoImg" alt="تبيان"></div>
+        <div class="brand-logo-pill"><img id="supHdrLogoImg" alt="صروح مكين"></div>
         <div style="min-width:0;">
           <div class="brand-title" id="supHdrBranchName">صرح ...</div>
           <div class="brand-sub" id="supHdrNameSub">لوحة المشرف العام</div>
@@ -3940,7 +4074,7 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
     <div class="header-inner">
       <div class="brand">
         <button type="button" class="hdr-back-btn" id="btnOwnerHeaderBack" onclick="goBackOwnerView()" title="رجوع خطوة للخلف" aria-label="رجوع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
-        <div class="brand-logo-pill"><img id="ownerHdrLogoImg" alt="تبيان"></div>
+        <div class="brand-logo-pill"><img id="ownerHdrLogoImg" alt="صروح مكين"></div>
         <div style="min-width:0;">
           <div class="brand-title">👑 لوحة المؤسس — صروح مكين</div>
           <div class="brand-sub" id="ownerHdrSub">التحكم المركزي بالصروح والمشرفين</div>
@@ -4010,14 +4144,20 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
   </div>
 </div>
 
-<!-- ===== MODAL: NOTIFICATION CENTER & SOUND SETTINGS (v64) ===== -->
-<div class="modal-backdrop" id="notifCenterModal" style="z-index:145;">
-  <div class="modal-box" style="max-width:480px;">
-    <div class="modal-header">
-      <h3>🔔 مركز الإشعارات والتنبيهات</h3>
-      <button class="close-x" onclick="closeModal('notifCenterModal')">×</button>
+<!-- ===== MODAL: NOTIFICATION CENTER & SOUND SETTINGS (v179 EXECUTIVE) ===== -->
+<div class="modal-backdrop exec-modal-backdrop" id="notifCenterModal" style="z-index:145;">
+  <div class="exec-modal-box">
+    <div class="exec-modal-hdr el-hdr-v166">
+      <div class="es-handle" style="margin:0 auto 7px;"></div>
+      <div class="exec-modal-hdr-row">
+        <div style="min-width:0; flex:1;">
+          <h3>مركز الإشعارات والمنبّه</h3>
+          <div class="exec-modal-sub">إدارة التنبيهات، الصوت، ومنبّه أيام الدوام</div>
+        </div>
+        <button type="button" class="el-hdr-icon-btn" onclick="closeModal('notifCenterModal')" aria-label="إغلاق"><svg class="mk-ico" aria-hidden="true"><use href="#ico-x"/></svg></button>
+      </div>
     </div>
-    <div id="notifCenterBody"></div>
+    <div id="notifCenterBody" class="exec-modal-body"></div>
   </div>
 </div>
 
@@ -4420,7 +4560,7 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
               <button type="button" class="em-chip" data-preset="5" onclick="setStExtraEndJuzCount(5)">26–30</button>
             </div>
             <details class="mini-more" style="margin-top:2px; padding-top:4px;">
-              <summary><span>🎯 تحديد أي جزء من الـ 30 جزءاً بالضغط عليه</span><span>▾</span></summary>
+              <summary><span>🎯 تحديد أي جزء من الأجزاء الثلاثين بالضغط عليه</span><span>▾</span></summary>
               <div id="stJuz30PickerGrid" class="juz30-picker-grid"></div>
             </details>
           </div>
@@ -5106,8 +5246,8 @@ table.t-elite td.el-td-top{background:#dbeafe!important;color:#1e3a8a!important;
       <div class="es-handle"></div>
       <div class="exec-modal-hdr-row">
         <div style="min-width:0; flex:1;">
-          <h3 id="programsModalHeading">📚 البرامج المصاحبة والتحفيز</h3>
-          <div class="exec-modal-sub" id="programsModalSub">إدارة الدروس والأنشطة ودورة النقاط</div>
+          <h3 id="programsModalHeading">⭐ برنامج النقاط والتحفيز</h3>
+          <div class="exec-modal-sub" id="programsModalSub">إدارة دورة النقاط، الرصيد السابق، ولائحة التوزيع</div>
         </div>
         <button type="button" class="exec-modal-close" onclick="closeModal('programsModal')" aria-label="إغلاق">×</button>
       </div>
@@ -9948,7 +10088,7 @@ let openAdvCardId = null;
 let studentsSearchQuery = "";
 let studentsReorderMode = false;
 let archiveTypeFilter = "all";
-let reportFitMode = { daily: true, monthly: true };
+let reportFitMode = { daily: true, monthly: true, lessons: true };
 let navWeekOffset = 0;
 let weekCalendarExpanded = false;
 let calendarMonthShift = 0;
@@ -14545,11 +14685,17 @@ function switchReportSubtab(sub, recordHist = true) {
     pushNavTabHistory("app", { tab: "reports", sub: prevSub });
   }
   currentReportSubtab = sub;
-  document.getElementById("subtabDailyBtn").classList.toggle("active", sub === "daily");
-  document.getElementById("subtabMonthlyBtn").classList.toggle("active", sub === "monthly");
-  document.getElementById("panelDailyReport").style.display = sub === "daily" ? "block" : "none";
-  document.getElementById("panelMonthlyReport").style.display = sub === "monthly" ? "block" : "none";
+  document.getElementById("subtabDailyBtn")?.classList.toggle("active", sub === "daily");
+  document.getElementById("subtabMonthlyBtn")?.classList.toggle("active", sub === "monthly");
+  document.getElementById("subtabLessonsBtn")?.classList.toggle("active", sub === "lessons");
+  const pD = document.getElementById("panelDailyReport");
+  const pM = document.getElementById("panelMonthlyReport");
+  const pL = document.getElementById("panelLessonsReport");
+  if (pD) pD.style.display = sub === "daily" ? "block" : "none";
+  if (pM) pM.style.display = sub === "monthly" ? "block" : "none";
+  if (pL) pL.style.display = sub === "lessons" ? "block" : "none";
   if (sub === "daily") renderDailyReport();
+  else if (sub === "lessons") renderLessonsMonthlyReport();
   else renderMonthlyReport();
   syncHeaderBackButtons();
 }
@@ -14968,7 +15114,7 @@ function buildStudentParentWAText(studentId, monthFilter) {
     }
   }
   txt += `━━━━━━━━━━━━━\n`;
-  txt += `شاكرين لكم متابعتكم الطيبة وبارك الله في ${getGenderTerms(h).boyGirl} ووفّقه لحفظ كتابه 🌹\n`;
+  txt += `شاكرين لكم متابعتكم الطيبة وبارك الله في ${getGenderTerms(h).boyGirl} ${h.gender === "female" ? "ووفّقها" : "ووفّقه"} لحفظ كتابه 🌹\n`;
   txt += `*${getGenderTerms(h).supervisorTitle}: ${bm.sheikh}*`;
   return txt;
 }
@@ -15322,7 +15468,7 @@ async function waHubSendImage(kind) {
     }
     host.innerHTML = buildStudentDailyCardHtml(st, s, h);
     const fname = `بطاقة_اليوم_${cleanFilePart(st.name)}_${todayISO()}`;
-    const caption = `السلام عليكم ورحمة الله وبركاته 🌿\nمرفق بطاقة متابعة جلسة اليوم للـ${getGenderTerms(h).student} *${st.name}* 📸`;
+    const caption = `السلام عليكم ورحمة الله وبركاته 🌿\nمرفق بطاقة متابعة جلسة اليوم ${getGenderTerms(h).forStudent} *${st.name}* 📸`;
     await shareReportImageToWhatsApp("waTempDailyCard", fname, caption, phone);
     host.innerHTML = "";
     return;
@@ -15333,7 +15479,7 @@ async function waHubSendImage(kind) {
   openIndivReportModal(st.id, "", mode, "", "weekly");
   await new Promise(r => setTimeout(r, 180));
   const lbl = mode === "weekly" ? "الكشف الأسبوعي" : (mode === "compare" ? "بطاقة المقارنة" : "الكشف الشهري");
-  const caption = `السلام عليكم ورحمة الله وبركاته 🌿\nمرفق ${lbl} للـ${getGenderTerms(h).student} *${st.name}* 📸`;
+  const caption = `السلام عليكم ورحمة الله وبركاته 🌿\nمرفق ${lbl} ${getGenderTerms(h).forStudent} *${st.name}* 📸`;
   await shareReportImageToWhatsApp("indivReportCanvas", getIndivReportFileName(), caption, phone);
 }
 
@@ -16801,7 +16947,10 @@ function saveSessionLessonsModal() {
   };
   saveState();
   closeModal("sessionLessonsModal");
-  if (document.getElementById("view-reports")?.classList.contains("active")) renderDailyReport();
+  if (document.getElementById("view-reports")?.classList.contains("active")) {
+    if (currentReportSubtab === "lessons") renderLessonsMonthlyReport();
+    else renderDailyReport();
+  }
   renderSessionView();
   showToast("✓ تم حفظ دروس ونشاطات الجلسة وإدراجها في التقرير والبطاقات");
 }
@@ -23709,9 +23858,10 @@ function toggleReportPreviewFit(which) {
 
 function applyReportPreviewFit(which) {
   const isDaily = which === "daily";
-  const shell = document.getElementById(isDaily ? "dailyPaperShell" : "monthlyPaperShell");
-  const paper = document.getElementById(isDaily ? "dailyReportPaper" : "monthlyReportPaper");
-  const btn = document.getElementById(isDaily ? "btnFitDailyPreview" : "btnFitMonthlyPreview");
+  const isLessons = which === "lessons";
+  const shell = document.getElementById(isDaily ? "dailyPaperShell" : (isLessons ? "lessonsPaperShell" : "monthlyPaperShell"));
+  const paper = document.getElementById(isDaily ? "dailyReportPaper" : (isLessons ? "lessonsReportPaper" : "monthlyReportPaper"));
+  const btn = document.getElementById(isDaily ? "btnFitDailyPreview" : (isLessons ? "btnFitLessonsPreview" : "btnFitMonthlyPreview"));
   if (!shell || !paper) return;
 
   const fitOn = Boolean(reportFitMode[which]);
@@ -23729,7 +23879,8 @@ function applyReportPreviewFit(which) {
   const content = paper.firstElementChild;
   if (!content) return;
   const availW = Math.max(240, shell.clientWidth - 16);
-  const naturalW = Math.max(content.scrollWidth || (isDaily ? 1240 : 1080), isDaily ? 1240 : 1080);
+  const minNatural = isDaily ? 1240 : (isLessons ? 820 : 1080);
+  const naturalW = Math.max(content.scrollWidth || minNatural, minNatural);
   if (availW >= naturalW) return;
 
   const scale = availW / naturalW;
@@ -23741,7 +23892,7 @@ function applyReportPreviewFit(which) {
 
 window.addEventListener("resize", () => {
   if (document.getElementById("view-reports")?.classList.contains("active")) {
-    applyReportPreviewFit(currentReportSubtab === "monthly" ? "monthly" : "daily");
+    applyReportPreviewFit(currentReportSubtab === "monthly" ? "monthly" : (currentReportSubtab === "lessons" ? "lessons" : "daily"));
   }
 });
 
@@ -23783,14 +23934,19 @@ function populateMonthFilters() {
     return `<option value="${escapeHtml(m.label)}">${escapeHtml(m.label)} (${formatArabicSessionCount(m.count)})${doneMark}</option>`;
   }).join("") + `<option value="ALL">جميع الأشهر مجتمعة (${formatArabicSessionCount(totalRealSessions)})</option>`;
 
-  const mSel = document.getElementById("monthlyHijriFilter"), sSel = document.getElementById("statsMonthFilter");
+  const mSel = document.getElementById("monthlyHijriFilter"), sSel = document.getElementById("statsMonthFilter"), lSel = document.getElementById("lessonsHijriFilter");
   if (!mSel || !sSel) return;
-  const prevM = mSel.value, prevS = sSel.value;
-  mSel.innerHTML = buildMonthlyOpts();
+  const prevM = mSel.value, prevS = sSel.value, prevL = lSel ? lSel.value : "";
+  const optsHtml = buildMonthlyOpts();
+  mSel.innerHTML = optsHtml;
   const cycleOpt = isPointsEnabled(h) ? `<option value="POINTS_CYCLE">⭐ دورة النقاط الحالية</option>` : "";
-  sSel.innerHTML = cycleOpt + buildMonthlyOpts();
+  sSel.innerHTML = cycleOpt + optsHtml;
   mSel.value = (prevM && Array.from(mSel.options).some(o => o.value === prevM)) ? prevM : (sortedMonths[0]?.label || "ALL");
   sSel.value = (prevS && Array.from(sSel.options).some(o => o.value === prevS)) ? prevS : (isPointsEnabled(h) ? "POINTS_CYCLE" : (sortedMonths[0]?.label || "ALL"));
+  if (lSel) {
+    lSel.innerHTML = optsHtml;
+    lSel.value = (prevL && Array.from(lSel.options).some(o => o.value === prevL)) ? prevL : (sortedMonths[0]?.label || "ALL");
+  }
   const tdEl = document.getElementById("monthlyTargetDays");
   if (tdEl) tdEl.value = h.monthDays || 12;
   if (typeof syncExecPickerTriggers === "function") syncExecPickerTriggers();
@@ -25813,7 +25969,7 @@ async function renderReportToHDCanvas(paperId) {
   const stage = document.getElementById("hdExportStage");
   const isCert = paperId === "certPaperCanvas";
   const isMonthly = paperId === "monthlyReportPaper" || (paperId === "supInspectPaperHost" && Boolean(source.querySelector(".official-monthly-wrap")));
-  const isIndiv = paperId === "indivReportCanvas" || paperId === "supTeacherCardCanvas" || paperId === "pointsTablePaper" || paperId === "waTempDailyCard" || paperId === "mpExportPaper" || paperId === "parentAlertCardCanvas" || paperId === "eliteMeetingReportPaper" || paperId === "eliteSummaryReportPaper" || paperId === "eliteOrgReportPaper";
+  const isIndiv = paperId === "indivReportCanvas" || paperId === "supTeacherCardCanvas" || paperId === "pointsTablePaper" || paperId === "waTempDailyCard" || paperId === "mpExportPaper" || paperId === "parentAlertCardCanvas" || paperId === "eliteMeetingReportPaper" || paperId === "eliteSummaryReportPaper" || paperId === "eliteOrgReportPaper" || paperId === "lessonsReportPaper";
   const isPoster = paperId === "supBranchPosterCanvas" || paperId === "pointsPodiumPaper";
 
   stage.classList.remove("is-cert-stage", "is-monthly-stage", "is-indiv-stage", "is-poster-stage");
@@ -25844,6 +26000,10 @@ async function renderReportToHDCanvas(paperId) {
     inp.replaceWith(span);
   });
   clone.querySelectorAll(".only-print-txt").forEach(sp => sp.remove());
+  clone.querySelectorAll(".mlr-note-box").forEach(box => {
+    const sp = box.querySelector("span");
+    if (!sp || !String(sp.textContent || "").trim()) box.remove();
+  });
 
   stage.appendChild(clone);
 
@@ -27514,7 +27674,7 @@ function shareIndivReportParentWA() {
 
   let txt = `السلام عليكم ورحمة الله وبركاته 🌿
 `;
-  txt += `*${headerTitle} للـ${gt.student}: ${st.name}*
+  txt += `*${headerTitle} ${gt.forStudent}: ${st.name}*
 `;
   txt += `🕌 *حلقة ${bm.name}* | 📅 *${periodTxt}*
 `;
@@ -28060,7 +28220,7 @@ async function shareIndivReportImageToWhatsApp() {
   const lbl = _irPeriodMode === "compare"
     ? (useWeek ? "بطاقة المقارنة الأسبوعية" : "بطاقة المقارنة الشهرية")
     : (useWeek ? "الكشف الأسبوعي" : "الكشف الشهري");
-  const caption = `السلام عليكم ورحمة الله وبركاته 🌿\nمرفق ${lbl} للـ${getGenderTerms(h).student} *${st.name}* 📸`;
+  const caption = `السلام عليكم ورحمة الله وبركاته 🌿\nمرفق ${lbl} ${getGenderTerms(h).forStudent} *${st.name}* 📸`;
   await shareReportImageToWhatsApp("indivReportCanvas", getIndivReportFileName(), caption, getCleanStudentPhone(st));
 }
 
@@ -28069,7 +28229,7 @@ async function shareCertificateToWhatsApp() {
   const st = h?.students.find(x => x.id === _certStudentId);
   if (!st || !h) return;
   const titleTxt = (document.getElementById("certTitleInput")?.value || "شهادة تقدير").trim();
-  const caption = `السلام عليكم ورحمة الله وبركاته 🌿\nمبارك للـ${getGenderTerms(h).student} *${st.name}* — مرفق ${titleTxt} 🎓`;
+  const caption = `السلام عليكم ورحمة الله وبركاته 🌿\nمبارك ${getGenderTerms(h).forStudent} *${st.name}* — مرفق ${titleTxt} 🎓`;
   await shareReportImageToWhatsApp("certPaperCanvas", getCertFileName(), caption, getCleanStudentPhone(st));
 }
 
@@ -28114,7 +28274,7 @@ async function exportHighResPDF(paperId, filename) {
     const imgRatio = canvas.width / Math.max(1, canvas.height);
 
     // Smart A4 Orientation: Wide Landscape for Daily, Weekly Review, Monthly & Certificates; Portrait for Individual Cards & Posters!
-    const usePortrait = paperId === "indivReportCanvas" || paperId === "supTeacherCardCanvas" || paperId === "supBranchPosterCanvas" || paperId === "pointsTablePaper" || paperId === "pointsPodiumPaper" || paperId === "mpExportPaper" || paperId === "eliteMeetingReportPaper" || paperId === "eliteSummaryReportPaper" || paperId === "eliteOrgReportPaper" || (paperId === "supBranchTablePaper" && imgRatio < 1.0);
+    const usePortrait = paperId === "indivReportCanvas" || paperId === "supTeacherCardCanvas" || paperId === "supBranchPosterCanvas" || paperId === "pointsTablePaper" || paperId === "pointsPodiumPaper" || paperId === "mpExportPaper" || paperId === "eliteMeetingReportPaper" || paperId === "eliteSummaryReportPaper" || paperId === "eliteOrgReportPaper" || paperId === "lessonsReportPaper" || (paperId === "supBranchTablePaper" && imgRatio < 1.0);
     const { jsPDF } = window.jspdf;
     const pdf = new jsPDF({ orientation: usePortrait ? "portrait" : "landscape", unit: "mm", format: "a4", compress: true });
     const pageW = usePortrait ? 210 : 297;
@@ -30448,7 +30608,7 @@ function goBackFromModal(id) {
 
 function syncHeaderBackButtons() {
   const curAppTab = document.querySelector("#appShell .nav-tab.active")?.dataset.tab || "session";
-  const showAppBack = _appTabHistory.length > 0 || curAppTab !== "session" || (curAppTab === "reports" && currentReportSubtab === "monthly");
+  const showAppBack = _appTabHistory.length > 0 || curAppTab !== "session" || (curAppTab === "reports" && currentReportSubtab !== "daily");
   document.getElementById("btnAppHeaderBack")?.classList.toggle("show", Boolean(showAppBack));
 
   const showSupBack = _supTabHistory.length > 0 || (typeof _activeSupTab !== "undefined" && _activeSupTab !== "overview");
@@ -30474,7 +30634,7 @@ function goBackMainView() {
       }
     } else {
       const curTab = document.querySelector("#appShell .nav-tab.active")?.dataset.tab || "session";
-      if (curTab === "reports" && currentReportSubtab === "monthly") {
+      if (curTab === "reports" && currentReportSubtab !== "daily") {
         switchReportSubtab("daily", false);
       } else if (curTab !== "session") {
         switchTab("session");
@@ -30524,7 +30684,7 @@ function handleUniversalStepBack() {
   }
   if (document.getElementById("appShell")?.style.display !== "none") {
     const curTab = document.querySelector("#appShell .nav-tab.active")?.dataset.tab || "session";
-    if (_appTabHistory.length > 0 || curTab !== "session" || (curTab === "reports" && currentReportSubtab === "monthly")) {
+    if (_appTabHistory.length > 0 || curTab !== "session" || (curTab === "reports" && currentReportSubtab !== "daily")) {
       goBackMainView();
       return true;
     }
@@ -32694,10 +32854,13 @@ function getGenderTerms(h = null) {
   const hal = h || getActiveHalaqa() || {};
   const isFem = hal.gender === "female";
   return isFem ? {
+    isFem: true,
     teacher: "المعلمة",
     supervisorTitle: "معلمة الحلقة",
     student: "الطالبة",
+    forStudent: "للطالبة",
     students: "الطالبات",
+    forStudents: "للطالبات",
     studentUnit: "طالبة",
     present: "حاضرة",
     late: "متأخرة",
@@ -32705,10 +32868,13 @@ function getGenderTerms(h = null) {
     heShe: "أتمّت",
     boyGirl: "ابنتكم"
   } : {
+    isFem: false,
     teacher: "الشيخ",
     supervisorTitle: "مشرف الحلقة",
     student: "الطالب",
+    forStudent: "للطالب",
     students: "الطلاب",
+    forStudents: "للطلاب",
     studentUnit: "طالب",
     present: "حاضر",
     late: "متأخر",
@@ -33612,6 +33778,26 @@ function syncExecPickerTriggers() {
     }
   }
 
+  // 2b) Standalone Monthly Lessons & Activities Trigger (v179)
+  const lesBtn = document.getElementById("lessonsHijriTrigger");
+  const lSel = document.getElementById("lessonsHijriFilter");
+  if (lesBtn && lSel) {
+    const val = lSel.value || "ALL";
+    const data = typeof collectMonthlyLessonsAndActivities === "function" ? collectMonthlyLessonsAndActivities(h, val) : { lessons: [], activities: [] };
+    const subTxt = `${data.lessons.length} درس • ${data.activities.length} نشاط`;
+    lesBtn.innerHTML = `<span class="ept-left">
+      <span class="ept-ico gold">📚</span>
+      <span class="ept-txt">
+        <span class="ept-main">${val === "ALL" ? "جميع الأشهر مجتمعة" : "شهر " + escapeHtml(val) + " هـ"}</span>
+        <span class="ept-sub">${escapeHtml(subTxt)}</span>
+      </span>
+    </span>
+    <span class="ept-right">
+      <span class="ept-pill ${val === 'ALL' ? '' : 'gold'}">${val === "ALL" ? "شامل" : "شهري"}</span>
+      <span class="ept-chev">▾</span>
+    </span>`;
+  }
+
   // 3) Archive Month Trigger
   const arcBtn = document.getElementById("archiveMonthTrigger");
   const arcSel = document.getElementById("archiveMonthFilter");
@@ -33702,6 +33888,11 @@ function selectExecPickerOption(val) {
     if (sel) sel.value = val;
     syncExecPickerTriggers();
     renderMonthlyReport();
+  } else if (_epsMode === "lessonsReport") {
+    const sel = document.getElementById("lessonsHijriFilter");
+    if (sel) sel.value = val;
+    syncExecPickerTriggers();
+    renderLessonsMonthlyReport();
   } else if (_epsMode === "archiveMonth") {
     const sel = document.getElementById("archiveMonthFilter");
     if (sel) sel.value = val;
@@ -33820,11 +34011,12 @@ function renderExecPickerSheet() {
     return Array.from(map.values()).sort((a, b) => b.sortKey.localeCompare(a.sortKey));
   };
 
-  if (_epsMode === "monthlyReport" || _epsMode === "statsPeriod") {
+  if (_epsMode === "monthlyReport" || _epsMode === "statsPeriod" || _epsMode === "lessonsReport") {
     const isStats = _epsMode === "statsPeriod";
-    titleEl.textContent = isStats ? "🏆 اختيار فترة الإحصائيات" : "📊 اختيار شهر التقرير الشهري";
-    subEl.textContent = isStats ? "عرض المتصدرين والمقارنات للفترة المختارة" : "اختر الشهر الهجري أو جميع الأشهر مجتمعة";
-    const curVal = document.getElementById(isStats ? "statsMonthFilter" : "monthlyHijriFilter")?.value || "ALL";
+    const isLessons = _epsMode === "lessonsReport";
+    titleEl.textContent = isStats ? "🏆 اختيار فترة الإحصائيات" : (isLessons ? "📚 شهر تقرير الدروس والنشاطات" : "📊 اختيار شهر التقرير الشهري");
+    subEl.textContent = isStats ? "عرض المتصدرين والمقارنات للفترة المختارة" : (isLessons ? "اختر الشهر الهجري لاستعراض حصاد الدروس والنشاطات" : "اختر الشهر الهجري أو جميع الأشهر مجتمعة");
+    const curVal = document.getElementById(isStats ? "statsMonthFilter" : (isLessons ? "lessonsHijriFilter" : "monthlyHijriFilter"))?.value || "ALL";
     const months = buildMonthItems();
     const submitted = h.submittedMonths || {};
     const totalReal = months.reduce((a, m) => a + m.count, 0);
@@ -34975,7 +35167,7 @@ function checkAndFireTripleAlert(studentId, triggerKind) {
   const cnt = isAbs ? sk.absStreak : sk.repStreak;
   const kindAr = isAbs ? "غيابات متتالية" : "إعادات متتالية";
   const title = isAbs ? `🚨 تنبيه فوري: ${cnt} غيابات متتالية` : `⚠️ تنبيه فوري: ${cnt} إعادات متتالية`;
-  const body = `بلغ ${getGenderTerms(h).student} «${st.name}» ${cnt} ${kindAr} — اضغط هنا لتجهيز صورة التنبيه وإرسالها للأهل الآن.`;
+  const body = `${h.gender === "female" ? "بلغت" : "بلغ"} ${getGenderTerms(h).student} «${st.name}» ${cnt} ${kindAr} — اضغط هنا لتجهيز صورة التنبيه وإرسالها للأهل الآن.`;
   const dedupKey = `triple_${s.id}_${studentId}_${triggerKind}_${cnt}`;
 
   fireTibyanNotification(dedupKey, title, body, isAbs ? "🚨" : "⚠️", () => {
@@ -35021,8 +35213,8 @@ function buildParentAlertCardHtml(st, h, s, alertType, customNote = "") {
   const titleTxt = isAbs ? "إشعار وتنبيه انقطاع لوليّ الأمر" : "إشعار متابعة وتنبيه لوليّ الأمر";
   const badgeTxt = isAbs ? `🚨 ${cnt} غيابات متتالية` : `⚠️ ${cnt} إعادات متتالية`;
   const mainMsg = isAbs
-    ? `نحيّيكم أطيب تحية من حلقة «${bm.name}» (${bm.branch})، ونودّ إعلامكم بأنّ ${gt.boyGirl} «${st.name}» قد تغيّب عن الحلقة لمدة (${cnt}) جلسات متتالية، مما يؤثّر على استمرارية الحفظ وثباته.<br>نرجو منكم الاهتمام والتواصل معنا للاطمئنان عليه وحثّه على المواظبة والحضور في الجلسة القادمة بإذن الله.`
-    : `نحيّيكم أطيب تحية من حلقة «${bm.name}» (${bm.branch})، ونودّ إعلامكم بأنّ ${gt.boyGirl} «${st.name}» قد تكرّرت لديه «الإعادة» في التسميع لمدة (${cnt}) جلسات متتالية.<br>نأمل منكم متابعة التحضير والتكرار المنزلي يومياً والاهتمام بورد الحفظ قبل موعد الحلقة لنرى منه التميّز والإتقان بإذن الله.`;
+    ? `نحيّيكم أطيب تحية من حلقة «${bm.name}» (${bm.branch})، ونودّ إعلامكم بأنّ ${gt.boyGirl} «${st.name}» قد ${gt.isFem ? "تغيّبت" : "تغيّب"} عن الحلقة لمدة (${cnt}) جلسات متتالية، مما يؤثّر على استمرارية الحفظ وثباته.<br>نرجو منكم الاهتمام والتواصل معنا للاطمئنان ${gt.isFem ? "عليها وحثّها" : "عليه وحثّه"} على المواظبة والحضور في الجلسة القادمة بإذن الله.`
+    : `نحيّيكم أطيب تحية من حلقة «${bm.name}» (${bm.branch})، ونودّ إعلامكم بأنّ ${gt.boyGirl} «${st.name}» قد تكرّرت ${gt.isFem ? "لديها" : "لديه"} «الإعادة» في التسميع لمدة (${cnt}) جلسات متتالية.<br>نأمل منكم متابعة التحضير والتكرار المنزلي يومياً والاهتمام بورد الحفظ قبل موعد الحلقة لنرى ${gt.isFem ? "منها" : "منه"} التميّز والإتقان بإذن الله.`;
 
   const datesHtml = sessList.length
     ? `<div class="pac-dates-box">
@@ -35179,8 +35371,8 @@ function sendParentFollowupAlertWA(studentId, alertType, count) {
   const bm = getBrandMeta(h);
   const greeting = st.parentName ? `السلام عليكم ورحمة الله وبركاته أستاذنا الفاضل ${st.parentName}،` : "السلام عليكم ورحمة الله وبركاته وليّ الأمر الكريم،";
   const body = alertType === "absent"
-    ? `نفتقد ${gt.boyGirl} *${st.name}* في حلقة *${bm.name}* (${bm.branch}) حيث تغيّب لـ *${count} جلسات متتالية*.\nنرجو الاطمئنان على صحته/أحواله، وحثّه على العودة للحلقة في الجلسة القادمة بإذن الله.`
-    : `نحيّيكم من حلقة *${bm.name}* (${bm.branch})، ونودّ التنسيق معكم بخصوص ${gt.boyGirl} *${st.name}* حيث تكررت لديه *الإعادة في التسميع لـ ${count} جلسات متتالية*.\nنأمل متابعة التحضير والتكرار في المنزل يومياً لنرى منه التميّز والإتقان بإذن الله.`;
+    ? `نفتقد ${gt.boyGirl} *${st.name}* في حلقة *${bm.name}* (${bm.branch}) حيث ${gt.isFem ? "تغيّبت" : "تغيّب"} لـ *${count} جلسات متتالية*.\nنرجو الاطمئنان على ${gt.isFem ? "صحتها وأحوالها، وحثّها" : "صحته وأحواله، وحثّه"} على العودة للحلقة في الجلسة القادمة بإذن الله.`
+    : `نحيّيكم من حلقة *${bm.name}* (${bm.branch})، ونودّ التنسيق معكم بخصوص ${gt.boyGirl} *${st.name}* حيث تكرّرت ${gt.isFem ? "لديها" : "لديه"} *الإعادة في التسميع لـ ${count} جلسات متتالية*.\nنأمل متابعة التحضير والتكرار في المنزل يومياً لنرى ${gt.isFem ? "منها" : "منه"} التميّز والإتقان بإذن الله.`;
   const fullTxt = `${greeting}\n\n${body}\n\nمع التقدير،\n${gt.teacher} ${bm.sheikh}`;
 
   const cleanPhone = toAsciiDigits(st.phone || "").replace(/[^0-9]/g, "");
@@ -35301,7 +35493,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v178";
+const TIBYAN_APP_VERSION = "v179";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -35620,6 +35812,10 @@ function mergeRemoteHalaqaIntoLocal(localH, remoteH) {
     }
     if (remoteH.monthlyGoals && typeof remoteH.monthlyGoals === "object") {
       localH.monthlyGoals = { ...(localH.monthlyGoals || {}), ...remoteH.monthlyGoals };
+      changed = true;
+    }
+    if (remoteH.monthlyLessonExtras && typeof remoteH.monthlyLessonExtras === "object") {
+      localH.monthlyLessonExtras = { ...(localH.monthlyLessonExtras || {}), ...remoteH.monthlyLessonExtras };
       changed = true;
     }
   }
@@ -37353,7 +37549,10 @@ function updateNotifToggleUI() {
 
   ["supNotifBtn", "ownerNotifBtn"].forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.textContent = isOn ? "🔔" : "🔕";
+    if (el) {
+      el.classList.toggle("notif-muted", !isOn);
+      el.title = isOn ? "مركز الإشعارات والصوت (مفعّلة)" : "مركز الإشعارات والصوت (متوقفة)";
+    }
   });
 
   const supProfBtn = document.getElementById("supProfNotifBtn");
@@ -37399,7 +37598,10 @@ function sendTestTibyanNotification() {
   tibyanNotifPrefs.enabled = true;
   saveNotifPrefs();
   updateNotifToggleUI();
-  fireTibyanNotification("test_" + Date.now(), "🔔 إشعار تجريبي من تطبيق مكين", "الإشعارات تعمل بنجاح! ستصلك التنبيهات والرسائل بشكل فوري.", "✨", null, true);
+  fireTibyanNotification("test_" + Date.now(), "🔔 إشعار تجريبي من صروح مكين", "الإشعارات تعمل بنجاح! ستصلك التنبيهات والرسائل بشكل فوري.", "✨", null, true);
+  if (document.getElementById("notifCenterModal")?.classList.contains("show")) {
+    setTimeout(() => openNotifCenterModal(), 60);
+  }
 }
 
 function playGentleNotifChime() {
@@ -37499,9 +37701,9 @@ async function fireTibyanNotification(dedupKey, title, body, iconEmoji = "🔔",
         vibrate: [100, 50, 120]
       };
       if (reg && typeof reg.showNotification === "function") {
-        await reg.showNotification(title || "مكين", opts);
+        await reg.showNotification(title || "صروح مكين", opts);
       } else {
-        new Notification(title || "مكين", opts);
+        new Notification(title || "صروح مكين", opts);
       }
     } catch {}
   }
@@ -37858,7 +38060,7 @@ function checkTeacherClassDayReminder() {
   fireTibyanNotification(
     `classday_wa_${h.id}_${iso}`,
     `📅 تذكير دوام اليوم (${hj.dayName}) — حلقة ${h.name}`,
-    `اليوم يوم ${isRev ? "مراجعة" : "تسميع"}! اضغط هنا لتجهيز وإرسال رسالة تذكير لـ${gt.students} على الواتساب 💬`,
+    `اليوم يوم ${isRev ? "مراجعة" : "تسميع"}! اضغط هنا لتجهيز وإرسال رسالة تذكير ${gt.forStudents} على الواتساب 💬`,
     "💬",
     () => openClassDayWaModal()
   );
@@ -37983,6 +38185,7 @@ function toggleTapSoundPref() {
   tibyanNotifPrefs.tapSound = (tibyanNotifPrefs.tapSound === false);
   saveNotifPrefs();
   if (tibyanNotifPrefs.tapSound) playSoftTapClick(true);
+  if (typeof updateDrawerQuickStates === "function") updateDrawerQuickStates();
   if (document.getElementById("notifCenterModal")?.classList.contains("show")) {
     openNotifCenterModal();
   }
@@ -38152,6 +38355,7 @@ function toggleNotifEnabledOnly() {
   if (tibyanNotifPrefs.enabled) startLiveNotificationListeners();
   syncNativeClassDayAlarm();
   updateNotifToggleUI();
+  if (typeof updateDrawerQuickStates === "function") updateDrawerQuickStates();
   openNotifCenterModal();
 }
 
@@ -40727,9 +40931,493 @@ async function eliteLeaveActiveRoom() {
 }
 
 
+
+// ==============================================================================
+// MAKIN v179: STANDALONE MONTHLY LESSONS & ACTIVITIES REPORT ENGINE
+// Auto-pulls from all sessions in chosen Hijri month + optional manual entries
+// Exports: WhatsApp HD Image, PNG, A4 Portrait PDF, Styled RTL Excel, WA Text
+// ==============================================================================
+const _MLR_CAT_META = {
+  istihda: { label: "استهداء", fullLabel: "درس استهداء", ico: "🌿", cls: "ist" },
+  hadith:  { label: "الحديث النبوي", fullLabel: "الحديث النبوي", ico: "📜", cls: "had" },
+  extra:   { label: "درس إضافي", fullLabel: "درس إضافي", ico: "📚", cls: "ext" },
+  activities: { label: "نشاط / مسابقة", fullLabel: "نشاطات ومسابقات", ico: "⚽", cls: "act" }
+};
+
+function _ensureMonthlyLessonExtras(h) {
+  if (!h) return {};
+  if (!h.monthlyLessonExtras || typeof h.monthlyLessonExtras !== "object") h.monthlyLessonExtras = {};
+  return h.monthlyLessonExtras;
+}
+
+function collectMonthlyLessonsAndActivities(h, filterVal = "ALL") {
+  const hal = h || getActiveHalaqa();
+  if (!hal) return { lessons: [], activities: [], manualItems: [], counts: { istihda: 0, hadith: 0, extra: 0, totalLessons: 0, activities: 0 }, sessionsCount: 0 };
+
+  const allSessions = (hal.sessions || [])
+    .filter(s => s && !s.noClass && (filterVal === "ALL" || getSessionReportMonth(s) === filterVal))
+    .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+
+  const lessons = [];
+  const activities = [];
+
+  allSessions.forEach(s => {
+    const dl = getSessionDayLessonsObj(s);
+    const dateLbl = `${s.dayName || ""} ${s.hijriDate || s.date || ""}`.trim();
+    const sortDate = s.date || "";
+    if (dl.istihda) lessons.push({ type: "istihda", title: dl.istihda, dateLbl, sortDate, source: "session", sessionId: s.id });
+    if (dl.hadith)  lessons.push({ type: "hadith",  title: dl.hadith,  dateLbl, sortDate, source: "session", sessionId: s.id });
+    if (dl.extra)   lessons.push({ type: "extra",   title: dl.extra,   dateLbl, sortDate, source: "session", sessionId: s.id });
+    if (dl.activities) activities.push({ type: "activities", title: dl.activities, dateLbl, sortDate, source: "session", sessionId: s.id });
+  });
+
+  const extrasMap = (hal.monthlyLessonExtras && typeof hal.monthlyLessonExtras === "object") ? hal.monthlyLessonExtras : {};
+  const manualItems = [];
+  const keysToRead = filterVal === "ALL" ? Object.keys(extrasMap) : [filterVal];
+  keysToRead.forEach(mk => {
+    const arr = Array.isArray(extrasMap[mk]) ? extrasMap[mk] : [];
+    arr.forEach(item => {
+      if (!item || !item.title) return;
+      const dateLbl = item.hijriDate || (item.date ? `${getExactHijriInfo(item.date).dayName} ${getExactHijriInfo(item.date).formatted}` : (mk !== "ALL" ? `خلال شهر ${mk}` : "—"));
+      const entry = {
+        id: item.id,
+        monthKey: mk,
+        type: _MLR_CAT_META[item.type] ? item.type : "extra",
+        title: String(item.title).trim(),
+        dateLbl,
+        sortDate: item.date || "9999-99-99",
+        source: "manual"
+      };
+      manualItems.push(entry);
+      if (entry.type === "activities") activities.push(entry);
+      else lessons.push(entry);
+    });
+  });
+
+  lessons.sort((a, b) => (a.sortDate || "").localeCompare(b.sortDate || ""));
+  activities.sort((a, b) => (a.sortDate || "").localeCompare(b.sortDate || ""));
+
+  const counts = {
+    istihda: lessons.filter(x => x.type === "istihda").length,
+    hadith: lessons.filter(x => x.type === "hadith").length,
+    extra: lessons.filter(x => x.type === "extra").length,
+    totalLessons: lessons.length,
+    activities: activities.length
+  };
+  return { lessons, activities, manualItems, counts, sessionsCount: allSessions.length };
+}
+
+function getLessonsReportFileName() {
+  const h = getActiveHalaqa();
+  const m = document.getElementById("lessonsHijriFilter")?.value || "ALL";
+  const mPart = m === "ALL" ? "شامل" : m;
+  return `تقرير_الدروس_والنشاطات_${cleanFilePart(h?.name || "الحلقة")}_${cleanFilePart(mPart)}`;
+}
+
+function addManualMonthlyLessonOrActivity() {
+  const h = getActiveHalaqa();
+  if (!h) return;
+  const filterVal = document.getElementById("lessonsHijriFilter")?.value || getExactHijriInfo(todayISO()).monthLabel;
+  const monthKey = filterVal === "ALL" ? getExactHijriInfo(todayISO()).monthLabel : filterVal;
+  const type = document.getElementById("mlrAddType")?.value || "istihda";
+  const titleInp = document.getElementById("mlrAddTitle");
+  const dateInp = document.getElementById("mlrAddDate");
+  const title = (titleInp?.value || "").trim();
+  if (!title) { showToast("يرجى كتابة عنوان الدرس أو النشاط أولاً"); return; }
+
+  const rawDate = (dateInp?.value || "").trim();
+  const hj = rawDate ? getExactHijriInfo(rawDate) : null;
+  const map = _ensureMonthlyLessonExtras(h);
+  if (!Array.isArray(map[monthKey])) map[monthKey] = [];
+  map[monthKey].push({
+    id: uid("mlr"),
+    type,
+    title,
+    date: rawDate || "",
+    hijriDate: hj ? `${hj.dayName} ${hj.formatted}` : ""
+  });
+  if (titleInp) titleInp.value = "";
+  if (dateInp) dateInp.value = "";
+  saveState();
+  renderLessonsMonthlyReport();
+  showToast("✓ تمت الإضافة إلى تقرير الدروس والنشاطات");
+}
+
+function deleteManualMonthlyLessonOrActivity(monthKey, itemId) {
+  const h = getActiveHalaqa();
+  if (!h || !h.monthlyLessonExtras?.[monthKey]) return;
+  h.monthlyLessonExtras[monthKey] = h.monthlyLessonExtras[monthKey].filter(x => x && x.id !== itemId);
+  if (!h.monthlyLessonExtras[monthKey].length) delete h.monthlyLessonExtras[monthKey];
+  saveState();
+  renderLessonsMonthlyReport();
+  showToast("تم حذف العنصر ✓");
+}
+
+function updateLessonsMonthlyNote(filterVal, val) {
+  const h = getActiveHalaqa();
+  if (!h) return;
+  if (!h.monthlyNotes) h.monthlyNotes = {};
+  h.monthlyNotes["LESSONS__" + (filterVal || "ALL")] = val;
+  const printSpan = document.getElementById("mlrNotePrintSpan");
+  if (printSpan) printSpan.textContent = val || "—";
+  saveState();
+}
+
+function renderLessonsMonthlyReport() {
+  const h = getActiveHalaqa();
+  const paper = document.getElementById("lessonsReportPaper");
+  if (!h || !paper) return;
+  const lSel = document.getElementById("lessonsHijriFilter");
+  if (lSel && !lSel.options.length) populateMonthFilters();
+  const filterVal = lSel?.value || "ALL";
+  if (typeof syncExecPickerTriggers === "function") { try { syncExecPickerTriggers(); } catch {} }
+
+  const bm = getBrandMeta(h);
+  const gt = getGenderTerms(h);
+  const { lessons, activities, manualItems, counts, sessionsCount } = collectMonthlyLessonsAndActivities(h, filterVal);
+
+  const extraBadge = document.getElementById("lessonsExtraCntBadge");
+  if (extraBadge) {
+    extraBadge.style.display = manualItems.length ? "inline-block" : "none";
+    extraBadge.textContent = String(manualItems.length);
+  }
+  const manualListEl = document.getElementById("mlrManualItemsList");
+  if (manualListEl) {
+    manualListEl.innerHTML = manualItems.length ? manualItems.map(it => {
+      const meta = _MLR_CAT_META[it.type] || _MLR_CAT_META.extra;
+      return `<div class="mlr-manual-row">
+        <div style="min-width:0; flex:1;">
+          <b>${meta.ico} ${escapeHtml(it.title)}</b>
+          <div style="font-size:10.5px; color:var(--ink-500);">${escapeHtml(meta.label)} • ${escapeHtml(it.dateLbl)}</div>
+        </div>
+        <button type="button" class="st-del-icon-btn" style="width:28px; height:28px; font-size:13px;" onclick="deleteManualMonthlyLessonOrActivity('${escapeHtml(it.monthKey)}','${escapeHtml(it.id)}')" title="حذف">×</button>
+      </div>`;
+    }).join("") : `<div style="font-size:11px; color:var(--ink-500); text-align:center; padding:4px 0;">تُجمع دروس ونشاطات الجلسات تلقائياً؛ ويمكنك إضافة أي درس أو نشاط إضافي من الأعلى.</div>`;
+  }
+
+  const periodPillTxt = filterVal === "ALL" ? "جميع الأشهر مجتمعة" : `شهر ${filterVal} هـ`;
+  const noteKey = "LESSONS__" + filterVal;
+  const savedNote = String(h.monthlyNotes?.[noteKey] || "");
+
+  const catSummaryPills = [
+    counts.istihda > 0 ? `<span class="mlr-cat-pill ist">🌿 استهداء: ${counts.istihda}</span>` : "",
+    counts.hadith > 0  ? `<span class="mlr-cat-pill had">📜 الحديث النبوي: ${counts.hadith}</span>` : "",
+    counts.extra > 0   ? `<span class="mlr-cat-pill ext">📚 دروس إضافية: ${counts.extra}</span>` : ""
+  ].filter(Boolean).join("");
+
+  const lessonsSectionHtml = `
+    <div class="mlr-sec">
+      <div class="mlr-sec-hdr">
+        <h3>أولاً: سجل الدروس الشهرية</h3>
+        <span class="mlr-sec-cnt">${counts.totalLessons} ${counts.totalLessons === 1 ? "درس" : "دروس"}</span>
+      </div>
+      ${catSummaryPills ? `<div class="mlr-cat-strip">${catSummaryPills}</div>` : ""}
+      ${lessons.length ? `
+        <table class="t-lessons">
+          <colgroup>
+            <col style="width:7%;">
+            <col style="width:20%;">
+            <col style="width:49%;">
+            <col style="width:24%;">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>م</th>
+              <th>التصنيف</th>
+              <th>عنوان الدرس / المحور</th>
+              <th>اليوم والتاريخ</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${lessons.map((it, i) => {
+              const meta = _MLR_CAT_META[it.type] || _MLR_CAT_META.extra;
+              return `<tr>
+                <td style="font-weight:800;">${i + 1}</td>
+                <td><span class="mlr-type-tag ${meta.cls}">${meta.ico} ${escapeHtml(meta.label)}</span></td>
+                <td class="txt-right">${escapeHtml(it.title)}</td>
+                <td style="font-size:11.8px; font-weight:700;">${escapeHtml(it.dateLbl)}</td>
+              </tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+      ` : `<div class="mlr-empty-row">لم تُسجّل دروس لهذا الشهر بعد — سجّلها من «دروس اليوم» داخل الجلسة أو أضفها يدوياً من الأعلى.</div>`}
+    </div>`;
+
+  const activitiesSectionHtml = `
+    <div class="mlr-sec">
+      <div class="mlr-sec-hdr is-act">
+        <h3>ثانياً: تقرير النشاطات والمسابقات للشهر</h3>
+        <span class="mlr-sec-cnt">${counts.activities} ${counts.activities === 1 ? "نشاط" : "نشاطات"}</span>
+      </div>
+      ${activities.length ? `
+        <table class="t-lessons">
+          <colgroup>
+            <col style="width:7%;">
+            <col style="width:20%;">
+            <col style="width:49%;">
+            <col style="width:24%;">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>م</th>
+              <th>النوع</th>
+              <th>النشاط / المسابقة المنفّذة</th>
+              <th>اليوم والتاريخ</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${activities.map((it, i) => `<tr>
+              <td style="font-weight:800;">${i + 1}</td>
+              <td><span class="mlr-type-tag act">⚽ نشاط</span></td>
+              <td class="txt-right">${escapeHtml(it.title)}</td>
+              <td style="font-size:11.8px; font-weight:700;">${escapeHtml(it.dateLbl)}</td>
+            </tr>`).join("")}
+          </tbody>
+        </table>
+      ` : `<div class="mlr-empty-row">لم تُسجّل نشاطات أو مسابقات لهذا الشهر بعد.</div>`}
+    </div>`;
+
+  paper.innerHTML = `
+    <div class="mlr-paper">
+      <div class="mlr-top-accent"></div>
+      <div class="mlr-inner">
+        <div class="mlr-hdr">
+          <div class="mlr-hdr-logo"><img src="${bm.logoSrc}" alt="شعار صروح مكين"></div>
+          <div class="mlr-hdr-mid">
+            <h2>التقرير الشهري للدروس والنشاطات</h2>
+            <span class="mlr-month-pill">${escapeHtml(periodPillTxt)}</span>
+          </div>
+          <div class="mlr-hdr-badge">
+            <div class="mlr-org-chip">
+              <b>${escapeHtml(bm.org)}</b>
+              <span>${escapeHtml(bm.branch)}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mlr-info-3">
+          <div class="mlr-info-cell"><span>اسم الحلقة</span><b>${escapeHtml(bm.name)}</b></div>
+          <div class="mlr-info-cell"><span>${escapeHtml(gt.supervisorTitle)}</span><b>${escapeHtml(bm.sheikh)}</b></div>
+          <div class="mlr-info-cell"><span>الجلسات والطلاب</span><b>${sessionsCount} جلسة • ${h.students.length} ${gt.studentUnit}</b></div>
+        </div>
+
+        <div class="mlr-kpi-4">
+          <div class="mlr-kpi"><b>${counts.totalLessons}</b><span>إجمالي الدروس</span></div>
+          <div class="mlr-kpi k-ist"><b>${counts.istihda}</b><span>دروس استهداء</span></div>
+          <div class="mlr-kpi k-had"><b>${counts.hadith}</b><span>الحديث النبوي</span></div>
+          <div class="mlr-kpi k-act"><b>${counts.activities}</b><span>النشاطات والمسابقات</span></div>
+        </div>
+
+        ${lessonsSectionHtml}
+        ${activitiesSectionHtml}
+
+        <div class="mlr-note-box">
+          <label>📝 ملاحظات وتوصيات ${escapeHtml(gt.supervisorTitle)} حول الدروس والنشاطات:</label>
+          <input type="text" class="no-print" value="${escapeHtml(savedNote)}" placeholder="أضف ملاحظة عامة حول تفاعل ${escapeHtml(gt.students)} مع الدروس والنشاطات (اختياري)..." oninput="updateLessonsMonthlyNote('${escapeHtml(filterVal)}', this.value)" style="width:100%; border:1px solid #d4c494; border-radius:6px; padding:5px 8px; font-size:12.5px; background:#ffffff; color:#0f243e;">
+          <div id="mlrNotePrintSpan" class="only-print-txt" style="display:none; font-weight:700; line-height:1.55;">${escapeHtml(savedNote || "—")}</div>
+        </div>
+
+        <div class="mlr-footer">
+          <div><span>${escapeHtml(gt.supervisorTitle)}</span>${escapeHtml(bm.sheikh)}</div>
+          <div><span>الصرح / المنطقة</span>${escapeHtml(bm.branch)}</div>
+          <div><span>تاريخ الإصدار</span>${escapeHtml(getExactHijriInfo(todayISO()).formatted)}</div>
+        </div>
+      </div>
+    </div>`;
+
+  requestAnimationFrame(() => applyReportPreviewFit("lessons"));
+}
+
+async function shareLessonsReportImageToWhatsApp() {
+  const h = getActiveHalaqa();
+  if (!h) return;
+  const m = document.getElementById("lessonsHijriFilter")?.value || "ALL";
+  const { counts } = collectMonthlyLessonsAndActivities(h, m);
+  const perTxt = m === "ALL" ? "جميع الأشهر" : `شهر ${m} هـ`;
+  const cap = `📚 *التقرير الشهري للدروس والنشاطات — حلقة ${h.name}*\n📅 ${perTxt}\n🌿 استهداء: ${counts.istihda} • 📜 الحديث: ${counts.hadith}${counts.extra ? ` • 📚 إضافي: ${counts.extra}` : ""} • ⚽ النشاطات: ${counts.activities}`;
+  await shareReportImageToWhatsApp("lessonsReportPaper", getLessonsReportFileName(), cap);
+}
+
+function copyLessonsMonthlyWhatsApp() {
+  const h = getActiveHalaqa();
+  if (!h) return;
+  const bm = getBrandMeta(h);
+  const gt = getGenderTerms(h);
+  const m = document.getElementById("lessonsHijriFilter")?.value || "ALL";
+  const { lessons, activities, counts } = collectMonthlyLessonsAndActivities(h, m);
+  const perTxt = m === "ALL" ? "جميع الأشهر" : `شهر ${m} هـ`;
+  const savedNote = String(h.monthlyNotes?.["LESSONS__" + m] || "").trim();
+
+  let txt = `📚 *التقرير الشهري للدروس والنشاطات*\n`;
+  txt += `🕌 *حلقة ${bm.name}* (${bm.branch})\n`;
+  txt += `📅 *الفترة:* ${perTxt}\n`;
+  txt += `👤 *${gt.supervisorTitle}:* ${bm.sheikh}\n`;
+  txt += `━━━━━━━━━━━━\n`;
+  txt += `📊 *ملخص الإنجاز:* ${counts.totalLessons} درس (${counts.istihda} استهداء • ${counts.hadith} حديث${counts.extra ? ` • ${counts.extra} إضافي` : ""}) | ${counts.activities} نشاط\n\n`;
+
+  txt += `📖 *أولاً: الدروس الشهرية (${counts.totalLessons}):*\n`;
+  if (lessons.length) {
+    lessons.forEach((it, i) => {
+      const meta = _MLR_CAT_META[it.type] || _MLR_CAT_META.extra;
+      txt += `${i + 1}. ${meta.ico} *[${meta.label}]* ${it.title} — _(${it.dateLbl})_\n`;
+    });
+  } else {
+    txt += `— لم تُسجّل دروس لهذا الشهر بعد.\n`;
+  }
+
+  txt += `\n⚽ *ثانياً: النشاطات والمسابقات (${counts.activities}):*\n`;
+  if (activities.length) {
+    activities.forEach((it, i) => {
+      txt += `${i + 1}. ${it.title} — _(${it.dateLbl})_\n`;
+    });
+  } else {
+    txt += `— لم تُسجّل نشاطات لهذا الشهر بعد.\n`;
+  }
+
+  if (savedNote) txt += `\n📝 *ملاحظات:* ${savedNote}\n`;
+  txt += `\n— ${bm.org}`;
+  copyText(txt.trim(), "تم نسخ تقرير الدروس والنشاطات للواتساب ✓");
+}
+
+async function exportLessonsExcelStyled() {
+  const h = getActiveHalaqa();
+  if (!h) return;
+  const bm = getBrandMeta(h);
+  const gt = getGenderTerms(h);
+  const m = document.getElementById("lessonsHijriFilter")?.value || "ALL";
+  const { lessons, activities, counts } = collectMonthlyLessonsAndActivities(h, m);
+  showToast("جاري تجهيز ملف Excel للدروس والنشاطات...");
+  await ensureExportLib("exceljs");
+  if (typeof ExcelJS === "undefined") return fallbackStyledXls("lessonsReportPaper", getLessonsReportFileName());
+
+  try {
+    const wb = new ExcelJS.Workbook();
+    wb.creator = `${bm.program} — ${bm.org}`;
+    const ws = wb.addWorksheet("الدروس والنشاطات", {
+      views: [{ rightToLeft: true, showGridLines: true }],
+      pageSetup: { paperSize: 9, orientation: "portrait", fitToPage: true, fitToWidth: 1, fitToHeight: 0 }
+    });
+    ws.columns = [{ width: 7 }, { width: 18 }, { width: 48 }, { width: 24 }];
+
+    const thinB = { top: { style: "thin", color: { argb: "FF94A3B8" } }, left: { style: "thin", color: { argb: "FF94A3B8" } }, bottom: { style: "thin", color: { argb: "FF94A3B8" } }, right: { style: "thin", color: { argb: "FF94A3B8" } } };
+    const perTxt = m === "ALL" ? "جميع الأشهر" : `شهر ${m} هـ`;
+
+    ws.mergeCells("A1:D1");
+    ws.getCell("A1").value = `التقرير الشهري للدروس والنشاطات — حلقة ${bm.name}`;
+    ws.getCell("A1").font = { name: "Tahoma", size: 14, bold: true, color: { argb: "FFFFFFFF" } };
+    ws.getCell("A1").fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF142A46" } };
+    ws.getCell("A1").alignment = { horizontal: "center", vertical: "middle" };
+    ws.getRow(1).height = 28;
+
+    ws.mergeCells("A2:D2");
+    ws.getCell("A2").value = `${bm.org} | ${bm.branch} | ${gt.supervisorTitle}: ${bm.sheikh} | ${perTxt}`;
+    ws.getCell("A2").font = { name: "Tahoma", size: 10.5, bold: true, color: { argb: "FF0F243E" } };
+    ws.getCell("A2").fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFE7E4D9" } };
+    ws.getCell("A2").alignment = { horizontal: "center", vertical: "middle" };
+    ws.getRow(2).height = 22;
+
+    ws.mergeCells("A3:D3");
+    ws.getCell("A3").value = `إجمالي الدروس: ${counts.totalLessons} (استهداء: ${counts.istihda} • الحديث: ${counts.hadith} • إضافي: ${counts.extra})  |  النشاطات والمسابقات: ${counts.activities}`;
+    ws.getCell("A3").font = { name: "Tahoma", size: 10, bold: true, color: { argb: "FF142A46" } };
+    ws.getCell("A3").alignment = { horizontal: "center", vertical: "middle" };
+    ws.getRow(3).height = 20;
+
+    let r = 5;
+    ws.mergeCells(`A${r}:D${r}`);
+    ws.getCell(`A${r}`).value = `أولاً: سجل الدروس الشهرية (${counts.totalLessons})`;
+    ws.getCell(`A${r}`).font = { name: "Tahoma", size: 11.5, bold: true, color: { argb: "FFFFFFFF" } };
+    ws.getCell(`A${r}`).fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF142A46" } };
+    ws.getCell(`A${r}`).alignment = { horizontal: "right", vertical: "middle" };
+    ws.getRow(r).height = 23;
+    r++;
+
+    ["م", "التصنيف", "عنوان الدرس / المحور", "اليوم والتاريخ"].forEach((t, idx) => {
+      const c = ws.getRow(r).getCell(idx + 1);
+      c.value = t;
+      c.font = { name: "Tahoma", size: 10.5, bold: true, color: { argb: "FF0F243E" } };
+      c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFEDF2F7" } };
+      c.alignment = { horizontal: "center", vertical: "middle" };
+      c.border = thinB;
+    });
+    ws.getRow(r).height = 21;
+    r++;
+
+    if (lessons.length) {
+      lessons.forEach((it, i) => {
+        const meta = _MLR_CAT_META[it.type] || _MLR_CAT_META.extra;
+        const row = ws.getRow(r);
+        [i + 1, meta.label, it.title, it.dateLbl].forEach((v, ci) => {
+          const c = row.getCell(ci + 1);
+          c.value = v;
+          c.font = { name: "Tahoma", size: 10, bold: ci === 0 || ci === 1 };
+          c.alignment = { horizontal: ci === 2 ? "right" : "center", vertical: "middle", wrapText: true };
+          c.border = thinB;
+        });
+        row.height = 21;
+        r++;
+      });
+    } else {
+      ws.mergeCells(`A${r}:D${r}`);
+      ws.getCell(`A${r}`).value = "لا توجد دروس مسجّلة لهذا الشهر";
+      ws.getCell(`A${r}`).alignment = { horizontal: "center", vertical: "middle" };
+      ws.getCell(`A${r}`).border = thinB;
+      r++;
+    }
+
+    r++;
+    ws.mergeCells(`A${r}:D${r}`);
+    ws.getCell(`A${r}`).value = `ثانياً: تقرير النشاطات والمسابقات (${counts.activities})`;
+    ws.getCell(`A${r}`).font = { name: "Tahoma", size: 11.5, bold: true, color: { argb: "FF0F243E" } };
+    ws.getCell(`A${r}`).fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFC8A14B" } };
+    ws.getCell(`A${r}`).alignment = { horizontal: "right", vertical: "middle" };
+    ws.getRow(r).height = 23;
+    r++;
+
+    ["م", "النوع", "النشاط / المسابقة المنفّذة", "اليوم والتاريخ"].forEach((t, idx) => {
+      const c = ws.getRow(r).getCell(idx + 1);
+      c.value = t;
+      c.font = { name: "Tahoma", size: 10.5, bold: true, color: { argb: "FF0F243E" } };
+      c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFEDF2F7" } };
+      c.alignment = { horizontal: "center", vertical: "middle" };
+      c.border = thinB;
+    });
+    ws.getRow(r).height = 21;
+    r++;
+
+    if (activities.length) {
+      activities.forEach((it, i) => {
+        const row = ws.getRow(r);
+        [i + 1, "نشاط", it.title, it.dateLbl].forEach((v, ci) => {
+          const c = row.getCell(ci + 1);
+          c.value = v;
+          c.font = { name: "Tahoma", size: 10, bold: ci === 0 };
+          c.alignment = { horizontal: ci === 2 ? "right" : "center", vertical: "middle", wrapText: true };
+          c.border = thinB;
+        });
+        row.height = 21;
+        r++;
+      });
+    } else {
+      ws.mergeCells(`A${r}:D${r}`);
+      ws.getCell(`A${r}`).value = "لا توجد نشاطات مسجّلة لهذا الشهر";
+      ws.getCell(`A${r}`).alignment = { horizontal: "center", vertical: "middle" };
+      ws.getCell(`A${r}`).border = thinB;
+      r++;
+    }
+
+    const buf = await wb.xlsx.writeBuffer();
+    const blob = new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+    downloadBlob(blob, getLessonsReportFileName() + ".xlsx");
+    showToast("تم حفظ ملف Excel للدروس والنشاطات ✓");
+  } catch (e) {
+    console.error(e);
+    fallbackStyledXls("lessonsReportPaper", getLessonsReportFileName());
+  }
+}
+
 window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 
-<!-- Makin App v178 -->
+<!-- Makin App v179 -->
 </html>
