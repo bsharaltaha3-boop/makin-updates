@@ -3740,7 +3740,7 @@ table.t-lessons td.txt-right{text-align:right;font-weight:700}
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v179</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v180</span>
         </button>
       </div>
     </div>
@@ -6529,7 +6529,7 @@ function formatPointsBreakdownText(s, r, st) {
         parts.push(`مراجعة: ${REV_POINTS[r.dRevEval] || 0}`);
       }
     } else if (r.recIsSabr && r.sabrJuz) {
-      parts.push(`سبر: ${REV_POINTS[getDailySabrEval(r) || r.recEval] || 0}`);
+      parts.push("سبر الجزء: 0");
       if (hasIndependentDailyReview(r) && r.dRevEval && r.dRevEval !== "تثبيت" && r.dRevEval !== "تثبيت حفظ") {
         parts.push(`مراجعة: ${REV_POINTS[r.dRevEval] || 0}`);
       }
@@ -6545,8 +6545,7 @@ function formatPointsBreakdownText(s, r, st) {
         }
       }
       if (r.sabrJuz) {
-        const sEv = getDailySabrEval(r);
-        if (sEv) parts.push(`سبر: ${REV_POINTS[sEv] || 0}`);
+        parts.push("سبر الجزء: 0");
       }
       if (Array.isArray(r.extraSardJuzIds) && r.extraSardJuzIds.length && r.extraSardEval) {
         parts.push(`سرد إضافي: ${REV_POINTS[r.extraSardEval] || 0}`);
@@ -6558,8 +6557,8 @@ function formatPointsBreakdownText(s, r, st) {
   } else {
     const hasMin = Boolean(r.minEval), hasMaj = Boolean(r.majEval);
     if (hasMin) parts.push(`صغرى: ${SAT_MIN_POINTS[r.minEval] || 0}`);
-    if (hasMaj) parts.push(`كبرى: ${SAT_MAJ_POINTS[r.majEval] || 0}`);
-    else if (!hasMin && r.sabrJuz) parts.push(`سبر: ${SAT_MAJ_POINTS["ممتاز"]}`);
+    if (hasMaj && !r.sabrJuz) parts.push(`كبرى: ${SAT_MAJ_POINTS[r.majEval] || 0}`);
+    else if (r.sabrJuz) parts.push("سبر الجزء: 0");
     if (r.satRecEval && getSegments(r, "satRec").length) {
       const sPg = Number(r.satRecPages) || calcSegmentsPages(getSegments(r, "satRec")) || Number(st?.pace || 0.5);
       parts.push(`تسميع جديد (${formatNum(sPg)} ص): ${calcMemPointsForEval(r.satRecEval, sPg)}`);
@@ -6703,7 +6702,7 @@ function computeStudentMonthlyTopTajweedText(h, studentId, monthFilter) {
   const rep = computeStudentFocusReport(h, studentId, monthFilter);
   if (!rep || !Array.isArray(rep.ranked) || !rep.ranked.length) return "";
   const top = rep.ranked.slice(0, 3);
-  return `تجويد: ${top.map(x => `${x.tag}${x.count > 1 ? ` (${x.count})` : ""}`).join("، ")}`;
+  return `تجويد: ${top.map(x => x.tag).join("، ")}`;
 }
 
 function applyTajweedToNote(baseNote, r) {
@@ -6937,7 +6936,7 @@ function computeRecordPoints(s, r, st) {
         total += REV_POINTS[r.dRevEval] || 0;
       }
     } else if (r.recIsSabr && r.sabrJuz) {
-      total += REV_POINTS[getDailySabrEval(r) || r.recEval] || 0;
+      // STRICT RULE (v180): Sabr of a Juz NEVER awards points (0 points)
       if (hasIndependentDailyReview(r) && r.dRevEval && r.dRevEval !== "تثبيت" && r.dRevEval !== "تثبيت حفظ") {
         total += REV_POINTS[r.dRevEval] || 0;
       }
@@ -6951,10 +6950,7 @@ function computeRecordPoints(s, r, st) {
           total += calcMemPointsForEval(r.recEval, pg);
         }
       }
-      if (r.sabrJuz) {
-        const sabrEv = getDailySabrEval(r);
-        if (sabrEv) total += REV_POINTS[sabrEv] || 0;
-      }
+      // STRICT RULE (v180): Sabr of a Juz NEVER awards points (0 points)
       if (Array.isArray(r.extraSardJuzIds) && r.extraSardJuzIds.length && r.extraSardEval) {
         total += REV_POINTS[r.extraSardEval] || 0;
       }
@@ -6966,8 +6962,8 @@ function computeRecordPoints(s, r, st) {
     const hasMin = Boolean(r.minEval);
     const hasMaj = Boolean(r.majEval);
     if (hasMin) total += SAT_MIN_POINTS[r.minEval] || 0;
-    if (hasMaj) total += SAT_MAJ_POINTS[r.majEval] || 0;
-    else if (!hasMin && r.sabrJuz) total += SAT_MAJ_POINTS["ممتاز"];
+    // STRICT RULE (v180): Sabr of a Juz NEVER awards points on Saturday either
+    if (hasMaj && !r.sabrJuz) total += SAT_MAJ_POINTS[r.majEval] || 0;
     if (r.satRecEval && getSegments(r, "satRec").length) {
       const sPg = Number(r.satRecPages) || calcSegmentsPages(getSegments(r, "satRec")) || Number(st?.pace || 0.5);
       total += calcMemPointsForEval(r.satRecEval, sPg);
@@ -24122,9 +24118,7 @@ function getStudentBaselineTotals(h, monthFilter, stId) {
     getBaselineSabrEntries(sb).forEach(ent => {
       const cleanBaseSabr = formatJuzClean(ent.juz);
       if (!cleanBaseSabr) return;
-      const hasSc = ent.score !== "" && ent.score !== undefined && ent.score !== null && !isNaN(Number(ent.score));
-      const scLbl = hasSc ? `${cleanBaseSabr} (${Math.round(Number(ent.score))}%)` : cleanBaseSabr;
-      if (!res.sabrList.some(x => x.startsWith(cleanBaseSabr))) res.sabrList.push(scLbl);
+      if (!res.sabrList.some(x => x === cleanBaseSabr || x.startsWith(cleanBaseSabr + " "))) res.sabrList.push(cleanBaseSabr);
     });
     if (sb.note && String(sb.note).trim()) {
       res.note = res.note ? `${res.note} • ${String(sb.note).trim()}` : String(sb.note).trim();
@@ -24205,9 +24199,7 @@ function computeMonthlyData(monthFilter) {
         getRecordSabrEntries(r).forEach(ent => {
           if (!isSabrEntryPassed(s, r, ent)) return;
           const cleanSabrJuz = formatJuzClean(ent.juzName);
-          const hasSc = ent.score !== "" && ent.score !== undefined && ent.score !== null && !isNaN(Number(ent.score));
-          const scLbl = hasSc ? `${cleanSabrJuz} (${Math.round(Number(ent.score))}%)` : cleanSabrJuz;
-          if (cleanSabrJuz && !sabrList.some(x => x.startsWith(cleanSabrJuz))) sabrList.push(scLbl);
+          if (cleanSabrJuz && !sabrList.some(x => x === cleanSabrJuz || x.startsWith(cleanSabrJuz + " "))) sabrList.push(cleanSabrJuz);
         });
       }
 
@@ -26440,10 +26432,10 @@ function renderProgramsModalBody() {
             <div class="pts-rule-row"><span>جيد • إعادة</span><b>0</b></div>
           </div>
           <div class="pts-rule-card-v139">
-            <h5>📘 مراجعة يومية / سبر</h5>
+            <h5>📘 مراجعة يومية / سرد</h5>
             <div class="pts-rule-row"><span>ممتاز</span><b>7</b></div>
             <div class="pts-rule-row"><span>جيد جداً</span><b>5</b></div>
-            <div class="pts-rule-row"><span>جيد • إعادة</span><b>0</b></div>
+            <div class="pts-rule-row"><span>سبر الجزء</span><b>0</b></div>
           </div>
           <div class="pts-rule-card-v139">
             <h5>🗓️ يوم المراجعة (السبت)</h5>
@@ -26706,9 +26698,7 @@ function computeStudentStatsForSessions(st, sessions, h, extraBase = null) {
     totalPoints += Number(r.points) || 0;
     if (isPassedNewMemSabrForMonthly(s, r)) {
       const cleanSabrJuz = formatJuzClean(r.sabrJuz);
-      const scLbl = (r.sabrScore !== "" && r.sabrScore !== undefined && r.sabrScore !== null && !isNaN(Number(r.sabrScore)))
-        ? `${cleanSabrJuz} (${Math.round(Number(r.sabrScore))}%)` : cleanSabrJuz;
-      if (cleanSabrJuz && !sabrList.some(x => x.startsWith(cleanSabrJuz))) sabrList.push(scLbl);
+      if (cleanSabrJuz && !sabrList.some(x => x === cleanSabrJuz || x.startsWith(cleanSabrJuz + " "))) sabrList.push(cleanSabrJuz);
     }
     const isAbs = String(r.attendance || "").includes("غياب") || r.attendance === "لم يُسمّع" || r.attendance === "حضر ولم يُسمّع";
     if (!isAbs) {
@@ -28846,7 +28836,7 @@ async function exportMonthlyExcelStyled() {
       const row = ws.getRow(rowNum);
       row.height = estimateRowHeight([r.autoTajweedNote, r.customNote].filter(Boolean).join(" — "), 24, 34);
       const pgVal = r.student.track === "rashidi" ? `${formatNum(r.rashidiPages)} (رشيدي)` : r.memPages;
-      const combinedMonthNote = [r.autoTajweedNote ? `🎙️ ${r.autoTajweedNote}` : "", r.customNote || ""].filter(Boolean).join(" — ");
+      const combinedMonthNote = [r.autoTajweedNote || "", r.customNote || ""].filter(Boolean).join(" — ");
       const vals = [idx + 1, r.student.name, r.fromMem, r.toMem, pgVal, r.revPages, r.sabrList.join("، ") || "—", combinedMonthNote];
       const bg = idx % 2 === 1 ? "FFE7E4D9" : "FFFFFFFF";
       vals.forEach((v, ci) => {
@@ -35493,7 +35483,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v179";
+const TIBYAN_APP_VERSION = "v180";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -41419,5 +41409,5 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 
-<!-- Makin App v179 -->
+<!-- Makin App v180 -->
 </html>
