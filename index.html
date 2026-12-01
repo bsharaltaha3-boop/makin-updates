@@ -3438,6 +3438,123 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
 .cold-arc-meta{font-size:11px;font-weight:700;color:var(--ink-500);margin-top:2px;display:flex;flex-wrap:wrap;gap:6px}
 .cold-arc-cloud-tag{font-size:10px;font-weight:800;color:var(--green)}
 .cold-pinned-banner{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--blue-bg);border:1px solid rgba(21,98,154,0.28);border-radius:10px;padding:6px 10px;margin-bottom:7px;font-size:11.5px;font-weight:700;color:var(--blue)}
+
+/* MAKIN v185: REORGANIZED CLEAN INTERFACES + PRIVACY-FIRST SAVED ACCOUNTS MANAGER */
+/* 1. Saved Device Accounts Collapsible Drawer & Remove Action */
+.auth-saved-drawer{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:10px}
+.auth-saved-drawer>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;color:var(--brand-slate);user-select:none}
+.auth-saved-drawer>summary::-webkit-details-marker{display:none}
+.auth-saved-drawer[open]>summary{margin-bottom:8px;padding-bottom:7px;border-bottom:1px dashed var(--line)}
+.auth-saved-sum-l{display:inline-flex;align-items:center;gap:6px;min-width:0;flex:1}
+.auth-saved-sum-l .mk-ico{width:14.5px;height:14.5px;color:#c8a14b;flex-shrink:0}
+.auth-acc-row{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.auth-acc-row:last-child{margin-bottom:0}
+.auth-acc-row .auth-acc-btn{flex:1;min-width:0;background:var(--white);padding:7px 9px;border-radius:10px}
+.auth-acc-del-btn{width:34px;height:40px;border:1px solid rgba(185,34,34,0.22);background:var(--red-bg);color:var(--red);border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform 0.08s ease}
+.auth-acc-del-btn:active{transform:scale(0.93)}
+.auth-acc-del-btn .mk-ico{width:14.5px;height:14.5px}
+.auth-saved-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font-size:10.5px;color:var(--ink-500);font-weight:600}
+.auth-clear-all-btn{border:none;background:transparent;color:var(--red);font-size:11px;font-weight:800;cursor:pointer;padding:2px 4px;white-space:nowrap}
+
+/* 2. Student Modal: Clean Hifz & Review Tabs */
+.stm-seg-2{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:3px}
+.stm-seg-2 .stm-choice-btn{border:none;background:transparent;padding:8px 6px;border-radius:8px;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.stm-seg-2 .stm-choice-btn .mk-ico{width:14.5px;height:14.5px}
+.stm-seg-2 .stm-choice-btn.on{background:#142a46;color:#f6dc93;box-shadow:0 2px 6px rgba(20,42,70,0.2)}
+[data-theme="dark"] .stm-seg-2 .stm-choice-btn.on{background:#c8a14b;color:#0f233c}
+.stm-path-list{display:flex;flex-direction:column;gap:5.5px;margin-bottom:9px}
+.stm-path-item{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink-900);border-radius:11px;padding:8px 10px;cursor:pointer;display:flex;align-items:center;gap:9px;text-align:right;transition:all 0.13s ease}
+.stm-path-item .spi-dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--line-strong);flex-shrink:0;position:relative;background:var(--white)}
+.stm-path-item.on{background:#142a46;border-color:#142a46;color:#ffffff;box-shadow:0 3px 9px rgba(20,42,70,0.18)}
+.stm-path-item.on .spi-dot{border-color:#f6dc93;background:#f6dc93}
+.stm-path-item.on .spi-dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#142a46}
+[data-theme="dark"] .stm-path-item.on{background:#1f3b5c;border-color:#c8a14b}
+.stm-path-item .spi-txt{min-width:0;flex:1}
+.stm-path-item .spi-txt b{display:block;font-size:12.4px;font-weight:800;line-height:1.3;color:inherit}
+.stm-path-item .spi-txt span{display:block;font-size:10.5px;color:var(--ink-500);font-weight:600;margin-top:1px;line-height:1.35}
+.stm-path-item.on .spi-txt b{color:#f6dc93}
+.stm-path-item.on .spi-txt span{color:#d6e4f2}
+.stm-sec-sublbl{font-size:11px;font-weight:800;color:var(--ink-500);margin-bottom:5px;display:flex;align-items:center;justify-content:space-between}
+.stm-rev-grp-lbl{font-size:10.5px;font-weight:800;color:var(--ink-500);margin:5px 0 4px}
+.stm-minor-2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.stm-minor-2 .stm-choice-btn{padding:8px 6px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.stm-minor-2 .stm-choice-btn b{font-size:12.2px}
+.stm-minor-2 .stm-choice-btn small{font-size:10px;font-weight:600;opacity:0.82}
+.stm-adv-drawer{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:8px 10px;margin-top:8px}
+.stm-adv-drawer>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.6px;font-weight:800;color:var(--brand-slate);user-select:none}
+.stm-adv-drawer>summary::-webkit-details-marker{display:none}
+.stm-adv-drawer[open]>summary{margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed var(--line)}
+
+/* 3. Class Days Modal & Onboarding Days Picker (Balanced 4+3 Grid, Zero Emojis) */
+.cd-grid-balanced{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:10px}
+.cd-grid-balanced .cd-day-toggle{flex:0 0 calc(25% - 5px);min-width:66px;padding:9px 4px;border-radius:11px;border-width:1.5px}
+.cd-grid-balanced .cd-day-toggle .cd-n{font-size:12.5px}
+.cd-grid-balanced .cd-day-toggle .cd-s{font-size:10px;font-weight:800;opacity:0.9}
+.cd-step-lbl{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--brand-slate);margin-bottom:7px}
+.cd-step-num{width:20px;height:20px;border-radius:6px;background:#142a46;color:#f6dc93;font-size:11px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+[data-theme="dark"] .cd-step-num{background:#c8a14b;color:#0f233c}
+.cd-rev-chips-clean{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.cd-rev-chips-clean .pill{padding:6px 11px;font-size:11.8px;border-radius:9px}
+.cd-sum-clean{background:var(--bg);border:1px solid var(--line);border-right:4px solid var(--green);border-radius:11px;padding:8px 10px;font-size:11.8px;color:var(--ink-900);line-height:1.6;margin-bottom:10px}
+.cd-sum-clean .off-line{color:var(--ink-500);font-size:11.2px;margin-top:2px}
+
+/* 4. Settings Modal: Clean Tabs + Crisp Grading Presets & Collapsible Custom Matrix */
+#settingsModal .exec-tab-btn .mk-ico{width:14px;height:14px}
+.gp-card-v185{border:1.5px solid var(--line);border-right:3.5px solid var(--line-strong);background:var(--bg);color:var(--ink-900);border-radius:11px;padding:8px 9px;text-align:right;cursor:pointer;display:flex;flex-direction:column;gap:2.5px;transition:all 0.13s ease}
+.gp-card-v185.gp-strict{border-right-color:var(--red)}
+.gp-card-v185.gp-moderate{border-right-color:var(--orange)}
+.gp-card-v185.gp-balanced{border-right-color:var(--blue)}
+.gp-card-v185.gp-flexible{border-right-color:var(--green)}
+.gp-card-v185 b{font-size:12.2px;font-weight:800;color:var(--ink-900);line-height:1.25}
+.gp-card-v185 span{font-size:10.4px;color:var(--ink-500);font-weight:600;line-height:1.35}
+.gp-card-v185.on{background:#142a46;border-color:#142a46;border-right-color:#c8a14b;color:#ffffff;box-shadow:0 3px 10px rgba(20,42,70,0.22)}
+.gp-card-v185.on b{color:#f6dc93}
+.gp-card-v185.on span{color:#d6e4f2}
+[data-theme="dark"] .gp-card-v185.on{background:#1f3b5c;border-color:#c8a14b}
+.gr-custom-drawer{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:2px}
+.gr-custom-drawer>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.8px;font-weight:800;color:var(--brand-slate);user-select:none}
+.gr-custom-drawer>summary::-webkit-details-marker{display:none}
+.gr-custom-drawer[open]>summary{margin-bottom:9px;padding-bottom:7px;border-bottom:1px dashed var(--line)}
+.gr-dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.gr-dot.ex{background:var(--green)}
+.gr-dot.vg{background:var(--blue)}
+.gr-dot.gd{background:#ca8a04}
+.gr-active-pill{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--blue-bg);color:var(--blue);white-space:nowrap}
+
+/* 5. Onboarding Wizard Clean Polish */
+.ob-sec-box{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:10px 10px 9px;margin-bottom:9px}
+.ob-sec-hdr{font-size:12px;font-weight:800;color:var(--brand-slate);margin-bottom:7px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ob-mode-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.ob-mode-btn .mk-ico{width:14px;height:14px}
+.ob-input-wrap.clean-ico .ob-input-ico{display:inline-flex;align-items:center;justify-content:center;color:var(--ink-500);opacity:0.78}
+.ob-input-wrap.clean-ico .ob-input-ico .mk-ico{width:15px;height:15px}
+.ob-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px}
+.ob-grid-2 .ob-field{margin-bottom:0}
+.ob-grid-2 .ob-input-wrap input{padding:9px 10px;font-size:13px}
+.ob-sum-tile b{white-space:normal!important;overflow:visible!important;text-overflow:unset!important;line-height:1.35}
+#obStudentsCountBadge{flex-shrink:0;white-space:nowrap}
+
+/* MAKIN v186: COMPACT ONBOARDING HEADER + AUTH PRIVACY TOGGLE + STEP POLISH */
+#onboardingScreen .welcome-top{padding:11px 15px 13px}
+#onboardingScreen .welcome-logo-box{padding:6px 15px;border-radius:12px;margin-bottom:7px}
+#onboardingScreen .welcome-logo-box img{height:28px}
+#onboardingScreen .welcome-top h1{font-size:16px}
+#onboardingScreen .welcome-top p{display:none}
+#onboardingScreen .welcome-hijri-pill{margin-top:6px;padding:3px 11px;font-size:11px}
+.auth-remember-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.auth-rem-lbl{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--ink-700);cursor:pointer;user-select:none}
+.auth-rem-lbl input{width:15px;height:15px;accent-color:#142a46;flex-shrink:0}
+.stm-step-hdr{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+.stm-step-hdr-l{display:inline-flex;align-items:center;gap:6px;font-size:11.8px;font-weight:800;color:var(--brand-slate)}
+.stm-step-badge{width:19px;height:19px;border-radius:6px;background:#142a46;color:#f6dc93;font-size:10.5px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+[data-theme="dark"] .stm-step-badge{background:#c8a14b;color:#0f233c}
+.hal-sw-row{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:8px 10px;border:1px solid var(--line);border-right:3.5px solid #142a46;border-radius:10px;margin-bottom:6px;background:var(--bg)}
+.hal-sw-row:last-child{margin-bottom:0}
+.hal-sw-row.is-active{border-right-color:var(--green);background:var(--green-bg)}
+.hal-sw-info{min-width:0;flex:1}
+.hal-sw-name{font-size:12.8px;font-weight:800;color:var(--ink-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hal-sw-sub{font-size:10.8px;font-weight:600;color:var(--ink-500);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.hal-sw-acts{display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
 </style>
 </head>
 <body>
@@ -3568,7 +3685,11 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
             <input type="password" id="authLoginPass" placeholder="أدخل كلمة السر..." style="padding-left:38px;" onkeydown="if(event.key==='Enter') handleAuthLogin();"><button type="button" class="pwd-eye-btn" onclick="togglePasswordVisibility('authLoginPass', this)" aria-label="إظهار أو إخفاء كلمة السر">👁️</button>
           </div>
         </div>
-        <div style="text-align:left; margin-bottom:11px;">
+        <div class="auth-remember-row">
+          <label class="auth-rem-lbl">
+            <input type="checkbox" id="authRememberDeviceCheck" checked>
+            <span>حفظ الحساب على هذا الجهاز</span>
+          </label>
           <button type="button" class="auth-link-btn" onclick="handleForgotPassword()">نسيت كلمة السر؟</button>
         </div>
         <button type="button" class="ob-btn-launch" id="btnAuthLoginSubmit" style="width:100%;" onclick="handleAuthLogin()">🚀 دخول واستعادة بياناتي</button>
@@ -3675,9 +3796,9 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
   <div class="welcome-card">
     <div class="welcome-top">
       <div class="ob-top-utils">
-        <button type="button" class="ob-util-btn" id="obReturnPrevBtn" style="display:none;" onclick="cancelNewHalaqaFlow()">↩️ العودة للحلقة</button>
+        <button type="button" class="ob-util-btn" id="obReturnPrevBtn" style="display:none;" onclick="cancelNewHalaqaFlow()">العودة للحلقة</button>
         <span id="obUtilSpacer"></span>
-        <button type="button" class="ob-util-btn" onclick="toggleTheme()" title="تبديل المظهر">🌙 المظهر</button>
+        <button type="button" class="ob-util-btn" onclick="toggleTheme()" title="تبديل المظهر"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-moon"/></svg><span>المظهر</span></button>
       </div>
       <div class="welcome-logo-box"><img id="obLogoImg" alt="شعار صروح مكين"></div>
       <h1>منصّة صروح مكين لإدارة الحلقات</h1>
@@ -3686,22 +3807,22 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
     </div>
 
     <div class="welcome-body">
-      <!-- Top Mode Switcher: New Halaqa vs Restore -->
+      <!-- Top Mode Switcher: New Halaqa vs Restore (v185 CLEAN) -->
       <div class="ob-mode-switch">
-        <button type="button" class="ob-mode-btn on" id="obTabNew" onclick="setOnboardingMode('new')">✨ تأسيس حلقة جديدة</button>
-        <button type="button" class="ob-mode-btn" id="obTabRestore" onclick="setOnboardingMode('restore')">☁️ استعادة حلقة سابقة</button>
+        <button type="button" class="ob-mode-btn on" id="obTabNew" onclick="setOnboardingMode('new')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-plus"/></svg><span>تأسيس حلقة جديدة</span></button>
+        <button type="button" class="ob-mode-btn" id="obTabRestore" onclick="setOnboardingMode('restore')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-cloud"/></svg><span>استعادة حلقة</span></button>
       </div>
 
-      <!-- ===== MODE A: NEW HALAQA (3-STEP GUIDED FLOW) ===== -->
+      <!-- ===== MODE A: NEW HALAQA (3-STEP CLEAN GUIDED FLOW) ===== -->
       <div id="obNewPanel">
         <div class="ob-stepper">
           <button type="button" class="ob-step-pill active" id="obStepBtn1" onclick="setOnboardingStep(1)">
             <span class="ob-step-num">1</span>
-            <span class="ob-step-lbl">هوية الحلقة</span>
+            <span class="ob-step-lbl">الهوية</span>
           </button>
           <button type="button" class="ob-step-pill" id="obStepBtn2" onclick="setOnboardingStep(2)">
             <span class="ob-step-num">2</span>
-            <span class="ob-step-lbl">جدول الدوام</span>
+            <span class="ob-step-lbl">الدوام والنظام</span>
           </button>
           <button type="button" class="ob-step-pill" id="obStepBtn3" onclick="setOnboardingStep(3)">
             <span class="ob-step-num">3</span>
@@ -3727,27 +3848,26 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
 
         <!-- STEP 1: HALAQA IDENTITY -->
         <div class="ob-step-pane active" id="obStepPane1">
-          <div class="ob-field">
-            <label><span>اسم الشيخ / المشرف *</span></label>
-            <div class="ob-input-wrap">
-              <span class="ob-input-ico">👤</span>
-              <input type="text" id="obSheikh" placeholder="مثال: بشار الطه" oninput="updateOnboardingPreview()">
+          <div class="ob-grid-2">
+            <div class="ob-field">
+              <label><span>اسم الشيخ / المعلمة *</span></label>
+              <div class="ob-input-wrap">
+                <input type="text" id="obSheikh" placeholder="مثال: بشار الطه" oninput="updateOnboardingPreview()">
+              </div>
+            </div>
+            <div class="ob-field">
+              <label><span>اسم الحلقة *</span></label>
+              <div class="ob-input-wrap">
+                <input type="text" id="obHalaqa" placeholder="مثال: معاذ بن جبل" oninput="updateOnboardingPreview()">
+              </div>
             </div>
           </div>
 
-          <div class="ob-field">
-            <label><span>اسم الحلقة *</span></label>
-            <div class="ob-input-wrap">
-              <span class="ob-input-ico">🕌</span>
-              <input type="text" id="obHalaqa" placeholder="مثال: معاذ بن جبل" oninput="updateOnboardingPreview()">
-            </div>
-          </div>
-
-          <div class="ob-field">
+          <div class="ob-field" style="margin-bottom:9px;">
             <label><span>الصرح / المحافظة *</span></label>
-            <div class="ob-input-wrap">
-              <span class="ob-input-ico">📍</span>
-              <input type="text" id="obBranch" list="branchesList" value="صرح إدلب" placeholder="اكتب اسم الصرح أو اختر أدناه..." oninput="syncObBranchChips(); updateOnboardingPreview();">
+            <div class="ob-input-wrap clean-ico">
+              <span class="ob-input-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-building"/></svg></span>
+              <input type="text" id="obBranch" list="branchesList" value="صرح إدلب" placeholder="اكتب اسم الصرح أو اختر..." oninput="syncObBranchChips(); updateOnboardingPreview();">
             </div>
             <div class="ob-chip-strip" id="obBranchChips">
               <button type="button" class="ob-chip on" onclick="pickObBranch('صرح إدلب')">صرح إدلب</button>
@@ -3760,84 +3880,83 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
             </div>
           </div>
 
-          <div class="ob-field">
-            <label><span>نوع الحلقة (لضبط الصياغة تلقائياً في التقارير والشهادات)</span></label>
+          <div class="ob-field" style="margin-bottom:9px;">
+            <label><span>نوع الحلقة</span><span style="font-size:10.5px; color:var(--ink-500);">يضبط صياغة التقارير</span></label>
             <input type="hidden" id="obGender" value="male">
             <div class="ob-dir-grid" style="margin-bottom:0;">
               <button type="button" class="ob-choice-card on" id="obGenderMale" onclick="setObGender('male')">
-                <b>👨‍🎓 حلقة ذكور</b>
-                <span>الشيخ • الطالب • حاضر</span>
+                <b>حلقة ذكور</b>
+                <span>الشيخ • الطالب</span>
               </button>
               <button type="button" class="ob-choice-card" id="obGenderFemale" onclick="setObGender('female')">
-                <b>👩‍🎓 حلقة إناث</b>
-                <span>المعلمة • الطالبة • حاضرة</span>
+                <b>حلقة إناث</b>
+                <span>المعلمة • الطالبة</span>
               </button>
             </div>
           </div>
 
           <div class="ob-field" style="margin-bottom:9px;">
             <label><span>اسم البرنامج التعليمي</span><span style="font-size:10.5px; color:var(--ink-500);">قابل للتعديل</span></label>
-            <div class="ob-input-wrap">
-              <span class="ob-input-ico">📘</span>
+            <div class="ob-input-wrap clean-ico">
+              <span class="ob-input-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-book-open"/></svg></span>
               <input type="text" id="obProgram" value="برنامج تبيان" placeholder="مثال: برنامج تبيان" oninput="updateOnboardingPreview()">
             </div>
           </div>
 
-          <div class="ob-live-card" id="obLiveIdentityPreview">
+          <div class="ob-live-card" id="obLiveIdentityPreview" style="margin-bottom:10px;">
             <div>
               <div class="olc-main">حلقة ...</div>
-              <div class="olc-sub">بإشراف: ... • صرح إدلب</div>
+              <div class="olc-sub">إشراف: ... • صرح إدلب</div>
             </div>
             <span class="olc-tag">برنامج تبيان</span>
           </div>
 
           <div class="ob-cta-row">
-            <button type="button" class="ob-btn-next" onclick="setOnboardingStep(2)">التالي: جدول الدوام والحفظ ←</button>
+            <button type="button" class="ob-btn-next" onclick="setOnboardingStep(2)">التالي: الدوام والنظام ←</button>
           </div>
-          <button type="button" class="ob-btn-quick-enter" onclick="createHalaqaFromOnboarding()">⚡ دخول مباشر بالإعدادات الافتراضية (السبت • الاثنين • الأربعاء)</button>
+          <button type="button" class="ob-btn-quick-enter" onclick="createHalaqaFromOnboarding()">بدء فوري بالافتراضي (السبت • الاثنين • الأربعاء)</button>
         </div>
 
         <!-- STEP 2: SCHEDULE & MEMORIZATION SYSTEM -->
         <div class="ob-step-pane" id="obStepPane2">
-          <div style="font-size:12px; font-weight:800; color:var(--ink-700); margin-bottom:6px;">اتجاه الحفظ الافتراضي</div>
-          <div class="ob-dir-grid">
-            <button type="button" class="ob-choice-card on" id="obDirCardDesc" onclick="setObDir('desc')">
-              <b>⬆️ الناس ← البقرة</b>
-              <span>جزء عمّ صعوداً (الأكثر شيوعاً)</span>
-            </button>
-            <button type="button" class="ob-choice-card" id="obDirCardAsc" onclick="setObDir('asc')">
-              <b>⬇️ البقرة ← الناس</b>
-              <span>من بداية المصحف</span>
-            </button>
+          <div class="ob-sec-box">
+            <div class="ob-sec-hdr"><span>1. أيام الدوام والمراجعة</span></div>
+            <div id="obClassDaysGrid" class="cd-grid-balanced" style="margin-bottom:7px;"></div>
+            <div style="font-size:11px; font-weight:800; color:var(--ink-500); margin-bottom:5px;">حدد يوم المراجعة (صغرى وكبرى):</div>
+            <div id="obReviewDaysChips" class="cd-rev-chips-clean" style="margin-bottom:7px;"></div>
+            <div id="obDaysLiveSummary" class="cd-sum-clean" style="margin-bottom:0; background:var(--white);"></div>
           </div>
 
-          <div style="font-size:12px; font-weight:800; color:var(--ink-700); margin-bottom:6px;">نظام المراجعة الكبرى في الحلقة</div>
-          <div class="ob-dir-grid">
-            <button type="button" class="ob-choice-card on" id="obSysCardJuniors" onclick="setObMajorRevSystem('juniors')">
-              <b>🧒 نظام الصغار</b>
-              <span>الكبرى تشمل كل ما حفظه الطالب حتى الآن (ولو لم يُنهِ الجزء)</span>
-            </button>
-            <button type="button" class="ob-choice-card" id="obSysCardSeniors" onclick="setObMajorRevSystem('seniors')">
-              <b>🎓 نظام الكبار</b>
-              <span>الكبرى للأجزاء المسبورة فقط (يدخل الجزء بعد سرده وسبره)</span>
-            </button>
+          <div class="ob-sec-box">
+            <div class="ob-sec-hdr"><span>2. نظام الحفظ والمراجعة الكبرى</span></div>
+            <div class="ob-dir-grid" style="margin-bottom:7px;">
+              <button type="button" class="ob-choice-card on" id="obDirCardDesc" onclick="setObDir('desc')">
+                <b>الناس ← البقرة</b>
+                <span>من جزء عمّ صعوداً</span>
+              </button>
+              <button type="button" class="ob-choice-card" id="obDirCardAsc" onclick="setObDir('asc')">
+                <b>البقرة ← الناس</b>
+                <span>من بداية المصحف</span>
+              </button>
+            </div>
+            <div class="ob-dir-grid" style="margin-bottom:7px;">
+              <button type="button" class="ob-choice-card on" id="obSysCardJuniors" onclick="setObMajorRevSystem('juniors')">
+                <b>نظام الصغار</b>
+                <span>يشمل كل ما حفظه الطالب</span>
+              </button>
+              <button type="button" class="ob-choice-card" id="obSysCardSeniors" onclick="setObMajorRevSystem('seniors')">
+                <b>نظام الكبار</b>
+                <span>للأجزاء المسبورة فقط</span>
+              </button>
+            </div>
+            <div style="font-size:11px; font-weight:800; color:var(--ink-500); margin-bottom:5px;">مقدار الكبرى المعتاد:</div>
+            <div class="ob-pace-grid" style="margin-bottom:0;">
+              <button type="button" class="ob-pace-btn" id="obPaceBtn1" onclick="setObRevPace(1)">1 ص</button>
+              <button type="button" class="ob-pace-btn on" id="obPaceBtn2" onclick="setObRevPace(2)">2 ص</button>
+              <button type="button" class="ob-pace-btn" id="obPaceBtn3" onclick="setObRevPace(3)">3 ص</button>
+              <button type="button" class="ob-pace-btn" id="obPaceBtn5" onclick="setObRevPace(5)">ربع (5 ص)</button>
+            </div>
           </div>
-
-          <div style="font-size:12px; font-weight:800; color:var(--ink-700); margin-bottom:6px;">المراجعة الكبرى المعتادة</div>
-          <div class="ob-pace-grid">
-            <button type="button" class="ob-pace-btn" id="obPaceBtn1" onclick="setObRevPace(1)">1 صفحة</button>
-            <button type="button" class="ob-pace-btn on" id="obPaceBtn2" onclick="setObRevPace(2)">صفحتان</button>
-            <button type="button" class="ob-pace-btn" id="obPaceBtn3" onclick="setObRevPace(3)">3 صفحات</button>
-            <button type="button" class="ob-pace-btn" id="obPaceBtn5" onclick="setObRevPace(5)">ربع (5 ص)</button>
-          </div>
-
-          <div style="font-size:12px; font-weight:800; color:var(--ink-700); margin-bottom:5px;">أيام الدوام المعتمدة (باقي الأيام تُلغى تلقائياً)</div>
-          <div id="obClassDaysGrid" class="ob-days-flex"></div>
-
-          <div style="font-size:11.5px; font-weight:800; color:var(--ink-500); margin:6px 0 5px;">حدد يوم المراجعة (صغرى وكبرى):</div>
-          <div id="obReviewDaysChips" class="cd-rev-chips" style="margin-bottom:8px;"></div>
-
-          <div id="obDaysLiveSummary" class="cd-live-summary" style="margin-bottom:12px;"></div>
 
           <div class="ob-cta-row">
             <button type="button" class="btn btn-outline" style="padding:10px 14px; border-radius:11px;" onclick="setOnboardingStep(1)">→ السابق</button>
@@ -3847,9 +3966,9 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
 
         <!-- STEP 3: STUDENTS & LAUNCH -->
         <div class="ob-step-pane" id="obStepPane3">
-          <div class="ob-field" style="margin-bottom:6px;">
+          <div class="ob-field" style="margin-bottom:8px;">
             <label>
-              <span>👥 أسماء الطلاب (كل اسم بسطر — اختياري الآن)</span>
+              <span>أسماء الطلاب (كل اسم بسطر — اختياري)</span>
               <span class="badge b-green" id="obStudentsCountBadge">0 طالب</span>
             </label>
             <textarea id="obStudents" class="ob-students-area" rows="5" placeholder="رضوان سليمان&#10;حمزة جقمور&#10;خالد شيخ نجيب" oninput="updateOnboardingPreview()"></textarea>
@@ -3859,7 +3978,7 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
 
           <div class="ob-cta-row">
             <button type="button" class="btn btn-outline" style="padding:10px 14px; border-radius:11px;" onclick="setOnboardingStep(2)">→ السابق</button>
-            <button type="button" class="ob-btn-launch" onclick="createHalaqaFromOnboarding()">🚀 إطلاق الحلقة وبدء العمل</button>
+            <button type="button" class="ob-btn-launch" onclick="createHalaqaFromOnboarding()">إطلاق الحلقة وبدء العمل ✓</button>
           </div>
         </div>
       </div>
@@ -4000,7 +4119,7 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v184</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v186</span>
         </button>
       </div>
     </div>
@@ -4664,13 +4783,13 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
 <!-- ===== MODAL: ADD / EDIT STUDENT (v68 EXECUTIVE PLANNER + FIXED RASHIDI) ===== -->
 <div class="modal-backdrop exec-modal-backdrop" id="studentModal" onclick="if(event.target===this) closeModal('studentModal')">
   <div class="modal-box exec-modal-box">
-    <div class="exec-modal-hdr">
-      <div class="es-handle"></div>
+    <div class="exec-modal-hdr el-hdr-v166">
+      <div class="es-handle" style="margin:0 auto 7px;"></div>
       <div class="exec-modal-hdr-row">
         <div style="min-width:0; flex:1;">
-          <h3 id="stModalTitle">✏️ خطة الطالب</h3>
+          <h3 id="stModalTitle">خطة الطالب</h3>
         </div>
-        <button type="button" class="exec-modal-close" onclick="closeModal('studentModal')" aria-label="إغلاق">×</button>
+        <button type="button" class="el-hdr-icon-btn" onclick="closeModal('studentModal')" aria-label="إغلاق"><svg class="mk-ico" aria-hidden="true"><use href="#ico-x"/></svg></button>
       </div>
     </div>
 
@@ -4731,18 +4850,18 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
         </div>
       </div>
 
-      <!-- TAB 2: MEMORIZATION PATH OR RASHIDI TRACK -->
+      <!-- TAB 2: MEMORIZATION PATH OR RASHIDI TRACK (v185 CLEAN) -->
       <div class="stm-pane" id="stmPane_hifz">
-        <div class="exec-card" style="margin-bottom:9px;">
-          <div class="exec-card-ttl"><span>🎯 مسار الطالب في الحلقة</span></div>
-          <div class="stm-choice-row" style="margin-bottom:0;">
-            <button type="button" class="stm-choice-btn on" id="stmTrackQuran" onclick="setStModalChoice('track','quran')">📖 القرآن الكريم</button>
-            <button type="button" class="stm-choice-btn" id="stmTrackRashidi" onclick="setStModalChoice('track','rashidi')">🔤 القاعدة الرشيدية</button>
+        <div class="exec-card" style="padding:9px 10px; margin-bottom:8px;">
+          <div class="stm-sec-sublbl"><span>مسار الطالب في الحلقة</span></div>
+          <div class="stm-seg-2">
+            <button type="button" class="stm-choice-btn on" id="stmTrackQuran" onclick="setStModalChoice('track','quran')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-book-open"/></svg><span>القرآن الكريم</span></button>
+            <button type="button" class="stm-choice-btn" id="stmTrackRashidi" onclick="setStModalChoice('track','rashidi')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-layers"/></svg><span>القاعدة الرشيدية</span></button>
           </div>
         </div>
 
         <div id="stmRashidiBox" class="exec-card" style="display:none; border-right:4px solid #6d28d9;">
-          <div class="exec-card-ttl"><span>🔤 خطة القاعدة الرشيدية (تأسيس القراءة)</span><span class="badge b-slate">بدون مراجعة</span></div>
+          <div class="exec-card-ttl"><span>خطة القاعدة الرشيدية</span><span class="badge b-slate">بدون مراجعة</span></div>
           <div class="exec-grid-2" style="margin-bottom:8px;">
             <div class="field">
               <label>صفحة البداية (1–85)</label>
@@ -4762,47 +4881,20 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
               </div>
             </div>
           </div>
-          <div style="font-size:11.5px; color:var(--ink-500); line-height:1.55;">
-            ✓ تُحتسب صفحات الرشيدي تلقائياً في التقارير اليومية والشهرية والتقرير العام للصرح دون أي مراجعة قرآنية.
+          <div style="font-size:11.2px; color:var(--ink-500); line-height:1.5;">
+            تُحتسب صفحات الرشيدي تلقائياً في التقارير اليومية والشهرية دون مراجعة قرآنية.
           </div>
         </div>
 
-        <div id="stmQuranPathSec" class="exec-card">
-          <div class="exec-card-ttl">
-            <span>🧭 مسار الحفظ المعتمد</span>
-
-          </div>
-          <div class="path-preset-grid-3">
-            <button type="button" class="path-preset-card row-style on" id="stmPath_desc_desc" onclick="selectStPathPreset('desc','juz_desc')">
-              <span class="ppc-ico">⬆️</span>
-              <div class="ppc-txt">
-                <b>من الناس ← البقرة (صعوداً)</b>
-                <span>سورة بسورة من آخر المصحف (الناس ← النبأ ← الملك)</span>
-              </div>
-            </button>
-            <button type="button" class="path-preset-card row-style" id="stmPath_asc_juz_desc" onclick="selectStPathPreset('asc','juz_desc')">
-              <span class="ppc-ico">🔁</span>
-              <div class="ppc-txt">
-                <b>أجزاء من الآخر (كل جزء من أوله)</b>
-                <span>مثلاً: أنهى عمّ وبدأ تبارك من الملك ← المرسلات</span>
-              </div>
-            </button>
-            <button type="button" class="path-preset-card row-style" id="stmPath_asc_asc" onclick="selectStPathPreset('asc','juz_asc')">
-              <span class="ppc-ico">⬇️</span>
-              <div class="ppc-txt">
-                <b>من البقرة ← الناس (من الأول)</b>
-                <span>من بداية المصحف (مع احتساب أجزائه السابقة من الآخر)</span>
-              </div>
-            </button>
-          </div>
-
+        <div id="stmQuranPathSec" class="exec-card" style="padding:10px;">
+          <div class="stm-step-hdr"><span class="stm-step-hdr-l"><span class="stm-step-badge">1</span><span>بداية الحفظ والمقدار اليومي</span></span></div>
           <div class="surah-clean-grid" style="grid-template-columns:2.3fr 1fr; margin-bottom:8px;">
-            <div class="field"><label>السورة التي نبدأ بها الآن</label><select id="stStartSurahInput" onchange="onStModalSurahChange()"></select></div>
+            <div class="field"><label>السورة الحالية</label><select id="stStartSurahInput" onchange="onStModalSurahChange()"></select></div>
             <div class="field num-cell"><label>من آية</label><input type="text" inputmode="numeric" id="stStartAyahInput" value="1" placeholder="1" oninput="updateStudentModalPreview()"></div>
           </div>
 
-          <div style="margin-bottom:8px;">
-            <label style="display:block; font-size:11.5px; font-weight:800; color:var(--ink-700); margin-bottom:5px;">مقدار الحفظ اليومي (حتى 5 صفحات)</label>
+          <div style="margin-bottom:10px;">
+            <div class="stm-sec-sublbl"><span>المقدار اليومي</span><span>حتى 5 صفحات</span></div>
             <div class="stm-choice-row cols-4" style="margin-bottom:5px;">
               <button type="button" class="stm-choice-btn on-green" id="stmPace_05" onclick="setStModalChoice('pace',0.5)">½ ص</button>
               <button type="button" class="stm-choice-btn" id="stmPace_1" onclick="setStModalChoice('pace',1)">1 ص</button>
@@ -4810,107 +4902,140 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
               <button type="button" class="stm-choice-btn" id="stmPace_2" onclick="setStModalChoice('pace',2)">2 ص</button>
             </div>
             <div class="stm-choice-row" style="grid-template-columns:repeat(3,minmax(0,1fr)); margin-bottom:0;">
-              <button type="button" class="stm-choice-btn" id="stmPace_3" onclick="setStModalChoice('pace',3)">3 صفحات</button>
-              <button type="button" class="stm-choice-btn" id="stmPace_4" onclick="setStModalChoice('pace',4)">4 صفحات</button>
-              <button type="button" class="stm-choice-btn" id="stmPace_5" onclick="setStModalChoice('pace',5)">5 صفحات</button>
+              <button type="button" class="stm-choice-btn" id="stmPace_3" onclick="setStModalChoice('pace',3)">3 ص</button>
+              <button type="button" class="stm-choice-btn" id="stmPace_4" onclick="setStModalChoice('pace',4)">4 ص</button>
+              <button type="button" class="stm-choice-btn" id="stmPace_5" onclick="setStModalChoice('pace',5)">5 ص</button>
             </div>
           </div>
-          <div class="stm-mem-juz-row field">
-            <label>📚 إجمالي المحفوظ (أجزاء)<small>اتركه فارغاً ليُحسب تلقائياً من السور والأجزاء</small></label>
-            <input type="number" id="stMemJuzInput" min="0" max="30" step="0.5" placeholder="تلقائي" oninput="updateStudentModalPreview()">
+
+          <div class="stm-step-hdr"><span class="stm-step-hdr-l"><span class="stm-step-badge">2</span><span>اتجاه الحفظ المعتمد</span></span></div>
+          <div class="stm-path-list">
+            <button type="button" class="stm-path-item on" id="stmPath_desc_desc" onclick="selectStPathPreset('desc','juz_desc')">
+              <span class="spi-dot"></span>
+              <div class="spi-txt">
+                <b>من الناس ← البقرة (صعوداً)</b>
+                <span>سورة بسورة من آخر المصحف</span>
+              </div>
+            </button>
+            <button type="button" class="stm-path-item" id="stmPath_asc_juz_desc" onclick="selectStPathPreset('asc','juz_desc')">
+              <span class="spi-dot"></span>
+              <div class="spi-txt">
+                <b>أجزاء من الآخر (كل جزء من أوله)</b>
+                <span>ينتقل من عمّ إلى تبارك بدءاً من الملك</span>
+              </div>
+            </button>
+            <button type="button" class="stm-path-item" id="stmPath_asc_asc" onclick="selectStPathPreset('asc','juz_asc')">
+              <span class="spi-dot"></span>
+              <div class="spi-txt">
+                <b>من البقرة ← الناس (من الأول)</b>
+                <span>من بداية المصحف مع حفظ أجزائه السابقة</span>
+              </div>
+            </button>
           </div>
 
-          <div style="background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:8px 9px;">
-            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:5px; margin-bottom:5px;">
-              <span style="font-size:11.5px; font-weight:800; color:var(--brand-slate);">🗺️ الأجزاء المحفوظة مسبقاً (<span id="stSavedJuzCount">0</span> جزء)</span>
-              <div style="display:flex; gap:4px; flex-wrap:wrap;">
-                <button type="button" id="btnSwitchToBeginning" class="btn btn-soft btn-sm" style="padding:3px 7px; font-size:10.5px;" onclick="switchStudentToBeginningWithSavedJuz()">🔄 نقله للبقرة</button>
+          <details class="stm-adv-drawer">
+            <summary>
+              <span>الأجزاء المحفوظة مسبقاً (<span id="stSavedJuzCount">0</span> جزء)</span>
+              <span style="font-size:10.8px; color:var(--blue);">تخصيص ▾</span>
+            </summary>
+            <div class="stm-mem-juz-row field" style="background:var(--white); margin-bottom:8px;">
+              <label>إجمالي المحفوظ (أجزاء)<small>اتركه فارغاً ليُحسب تلقائياً</small></label>
+              <input type="number" id="stMemJuzInput" min="0" max="30" step="0.5" placeholder="تلقائي" oninput="updateStudentModalPreview()">
+            </div>
+            <div id="stAutoJuzHint" class="stm-auto-juz-hint"></div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:5px; margin-bottom:6px;">
+              <span style="font-size:11px; font-weight:800; color:var(--ink-500);">اختيار سريع من الأخير:</span>
+              <div style="display:flex; gap:4px;">
+                <button type="button" id="btnSwitchToBeginning" class="btn btn-soft btn-sm" style="padding:3px 7px; font-size:10.5px;" onclick="switchStudentToBeginningWithSavedJuz()">نقله للبقرة</button>
                 <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px; font-size:10.5px;" onclick="setStExtraEndJuzCount(0)">مسح</button>
               </div>
             </div>
-            <div id="stAutoJuzHint" class="stm-auto-juz-hint"></div>
-            <div class="extra-mem-chips" id="stExtraMemChips" style="margin-bottom:5px;">
+            <div class="extra-mem-chips" id="stExtraMemChips" style="margin-bottom:6px;">
               <button type="button" class="em-chip" data-preset="1" onclick="setStExtraEndJuzCount(1)">عمّ (30)</button>
               <button type="button" class="em-chip" data-preset="2" onclick="setStExtraEndJuzCount(2)">عمّ + تبارك</button>
               <button type="button" class="em-chip" data-preset="3" onclick="setStExtraEndJuzCount(3)">28–30</button>
               <button type="button" class="em-chip" data-preset="5" onclick="setStExtraEndJuzCount(5)">26–30</button>
             </div>
             <details class="mini-more" style="margin-top:2px; padding-top:4px;">
-              <summary><span>🎯 تحديد أي جزء من الأجزاء الثلاثين بالضغط عليه</span><span>▾</span></summary>
+              <summary><span>تحديد أي جزء من الأجزاء الـ 30 بالضغط عليه</span><span>▾</span></summary>
               <div id="stJuz30PickerGrid" class="juz30-picker-grid"></div>
             </details>
-          </div>
+          </details>
         </div>
       </div>
 
-      <!-- TAB 3: REVIEW PLAN (QURAN TRACK ONLY) -->
+      <!-- TAB 3: REVIEW PLAN (v185 CLEAN) -->
       <div class="stm-pane" id="stmPane_rev">
-        <div class="exec-card" style="margin-bottom:9px;">
-          <div class="exec-card-ttl"><span>📗 خطة المراجعة الصغرى (الربط الأسبوعي)</span></div>
-          <div style="font-size:11.5px; color:var(--ink-700); margin-bottom:6px; font-weight:700;">على ماذا تعتمد المراجعة الصغرى في يوم المراجعة؟</div>
-          <div class="stm-choice-row" style="margin-bottom:0;">
+        <div class="exec-card" style="padding:9px 10px; margin-bottom:8px;">
+          <div class="stm-step-hdr"><span class="stm-step-hdr-l"><span class="stm-step-badge">1</span><span>المراجعة الصغرى (الربط الأسبوعي)</span></span></div>
+          <div class="stm-minor-2">
             <button type="button" class="stm-choice-btn on-green" id="stmMinWk_1" onclick="setStModalChoice('minorWeeks',1)">
-              <b>📅 الأسبوع الأخير</b>
-              <small style="display:block; font-size:10px; opacity:0.85;">ما حُفظ في الأسبوع قبل المراجعة</small>
+              <b>الأسبوع الأخير</b>
+              <small>محفوظ آخر أسبوع</small>
             </button>
             <button type="button" class="stm-choice-btn" id="stmMinWk_2" onclick="setStModalChoice('minorWeeks',2)">
-              <b>📆 آخر أسبوعين</b>
-              <small style="display:block; font-size:10px; opacity:0.85;">ما حُفظ خلال الأسبوعين</small>
+              <b>آخر أسبوعين</b>
+              <small>محفوظ أسبوعين</small>
             </button>
           </div>
         </div>
 
-        <div class="exec-card">
-          <div class="exec-card-ttl">
-            <span>📘 خطة المراجعة الكبرى (حتى 5 أجزاء)</span>
-            <button type="button" class="btn btn-soft btn-sm" style="padding:3px 8px; font-size:11px;" onclick="autoMatchRevPageToMem()">⚡ ضبط تلقائي</button>
+        <div class="exec-card" style="padding:10px;">
+          <div class="stm-step-hdr">
+            <span class="stm-step-hdr-l"><span class="stm-step-badge">2</span><span>المراجعة الكبرى الأسبوعية</span></span>
+            <button type="button" class="el-btn el-btn-soft el-btn-xs" onclick="autoMatchRevPageToMem()"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-zap"/></svg><span>ضبط تلقائي</span></button>
           </div>
           <input type="hidden" id="stRevSurahIdInput" value="">
-          <div class="stm-rev-mode-box">
-            <label>
-              <span>🧭 اتجاه ومسار المراجعة الكبرى</span>
-              <span class="stm-rev-dir-pill" id="stRevModeResolvedBadge">تلقائي</span>
-            </label>
-            <select id="stRevModeSelect" onchange="onStModalRevModeChange(this.value)" style="width:100%; padding:7px 9px; border-radius:9px; border:1px solid var(--line-strong); background:var(--white); color:var(--ink-900); font-size:12px; font-weight:700;">
-              <option value="inherit">🏛️ اتباع إعدادات الحلقة (الافتراضي)</option>
-              <option value="follow_mem">🔄 نفس مسار الحفظ (الناس←البقرة: من آخر الجزء، البقرة←الناس: من أوله)</option>
-              <option value="desc_juz_desc">⬆️ من آخر الجزء لأوله دائماً (صعوداً نحو البقرة)</option>
-              <option value="asc_juz_asc">⬇️ من أول الجزء لآخره دائماً (ترتيب المصحف)</option>
-              <option value="asc_juz_desc">📚 أجزاء من الأخير للأول (وكل جزء من أوله لآخره)</option>
-              <option value="desc_juz_asc">📚 أجزاء من الأول للأخير (وكل جزء من آخره لأوله)</option>
-              <option value="opposite_mem">🔀 عكس مسار الحفظ</option>
-            </select>
-          </div>
-          <label style="display:block; font-size:11.5px; font-weight:700; color:var(--ink-700); margin-bottom:4px;">مقدار المراجعة الكبرى الأسبوعية:</label>
-          <div class="stm-choice-row cols-5">
+
+          <div class="stm-rev-grp-lbl">مقدار المراجعة بالصفحات:</div>
+          <div class="stm-choice-row cols-5" style="margin-bottom:5px;">
             <button type="button" class="stm-choice-btn" id="stmRevPace_1" onclick="setStModalChoice('revPace',1)">1 ص</button>
             <button type="button" class="stm-choice-btn on" id="stmRevPace_2" onclick="setStModalChoice('revPace',2)">2 ص</button>
             <button type="button" class="stm-choice-btn" id="stmRevPace_3" onclick="setStModalChoice('revPace',3)">3 ص</button>
             <button type="button" class="stm-choice-btn" id="stmRevPace_5" onclick="setStModalChoice('revPace',5)">ربع<small>5 ص</small></button>
             <button type="button" class="stm-choice-btn" id="stmRevPace_10" onclick="setStModalChoice('revPace',10)">نصف<small>10 ص</small></button>
           </div>
-          <div class="stm-choice-row cols-5">
+
+          <div class="stm-rev-grp-lbl">أو بالأجزاء الكاملة:</div>
+          <div class="stm-choice-row cols-5" style="margin-bottom:9px;">
             <button type="button" class="stm-choice-btn" id="stmRevPace_20" onclick="setStModalChoice('revPace',20)">جزء<small>20 ص</small></button>
             <button type="button" class="stm-choice-btn" id="stmRevPace_40" onclick="setStModalChoice('revPace',40)">جزآن<small>40 ص</small></button>
             <button type="button" class="stm-choice-btn" id="stmRevPace_60" onclick="setStModalChoice('revPace',60)">3 أجزاء<small>60 ص</small></button>
             <button type="button" class="stm-choice-btn" id="stmRevPace_80" onclick="setStModalChoice('revPace',80)">4 أجزاء<small>80 ص</small></button>
             <button type="button" class="stm-choice-btn" id="stmRevPace_100" onclick="setStModalChoice('revPace',100)">5 أجزاء<small>100 ص</small></button>
           </div>
-          <div class="surah-clean-grid" style="grid-template-columns:1.8fr 0.9fr 0.9fr; margin-bottom:4px;">
+
+          <div class="surah-clean-grid" style="grid-template-columns:1.8fr 0.9fr 0.9fr; margin-bottom:5px;">
             <div class="field">
-              <label>سورة بداية الكبرى</label>
+              <label>سورة البداية</label>
               <select id="stRevSurahPick" onchange="onStModalRevSurahPick(this.value)"></select>
             </div>
             <div class="field num-cell">
-              <label>بداية (ص)</label>
+              <label>صفحة</label>
               <input type="number" id="stRevPageInput" min="1" max="604" placeholder="582" oninput="onStModalRevPageTyped(this.value)">
             </div>
             <div class="field num-cell">
-              <label>مقدار (1–100)</label>
+              <label>مقدار (ص)</label>
               <input type="number" id="stRevPaceCustomInput" min="1" max="100" value="2" oninput="onStModalCustomRevPaceTyped(this.value)">
             </div>
           </div>
-          <div id="stRevPageLiveHint" style="font-size:11.5px; color:var(--ink-500); font-weight:600;"></div>
+          <div id="stRevPageLiveHint" style="font-size:11.2px; color:var(--ink-500); font-weight:700; margin-bottom:2px;"></div>
+
+          <details class="stm-adv-drawer">
+            <summary>
+              <span>اتجاه ومسار الكبرى</span>
+              <span class="stm-rev-dir-pill" id="stRevModeResolvedBadge">تلقائي</span>
+            </summary>
+            <select id="stRevModeSelect" onchange="onStModalRevModeChange(this.value)" style="width:100%; padding:7px 9px; border-radius:9px; border:1px solid var(--line-strong); background:var(--white); color:var(--ink-900); font-size:12px; font-weight:700;">
+              <option value="inherit">اتباع إعدادات الحلقة (الافتراضي)</option>
+              <option value="follow_mem">نفس مسار الحفظ (الناس←البقرة: من آخر الجزء، البقرة←الناس: من أوله)</option>
+              <option value="desc_juz_desc">من آخر الجزء لأوله دائماً (صعوداً نحو البقرة)</option>
+              <option value="asc_juz_asc">من أول الجزء لآخره دائماً (ترتيب المصحف)</option>
+              <option value="asc_juz_desc">أجزاء من الأخير للأول (وكل جزء من أوله لآخره)</option>
+              <option value="desc_juz_asc">أجزاء من الأول للأخير (وكل جزء من آخره لأوله)</option>
+              <option value="opposite_mem">عكس مسار الحفظ</option>
+            </select>
+          </details>
         </div>
       </div>
 
@@ -5278,28 +5403,28 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
 <!-- ===== MODAL: SETTINGS (v68 3-TAB EXECUTIVE SHEET) ===== -->
 <div class="modal-backdrop exec-modal-backdrop" id="settingsModal" onclick="if(event.target===this) closeModal('settingsModal')">
   <div class="modal-box exec-modal-box">
-    <div class="exec-modal-hdr">
-      <div class="es-handle"></div>
+    <div class="exec-modal-hdr el-hdr-v166">
+      <div class="es-handle" style="margin:0 auto 7px;"></div>
       <div class="exec-modal-hdr-row">
-        <div>
-          <h3>⚙️ الإعدادات والمزامنة</h3>
-          <div class="exec-modal-sub">هوية الحلقة • التقييم والدوام • السحابة والنسخ الاحتياطي</div>
+        <div style="min-width:0; flex:1;">
+          <h3>الإعدادات والمزامنة</h3>
+          <div class="exec-modal-sub">هوية الحلقة • التقييم والدوام • السحابة والنسخ</div>
         </div>
-        <button type="button" class="exec-modal-close" onclick="closeModal('settingsModal')" aria-label="إغلاق">×</button>
+        <button type="button" class="el-hdr-icon-btn" onclick="closeModal('settingsModal')" aria-label="إغلاق"><svg class="mk-ico" aria-hidden="true"><use href="#ico-x"/></svg></button>
       </div>
     </div>
 
     <div class="exec-modal-tabs">
-      <button type="button" class="exec-tab-btn on" id="setTabBtn_halaqa" onclick="switchSettingsTab('halaqa')">🕌 الحلقة</button>
-      <button type="button" class="exec-tab-btn" id="setTabBtn_system" onclick="switchSettingsTab('system')">🎯 التقييم والدوام</button>
-      <button type="button" class="exec-tab-btn" id="setTabBtn_cloud" onclick="switchSettingsTab('cloud')">☁️ السحابة والنسخ</button>
+      <button type="button" class="exec-tab-btn on" id="setTabBtn_halaqa" onclick="switchSettingsTab('halaqa')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-building"/></svg><span>الحلقة</span></button>
+      <button type="button" class="exec-tab-btn" id="setTabBtn_system" onclick="switchSettingsTab('system')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-sliders"/></svg><span>التقييم والدوام</span></button>
+      <button type="button" class="exec-tab-btn" id="setTabBtn_cloud" onclick="switchSettingsTab('cloud')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-cloud"/></svg><span>السحابة والنسخ</span></button>
     </div>
 
     <div class="exec-modal-body">
       <!-- SETTINGS TAB 1: HALAQA IDENTITY & BRANDING -->
       <div class="set-pane active" id="setPane_halaqa">
         <div class="exec-card">
-          <div class="exec-card-ttl"><span>🕌 بيانات الحلقة والصرح</span><span class="badge b-green" style="font-size:10px;">تحديث فوري للتقارير</span></div>
+          <div class="exec-card-ttl"><span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" style="color:#c8a14b;" aria-hidden="true"><use href="#ico-building"/></svg>بيانات الحلقة والصرح</span><span class="badge b-green" style="font-size:10px;">تحديث فوري</span></div>
           <div class="exec-grid-2" style="margin-bottom:8px;">
             <div class="field"><label>اسم الشيخ / المشرف</label><input type="text" id="setSheikh"></div>
             <div class="field"><label>اسم الحلقة</label><input type="text" id="setHalaqa"></div>
@@ -5316,7 +5441,7 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
         </div>
 
         <div class="exec-card">
-          <div class="exec-card-ttl"><span>📅 التقويم والافتراضيات</span></div>
+          <div class="exec-card-ttl"><span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" style="color:#c8a14b;" aria-hidden="true"><use href="#ico-calendar"/></svg>التقويم والافتراضيات</span></div>
           <div class="exec-grid-2" style="margin-bottom:8px;">
             <div class="field"><label>أيام الدوام بالشهر</label><input type="number" id="setMonthDays" min="1" max="31"></div>
             <div class="field"><label>المراجعة الكبرى الافتراضية</label><select id="setDefaultRevPace"><option value="1">صفحة واحدة</option><option value="2">صفحتان</option><option value="3">3 صفحات</option><option value="5">ربع جزء (5 ص)</option></select></div>
@@ -5333,125 +5458,132 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
         </div>
       </div>
 
-      <!-- SETTINGS TAB 2: CLASS DAYS & STUDENTS QUICK MANAGER -->
+      <!-- SETTINGS TAB 2: CLASS DAYS & GRADING RULES (v185 DECLUTTERED) -->
       <div class="set-pane" id="setPane_system">
-        <div class="exec-card">
-          <div class="exec-card-ttl">
-            <span>🗓️ أيام الدوام المعتمدة</span>
-            <button type="button" class="btn btn-primary btn-sm" onclick="closeModal('settingsModal'); openClassDaysModal();">✏️ تعديل الأيام</button>
+        <div class="exec-card" style="padding:10px; margin-bottom:8px;">
+          <div class="exec-card-ttl" style="margin-bottom:6px;">
+            <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" style="color:#c8a14b;" aria-hidden="true"><use href="#ico-calendar"/></svg>أيام الدوام المعتمدة</span>
+            <button type="button" class="el-btn el-btn-navy el-btn-xs" onclick="closeModal('settingsModal'); openClassDaysModal();"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-edit"/></svg><span>تعديل</span></button>
           </div>
-          <div id="setClassDaysSummary" style="font-size:12.5px; color:var(--ink-700); line-height:1.6; margin-bottom:0;"></div>
+          <div id="setClassDaysSummary" style="font-size:12px; color:var(--ink-700); line-height:1.55; margin-bottom:0;"></div>
         </div>
 
-        <div class="exec-card">
-          <div class="exec-card-ttl">
-            <span>🎯 معيار التقييم التلقائي (الأخطاء والتنبيهات)</span>
-            <span class="badge b-blue" style="font-size:10px;">تحكم كامل للشيخ</span>
+        <div class="exec-card" style="padding:10px;">
+          <div class="exec-card-ttl" style="margin-bottom:8px;">
+            <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" style="color:#c8a14b;" aria-hidden="true"><use href="#ico-sliders"/></svg>معيار التقييم التلقائي</span>
+            <span class="gr-active-pill" id="setGradeActiveSummary">تلقائي</span>
           </div>
 
-          <div class="grade-preset-grid" id="setGradePresets">
-            <button type="button" class="grade-preset-btn" data-gp="strict" onclick="applyGradingPresetInSettings('strict')">
-              <b>🔴 متشدد (خطأ + تنبيه = إعادة)</b>
-              <span>ممتاز: 0 • جيد جداً: 1 تنبيه • جيد: 1 خطأ</span>
+          <div class="grade-preset-grid" id="setGradePresets" style="margin-bottom:8px;">
+            <button type="button" class="grade-preset-btn gp-card-v185 gp-strict" data-gp="strict" onclick="applyGradingPresetInSettings('strict')">
+              <b>متشدد</b>
+              <span>ممتاز: 0 • إعادة: خطأ وتنبيه</span>
             </button>
-            <button type="button" class="grade-preset-btn" data-gp="moderate" onclick="applyGradingPresetInSettings('moderate')">
-              <b>🟠 معتدل (خطآن أو 5 تنبيه = إعادة)</b>
-              <span>ممتاز: 0 خطأ و2 تنبيه • جيد: 1 خطأ و4 تنبيه</span>
+            <button type="button" class="grade-preset-btn gp-card-v185 gp-moderate" data-gp="moderate" onclick="applyGradingPresetInSettings('moderate')">
+              <b>معتدل</b>
+              <span>ممتاز: 0 خطأ • إعادة: خطآن</span>
             </button>
-            <button type="button" class="grade-preset-btn" data-gp="balanced" onclick="applyGradingPresetInSettings('balanced')">
-              <b>🔵 متوازن (4 أخطاء أو 10 تنبيه = إعادة)</b>
-              <span>ممتاز: 1 خطأ و5 تنبيه • جيد: 3 أخطاء و9 تنبيه</span>
+            <button type="button" class="grade-preset-btn gp-card-v185 gp-balanced" data-gp="balanced" onclick="applyGradingPresetInSettings('balanced')">
+              <b>متوازن</b>
+              <span>إعادة: 4 أخطاء أو 10 تنبيه</span>
             </button>
-            <button type="button" class="grade-preset-btn" data-gp="flexible" onclick="applyGradingPresetInSettings('flexible')">
-              <b>🟢 أخطاء فقط (التنبيه لا يُحسب)</b>
-              <span>ممتاز: 1 • جيد جداً: 2 • جيد: 3 • إعادة: 4+</span>
+            <button type="button" class="grade-preset-btn gp-card-v185 gp-flexible" data-gp="flexible" onclick="applyGradingPresetInSettings('flexible')">
+              <b>أخطاء فقط</b>
+              <span>التنبيه لا يُحسب • إعادة: 4+</span>
             </button>
           </div>
 
-          <label class="gr-toggle-row" for="setGradeUseAlerts">
-            <div>
-              <b>احتساب التنبيهات ضمن التقييم التلقائي</b>
-              <small>عند التفعيل تحدد الحد الأقصى للتنبيهات لكل تقدير بحرية كاملة</small>
-            </div>
-            <input type="checkbox" id="setGradeUseAlerts" onchange="onGradeUseAlertsToggle()" style="width:18px; height:18px; accent-color:var(--green); flex-shrink:0;">
-          </label>
+          <div id="setGradeRepeatRuleBar" class="gr-repeat-auto-bar" style="border-radius:9px; border:1px solid rgba(185,34,34,0.2); margin-bottom:8px;"></div>
 
-          <div class="gr-matrix-wrap">
-            <div class="gr-matrix-hdr">
-              <span>التقدير</span>
-              <span>أقصى أخطاء</span>
-              <span id="setGradeAlertsColHdr">أقصى تنبيهات</span>
-            </div>
+          <details class="gr-custom-drawer">
+            <summary>
+              <span>تخصيص الحدود وتجربة المعيار</span>
+              <span style="font-size:10.8px; color:var(--blue);">فتح ▾</span>
+            </summary>
 
-            <div class="gr-matrix-row">
-              <span class="gr-grade-tag ex">🟢 ممتاز</span>
-              <div class="gr-stepper">
-                <button type="button" onclick="stepGradeRuleInput('setGradeExE',-1)">−</button>
-                <input type="number" id="setGradeExE" min="0" max="50" value="1" oninput="updateGradingRulesPreview()">
-                <button type="button" onclick="stepGradeRuleInput('setGradeExE',1)">+</button>
+            <label class="gr-toggle-row" for="setGradeUseAlerts" style="background:var(--white); margin-bottom:8px;">
+              <div>
+                <b>احتساب التنبيهات ضمن التقييم</b>
+                <small>يسمح بتحديد حد أقصى للتنبيهات لكل تقدير</small>
               </div>
-              <div class="gr-stepper" id="setGradeExAWrap">
-                <button type="button" onclick="stepGradeRuleInput('setGradeExA',-1)">−</button>
-                <input type="number" id="setGradeExA" min="0" max="99" value="5" oninput="updateGradingRulesPreview()">
-                <button type="button" onclick="stepGradeRuleInput('setGradeExA',1)">+</button>
-              </div>
-            </div>
+              <input type="checkbox" id="setGradeUseAlerts" onchange="onGradeUseAlertsToggle()" style="width:17px; height:17px; accent-color:var(--green); flex-shrink:0;">
+            </label>
 
-            <div class="gr-matrix-row">
-              <span class="gr-grade-tag vg">🔵 جيد جداً</span>
-              <div class="gr-stepper">
-                <button type="button" onclick="stepGradeRuleInput('setGradeVgE',-1)">−</button>
-                <input type="number" id="setGradeVgE" min="0" max="50" value="2" oninput="updateGradingRulesPreview()">
-                <button type="button" onclick="stepGradeRuleInput('setGradeVgE',1)">+</button>
+            <div class="gr-matrix-wrap" style="margin-bottom:8px;">
+              <div class="gr-matrix-hdr">
+                <span>التقدير</span>
+                <span>أقصى أخطاء</span>
+                <span id="setGradeAlertsColHdr">أقصى تنبيهات</span>
               </div>
-              <div class="gr-stepper" id="setGradeVgAWrap">
-                <button type="button" onclick="stepGradeRuleInput('setGradeVgA',-1)">−</button>
-                <input type="number" id="setGradeVgA" min="0" max="99" value="7" oninput="updateGradingRulesPreview()">
-                <button type="button" onclick="stepGradeRuleInput('setGradeVgA',1)">+</button>
-              </div>
-            </div>
 
-            <div class="gr-matrix-row">
-              <span class="gr-grade-tag gd">🟡 جيد</span>
-              <div class="gr-stepper">
-                <button type="button" onclick="stepGradeRuleInput('setGradeGdE',-1)">−</button>
-                <input type="number" id="setGradeGdE" min="0" max="50" value="3" oninput="updateGradingRulesPreview()">
-                <button type="button" onclick="stepGradeRuleInput('setGradeGdE',1)">+</button>
-              </div>
-              <div class="gr-stepper" id="setGradeGdAWrap">
-                <button type="button" onclick="stepGradeRuleInput('setGradeGdA',-1)">−</button>
-                <input type="number" id="setGradeGdA" min="0" max="99" value="9" oninput="updateGradingRulesPreview()">
-                <button type="button" onclick="stepGradeRuleInput('setGradeGdA',1)">+</button>
-              </div>
-            </div>
-
-            <div id="setGradeRepeatRuleBar" class="gr-repeat-auto-bar"></div>
-          </div>
-
-          <div class="gr-tester-box">
-            <div class="gr-tester-top">
-              <span>🧪 جرّب معيارك مباشرة قبل الحفظ:</span>
-              <span id="setGradeTestResult" class="badge b-green">النتيجة: ممتاز</span>
-            </div>
-            <div class="gr-tester-grid">
-              <div class="gr-tester-cell">
-                <label>عدد الأخطاء</label>
+              <div class="gr-matrix-row">
+                <span class="gr-grade-tag ex"><span class="gr-dot ex"></span>ممتاز</span>
                 <div class="gr-stepper">
-                  <button type="button" onclick="stepGradeTester('e',-1)">−</button>
-                  <input type="number" id="setGradeTestE" min="0" max="50" value="1" oninput="updateGradeTesterResult()">
-                  <button type="button" onclick="stepGradeTester('e',1)">+</button>
+                  <button type="button" onclick="stepGradeRuleInput('setGradeExE',-1)">−</button>
+                  <input type="number" id="setGradeExE" min="0" max="50" value="1" oninput="updateGradingRulesPreview()">
+                  <button type="button" onclick="stepGradeRuleInput('setGradeExE',1)">+</button>
+                </div>
+                <div class="gr-stepper" id="setGradeExAWrap">
+                  <button type="button" onclick="stepGradeRuleInput('setGradeExA',-1)">−</button>
+                  <input type="number" id="setGradeExA" min="0" max="99" value="5" oninput="updateGradingRulesPreview()">
+                  <button type="button" onclick="stepGradeRuleInput('setGradeExA',1)">+</button>
                 </div>
               </div>
-              <div class="gr-tester-cell">
-                <label>عدد التنبيهات</label>
+
+              <div class="gr-matrix-row">
+                <span class="gr-grade-tag vg"><span class="gr-dot vg"></span>جيد جداً</span>
                 <div class="gr-stepper">
-                  <button type="button" onclick="stepGradeTester('a',-1)">−</button>
-                  <input type="number" id="setGradeTestA" min="0" max="99" value="5" oninput="updateGradeTesterResult()">
-                  <button type="button" onclick="stepGradeTester('a',1)">+</button>
+                  <button type="button" onclick="stepGradeRuleInput('setGradeVgE',-1)">−</button>
+                  <input type="number" id="setGradeVgE" min="0" max="50" value="2" oninput="updateGradingRulesPreview()">
+                  <button type="button" onclick="stepGradeRuleInput('setGradeVgE',1)">+</button>
+                </div>
+                <div class="gr-stepper" id="setGradeVgAWrap">
+                  <button type="button" onclick="stepGradeRuleInput('setGradeVgA',-1)">−</button>
+                  <input type="number" id="setGradeVgA" min="0" max="99" value="7" oninput="updateGradingRulesPreview()">
+                  <button type="button" onclick="stepGradeRuleInput('setGradeVgA',1)">+</button>
+                </div>
+              </div>
+
+              <div class="gr-matrix-row">
+                <span class="gr-grade-tag gd"><span class="gr-dot gd"></span>جيد</span>
+                <div class="gr-stepper">
+                  <button type="button" onclick="stepGradeRuleInput('setGradeGdE',-1)">−</button>
+                  <input type="number" id="setGradeGdE" min="0" max="50" value="3" oninput="updateGradingRulesPreview()">
+                  <button type="button" onclick="stepGradeRuleInput('setGradeGdE',1)">+</button>
+                </div>
+                <div class="gr-stepper" id="setGradeGdAWrap">
+                  <button type="button" onclick="stepGradeRuleInput('setGradeGdA',-1)">−</button>
+                  <input type="number" id="setGradeGdA" min="0" max="99" value="9" oninput="updateGradingRulesPreview()">
+                  <button type="button" onclick="stepGradeRuleInput('setGradeGdA',1)">+</button>
                 </div>
               </div>
             </div>
-          </div>
+
+            <div class="gr-tester-box" style="background:var(--white);">
+              <div class="gr-tester-top">
+                <span>تجربة المعيار قبل الحفظ</span>
+                <span id="setGradeTestResult" class="badge b-green">النتيجة: ممتاز</span>
+              </div>
+              <div class="gr-tester-grid">
+                <div class="gr-tester-cell">
+                  <label>عدد الأخطاء</label>
+                  <div class="gr-stepper">
+                    <button type="button" onclick="stepGradeTester('e',-1)">−</button>
+                    <input type="number" id="setGradeTestE" min="0" max="50" value="1" oninput="updateGradeTesterResult()">
+                    <button type="button" onclick="stepGradeTester('e',1)">+</button>
+                  </div>
+                </div>
+                <div class="gr-tester-cell">
+                  <label>عدد التنبيهات</label>
+                  <div class="gr-stepper">
+                    <button type="button" onclick="stepGradeTester('a',-1)">−</button>
+                    <input type="number" id="setGradeTestA" min="0" max="99" value="5" oninput="updateGradeTesterResult()">
+                    <button type="button" onclick="stepGradeTester('a',1)">+</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
         </div>
 
 
@@ -5460,11 +5592,11 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
       <!-- SETTINGS TAB 3: CLOUD SYNC, MULTI-HALAQA & BACKUP -->
       <div class="set-pane" id="setPane_cloud">
         <div class="exec-card">
-          <div class="exec-card-ttl"><span>☁️ المزامنة السحابية التلقائية</span></div>
+          <div class="exec-card-ttl"><span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" style="color:#c8a14b;" aria-hidden="true"><use href="#ico-cloud"/></svg>المزامنة السحابية التلقائية</span></div>
           <div class="cloud-status-card" id="setAutoCloudStatusBox">
-            <div style="font-size:12.5px; font-weight:800; color:var(--ink-900); margin-bottom:4px;" id="setAutoCloudTitle">☁️ الحفظ السحابي التلقائي نشط</div>
+            <div style="font-size:12.5px; font-weight:800; color:var(--ink-900); margin-bottom:4px;" id="setAutoCloudTitle">الحفظ السحابي التلقائي نشط</div>
             <div style="font-size:11.5px; color:var(--ink-700); margin-bottom:9px;" id="setAutoCloudSub">تُحفظ بيانات الطلاب والجلسات والتقارير تلقائياً على حسابك بمجرد توفر الإنترنت.</div>
-            <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="syncCentralCloudNow(true)">☁️ مزامنة فورية الآن</button>
+            <button type="button" class="el-btn el-btn-navy el-btn-sm" style="width:100%;" onclick="syncCentralCloudNow(true)"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg><span>مزامنة فورية الآن</span></button>
           </div>
           <input type="hidden" id="setFbUrl">
           <input type="hidden" id="setRoomCode">
@@ -5473,25 +5605,25 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
 
         <div class="exec-card">
           <div class="exec-card-ttl">
-            <span>🕌 الحلقات المسجلة</span>
-            <button type="button" class="btn btn-outline btn-sm" onclick="startNewHalaqaFlow()">+ حلقة جديدة</button>
+            <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" style="color:#c8a14b;" aria-hidden="true"><use href="#ico-building"/></svg>الحلقات المسجلة</span>
+            <button type="button" class="el-btn el-btn-outline el-btn-xs" onclick="startNewHalaqaFlow()"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-plus"/></svg><span>حلقة جديدة</span></button>
           </div>
           <div id="halaqatSwitcherList"></div>
         </div>
 
         <div class="exec-card">
           <div class="exec-card-ttl">
-            <span>🛡️ العمل بدون إنترنت والأرشيف</span>
+            <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" style="color:#c8a14b;" aria-hidden="true"><use href="#ico-shield"/></svg>العمل بدون إنترنت والأرشيف</span>
             <span class="badge b-green" id="thDbStatusBadge" style="font-size:10.5px; flex-shrink:0;">جاهز بدون نت ✓</span>
           </div>
           <div id="techHardeningHost"></div>
         </div>
 
         <div class="exec-card">
-          <div class="exec-card-ttl"><span>💾 نسخة احتياطية على الجهاز</span></div>
+          <div class="exec-card-ttl"><span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" style="color:#c8a14b;" aria-hidden="true"><use href="#ico-archive"/></svg>نسخة احتياطية على الجهاز</span></div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px;">
-            <button type="button" class="btn btn-soft btn-sm" onclick="exportBackupJSON()">💾 حفظ نسخة</button>
-            <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('settingsImportFile').click()">📂 استعادة نسخة</button>
+            <button type="button" class="el-btn el-btn-soft el-btn-sm" onclick="exportBackupJSON()">حفظ نسخة احتياطية</button>
+            <button type="button" class="el-btn el-btn-outline el-btn-sm" onclick="document.getElementById('settingsImportFile').click()">استعادة نسخة</button>
             <input type="file" id="settingsImportFile" accept=".json" style="display:none;" onchange="importBackupFile(event)">
           </div>
         </div>
@@ -5499,8 +5631,8 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
     </div>
 
     <div class="exec-modal-footer">
-      <button type="button" class="btn btn-outline" style="min-width:86px;" onclick="closeModal('settingsModal')">إغلاق</button>
-      <button type="button" class="btn es-btn-next" style="flex:1; padding:10px;" onclick="saveHalaqaSettings()">✓ حفظ وتحديث جميع التقارير</button>
+      <button type="button" class="el-btn el-btn-outline el-btn-sm" style="min-width:86px;" onclick="closeModal('settingsModal')">إغلاق</button>
+      <button type="button" class="el-btn el-btn-navy el-btn-sm" style="flex:1;" onclick="saveHalaqaSettings()">حفظ وتحديث التقارير ✓</button>
     </div>
   </div>
 </div>
@@ -5757,33 +5889,45 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
   </div>
 </div>
 
-<!-- ===== MODAL: CLASS DAYS SCHEDULE MANAGER (v32) ===== -->
-<div class="modal-backdrop" id="classDaysModal" style="z-index:135;">
-  <div class="modal-box" style="max-width:500px;">
-    <div class="modal-header">
-      <h3>🗓️ تحديد أيام الدوام المعتمدة</h3>
-      <button class="close-x" onclick="closeModal('classDaysModal')">×</button>
+<!-- ===== MODAL: CLASS DAYS SCHEDULE MANAGER (v185 EXECUTIVE SHEET) ===== -->
+<div class="modal-backdrop exec-modal-backdrop" id="classDaysModal" style="z-index:135;" onclick="if(event.target===this) closeModal('classDaysModal')">
+  <div class="modal-box exec-modal-box" style="max-width:500px!important;">
+    <div class="exec-modal-hdr el-hdr-v166">
+      <div class="es-handle" style="margin:0 auto 7px;"></div>
+      <div class="exec-modal-hdr-row">
+        <button type="button" class="modal-back-btn on-dark" onclick="goBackFromModal('classDaysModal')" title="رجوع خطوة للخلف" aria-label="رجوع">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </button>
+        <div style="min-width:0; flex:1;">
+          <h3>أيام الدوام المعتمدة</h3>
+          <div class="exec-modal-sub">اختر أيام الحلقة وحدد يوم المراجعة الأسبوعي</div>
+        </div>
+        <button type="button" class="el-hdr-icon-btn" onclick="closeModal('classDaysModal')" aria-label="إغلاق"><svg class="mk-ico" aria-hidden="true"><use href="#ico-x"/></svg></button>
+      </div>
     </div>
-    <p style="font-size:12px; color:var(--ink-700); margin-bottom:10px;">
-      اضغط على أيام دوام الحلقة فقط؛ <b>وستُلغى باقي أيام الأسبوع والشهر تلقائياً</b> من التقويم والتنقل حتى تقوم بتعديلها.
-    </p>
 
-    <div style="font-size:12px; font-weight:800; color:var(--brand-slate); margin-bottom:6px;">1) اختر أيام الدوام بالأسبوع:</div>
-    <div id="cdPickerGrid" class="cd-picker-7"></div>
+    <div class="exec-modal-body">
+      <div class="exec-card" style="padding:10px; margin-bottom:8px;">
+        <div class="cd-step-lbl"><span class="cd-step-num">1</span><span>اختر أيام الدوام بالأسبوع</span></div>
+        <div id="cdPickerGrid" class="cd-grid-balanced" style="margin-bottom:0;"></div>
+      </div>
 
-    <div style="font-size:12px; font-weight:800; color:var(--brand-slate); margin-bottom:6px;">2) حدد أي يوم منها يكون «يوم مراجعة» (صغرى وكبرى):</div>
-    <div id="cdReviewChips" class="cd-rev-chips"></div>
+      <div class="exec-card" style="padding:10px; margin-bottom:8px;">
+        <div class="cd-step-lbl"><span class="cd-step-num">2</span><span>حدد يوم المراجعة (صغرى وكبرى)</span></div>
+        <div id="cdReviewChips" class="cd-rev-chips-clean" style="margin-bottom:0;"></div>
+      </div>
 
-    <div id="cdLiveSummary" class="cd-live-summary"></div>
+      <div id="cdLiveSummary" class="cd-sum-clean"></div>
 
-    <label class="check-inline" style="margin-bottom:12px;">
-      <input type="checkbox" id="cdAutoMonthDaysCheck" checked>
-      <span id="cdAutoMonthDaysLbl">تحديث أيام الدوام المقررة بالشهر تلقائياً</span>
-    </label>
+      <label class="stm-apply-bar" style="margin-bottom:0;">
+        <input type="checkbox" id="cdAutoMonthDaysCheck" checked>
+        <span id="cdAutoMonthDaysLbl">تحديث أيام الدوام بالشهر تلقائياً</span>
+      </label>
+    </div>
 
-    <div style="display:flex; gap:8px; justify-content:flex-end;">
-      <button type="button" class="btn btn-outline" onclick="closeModal('classDaysModal')">إلغاء</button>
-      <button type="button" class="btn btn-primary" onclick="saveClassDaysModal()">✓ اعتماد أيام الدوام</button>
+    <div class="exec-modal-footer">
+      <button type="button" class="el-btn el-btn-outline el-btn-sm" onclick="closeModal('classDaysModal')">إلغاء</button>
+      <button type="button" class="el-btn el-btn-navy el-btn-sm" style="flex:1;" onclick="saveClassDaysModal()">اعتماد أيام الدوام ✓</button>
     </div>
   </div>
 </div>
@@ -7489,7 +7633,7 @@ function getClassDaysSummaryHtml(h) {
   const off = WEEK_DOW_ORDER.filter(d => !active.includes(d));
   const activeTxt = active.map(d => rev.includes(d) ? `<b>${ARABIC_DAYS[d]} (مراجعة)</b>` : `<b>${ARABIC_DAYS[d]}</b>`).join(" • ");
   const offTxt = off.length ? off.map(d => ARABIC_DAYS[d]).join("، ") : "لا يوجد (دوام يومي كامل)";
-  return `<div>✅ <b>أيام الدوام:</b> ${activeTxt}</div><div class="off-note" style="font-size:11.5px; margin-top:2px;">🚫 <b>أيام ملغاة تلقائياً:</b> ${offTxt}</div>`;
+  return `<div><b>الدوام:</b> ${activeTxt}</div><div style="font-size:11.2px; color:var(--ink-500); margin-top:2px;"><b>العطلة:</b> ${offTxt}</div>`;
 }
 
 // Onboarding v36 Executive Wizard & Class Days Controller
@@ -7584,14 +7728,14 @@ function renderOnboardingClassDays() {
     const shortN = ARABIC_DAYS[dow].replace(/^ال/, "");
     return `<button type="button" class="cd-day-toggle ${cls}" onclick="toggleOnboardingClassDay(${dow})">
       <span class="cd-n">${shortN}</span>
-      <span class="cd-s">${isRev ? '📘 مراجعة' : (on ? '📖 تسميع' : 'ملغى')}</span>
+      <span class="cd-s">${isRev ? 'مراجعة' : (on ? 'تسميع' : 'عطلة')}</span>
     </button>`;
   }).join("");
 
   if (revWrap) {
     revWrap.innerHTML = _obClassDays.map(dow => {
       const isRev = _obReviewDays.includes(dow);
-      return `<button type="button" class="pill pill-sm ${isRev ? 'on-orange' : ''}" onclick="toggleOnboardingRevDay(${dow})">${isRev ? '📘 ' : ''}${ARABIC_DAYS[dow]} ${isRev ? '(مراجعة ✓)' : '(تسميع)'}</button>`;
+      return `<button type="button" class="pill pill-sm ${isRev ? 'on-orange' : ''}" onclick="toggleOnboardingRevDay(${dow})">${ARABIC_DAYS[dow]} ${isRev ? '— مراجعة ✓' : '— تسميع'}</button>`;
     }).join("");
   }
 
@@ -7600,7 +7744,7 @@ function renderOnboardingClassDays() {
     const offDays = WEEK_DOW_ORDER.filter(d => !_obClassDays.includes(d));
     const offTxt = offDays.length ? offDays.map(d => ARABIC_DAYS[d]).join("، ") : "لا يوجد";
     const estDays = Math.min(30, _obClassDays.length * 4);
-    sumEl.innerHTML = `<div>✅ <b>أيام الدوام (~${estDays} يوماً بالشهر):</b> ${activeTxt}</div><div class="off-note" style="font-size:11.5px; margin-top:2px;">🚫 <b>ملغاة تلقائياً:</b> ${offTxt}</div>`;
+    sumEl.innerHTML = `<div><b>الدوام (~${estDays} يوماً بالشهر):</b> ${activeTxt}</div><div class="off-line"><b>العطلة:</b> ${offTxt}</div>`;
   }
 }
 
@@ -7656,7 +7800,7 @@ function updateOnboardingPreview() {
       <div class="ob-sum-tile"><span>الحلقة والمشرف</span><b>${escapeHtml(hn)} — ${escapeHtml(sh)}</b></div>
       <div class="ob-sum-tile"><span>الصرح والبرنامج</span><b>${escapeHtml(br)} • ${escapeHtml(pr)}</b></div>
       <div class="ob-sum-tile"><span>أيام الدوام</span><b>${escapeHtml(daysTxt)}</b></div>
-      <div class="ob-sum-tile"><span>نظام الحلقة والكبرى</span><b>${(document.getElementById("obMajorRevSystem")?.value === "seniors" ? "نظام الكبار (المسبور)" : "نظام الصغار (كل المحفوظ)")} • ${revPace} ص</b></div>
+      <div class="ob-sum-tile"><span>النظام والكبرى</span><b>${(document.getElementById("obMajorRevSystem")?.value === "seniors" ? "نظام الكبار" : "نظام الصغار")} • ${revPace} ص</b></div>
     `;
   }
 }
@@ -7707,13 +7851,13 @@ function renderClassDaysModalUI() {
     const shortN = ARABIC_DAYS[dow].replace(/^ال/, "");
     return `<button type="button" class="cd-day-toggle ${cls}" onclick="toggleCdEditDay(${dow})">
       <span class="cd-n">${shortN}</span>
-      <span class="cd-s">${isRev ? '📘 مراجعة' : (on ? '📖 تسميع' : 'ملغى')}</span>
+      <span class="cd-s">${isRev ? 'مراجعة' : (on ? 'تسميع' : 'عطلة')}</span>
     </button>`;
   }).join("");
 
   revWrap.innerHTML = _cdEditDays.map(dow => {
     const isRev = _cdEditRevDays.includes(dow);
-    return `<button type="button" class="pill pill-sm ${isRev ? 'on-orange' : ''}" onclick="toggleCdEditRevDay(${dow})">${isRev ? '📘 ' : ''}${ARABIC_DAYS[dow]} ${isRev ? '(مراجعة ✓)' : '(تسميع)'}</button>`;
+    return `<button type="button" class="pill pill-sm ${isRev ? 'on-orange' : ''}" onclick="toggleCdEditRevDay(${dow})">${ARABIC_DAYS[dow]} ${isRev ? '— مراجعة ✓' : '— تسميع'}</button>`;
   }).join("");
 
   const activeTxt = _cdEditDays.map(d => _cdEditRevDays.includes(d) ? `<b>${ARABIC_DAYS[d]} (مراجعة)</b>` : `<b>${ARABIC_DAYS[d]}</b>`).join(" • ");
@@ -7722,8 +7866,8 @@ function renderClassDaysModalUI() {
   const estMonthDays = Math.min(30, _cdEditDays.length * 4);
 
   sumEl.innerHTML = `
-    <div>✅ <b>أيام الدوام بالشهر (${estMonthDays} يوماً تقريباً):</b> ${activeTxt}</div>
-    <div class="off-note">🚫 <b>الأيام الملغاة تلقائياً:</b> ${offTxt}</div>
+    <div><b>الدوام (${estMonthDays} يوماً بالشهر):</b> ${activeTxt}</div>
+    <div class="off-line"><b>العطلة الأسبوعية:</b> ${offTxt}</div>
   `;
   if (autoLbl) autoLbl.textContent = `تحديث أيام الدوام المقررة بالشهر تلقائياً إلى ${estMonthDays} يوماً`;
 }
@@ -11471,12 +11615,16 @@ function updateGradingRulesPreview() {
     btn.classList.toggle("on", match);
   });
   const repBar = document.getElementById("setGradeRepeatRuleBar");
+  const actSum = document.getElementById("setGradeActiveSummary");
+  const maxPassE = Math.max(r.exE, r.vgE, r.gdE);
+  const maxPassA = Math.max(r.exA, r.vgA, r.gdA);
+  if (actSum) {
+    actSum.textContent = r.useAlerts ? `إعادة: ${maxPassE + 1} خطأ / ${maxPassA + 1} تنبيه` : `إعادة: ${maxPassE + 1} أخطاء`;
+  }
   if (repBar) {
-    const maxPassE = Math.max(r.exE, r.vgE, r.gdE);
-    const maxPassA = Math.max(r.exA, r.vgA, r.gdA);
     repBar.innerHTML = r.useAlerts
-      ? `🔴 <b>إعادة تلقائياً:</b> عند <b>${maxPassE + 1} أخطاء</b> فأكثر أو <b>${maxPassA + 1} تنبيه</b> فأكثر (أو عند تجاوز حدود «جيد» أعلاه).`
-      : `🔴 <b>إعادة تلقائياً:</b> عند <b>${maxPassE + 1} أخطاء</b> فأكثر (التنبيهات تُسجّل كعدّاد فقط ولا تؤثر على التقييم).`;
+      ? `<b>إعادة تلقائياً:</b> عند <b>${maxPassE + 1} أخطاء</b> أو <b>${maxPassA + 1} تنبيه</b> فأكثر.`
+      : `<b>إعادة تلقائياً:</b> عند <b>${maxPassE + 1} أخطاء</b> فأكثر (التنبيهات لا تؤثر على التقييم).`;
   }
   updateGradeTesterResult();
 }
@@ -16444,8 +16592,8 @@ function updateStudentModalPreview() {
     const rPg = Math.max(1, Math.min(85, Math.round(parseArabicNum(document.getElementById("stRashidiPageInput")?.value, 1))));
     const rPace = parseArabicNum(document.getElementById("stRashidiPaceInput")?.value, 1) || 1;
     box.innerHTML = `
-      <div>🔤 <b>المسار:</b> القاعدة الرشيدية (تأسيس القراءة)</div>
-      <div>📄 <b>صفحة البداية:</b> ص ${rPg} • <b>المقدار اليومي:</b> ${formatNum(rPace)} صفحة</div>
+      <div><b>المسار:</b> القاعدة الرشيدية (تأسيس القراءة)</div>
+      <div><b>صفحة البداية:</b> ص ${rPg} • <b>المقدار اليومي:</b> ${formatNum(rPace)} صفحة</div>
     `;
     if (revHint) revHint.innerHTML = "مسار القاعدة الرشيدية يُحتسب تلقائياً في بند الرشيدي بالتقارير.";
     return;
@@ -16496,7 +16644,7 @@ function updateStudentModalPreview() {
       const spanTxt = s1.id === s2.id
         ? `سورة <b>${escapeHtml(s1.n)}</b> (${previewRng.startAyah}–${previewRng.endAyah})`
         : `من <b>${escapeHtml(s1.n)}</b> إلى <b>${escapeHtml(s2.n)}</b>`;
-      revHint.innerHTML = `📌 بداية المراجعة الكبرى: ${spanTxt} (${escapeHtml(formatRevPaceLabel(revPace))}) • <span style="color:var(--blue);">${escapeHtml(revSpec.resolvedLabel)}</span>`;
+      revHint.innerHTML = `بداية الكبرى: ${spanTxt} (${escapeHtml(formatRevPaceLabel(revPace))}) • <span style="color:var(--blue);">${escapeHtml(revSpec.resolvedLabel)}</span>`;
     } else {
       revHint.innerHTML = `تلقائي (${escapeHtml(revSpec.resolvedLabel)}): تدور المراجعة الكبرى (${escapeHtml(formatRevPaceLabel(revPace))}) على جميع محفوظ الطالب فقط.`;
     }
@@ -30627,6 +30775,25 @@ function switchSettingsTab(tabKey) {
   }
 }
 
+async function deleteExtraHalaqa(hid) {
+  const item = appState.halaqat?.[hid];
+  if (!item) return;
+  if (hid === appState.activeHalaqaId) {
+    showToast("لا يمكن حذف الحلقة النشطة حالياً — افتح حلقة أخرى أولاً");
+    return;
+  }
+  const ok = await makinConfirm(
+    `هل تريد إزالة «حلقة ${item.name}» نهائياً من حسابك؟`,
+    { title: "إزالة حلقة", danger: true, okText: "حذف الحلقة" }
+  );
+  if (!ok) return;
+  delete appState.halaqat[hid];
+  saveState();
+  openSettingsModal();
+  switchSettingsTab("cloud");
+  showToast(`✓ تمت إزالة «حلقة ${item.name}»`);
+}
+
 function openSettingsModal() {
   const h = getActiveHalaqa();
   if (!h) return;
@@ -30655,10 +30822,19 @@ function openSettingsModal() {
   const autoCb = document.getElementById("setCloudAutoSync");
   if (autoCb) autoCb.checked = cloudAutoSync;
 
-  document.getElementById("halaqatSwitcherList").innerHTML = Object.values(appState.halaqat).map(item => `
-    <div style="display:flex; align-items:center; justify-content:space-between; padding:7px 10px; border:1px solid var(--line); border-radius:8px; margin-bottom:6px;">
-      <div><b>حلقة ${escapeHtml(item.name)}</b> <span style="font-size:12px; color:var(--ink-500);">(${escapeHtml(item.branch || 'صرح إدلب')} • ${escapeHtml(item.sheikh)})</span></div>
-      ${item.id===h.id ? `<span class="badge b-green">نشطة</span>` : `<button class="btn btn-soft btn-sm" onclick="switchHalaqa('${item.id}')">فتح</button>`}
+  const allHalsList = Object.values(appState.halaqat || {});
+  document.getElementById("halaqatSwitcherList").innerHTML = allHalsList.map(item => `
+    <div class="hal-sw-row ${item.id === h.id ? 'is-active' : ''}">
+      <div class="hal-sw-info">
+        <div class="hal-sw-name">حلقة ${escapeHtml(item.name)}</div>
+        <div class="hal-sw-sub">${escapeHtml(item.branch || 'صرح إدلب')} • ${escapeHtml(item.sheikh || '')}</div>
+      </div>
+      <div class="hal-sw-acts">
+        ${item.id === h.id
+          ? `<span class="badge b-green">نشطة</span>`
+          : `<button type="button" class="el-btn el-btn-navy el-btn-xs" onclick="switchHalaqa('${escapeHtml(item.id)}')">فتح</button>
+             ${allHalsList.length > 1 ? `<button type="button" class="el-btn el-btn-danger el-btn-xs" style="width:30px; padding:0;" onclick="deleteExtraHalaqa('${escapeHtml(item.id)}')" title="إزالة الحلقة">${mkIcon("trash")}</button>` : ''}`}
+      </div>
     </div>`).join("");
 
   loadGradingRulesIntoSettings(h);
@@ -32228,16 +32404,71 @@ function renderAuthQuickAccounts() {
   const devIds = Array.isArray(tibyanAccounts.deviceAccountIds) ? tibyanAccounts.deviceAccountIds : [];
   const users = devIds.map(id => tibyanAccounts.users?.[id]).filter(u => u && u.email);
   if (!users.length) { box.innerHTML = ""; return; }
-  box.innerHTML = `<div style="font-size:11px; font-weight:800; color:var(--ink-500); margin-bottom:5px;">⚡ الحسابات المحفوظة على هذا الجهاز:</div>
-    <div style="display:flex; flex-direction:column; gap:5px;">
-      ${users.map(u => `<button type="button" class="auth-acc-btn" onclick="quickFillLoginEmail('${escapeHtml(u.email)}')">
-        <div class="auth-acc-info">
-          <div class="auth-acc-name">${u.role === 'owner' ? '👑' : (u.role === 'supervisor' ? '🏛️' : '📖')} ${escapeHtml(u.name)}</div>
-          <div class="auth-acc-email">${escapeHtml(u.email)}</div>
-        </div>
-        <span class="badge ${u.role === 'supervisor' ? 'b-blue' : 'b-green'}" style="font-size:10px; flex-shrink:0; max-width:96px;">${u.role === 'owner' ? 'مؤسس' : (u.role === 'supervisor' ? escapeHtml(u.branchName || 'مشرف') : 'معلم')}</span>
-      </button>`).join("")}
-    </div>`;
+  box.innerHTML = `
+    <details class="auth-saved-drawer">
+      <summary>
+        <span class="auth-saved-sum-l">${mkIcon("users")}<span>الحسابات المحفوظة على الجهاز (${users.length})</span></span>
+        <span style="font-size:10.8px; color:var(--blue);">عرض / إزالة ▾</span>
+      </summary>
+      <div>
+        ${users.map(u => `
+          <div class="auth-acc-row">
+            <button type="button" class="auth-acc-btn" onclick="quickFillLoginEmail('${escapeHtml(u.email)}')">
+              <div class="auth-acc-info">
+                <div class="auth-acc-name">${escapeHtml(u.name)}</div>
+                <div class="auth-acc-email">${escapeHtml(u.email)}</div>
+              </div>
+              <span class="badge ${u.role === 'supervisor' ? 'b-blue' : (u.role === 'owner' ? 'b-orange' : 'b-green')}" style="font-size:10px; flex-shrink:0; max-width:96px;">${u.role === 'owner' ? 'مؤسس' : (u.role === 'supervisor' ? escapeHtml(u.branchName || 'مشرف') : 'معلم')}</span>
+            </button>
+            <button type="button" class="auth-acc-del-btn" onclick="removeSavedDeviceAccount('${escapeHtml(u.id)}')" title="إزالة هذا الحساب من الجهاز" aria-label="إزالة الحساب">${mkIcon("trash")}</button>
+          </div>
+        `).join("")}
+      </div>
+      <div class="auth-saved-foot">
+        <span>إزالة الحساب تُخفيه من هذا الجهاز فقط دون حذف بياناته السحابية</span>
+        ${users.length > 1 ? `<button type="button" class="auth-clear-all-btn" onclick="clearAllSavedDeviceAccounts()">مسح الكل</button>` : ''}
+      </div>
+    </details>`;
+}
+
+async function removeSavedDeviceAccount(uid) {
+  const targetId = String(uid || "").trim();
+  if (!targetId) return;
+  const u = tibyanAccounts.users?.[targetId];
+  const label = u?.name ? `«${u.name}» (${u.email || ''})` : "هذا الحساب";
+  const ok = await makinConfirm(
+    `هل تريد إزالة ${label} من قائمة الحسابات المحفوظة على هذا الجهاز؟\n\nلن تُحذف أي بيانات من السحابة، ويمكنك تسجيل الدخول به لاحقاً متى شئت.`,
+    { title: "إزالة حساب من الجهاز", danger: true, okText: "إزالة من الجهاز" }
+  );
+  if (!ok) return;
+  tibyanAccounts.deviceAccountIds = (tibyanAccounts.deviceAccountIds || []).filter(id => id !== targetId);
+  if (tibyanAccounts.currentSession?.userId !== targetId && tibyanAccounts.users?.[targetId]) {
+    delete tibyanAccounts.users[targetId];
+  }
+  saveAccountsState();
+  renderAuthQuickAccounts();
+  if (document.getElementById("teacherAccountModal")?.classList.contains("show")) openTeacherAccountModal();
+  if (typeof renderSupProfileTab === "function" && _activeSupTab === "profile") renderSupProfileTab();
+  showToast("✓ تمت إزالة الحساب من قائمة هذا الجهاز");
+}
+
+async function clearAllSavedDeviceAccounts() {
+  const curId = tibyanAccounts.currentSession?.userId || "";
+  const ok = await makinConfirm(
+    "هل تريد إزالة جميع الحسابات المحفوظة من قائمة الدخول السريع على هذا الجهاز؟\n\nبياناتك السحابية ستبقى محفوظة بالكامل.",
+    { title: "مسح قائمة الحسابات", danger: true, okText: "مسح القائمة" }
+  );
+  if (!ok) return;
+  const prevIds = Array.isArray(tibyanAccounts.deviceAccountIds) ? [...tibyanAccounts.deviceAccountIds] : [];
+  tibyanAccounts.deviceAccountIds = [];
+  prevIds.forEach(id => {
+    if (id && id !== curId && tibyanAccounts.users?.[id]) delete tibyanAccounts.users[id];
+  });
+  saveAccountsState();
+  renderAuthQuickAccounts();
+  if (document.getElementById("teacherAccountModal")?.classList.contains("show")) openTeacherAccountModal();
+  if (typeof renderSupProfileTab === "function" && _activeSupTab === "profile") renderSupProfileTab();
+  showToast("✓ تم مسح جميع الحسابات من القائمة السريعة");
 }
 
 function quickFillLoginEmail(email) {
@@ -32677,6 +32908,31 @@ function openTeacherAccountModal() {
       </div>
 
       ${multiHalRows}
+
+      ${(() => {
+        const devIds = (Array.isArray(tibyanAccounts.deviceAccountIds) ? tibyanAccounts.deviceAccountIds : []).filter(id => id !== u.id);
+        const others = devIds.map(id => tibyanAccounts.users?.[id]).filter(x => x && x.email);
+        if (!others.length) return "";
+        return `<div class="ta-row">
+          <details class="stm-adv-drawer" style="margin-top:0;">
+            <summary>
+              <span style="display:inline-flex; align-items:center; gap:6px;">${mkIcon("users", "sm")} حسابات أخرى محفوظة على الجهاز (${others.length})</span>
+              <span style="font-size:10.5px; color:var(--blue);">إدارة ▾</span>
+            </summary>
+            <div style="display:flex; flex-direction:column; gap:5px;">
+              ${others.map(ou => `
+                <div class="ta-hal-item">
+                  <div style="min-width:0; flex:1;">
+                    <div style="font-weight:800; font-size:12px; color:var(--ink-900); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(ou.name)}</div>
+                    <div style="font-size:10.5px; color:var(--ink-500); direction:ltr; text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(ou.email)}</div>
+                  </div>
+                  <button type="button" class="el-btn el-btn-danger el-btn-xs" onclick="removeSavedDeviceAccount('${escapeHtml(ou.id)}')">${mkIcon("trash")}<span>إزالة</span></button>
+                </div>
+              `).join("")}
+            </div>
+          </details>
+        </div>`;
+      })()}
 
       <div class="ta-row">
         <div class="ta-cloud-row">
@@ -36742,7 +36998,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v184";
+const TIBYAN_APP_VERSION = "v186";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -37451,7 +37707,12 @@ async function handleAuthLogin() {
     if (ownerUid === fbUser.uid) profile.isOwner = true;
     tibyanAccounts.users[fbUser.uid] = profile;
     tibyanAccounts.currentSession = { userId: fbUser.uid, role: profile.role, email: fbUser.email };
-    rememberDeviceAccount(fbUser.uid);
+    const shouldRemember = document.getElementById("authRememberDeviceCheck")?.checked !== false;
+    if (shouldRemember) {
+      rememberDeviceAccount(fbUser.uid);
+    } else {
+      tibyanAccounts.deviceAccountIds = (tibyanAccounts.deviceAccountIds || []).filter(id => id !== fbUser.uid);
+    }
     saveAccountsState();
     localStorage.removeItem(CLOUD_DIRTY_KEY);
     resetRuntimeWorkspaceState();
@@ -38559,9 +38820,34 @@ function renderSupProfileTab() {
       </div>
     </div>
 
+    ${(() => {
+      const devIds = (Array.isArray(tibyanAccounts.deviceAccountIds) ? tibyanAccounts.deviceAccountIds : []).filter(id => id !== sup.id);
+      const others = devIds.map(id => tibyanAccounts.users?.[id]).filter(x => x && x.email);
+      if (!others.length) return "";
+      return `<div class="card" style="padding:10px 11px;">
+        <details class="stm-adv-drawer" style="margin-top:0; background:transparent; border:none; padding:0;">
+          <summary>
+            <span style="display:inline-flex; align-items:center; gap:6px;">${mkIcon("users", "sm")} حسابات أخرى محفوظة على الجهاز (${others.length})</span>
+            <span style="font-size:10.8px; color:var(--blue);">عرض / إزالة ▾</span>
+          </summary>
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            ${others.map(ou => `
+              <div class="ta-hal-item">
+                <div style="min-width:0; flex:1;">
+                  <div style="font-weight:800; font-size:12px; color:var(--ink-900); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(ou.name)}</div>
+                  <div style="font-size:10.5px; color:var(--ink-500); direction:ltr; text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(ou.email)}</div>
+                </div>
+                <button type="button" class="el-btn el-btn-danger el-btn-xs" onclick="removeSavedDeviceAccount('${escapeHtml(ou.id)}')">${mkIcon("trash")}<span>إزالة</span></button>
+              </div>
+            `).join("")}
+          </div>
+        </details>
+      </div>`;
+    })()}
+
     <div style="display:flex; gap:8px;">
-      <button type="button" class="btn btn-outline" style="flex:1;" onclick="openFullAuthScreen(true)">🔄 تبديل الحساب</button>
-      <button type="button" class="btn btn-danger" style="flex:1;" onclick="logoutCurrentAccount()">🚪 تسجيل الخروج</button>
+      <button type="button" class="el-btn el-btn-outline el-btn-sm" style="flex:1;" onclick="openFullAuthScreen(true)">${mkIcon("refresh")}<span>تبديل الحساب</span></button>
+      <button type="button" class="el-btn el-btn-danger el-btn-sm" style="flex:1;" onclick="logoutCurrentAccount()">${mkIcon("logout")}<span>تسجيل الخروج</span></button>
     </div>
   `;
 }
@@ -42677,5 +42963,5 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 
-<!-- Makin App v184 -->
+<!-- Makin App v186 -->
 </html>
