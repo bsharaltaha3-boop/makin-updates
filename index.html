@@ -3174,6 +3174,27 @@ table.t-lessons td.txt-right{text-align:right;font-weight:700}
 [data-theme="dark"] .mlr-manual-row{border-right-color:#c8a14b}
 #notifCenterModal .exec-modal-box{max-width:500px!important}
 .hdr-btn.notif-muted{opacity:0.55}
+
+/* MAKIN v181: SHEIKH SABR (NO-SCORE), AUTO JUZ INFERENCE & STUDENT MODAL MONTHLY PLAN TAB */
+.sabr-sheikh-btn{width:100%;margin-top:7px;border:1.5px solid rgba(21,98,154,0.38);background:var(--blue-bg);color:var(--blue);border-radius:10px;padding:8px 10px;font-size:11.8px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;line-height:1.35;transition:all 0.14s ease}
+.sabr-sheikh-btn:active{transform:scale(0.98)}
+.sabr-sheikh-btn.on{background:linear-gradient(135deg,#0f4c81 0%,#15629a 100%);border-color:#0f4c81;color:#ffffff;box-shadow:0 3px 10px rgba(21,98,154,0.28)}
+[data-theme="dark"] .sabr-sheikh-btn.on{background:linear-gradient(135deg,#1d5d96 0%,#2563eb 100%);border-color:#60a5fa;color:#ffffff}
+.rep-sabr-badge.is-sheikh{background:#e0f2fe;color:#075985;border-color:#0284c7;border-right-color:#0369a1}
+table.t-daily td.td-sabr-sheikh,#hdExportStage table.t-daily td.td-sabr-sheikh{background:#e0f2fe!important;color:#075985!important;font-weight:800!important}
+table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sabr-sheikh{background:#f0f9ff!important}
+#studentModal .stm-tabs-bar{gap:3.5px!important;padding:3.5px!important}
+#studentModal .stm-tab-btn{padding:7px 2px!important}
+#studentModal .stm-tab-btn .stb-lbl{font-size:10.4px!important}
+@media (max-width: 380px){
+#studentModal .stm-tab-btn .stb-ico{font-size:14.5px!important}
+#studentModal .stm-tab-btn .stb-lbl{font-size:9.6px!important}
+}
+.stm-plan-presets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-bottom:8px}
+.stm-plan-preset-btn{border:1.5px solid var(--line-strong);background:var(--bg);color:var(--ink-700);border-radius:9px;padding:6.5px 2px;font-size:11.5px;font-weight:800;cursor:pointer;text-align:center}
+.stm-plan-preset-btn.on{background:#142a46;border-color:#142a46;color:#f6dc93}
+[data-theme="dark"] .stm-plan-preset-btn.on{background:#c8a14b;border-color:#c8a14b;color:#0f233c}
+.stm-auto-juz-hint{font-size:10.8px;font-weight:700;color:var(--green);background:var(--green-bg);border:1px solid rgba(22,121,76,0.24);border-radius:8px;padding:4px 8px;margin-bottom:6px;display:none}
 </style>
 </head>
 <body>
@@ -3696,10 +3717,6 @@ table.t-lessons td.txt-right{text-align:right;font-weight:700}
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-mail"/></svg></span><span>رسائل المشرف</span></span>
           <span class="badge b-slate" id="drawerSupMsgBadge" style="font-size:10.5px;">0</span>
         </button>
-        <button type="button" class="drawer-item" onclick="closeRightDrawer(); openMonthlyPlanModal();">
-          <span class="drawer-item-l"><span class="drawer-ico-box gold"><svg class="mk-ico" aria-hidden="true"><use href="#ico-target"/></svg></span><span>الخطة الشهرية والأهداف</span></span>
-          <span class="badge b-green" id="drawerMonthlyPlanBadge" style="font-size:10px;">جديد</span>
-        </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); openQuickCompareCard();">
           <span class="drawer-item-l"><span class="drawer-ico-box gold"><svg class="mk-ico" aria-hidden="true"><use href="#ico-trending"/></svg></span><span>بطاقة المقارنة (أسبوعي / شهري)</span></span>
           <span class="drawer-chev">‹</span>
@@ -3740,7 +3757,7 @@ table.t-lessons td.txt-right{text-align:right;font-weight:700}
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v180</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v181</span>
         </button>
       </div>
     </div>
@@ -4409,11 +4426,12 @@ table.t-lessons td.txt-right{text-align:right;font-weight:700}
     <input type="hidden" id="stTrackInput" value="quran">
     <input type="hidden" id="stExtraMemJuzInput" value="">
 
-    <div class="stm-tabs-bar" style="margin:8px 12px 0; flex-shrink:0; grid-template-columns:repeat(4, minmax(0, 1fr));">
+    <div class="stm-tabs-bar" style="margin:8px 12px 0; flex-shrink:0; grid-template-columns:repeat(5, minmax(0, 1fr));">
       <button type="button" class="stm-tab-btn on" id="stmTabBtn_info" onclick="setStudentModalTab('info')"><span class="stb-ico">👤</span><span class="stb-lbl">البيانات</span></button>
-      <button type="button" class="stm-tab-btn" id="stmTabBtn_hifz" onclick="setStudentModalTab('hifz')"><span class="stb-ico" id="stmTabIco_hifz">📖</span><span class="stb-lbl">مسار الحفظ</span></button>
+      <button type="button" class="stm-tab-btn" id="stmTabBtn_hifz" onclick="setStudentModalTab('hifz')"><span class="stb-ico" id="stmTabIco_hifz">📖</span><span class="stb-lbl">الحفظ</span></button>
       <button type="button" class="stm-tab-btn" id="stmTabBtn_rev" onclick="setStudentModalTab('rev')"><span class="stb-ico">📘</span><span class="stb-lbl">المراجعة</span></button>
-      <button type="button" class="stm-tab-btn" id="stmTabBtn_prior" onclick="setStudentModalTab('prior')"><span class="stm-tab-dot"></span><span class="stb-ico">📊</span><span class="stb-lbl">رصيد الشهر</span></button>
+      <button type="button" class="stm-tab-btn" id="stmTabBtn_plan" onclick="setStudentModalTab('plan')"><span class="stm-tab-dot"></span><span class="stb-ico">🎯</span><span class="stb-lbl">الخطة</span></button>
+      <button type="button" class="stm-tab-btn" id="stmTabBtn_prior" onclick="setStudentModalTab('prior')"><span class="stm-tab-dot"></span><span class="stb-ico">📊</span><span class="stb-lbl">الرصيد</span></button>
     </div>
 
     <div class="exec-modal-body">
@@ -4553,6 +4571,7 @@ table.t-lessons td.txt-right{text-align:right;font-weight:700}
                 <button type="button" class="btn btn-outline btn-sm" style="padding:3px 7px; font-size:10.5px;" onclick="setStExtraEndJuzCount(0)">مسح</button>
               </div>
             </div>
+            <div id="stAutoJuzHint" class="stm-auto-juz-hint"></div>
             <div class="extra-mem-chips" id="stExtraMemChips" style="margin-bottom:5px;">
               <button type="button" class="em-chip" data-preset="1" onclick="setStExtraEndJuzCount(1)">عمّ (30)</button>
               <button type="button" class="em-chip" data-preset="2" onclick="setStExtraEndJuzCount(2)">عمّ + تبارك</button>
@@ -4638,7 +4657,43 @@ table.t-lessons td.txt-right{text-align:right;font-weight:700}
         </div>
       </div>
 
-      <!-- TAB 4: CLEAN PRIOR MONTH BALANCE FOR THIS STUDENT (v161) -->
+      <!-- TAB 4: STUDENT MONTHLY PLAN / GOAL (v181 — MOVED FROM DRAWER INTO STUDENT MODAL) -->
+      <div class="stm-pane" id="stmPane_plan">
+        <div class="exec-card" style="margin-bottom:9px; border-right:4px solid #c8a14b;">
+          <div class="exec-card-ttl">
+            <span>🎯 الخطة الشهرية (هدف الحفظ للطالب)</span>
+            <button type="button" class="btn btn-soft btn-sm" style="padding:3px 8px; font-size:10.8px;" onclick="autoCalcStModalPlanGoal()">⚡ حساب من المقدار</button>
+          </div>
+          <div class="field" style="margin-bottom:8px;">
+            <label style="font-size:11px;">الشهر الهجري</label>
+            <select id="stPlanMonthSelect" onchange="onStModalPlanMonthChange(this.value)" style="padding:6px 8px; font-size:12.5px; font-weight:800;"></select>
+          </div>
+          <div class="field" style="margin-bottom:7px;">
+            <label style="font-size:11.5px;">هدف الحفظ المطلوب خلال الشهر (عدد الصفحات)</label>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <input type="number" id="stPlanTargetPages" min="0" max="200" step="0.5" placeholder="مثال: 10" oninput="onStModalPlanInputChange()" style="flex:1; text-align:center; font-weight:800; font-size:14.5px; direction:ltr;">
+              <button type="button" class="btn btn-outline btn-sm" style="height:36px; padding:0 10px;" onclick="setStModalPlanGoalPreset(0)">مسح</button>
+            </div>
+          </div>
+          <div class="stm-plan-presets" id="stPlanPresetsRow">
+            <button type="button" class="stm-plan-preset-btn" data-pg="4" onclick="setStModalPlanGoalPreset(4)">4 ص</button>
+            <button type="button" class="stm-plan-preset-btn" data-pg="8" onclick="setStModalPlanGoalPreset(8)">8 ص</button>
+            <button type="button" class="stm-plan-preset-btn" data-pg="10" onclick="setStModalPlanGoalPreset(10)">10 ص</button>
+            <button type="button" class="stm-plan-preset-btn" data-pg="15" onclick="setStModalPlanGoalPreset(15)">15 ص</button>
+            <button type="button" class="stm-plan-preset-btn" data-pg="20" onclick="setStModalPlanGoalPreset(20)">20 ص</button>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label style="font-size:11px;">ملاحظة الخطة الشهرية (اختياري)</label>
+            <input type="text" id="stPlanNoteInput" placeholder="مثال: متابعة خاصة، امتحانات مدرسية، تشجيع..." oninput="onStModalPlanInputChange()">
+          </div>
+        </div>
+
+        <div id="stPlanLiveStatusBox"></div>
+
+        <button type="button" class="btn btn-soft btn-sm" style="width:100%; padding:9px 10px; border-radius:11px;" onclick="openFullHalaqaMonthlyPlanFromStudentModal()">📋 فتح خطة جميع طلاب الحلقة وتصديرها</button>
+      </div>
+
+      <!-- TAB 5: CLEAN PRIOR MONTH BALANCE FOR THIS STUDENT (v161) -->
       <div class="stm-pane" id="stmPane_prior">
         <div class="stm-prior-hint">
           📌 أدخل رصيد الطالب من <b>بداية الشهر إلى آخر يوم تحدده</b>؛ يُضمّ تلقائياً للتقرير الشهري فوق أي أيام مسجّلة بعده، وتُوضع إشارة <b>✓</b> تلقائياً على أيام الفترة.
@@ -5769,6 +5824,15 @@ function getEvalCellStyle(val, isAbsent = false) {
       cls: "td-repeat",
       xlFill: "FFFED7AA",
       xlFont: "FF000000",
+      bold: true
+    };
+  }
+  if (txt.includes("عند الشيخ")) {
+    return {
+      text: txt,
+      cls: "td-sabr-sheikh",
+      xlFill: "FFE0F2FE",
+      xlFont: "FF075985",
       bold: true
     };
   }
@@ -7672,13 +7736,16 @@ function buildDailySabrNoteBadge(r, isHtml = true) {
     const shortN = jObj ? (jObj.id >= 28 ? jObj.shortName : `الجزء ${jObj.id}`) : formatJuzClean(ent.juzName);
     const hasSc = ent.score !== "" && ent.score !== null && ent.score !== undefined && !isNaN(Number(ent.score));
     const scNum = hasSc ? Math.round(Number(ent.score)) : "";
-    const isRep = sEv === "إعادة";
+    const isSheikhSabr = Boolean(r.sabrAtSheikh || sEv === "سبر عند الشيخ");
+    const isRep = !isSheikhSabr && sEv === "إعادة";
     if (isRep) anyRep = true;
-    const plain = isRep
-      ? (hasSc ? `إعادة سبر ${shortN} ${scNum}%` : `إعادة سبر ${shortN}`)
-      : (hasSc ? `سبر ${shortN} ${scNum}%` : `سبر ${shortN} • ${sEv}`);
+    const plain = isSheikhSabr
+      ? `سبر ${shortN} (عند الشيخ)`
+      : (isRep
+        ? (hasSc ? `إعادة سبر ${shortN} ${scNum}%` : `إعادة سبر ${shortN}`)
+        : (hasSc ? `سبر ${shortN} ${scNum}%` : `سبر ${shortN} • ${sEv}`));
     plains.push(plain);
-    badgesHtml.push(`<span class="rep-sabr-badge${isRep ? ' is-rep' : ''}">${escapeHtml(plain)}</span>`);
+    badgesHtml.push(`<span class="rep-sabr-badge${isSheikhSabr ? ' is-sheikh' : (isRep ? ' is-rep' : '')}">${escapeHtml(plain)}</span>`);
   });
   if (!plains.length) return { hasBadge: false, isRep: false, html: "", plain: "" };
   return { hasBadge: true, isRep: anyRep, html: badgesHtml.join(" "), plain: plains.join(" + ") };
@@ -7763,9 +7830,14 @@ function recomputeAutoDailyHomework(st, r, h) {
     return null;
   }
 
-  // Step 3: Evaluating Sabr of a Juz -> Pass advances to NEXT Juz & adds Juz to approved Sabr pool!
+  // Step 3: Evaluating Sabr of a Juz -> Sheikh Sabr keeps hwSabrJuz for Supervisor; Official Pass advances to NEXT Juz!
   if (r.recIsSabr && sabrObj) {
     r.hwSardJuz = "";
+    if (r.sabrAtSheikh || r.recEval === "سبر عند الشيخ" || sabrEv === "سبر عند الشيخ") {
+      r.hwSabrJuz = r.sabrJuz;
+      r.hwSurahId = ""; r.hwEndSurahId = ""; r.hwFrom = ""; r.hwTo = ""; r.hwExtras = [];
+      return null;
+    }
     if (sabrEv === "إعادة" || r.recEval === "إعادة") {
       r.hwSabrJuz = r.sabrJuz;
       r.hwSurahId = ""; r.hwEndSurahId = ""; r.hwFrom = ""; r.hwTo = ""; r.hwExtras = [];
@@ -7790,13 +7862,15 @@ function recomputeAutoDailyHomework(st, r, h) {
     return null;
   }
 
-  // Step 1: Just finished the final surah of a Juz -> Next homework is SARD of that Juz!
+  // Step 1 (v181): Just finished the final surah of a Juz -> IMMEDIATELY mark Juz as memorized + keep auto Sard -> Sabr -> Next Juz!
   const completedJuz = detectCompletedJuz(segs, dir);
   if (completedJuz) {
+    const _curMemIds = getStudentExtraEndJuzIds(st);
+    if (!_curMemIds.includes(completedJuz.id)) {
+      st.extraMemJuzIds = [..._curMemIds, completedJuz.id].sort((a, b) => a - b);
+    }
     if (sabrPassed && sabrObj.id === completedJuz.id) {
       r.hwSabrJuz = ""; r.hwSardJuz = "";
-      const curSaved = getStudentExtraEndJuzIds(st);
-      if (!curSaved.includes(completedJuz.id)) st.extraMemJuzIds = [...curSaved, completedJuz.id].sort((a, b) => a - b);
       const nxtHw = computeFirstHwAfterJuz(completedJuz, dir, pace, getStudentJuzOrder(st, h), getStudentExtraEndJuzIds(st));
       if (nxtHw) Object.assign(r, nxtHw);
       return null;
@@ -8640,8 +8714,11 @@ function getStudentMemorizedSegments(st, h, forMajorReview = false) {
     });
   };
 
-  // 1) All explicitly checked memorized Juz's in the 30-Juz grid + any passed daily Sabr Juz's
+  // 1) All explicitly checked memorized Juz's + auto-inferred prior Juz from startSurahId & path + any passed daily Sabr Juz's
   const savedJuzSet = new Set(getStudentExtraEndJuzIds(st));
+  if (!isSeniorsMajor && st?.track !== "rashidi" && st?.startSurahId && typeof inferPriorJuzIdsForStart === "function") {
+    inferPriorJuzIdsForStart(st.startSurahId, st.startFromAyah || 1, dir, juzOrder).forEach(jid => savedJuzSet.add(jid));
+  }
   const dailyRecs = [];
   sessions.forEach(s => {
     if (s.noClass || (s.type !== "daily" && s.type !== "saturday")) return;
@@ -9696,9 +9773,10 @@ function getEffectiveEntrySabrEval(s, r, entry) {
 
 function isSabrEntryPassed(s, r, entry) {
   if (!s || !r || !entry || !entry.juzName) return false;
+  if (r.sabrAtSheikh) return false;
   if (r.attendance && (String(r.attendance || "").includes("غياب") || r.attendance === "لم يُسمّع")) return false;
   const ev = getEffectiveEntrySabrEval(s, r, entry);
-  return Boolean(ev && ev !== "إعادة");
+  return Boolean(ev && ev !== "إعادة" && ev !== "سبر عند الشيخ");
 }
 
 function toggleMultiSabrJuz(studentId, juzName) {
@@ -9838,6 +9916,7 @@ function setSabrScore(studentId, rawVal) {
 
   const score = Math.max(0, Math.min(100, Math.round(parseArabicNum(trimmed, 0))));
   const ev = evalFromSabrScore(score);
+  r.sabrAtSheikh = false;
   r.sabrScore = score;
   if (Array.isArray(r.sabrEntries) && r.sabrEntries.length) {
     r.sabrEntries[0].score = score;
@@ -9908,6 +9987,77 @@ function stepSabrScore(studentId, delta) {
   setSabrScore(studentId, Math.max(0, Math.min(100, cur + delta)));
 }
 
+
+function toggleSabrAtSheikh(studentId) {
+  cancelAutoAdvance(false);
+  captureUndoSnapshot(studentId);
+  const h = getActiveHalaqa(), s = getCurrentSession();
+  const st = h?.students.find(x => x.id === studentId);
+  if (!h || !s || !st) return;
+  const r = getStudentRecord(s, studentId);
+  if (!r.sabrJuz) return;
+
+  const turningOn = !r.sabrAtSheikh;
+  const juzObj = getJuzByName(r.sabrJuz);
+  const jLbl = juzObj ? formatJuzCompactLabel(juzObj) : formatJuzClean(r.sabrJuz);
+
+  if (turningOn) {
+    r.sabrAtSheikh = true;
+    r.sabrScore = "";
+    r.sabrEval = "سبر عند الشيخ";
+    const entries = getRecordSabrEntries(r);
+    if (entries.length) {
+      r.sabrEntries = entries.map(e => ({ juzName: e.juzName, score: "", eval: "سبر عند الشيخ" }));
+    } else {
+      r.sabrEntries = [{ juzName: r.sabrJuz, score: "", eval: "سبر عند الشيخ" }];
+    }
+    if (r.attendance === "لم يُسمّع" || r.attendance === "حضر ولم يُسمّع" || String(r.attendance || "").includes("غياب")) {
+      r.attendance = "حاضر";
+    }
+    ensureRecordBonuses(r);
+
+    if (s.type === "daily") {
+      if (r.recIsSabr || !r.recSurahId) {
+        r.recIsSabr = true;
+        r.recEval = "سبر عند الشيخ";
+      }
+      r.hwSabrJuz = r.sabrJuz;
+      r.hwSardJuz = "";
+      r.hwSurahId = ""; r.hwEndSurahId = ""; r.hwFrom = ""; r.hwTo = ""; r.hwExtras = [];
+      r.manualHw = false;
+      r.notes = applyTajweedToNote(`سبر ${jLbl} عند الشيخ (بدون علامة) — بانتظار السبر الرسمي عند المشرف.`, r);
+    } else {
+      r.majEval = "سبر عند الشيخ";
+      r.hwSabrJuz = r.sabrJuz;
+      applyNextMajorReview(st, r, false);
+      r.nextMajSabrJuz = r.sabrJuz;
+      r.notes = applyTajweedToNote(`سبر ${jLbl} عند الشيخ (بدون علامة) — بانتظار السبر الرسمي عند المشرف.`, r);
+    }
+    r.points = computeRecordPoints(s, r, st);
+    removeStudentFromQueue(s, studentId);
+    saveState();
+    const isDoneNow = isStudentFullyDone(s, st, r);
+    if (isDoneNow) advanceAfterEval(studentId, "ممتاز");
+    else renderSessionPreservingScroll();
+    showToast(`🕌 ${st.name}: سبر ${jLbl} عند الشيخ (بدون علامة) — بقي السبر للجلسة القادمة عند المشرف`, { undo: true });
+  } else {
+    r.sabrAtSheikh = false;
+    if (r.sabrEval === "سبر عند الشيخ") r.sabrEval = "";
+    if (r.recEval === "سبر عند الشيخ") r.recEval = "";
+    if (r.majEval === "سبر عند الشيخ") r.majEval = "";
+    if (Array.isArray(r.sabrEntries)) {
+      r.sabrEntries.forEach(e => { if (e && e.eval === "سبر عند الشيخ") e.eval = ""; });
+    }
+    if (typeof r.notes === "string" && r.notes.includes("عند الشيخ")) {
+      r.notes = applyTajweedToNote("", r);
+    }
+    r.points = computeRecordPoints(s, r, st);
+    saveState();
+    renderSessionPreservingScroll();
+    showToast("تم إلغاء وضع «سبر عند الشيخ» — يمكنك إدخال علامة المشرف الآن ↩️", { undo: true });
+  }
+}
+
 function renderSabrScoreBox(studentId, r, isSat = false) {
   const entries = getRecordSabrEntries(r);
   if (!entries.length) return "";
@@ -9944,8 +10094,11 @@ function renderSabrScoreBox(studentId, r, isSat = false) {
       </div>
       <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-top:6px;">
         <span class="sabr-scale-hint">90–100 ممتاز • 80–89 جيد جداً • 70–79 جيد • &lt;70 إعادة</span>
-        ${canCert ? `<button type="button" class="btn btn-success btn-sm" style="padding:4px 10px; font-size:11.5px;" onclick="openSabrHifzCertificate('${studentId}','${escJ}','${curScore}','${escapeHtml(curEval || 'ممتاز')}')">🎓 شهادة ${escapeHtml(formatJuzClean(entry.juzName))}</button>` : ''}
+        ${(canCert && !r.sabrAtSheikh) ? `<button type="button" class="btn btn-success btn-sm" style="padding:4px 10px; font-size:11.5px;" onclick="openSabrHifzCertificate('${studentId}','${escJ}','${curScore}','${escapeHtml(curEval || 'ممتاز')}')">🎓 شهادة ${escapeHtml(formatJuzClean(entry.juzName))}</button>` : ''}
       </div>
+      <button type="button" class="sabr-sheikh-btn ${r.sabrAtSheikh ? 'on' : ''}" onclick="toggleSabrAtSheikh('${studentId}')">
+        ${r.sabrAtSheikh ? '✓ سبر عند الشيخ (بدون علامة) • يبقى السبر للجلسة القادمة عند المشرف' : '🕌 سبر عند الشيخ (بدون علامة — بانتظار المشرف)'}
+      </button>
     </div>`;
   }).join("");
 }
@@ -9953,6 +10106,7 @@ function renderSabrScoreBox(studentId, r, isSat = false) {
 // Gather ALL passed Sabr Juz records for a student across all sessions (for Profile + Hifz Certificates!)
 function isSabrEvaluatedAndPassed(s, r) {
   if (!s || !r || !r.sabrJuz) return false;
+  if (r.sabrAtSheikh || r.recEval === "سبر عند الشيخ" || r.majEval === "سبر عند الشيخ" || r.sabrEval === "سبر عند الشيخ") return false;
   if (r.attendance && (String(r.attendance || "").includes("غياب") || r.attendance === "لم يُسمّع")) return false;
   const hasScore = r.sabrScore !== "" && r.sabrScore !== null && r.sabrScore !== undefined && !isNaN(Number(r.sabrScore));
   if (hasScore) {
@@ -15498,16 +15652,215 @@ function shareStudentParentWA(studentId, monthFilter, openWA = false) {
 }
 
 
+
+// ==================== v181: AUTO-INFER PRIOR MEMORIZED JUZ & STUDENT MONTHLY PLAN TAB ====================
+let _stAutoInferredJuzIds = [];
+let _stManualClearedJuz = false;
+let _stPlanActiveMonth = "";
+
+function getJuzForSurahAyahExact(surahId, ayah = 1) {
+  const sid = Number(surahId);
+  const info = SURAH_MAP[sid];
+  if (!info) return null;
+  const a = Math.max(1, Math.min(info.a, parseArabicNum(ayah, 1)));
+  for (const j of JUZ_PAGES) {
+    const afterStart = (sid > j.startSurah) || (sid === j.startSurah && a >= (j.startAyah || 1));
+    const beforeEnd = (sid < j.endSurah) || (sid === j.endSurah && a <= (j.endAyah || SURAH_MAP[j.endSurah]?.a || 999));
+    if (afterStart && beforeEnd) return j;
+  }
+  return getJuzAtPage(info.p);
+}
+
+function inferPriorJuzIdsForStart(startSurahId, startFromAyah = 1, dir = "desc", juzOrder = null) {
+  const sid = Number(startSurahId);
+  if (!sid || !SURAH_MAP[sid]) return [];
+  const curJuz = getJuzForSurahAyahExact(sid, startFromAyah);
+  if (!curJuz) return [];
+  const effOrder = juzOrder || (dir === "asc" ? "juz_asc" : "juz_desc");
+  const out = [];
+  if (effOrder === "juz_desc") {
+    for (let id = curJuz.id + 1; id <= 30; id++) out.push(id);
+  } else {
+    for (let id = 1; id < curJuz.id; id++) out.push(id);
+  }
+  return out;
+}
+
+function applyAutoInferredJuzInStudentModal(forceMerge = false) {
+  const track = document.getElementById("stTrackInput")?.value || "quran";
+  const hintEl = document.getElementById("stAutoJuzHint");
+  if (track === "rashidi") {
+    if (hintEl) hintEl.style.display = "none";
+    return;
+  }
+  const sid = document.getElementById("stStartSurahInput")?.value || "";
+  const ayah = parseArabicNum(document.getElementById("stStartAyahInput")?.value, 1);
+  const dir = document.getElementById("stDirectionInput")?.value || "desc";
+  const jo = document.getElementById("stJuzOrderInput")?.value || (dir === "asc" ? "juz_asc" : "juz_desc");
+  const inferred = inferPriorJuzIdsForStart(sid, ayah, dir, jo);
+
+  const inp = document.getElementById("stExtraMemJuzInput");
+  if (!inp) return;
+  const curSet = new Set(parseExtraMemJuzStr(inp.value));
+  _stAutoInferredJuzIds.forEach(oldId => {
+    if (!inferred.includes(oldId)) curSet.delete(oldId);
+  });
+  if (forceMerge || !_stManualClearedJuz) {
+    inferred.forEach(id => curSet.add(id));
+  }
+  _stAutoInferredJuzIds = [...inferred];
+  inp.value = Array.from(curSet).sort((a, b) => a - b).join(",");
+  syncStExtraMemChips();
+
+  if (hintEl) {
+    if (inferred.length) {
+      const names = inferred.length <= 3
+        ? inferred.map(id => formatJuzCompactLabel(JUZ_PAGE_MAP[id])).join("، ")
+        : `${inferred.length} أجزاء (${inferred[0]}–${inferred[inferred.length - 1]})`;
+      hintEl.textContent = `✓ تم احتساب المحفوظ السابق تلقائياً حسب السورة والمسار: ${names}`;
+      hintEl.style.display = "block";
+    } else {
+      hintEl.style.display = "none";
+    }
+  }
+}
+
+function initStudentModalPlanSection(studentId, preferredMonth = "") {
+  const h = getActiveHalaqa();
+  if (!h) return;
+  const sel = document.getElementById("stPlanMonthSelect");
+  if (!sel) return;
+  const months = getMonthlyPlanMonthsList(h);
+  const curM = getExactHijriInfo(todayISO()).monthLabel;
+  if (!months.includes(curM)) months.unshift(curM);
+  sel.innerHTML = months.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)} هـ</option>`).join("");
+  _stPlanActiveMonth = (preferredMonth && months.includes(preferredMonth)) ? preferredMonth : (months[0] || curM);
+  sel.value = _stPlanActiveMonth;
+  if (typeof sel._epSyncLabel === "function") { try { sel._epSyncLabel(); } catch {} }
+  loadStModalPlanValuesForMonth(studentId, _stPlanActiveMonth);
+}
+
+function loadStModalPlanValuesForMonth(studentId, monthLabel) {
+  const h = getActiveHalaqa();
+  const pgInp = document.getElementById("stPlanTargetPages");
+  const noteInp = document.getElementById("stPlanNoteInput");
+  if (!h || !pgInp || !noteInp) return;
+  if (studentId) {
+    const g = getMonthlyGoalEntry(h, monthLabel, studentId);
+    pgInp.value = g.targetPages > 0 ? String(g.targetPages) : "";
+    noteInp.value = g.reasonNote || "";
+  } else {
+    pgInp.value = "";
+    noteInp.value = "";
+  }
+  syncStModalPlanPresetButtons();
+  renderStModalPlanLiveStatus();
+}
+
+function onStModalPlanMonthChange(m) {
+  _stPlanActiveMonth = m;
+  const stId = (document.getElementById("stEditId")?.value || "").trim();
+  loadStModalPlanValuesForMonth(stId, m);
+}
+
+function setStModalPlanGoalPreset(val) {
+  const pgInp = document.getElementById("stPlanTargetPages");
+  if (!pgInp) return;
+  pgInp.value = val > 0 ? String(val) : "";
+  onStModalPlanInputChange();
+}
+
+function autoCalcStModalPlanGoal() {
+  const h = getActiveHalaqa();
+  if (!h) return;
+  const track = document.getElementById("stTrackInput")?.value || "quran";
+  const pace = track === "rashidi"
+    ? (parseArabicNum(document.getElementById("stRashidiPaceInput")?.value, 1) || 1)
+    : (Number(document.getElementById("stPaceInput")?.value) || 0.5);
+  const dailyCount = getExpectedDailySessionsPerMonth(h);
+  const autoPg = Math.max(1, Math.round(pace * dailyCount * 2) / 2);
+  setStModalPlanGoalPreset(autoPg);
+  showToast(`🎯 تم احتساب الهدف تلقائياً: ${formatNum(autoPg)} صفحة (${dailyCount} جلسات × ${formatNum(pace)} ص)`);
+}
+
+function syncStModalPlanPresetButtons() {
+  const curVal = parseArabicNum(document.getElementById("stPlanTargetPages")?.value, 0);
+  document.querySelectorAll("#stPlanPresetsRow .stm-plan-preset-btn").forEach(btn => {
+    btn.classList.toggle("on", curVal > 0 && Number(btn.dataset.pg) === curVal);
+  });
+  const planBtn = document.getElementById("stmTabBtn_plan");
+  if (planBtn) planBtn.classList.toggle("has-data", curVal > 0);
+}
+
+function onStModalPlanInputChange() {
+  syncStModalPlanPresetButtons();
+  renderStModalPlanLiveStatus();
+}
+
+function renderStModalPlanLiveStatus() {
+  const box = document.getElementById("stPlanLiveStatusBox");
+  const h = getActiveHalaqa();
+  if (!box || !h) return;
+  const stId = (document.getElementById("stEditId")?.value || "").trim();
+  const target = Math.max(0, Math.round(parseArabicNum(document.getElementById("stPlanTargetPages")?.value, 0) * 2) / 2);
+  const m = document.getElementById("stPlanMonthSelect")?.value || _stPlanActiveMonth || getExactHijriInfo(todayISO()).monthLabel;
+  if (!stId) {
+    box.innerHTML = target > 0
+      ? `<div class="stm-prior-hint" style="margin-bottom:9px;">✓ سيُحفظ هدف <b>${formatNum(target)} صفحة</b> لشهر <b>${escapeHtml(m)}</b> مباشرة عند حفظ الطالب.</div>`
+      : `<div class="stm-prior-hint" style="margin-bottom:9px;">💡 يمكنك تحديد هدف الحفظ الشهري بالصفحات الآن أو لاحقاً، وسيظهر مؤشر الإنجاز داخل بطاقة التقييم والتقارير.</div>`;
+    return;
+  }
+  const st = h.students.find(x => x.id === stId);
+  if (!st) { box.innerHTML = ""; return; }
+  const sessions = getMonthDailySessionsForPlan(h, m);
+  const base = getStudentBaselineTotals(h, m, st.id);
+  const stats = computeStudentStatsForSessions(st, sessions, h, base);
+  const achieved = Math.round((st.track === "rashidi" ? stats.rashidiPages : stats.memPages) * 100) / 100;
+  if (target <= 0) {
+    box.innerHTML = `<div class="exec-card" style="margin-bottom:9px; padding:9px 11px;">
+      <div style="font-size:12px; font-weight:800; color:var(--brand-slate);">📊 إنجاز الطالب الحالي في ${escapeHtml(m)}: <span style="color:var(--green);">${formatNum(achieved)} صفحة</span></div>
+      <div style="font-size:11px; color:var(--ink-500); margin-top:3px;">أدخل هدف الصفحات بالأعلى لتفعيل شريط المتابعة ونسبة الإنجاز.</div>
+    </div>`;
+    return;
+  }
+  const pct = Math.round((achieved / target) * 100);
+  const rem = Math.max(0, Math.round((target - achieved) * 100) / 100);
+  const fillCls = pct >= 100 ? "" : (pct >= 70 ? "ontrack" : (pct >= 45 ? "near" : "miss"));
+  const badge = pct >= 100 ? `<span class="badge b-green">✅ أتمّ الهدف (${pct}%)</span>` : (pct >= 70 ? `<span class="badge b-blue">🟢 على المسار (${pct}%)</span>` : `<span class="badge b-orange">⏳ متبقٍ ${formatNum(rem)} ص (${pct}%)</span>`);
+  box.innerHTML = `<div class="exec-card" style="margin-bottom:9px; padding:10px 11px;">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:7px;">
+      <b style="font-size:12.5px; color:var(--ink-900);">تقدم شهر ${escapeHtml(m)}</b>
+      ${badge}
+    </div>
+    <div class="mp-bar-track" style="margin-bottom:7px;"><div class="mp-bar-fill ${fillCls}" style="width:${Math.min(100, pct)}%;"></div></div>
+    <div class="mp-metrics-3" style="margin-bottom:0;">
+      <div class="mp-metric-box"><span>الهدف</span><b>${formatNum(target)} ص</b></div>
+      <div class="mp-metric-box done"><span>أُنجز</span><b>${formatNum(achieved)} ص</b></div>
+      <div class="mp-metric-box rem"><span>المتبقي</span><b>${formatNum(rem)} ص</b></div>
+    </div>
+  </div>`;
+}
+
+function openFullHalaqaMonthlyPlanFromStudentModal() {
+  const m = document.getElementById("stPlanMonthSelect")?.value || _stPlanActiveMonth || "";
+  closeModal("studentModal");
+  openMonthlyPlanModal(m);
+}
+
 function parseExtraMemJuzStr(str) {
   return String(str || "").split(",").map(Number).filter(n => n >= 1 && n <= 30).sort((a, b) => a - b);
 }
 
 function setStExtraEndJuzCount(count) {
+  _stManualClearedJuz = (count === 0);
+  _stAutoInferredJuzIds = [];
   const ids = [];
   for (let i = 0; i < count; i++) ids.push(30 - i);
   ids.sort((a, b) => a - b);
   const inp = document.getElementById("stExtraMemJuzInput");
   if (inp) inp.value = ids.join(",");
+  const hintEl = document.getElementById("stAutoJuzHint");
+  if (hintEl && count === 0) hintEl.style.display = "none";
   syncStExtraMemChips();
   updateStudentModalPreview();
 }
@@ -15515,8 +15868,10 @@ function setStExtraEndJuzCount(count) {
 function selectStPathPreset(dir, juzOrder) {
   document.getElementById("stDirectionInput").value = dir;
   document.getElementById("stJuzOrderInput").value = juzOrder;
+  _stManualClearedJuz = false;
   const curSid = document.getElementById("stStartSurahInput").value;
   document.getElementById("stStartSurahInput").innerHTML = surahOptionsHtml(curSid, "-- اختر السورة التي يبدأ بها --", dir);
+  applyAutoInferredJuzInStudentModal(true);
   populateRevSurahPicker(parseArabicNum(document.getElementById("stRevPageInput")?.value, 0), Number(document.getElementById("stRevSurahIdInput")?.value || 0));
   syncStModalButtons();
   updateStudentModalPreview();
@@ -15650,9 +16005,9 @@ function syncStModalButtons() {
   const hifzTabLbl = document.querySelector("#stmTabBtn_hifz .stb-lbl");
   const hifzTabIco = document.getElementById("stmTabIco_hifz");
   if (revTabBtn) revTabBtn.classList.toggle("is-hidden", isRashidi);
-  if (tabsBar) tabsBar.style.gridTemplateColumns = isRashidi ? "repeat(3, minmax(0, 1fr))" : "repeat(4, minmax(0, 1fr))";
+  if (tabsBar) tabsBar.style.gridTemplateColumns = isRashidi ? "repeat(4, minmax(0, 1fr))" : "repeat(5, minmax(0, 1fr))";
   if (typeof syncStPriorTrackUI === "function") syncStPriorTrackUI();
-  if (hifzTabLbl) hifzTabLbl.textContent = isRashidi ? "الرشيدي" : "مسار الحفظ";
+  if (hifzTabLbl) hifzTabLbl.textContent = isRashidi ? "الرشيدي" : "الحفظ";
   if (hifzTabIco) hifzTabIco.textContent = isRashidi ? "🔤" : "📖";
   const rPaceVal = parseArabicNum(document.getElementById("stRashidiPaceInput")?.value, 1) || 1;
   [[0.5, "stmRPace_05"], [1, "stmRPace_1"], [2, "stmRPace_2"]].forEach(([v, id]) => {
@@ -15734,7 +16089,9 @@ function onStModalRevModeChange(val) {
 
 function onStModalSurahChange() {
   document.getElementById("stStartAyahInput").value = "1";
+  _stManualClearedJuz = false;
   const sid = document.getElementById("stStartSurahInput").value;
+  applyAutoInferredJuzInStudentModal(true);
   const revInp = document.getElementById("stRevPageInput");
   if (sid && SURAH_MAP[Number(sid)] && !revInp.value) {
     const revSpec = getStModalResolvedRevSpec();
@@ -15881,10 +16238,11 @@ function updateStudentModalPreview() {
 function setStudentModalTab(tab) {
   const isRashidi = (document.getElementById("stTrackInput")?.value || "quran") === "rashidi";
   const safeTab = (isRashidi && tab === "rev") ? "hifz" : tab;
-  ["info", "hifz", "rev", "prior"].forEach(k => {
+  ["info", "hifz", "rev", "plan", "prior"].forEach(k => {
     document.getElementById("stmTabBtn_" + k)?.classList.toggle("on", k === safeTab);
     document.getElementById("stmPane_" + k)?.classList.toggle("active", k === safeTab);
   });
+  if (safeTab === "plan" && typeof renderStModalPlanLiveStatus === "function") renderStModalPlanLiveStatus();
   if (safeTab === "prior" && typeof syncStPriorTrackUI === "function") syncStPriorTrackUI();
 }
 
@@ -16318,6 +16676,10 @@ function openAddStudentModal() {
   const applyCb = document.getElementById("stApplyToSessionCheck");
   if (applyCb) applyCb.checked = true;
   const _optDr = document.getElementById("stmOptInfoDrawer"); if (_optDr) _optDr.open = false;
+  _stAutoInferredJuzIds = [];
+  _stManualClearedJuz = false;
+  const _ajh0 = document.getElementById("stAutoJuzHint"); if (_ajh0) _ajh0.style.display = "none";
+  initStudentModalPlanSection("", "");
   initStudentModalPriorSection("", dir);
   setStudentModalTab("info");
   syncStModalButtons();
@@ -16326,7 +16688,7 @@ function openAddStudentModal() {
   if (typeof enhanceAllVisibleSelects === "function") { try { enhanceAllVisibleSelects(document.getElementById("studentModal")); } catch {} }
 }
 
-function openEditStudentModal(id) {
+function openEditStudentModal(id, initialTab = "info", planMonth = "") {
   const h = getActiveHalaqa();
   const st = h.students.find(x => x.id === id);
   if (!st) return;
@@ -16378,8 +16740,21 @@ function openEditStudentModal(id) {
   const applyCb = document.getElementById("stApplyToSessionCheck");
   if (applyCb) applyCb.checked = true;
   const _optDrE = document.getElementById("stmOptInfoDrawer"); if (_optDrE) _optDrE.open = Boolean(st.age || st.schoolGrade || st.parentName || st.bioNotes);
+  _stAutoInferredJuzIds = [];
+  _stManualClearedJuz = false;
+  if (st.track !== "rashidi" && suggestedSid) {
+    const _infE = inferPriorJuzIdsForStart(suggestedSid, suggestedAyah, dir, jo);
+    if (_infE.length) {
+      const _curE = new Set(parseExtraMemJuzStr(document.getElementById("stExtraMemJuzInput")?.value));
+      _infE.forEach(jid => _curE.add(jid));
+      _stAutoInferredJuzIds = [..._infE];
+      document.getElementById("stExtraMemJuzInput").value = Array.from(_curE).sort((a, b) => a - b).join(",");
+    }
+  }
+  applyAutoInferredJuzInStudentModal(false);
+  initStudentModalPlanSection(st.id, planMonth);
   initStudentModalPriorSection(st.id, dir);
-  setStudentModalTab("info");
+  setStudentModalTab(initialTab || "info");
   syncStModalButtons();
   updateStudentModalPreview();
   openModal("studentModal");
@@ -16505,6 +16880,32 @@ function saveStudentModal() {
         }
       } else if (h.monthlyBaselines?.[priorMonthLbl]?.students?.[savedSt.id]) {
         delete h.monthlyBaselines[priorMonthLbl].students[savedSt.id];
+      }
+    }
+
+    // v181: Auto-infer prior memorized Juz from effective start surah & path (unless manually cleared)
+    if (savedSt.track !== "rashidi" && effStartSid && !_stManualClearedJuz) {
+      const _infSave = inferPriorJuzIdsForStart(effStartSid, effStartAyah, direction, juzOrder);
+      if (_infSave.length) {
+        if (!Array.isArray(savedSt.extraMemJuzIds)) savedSt.extraMemJuzIds = [];
+        _infSave.forEach(jid => {
+          if (!savedSt.extraMemJuzIds.includes(jid)) savedSt.extraMemJuzIds.push(jid);
+        });
+        savedSt.extraMemJuzIds.sort((a, b) => a - b);
+      }
+    }
+
+    // v181: Save Student Monthly Plan (Goal & Note) directly from Student Modal
+    const planMonthLbl = (document.getElementById("stPlanMonthSelect")?.value || _stPlanActiveMonth || "").trim();
+    if (planMonthLbl && savedSt) {
+      const planTarget = Math.max(0, Math.min(200, Math.round(parseArabicNum(document.getElementById("stPlanTargetPages")?.value, 0) * 2) / 2));
+      const planNote = (document.getElementById("stPlanNoteInput")?.value || "").trim();
+      const mg = ensureMonthlyGoalsMap(h);
+      if (!mg[planMonthLbl]) mg[planMonthLbl] = {};
+      if (planTarget > 0 || planNote) {
+        mg[planMonthLbl][savedSt.id] = { targetPages: planTarget, reasonNote: planNote };
+      } else if (mg[planMonthLbl][savedSt.id]) {
+        delete mg[planMonthLbl][savedSt.id];
       }
     }
 
@@ -20046,7 +20447,7 @@ function syncStudentEvalSheet() {
   const _curGoalM = getSessionReportMonth(s);
   const _stGoalObj = typeof getStudentMonthlyGoalQuick === "function" ? getStudentMonthlyGoalQuick(st, h, _curGoalM) : null;
   const goalPill = (_stGoalObj && _stGoalObj.target > 0)
-    ? `<button type="button" class="es-goal-pill ${_stGoalObj.pct < 60 ? 'warn' : ''}" onclick="openMonthlyPlanModal('${escapeHtml(_curGoalM)}')" title="خطة الطالب الشهرية">🎯 ${formatNum(_stGoalObj.achieved)}/${formatNum(_stGoalObj.target)} ص</button>`
+    ? `<button type="button" class="es-goal-pill ${_stGoalObj.pct < 60 ? 'warn' : ''}" onclick="openEditStudentModal('${st.id}', 'plan', '${escapeHtml(_curGoalM)}')" title="تعديل خطة الطالب الشهرية">🎯 ${formatNum(_stGoalObj.achieved)}/${formatNum(_stGoalObj.target)} ص</button>`
     : "";
 
   hdrEl.innerHTML = `
@@ -20352,14 +20753,14 @@ function renderCardBody(s, st, r, idx) {
           </div>
           <div style="display:flex; gap:4px; flex-shrink:0;">
             <button type="button" class="lms-btn accent" style="padding:3px 7px;" onclick="openSurahPicker('${st.id}','recAdd')" title="إضافة تسميع جديد مع السبر">➕ تسميع</button>
-            ${getDailySabrEval(r) !== "إعادة" ? `<button type="button" class="btn btn-success btn-sm" style="padding:3px 8px; font-size:11px;" onclick="openSabrHifzCertificate('${st.id}')">🎓 شهادة</button>` : ''}
+            ${(!r.sabrAtSheikh && getDailySabrEval(r) !== "إعادة") ? `<button type="button" class="btn btn-success btn-sm" style="padding:3px 8px; font-size:11px;" onclick="openSabrHifzCertificate('${st.id}')">🎓 شهادة</button>` : ''}
             <button type="button" class="lms-btn" style="color:var(--red); padding:3px 7px;" onclick="onSabrJuzChange('${st.id}','')" title="إلغاء السبر">✕</button>
           </div>
         </div>${_extraSardCardHtml}`
       : `${r.sabrJuz ? `<div class="sabr-active-strip">
           <span>🎓 سبر إضافي: ${escapeHtml(formatJuzClean(r.sabrJuz))}${r.sabrScore !== "" && r.sabrScore !== undefined && r.sabrScore !== null ? ` • ${r.sabrScore}%` : ''}</span>
           <div style="display:flex; gap:4px;">
-            ${getDailySabrEval(r) !== "إعادة" ? `<button type="button" class="btn btn-success btn-sm" style="padding:2px 8px; font-size:11px;" onclick="openSabrHifzCertificate('${st.id}')">🎓 شهادة</button>` : ''}
+            ${(!r.sabrAtSheikh && getDailySabrEval(r) !== "إعادة") ? `<button type="button" class="btn btn-success btn-sm" style="padding:2px 8px; font-size:11px;" onclick="openSabrHifzCertificate('${st.id}')">🎓 شهادة</button>` : ''}
             <button type="button" class="lms-btn" style="color:var(--red); padding:2px 7px;" onclick="onSabrJuzChange('${st.id}','')" title="إلغاء السبر">✕</button>
           </div>
         </div>` : ''}
@@ -20676,7 +21077,7 @@ function renderCardBody(s, st, r, idx) {
               <div class="es-sabr-hero-sub">اضغط للتغيير • لا يُحتسب ضمن صفحات المراجعة</div>
             </div>
             <div style="display:flex; gap:4px; flex-shrink:0;">
-              ${r.majEval !== "إعادة" ? `<button type="button" class="btn btn-success btn-sm" style="padding:3px 8px; font-size:11px;" onclick="openSabrHifzCertificate('${st.id}')">🎓 شهادة</button>` : ''}
+              ${(!r.sabrAtSheikh && r.majEval !== "إعادة") ? `<button type="button" class="btn btn-success btn-sm" style="padding:3px 8px; font-size:11px;" onclick="openSabrHifzCertificate('${st.id}')">🎓 شهادة</button>` : ''}
               <button type="button" class="lms-btn" style="color:var(--red); padding:3px 7px;" onclick="onSabrJuzChange('${st.id}','')" title="إلغاء السبر">✕</button>
             </div>
           </div>
@@ -20872,6 +21273,7 @@ function onSabrJuzChange(studentId, juzName) {
     r.sabrJuz = "";
     r.sabrScore = "";
     r.sabrEval = "";
+    r.sabrAtSheikh = false;
     if (s.type === "daily") {
       r.recIsSabr = false;
       if (!_hadIndepRev && (String(r.dRevEval || "").includes("سبر") || r.dRevEval === "بانتظار التقييم")) {
@@ -21536,6 +21938,7 @@ function setRecEval(studentId, ev, errCount = null) {
 
   // Case 1: Pure Full-Juz Sabr Day in Memorization (e.g., سبر جزء عمّ)
   if (r.recIsSabr && r.sabrJuz) {
+    r.sabrAtSheikh = false;
     if (r.sabrScore !== "" && r.sabrScore !== undefined && r.sabrScore !== null && evalFromSabrScore(r.sabrScore) !== ev) {
       r.sabrScore = "";
     }
@@ -22131,6 +22534,7 @@ function setSatMajEval(studentId, ev, errCount = null) {
   ensureRecordBonuses(r);
   if (Array.isArray(r.majPageEvals) && r.majPageEvals.length >= 2) { applyPerPageAutoEval(studentId, "maj", ev, true); return; }
   r.majEval = ev;
+  if (r.sabrJuz) r.sabrAtSheikh = false;
   if (r.sabrJuz && r.sabrScore !== "" && r.sabrScore !== undefined && r.sabrScore !== null && evalFromSabrScore(r.sabrScore) !== ev) {
     r.sabrScore = "";
   }
@@ -23605,7 +24009,7 @@ function renderDailyReport() {
         const fullNotePlainLen = ((sabrNoteInfo.hasBadge ? sabrNoteInfo.plain + " " : "") + (repPgBadge.hasBadge ? repPgBadge.plain + " " : "") + (tjBadge.plain ? tjBadge.plain + " " : "") + cleanFreeRest).trim().length;
         if (fullNotePlainLen > maxDailyNoteLen) maxDailyNoteLen = fullNotePlainLen;
 
-        const noteCellCls = sabrNoteInfo.hasBadge ? (sabrNoteInfo.isRep ? "td-note-sabr-rep" : "td-note-sabr") : "";
+        const noteCellCls = sabrNoteInfo.hasBadge ? (r.sabrAtSheikh ? "td-note-sabr-sheikh" : (sabrNoteInfo.isRep ? "td-note-sabr-rep" : "td-note-sabr")) : "";
         const pendingJuzBadge = !isRashidiRow ? buildPendingJuzNoteBadge(st, true) : { hasBadge: false, html: "", plain: "" };
         if (pendingJuzBadge.plain.length > 0) {
           const withPendLen = fullNotePlainLen + pendingJuzBadge.plain.length + 4;
@@ -23747,13 +24151,13 @@ function renderDailyReport() {
             ? { surah: r.hwRashidiFrom ? "الرشيدي" : "", from: escapeHtml(r.hwRashidiFrom ? `ص ${r.hwRashidiFrom}` : ""), to: escapeHtml(r.hwRashidiTo ? `ص ${r.hwRashidiTo}` : ""), lines: 1, isSabr: false }
             : formatSatNextMajColumns(r, true));
         const hwHtml = formatUnifiedRangeCell(hwCols, true);
-        const hwIsSabr = Boolean(hwCols.isSabr || (!satNextIsDaily && (r.nextMajSabrJuz || (r.sabrJuz && (r.majEval === "إعادة" || isAbs)))));
+        const hwIsSabr = Boolean(hwCols.isSabr || (!satNextIsDaily && (r.nextMajSabrJuz || (r.sabrJuz && (r.sabrAtSheikh || r.majEval === "إعادة" || isAbs)))));
         const hwL = stripHtmlSimple(hwHtml).length;
         if (hwL > maxSatHwLen) maxSatHwLen = hwL;
 
         const minSt = getEvalCellStyle(r.minSkipped ? "" : (isAbs ? _gtRep.absent : (isNoRec ? "لم يُسمّع" : (isRashidiRow ? (r.recEval || "") : (r.minEval || "")))), !r.minSkipped && isAbs);
         const isSatSabrPending = Boolean(r.sabrJuz && !r.majEval && !isAbs);
-        const majRaw = (isRashidiRow || r.majSkipped) ? "" : (isAbs ? _gtRep.absent : (isNoRec ? "لم يُسمّع" : (isSatSabrPending ? "" : (r.sabrJuz ? getCompactSabrCellText(r.sabrJuz, scTag, r.majEval === "إعادة") : (r.majEval || "")))));
+        const majRaw = (isRashidiRow || r.majSkipped) ? "" : (isAbs ? _gtRep.absent : (isNoRec ? "لم يُسمّع" : (isSatSabrPending ? "" : (r.sabrJuz ? (r.sabrAtSheikh ? "سبر عند الشيخ" : getCompactSabrCellText(r.sabrJuz, scTag, r.majEval === "إعادة")) : (r.majEval || "")))));
         const majSt = getEvalCellStyle(majRaw, !isRashidiRow && isAbs);
         const satRecNote = (!isRashidiRow && !isAbs && !isNoRec) ? buildSatExtraRecNoteBadge(r, true) : { hasBadge: false, html: "", plain: "" };
         const satExtraSardNote = (!isRashidiRow && !isAbs && !isNoRec) ? buildExtraSardNoteBadge(r, true) : { hasBadge: false, html: "", plain: "" };
@@ -28661,10 +29065,10 @@ async function exportDailyExcelStyled() {
 
         const isSatSabrPending = Boolean(r.sabrJuz && !r.majEval && !isAbs);
         const minSt = getEvalCellStyle(r.minSkipped ? "" : (isAbs ? getGenderTerms(h).absent : (isNoRecXl ? "لم يُسمّع" : (isRashidiRow ? (r.recEval || "") : (r.minEval || "")))), !r.minSkipped && isAbs);
-        const majSt = getEvalCellStyle((isRashidiRow || r.majSkipped) ? "" : (isAbs ? getGenderTerms(h).absent : (isNoRecXl ? "لم يُسمّع" : (isSatSabrPending ? "" : (r.sabrJuz ? getCompactSabrCellText(r.sabrJuz, scTag, r.majEval === "إعادة") : (r.majEval || ""))))), !(isRashidiRow || r.majSkipped) && isAbs);
+        const majSt = getEvalCellStyle((isRashidiRow || r.majSkipped) ? "" : (isAbs ? getGenderTerms(h).absent : (isNoRecXl ? "لم يُسمّع" : (isSatSabrPending ? "" : (r.sabrJuz ? (r.sabrAtSheikh ? "سبر عند الشيخ" : getCompactSabrCellText(r.sabrJuz, scTag, r.majEval === "إعادة")) : (r.majEval || ""))))), !(isRashidiRow || r.majSkipped) && isAbs);
         const hasHwSabr = xlSatNextIsDaily
           ? Boolean(hwCols.isSabr)
-          : Boolean(r.nextMajSabrJuz || (r.sabrJuz && (r.majEval === "إعادة" || isAbs)));
+          : Boolean(r.nextMajSabrJuz || (r.sabrJuz && (r.sabrAtSheikh || r.majEval === "إعادة" || isAbs)));
         const xlSatRec = (!isRashidiRow && !isAbs && !isNoRecXl) ? buildSatExtraRecNoteBadge(r, false) : { hasBadge: false, plain: "" };
         const xlSatExSard = (!isRashidiRow && !isAbs && !isNoRecXl) ? buildExtraSardNoteBadge(r, false) : { hasBadge: false, plain: "" };
         const xlSatPendJuz = !isRashidiRow ? buildPendingJuzNoteBadge(st, false) : { hasBadge: false, plain: "" };
@@ -35483,7 +35887,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v180";
+const TIBYAN_APP_VERSION = "v181";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -41409,5 +41813,5 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 
-<!-- Makin App v180 -->
+<!-- Makin App v181 -->
 </html>
