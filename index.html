@@ -3195,6 +3195,118 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
 .stm-plan-preset-btn.on{background:#142a46;border-color:#142a46;color:#f6dc93}
 [data-theme="dark"] .stm-plan-preset-btn.on{background:#c8a14b;border-color:#c8a14b;color:#0f233c}
 .stm-auto-juz-hint{font-size:10.8px;font-weight:700;color:var(--green);background:var(--green-bg);border:1px solid rgba(22,121,76,0.24);border-radius:8px;padding:4px 8px;margin-bottom:6px;display:none}
+
+/* MAKIN v182: DECLUTTERED & STREAMLINED UX FOR 5 KEY SCREENS */
+/* 1. Student Modal (#studentModal) */
+#studentModal .stm-tab-btn .stb-ico{display:inline-flex;align-items:center;justify-content:center;height:18px;font-size:15px}
+#studentModal .stm-tab-btn .stb-ico .mk-ico{width:15.5px;height:15.5px;stroke-width:2.1}
+#studentModal .stm-live-box.v182-compact{padding:6.5px 9px;font-size:11.2px;line-height:1.5;border-style:solid;border-color:var(--line);border-right:3.5px solid #142a46;background:var(--white);margin:0 0 6px}
+[data-theme="dark"] #studentModal .stm-live-box.v182-compact{border-right-color:#c8a14b}
+#studentModal .stm-footer-v182{flex-direction:column!important;align-items:stretch!important;gap:7px!important;padding:8px 12px calc(env(safe-area-inset-bottom,4px) + 9px)!important}
+#studentModal .stm-apply-bar{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:var(--ink-700);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:5.5px 9px;cursor:pointer}
+#studentModal .stm-apply-bar input{width:15px;height:15px;accent-color:#142a46;flex-shrink:0}
+#studentModal .stm-footer-btns{display:flex;align-items:center;gap:8px;width:100%}
+
+/* 2. Reports View (#view-reports) — Compact 3-row Executive Studio */
+.rep-studio-card.v119{padding:9px 10px 8px!important;margin-bottom:8px!important;border-radius:14px!important}
+.rep-studio-card.v119 .rep-select-full{margin-bottom:6px!important}
+.rep-studio-card.v119 .exec-picker-trigger{padding:6px 9px!important;border-radius:10px!important}
+.rep-studio-card.v119 .ept-ico{width:26px!important;height:26px!important;font-size:12.5px!important;border-radius:8px!important}
+.rep-studio-card.v119 .ept-main{font-size:12.5px!important}
+.rep-studio-card.v119 .ept-sub{font-size:10.5px!important}
+.rep-studio-card.v119 .rep-warn-strip{padding:4.5px 8px!important;margin-bottom:6px!important;font-size:11.2px!important;border-radius:9px!important}
+.rep-studio-card.v119 .rep-warn-strip .btn{padding:3.5px 8px!important;font-size:11px!important}
+.rep-studio-card.v119 .rep-primary-2{gap:6px!important;margin-bottom:6px!important}
+.rep-studio-card.v119 .rep-primary-btn{height:36px!important;font-size:12px!important;border-radius:10px!important}
+.rep-studio-card.v119 .rep-wa-direct-btn{height:36px!important;padding:0 12px!important;margin-bottom:6px!important;font-size:12px!important;border-radius:10px!important}
+.rep-studio-card.v119 .rep-export-strip-4{gap:5px!important;margin-bottom:6px!important}
+.rep-studio-card.v119 .rep-exp-tile{flex-direction:row!important;padding:6px 4px!important;gap:4px!important;border-radius:9px!important}
+.rep-studio-card.v119 .rep-exp-tile .ret-ico{width:20px!important;height:20px!important;border-radius:6px!important;background:transparent!important}
+.rep-studio-card.v119 .rep-exp-tile .ret-ico .mk-ico{width:14px!important;height:14px!important}
+.rep-studio-card.v119 .rep-exp-tile .ret-lbl{font-size:11.2px!important}
+.rep-studio-card.v119 .rep-card-foot{padding-top:6px!important;gap:6px!important}
+.rep-studio-card.v119 .rep-foot-pill-btn{padding:4px 9px!important;font-size:11px!important;border-radius:8px!important}
+.rep-studio-card.v119 .rep-month-extra-drawer{padding-top:6px!important}
+.rep-studio-card.v119 .rep-month-extra-drawer>summary{font-size:11.5px!important}
+.rep-preview-bar{padding:0 2px 5px!important;font-size:11.2px!important}
+
+/* 3. Stats View (#view-stats) — Calm Hierarchy + 3 Clean Sub-Tabs */
+.stats-top-card-v182{padding:9px 10px!important;margin-bottom:8px!important}
+.stats-export-drawer{margin-top:7px;border-top:1px dashed var(--line);padding-top:7px}
+.stats-export-drawer>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.8px;font-weight:800;color:var(--brand-slate);user-select:none}
+.stats-export-drawer>summary::-webkit-details-marker{display:none}
+.stats-export-drawer[open]>summary{margin-bottom:7px}
+.stats-subtabs-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:3.5px;margin-bottom:9px;box-shadow:0 1px 4px rgba(16,42,73,0.04)}
+.stats-subtab-btn{border:none;background:transparent;color:var(--ink-700);border-radius:9px;padding:7.5px 4px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;transition:all 0.14s ease}
+.stats-subtab-btn .mk-ico{width:14px;height:14px}
+.stats-subtab-btn.on{background:#142a46;color:#f6dc93;box-shadow:0 2px 7px rgba(20,42,70,0.2)}
+[data-theme="dark"] .stats-subtab-btn.on{background:#c8a14b;color:#0f233c}
+.stats-compact-alert{background:var(--white);border:1px solid rgba(185,34,34,0.28);border-right:4px solid var(--red);border-radius:12px;padding:8px 10px;margin-bottom:9px;box-shadow:0 1px 4px rgba(16,42,73,0.03)}
+.stats-compact-alert>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;user-select:none}
+.stats-compact-alert>summary::-webkit-details-marker{display:none}
+.sca-left{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
+.sca-ico{width:26px;height:26px;border-radius:8px;background:var(--red-bg);color:var(--red);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.sca-ico .mk-ico{width:14px;height:14px}
+.sca-txt{min-width:0;flex:1}
+.sca-txt b{display:block;font-size:12.2px;font-weight:800;color:var(--red);line-height:1.25}
+.sca-txt span{display:block;font-size:10.5px;font-weight:600;color:var(--ink-500)}
+.sca-actions{display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
+.stats-compact-alert .repeat-abs-pills{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.stats-mp-slim{background:var(--white);border:1px solid var(--line);border-right:4px solid #c8a14b;border-radius:12px;padding:8px 10px;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 1px 4px rgba(16,42,73,0.03)}
+.stats-mp-slim-l{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.stats-mp-slim-ico{width:28px;height:28px;border-radius:8px;background:rgba(200,161,75,0.16);color:#9a6e17;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+[data-theme="dark"] .stats-mp-slim-ico{color:#f4d98d}
+.stats-mp-slim-ico .mk-ico{width:15px;height:15px}
+.stats-mp-slim-txt{min-width:0;flex:1}
+.stats-mp-slim-txt b{display:block;font-size:12.4px;font-weight:800;color:var(--ink-900);line-height:1.25}
+.stats-mp-slim-txt span{display:block;font-size:10.8px;font-weight:700;color:var(--ink-500);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.stats-cycle-slim{background:var(--white);border:1px solid var(--line);border-right:4px solid var(--green);border-radius:12px;padding:8px 10px;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.stats-cycle-slim.expired{border-right-color:var(--orange);background:var(--orange-bg)}
+.stats-kpi-5{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:9px}
+.stats-kpi-5.has-pts{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width: 420px){
+.stats-kpi-5.has-pts{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.stats-kpi-5 .kpi-box{padding:7px 4px;border-radius:11px;border-top:2.5px solid #142a46}
+[data-theme="dark"] .stats-kpi-5 .kpi-box{border-top-color:#c8a14b}
+.stats-kpi-5 .kpi-val{font-size:15.5px}
+.stats-kpi-5 .kpi-lbl{font-size:10px;white-space:nowrap}
+
+/* 4. Teacher Account Modal (#teacherAccountModal) — Executive Grouped Sheet */
+.ta-profile-strip{display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--line);border-right:4px solid #c8a14b;border-radius:14px;padding:11px 12px;margin-bottom:10px;box-shadow:0 1px 5px rgba(16,42,73,0.04)}
+.ta-avatar{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#102540 0%,#1d3c61 100%);color:#f4d98d;font-size:15px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.ta-pinfo{min-width:0;flex:1}
+.ta-pname{font-size:14px;font-weight:800;color:var(--ink-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.ta-pemail{font-size:11.2px;font-weight:600;color:var(--ink-500);direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.ta-group-card{background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:10px;box-shadow:0 1px 5px rgba(16,42,73,0.04)}
+.ta-row{padding:10px 12px;border-bottom:1px solid var(--line)}
+.ta-row:last-child{border-bottom:none}
+.ta-row-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.ta-row-ttl{font-size:12px;font-weight:800;color:var(--brand-slate);display:inline-flex;align-items:center;gap:6px}
+.ta-row-ttl .mk-ico{width:14.5px;height:14.5px;color:#c8a14b}
+.ta-cloud-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ta-cloud-status{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--green)}
+.ta-hal-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;background:var(--bg);border:1px solid var(--line);border-radius:10px;margin-bottom:6px}
+.ta-hal-item:last-child{margin-bottom:0}
+.ta-footer-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+
+/* 5. Individual Report & Compare Modal (#indivReportModal) — Preview-First Compact Controls */
+#indivReportModal .ir-controls-card{padding:8px 9px!important;margin-bottom:8px!important;border-radius:13px!important}
+#indivReportModal .ir-selectors-grid{margin-bottom:0!important;gap:6px!important}
+#indivReportModal .ir-selectors-grid .field label{font-size:10.5px!important;margin-bottom:2.5px!important}
+#indivReportModal .ir-selectors-grid .exec-picker-trigger{height:35px!important;padding:0 8px!important}
+.ir-opt-drawer{margin-top:7px;border-top:1px dashed var(--line);padding-top:6px}
+.ir-opt-drawer>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:800;color:var(--brand-slate);user-select:none;padding:2px 1px}
+.ir-opt-drawer>summary::-webkit-details-marker{display:none}
+.ir-opt-drawer[open]>summary{margin-bottom:7px}
+.ir-opt-sum-l{display:inline-flex;align-items:center;gap:6px;min-width:0;flex:1;overflow:hidden}
+.ir-opt-sum-l .mk-ico{width:14px;height:14px;color:#c8a14b;flex-shrink:0}
+.ir-opt-sum-preview{font-size:10.8px;font-weight:600;color:var(--ink-500);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ir-opt-sum-r{font-size:10.8px;font-weight:800;color:var(--blue);white-space:nowrap;flex-shrink:0}
+#indivReportModal .ir-wk-days-box{background:transparent!important;border:none!important;border-radius:0!important;padding:0!important;margin-bottom:0!important}
+.ir-wk-days-chips-v182{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+@media (max-width: 380px){.ir-wk-days-chips-v182{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ir-wk-days-chips-v182 .ir-day-chip{justify-content:center;padding:6px 4px;font-size:11px;border-radius:9px;gap:4px}
 </style>
 </head>
 <body>
@@ -3757,7 +3869,7 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v181</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v182</span>
         </button>
       </div>
     </div>
@@ -3868,8 +3980,8 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
         </div>
 
         <div class="rep-preview-bar no-print">
-          <span>👁️ معاينة الورقة الرسمية</span>
-          <button type="button" class="pill pill-sm" id="btnFitDailyPreview" onclick="toggleReportPreviewFit('daily')">🔍 عرض كامل الصفحة</button>
+          <span style="display:inline-flex; align-items:center; gap:5px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-eye"/></svg> معاينة الورقة الرسمية</span>
+          <button type="button" class="pill pill-sm" id="btnFitDailyPreview" onclick="toggleReportPreviewFit('daily')">تكبير وتمرير</button>
         </div>
         <div class="rep-paper-shell" id="dailyPaperShell">
           <div id="dailyReportPaper" class="report-paper"></div>
@@ -3925,8 +4037,8 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
         </div>
 
         <div class="rep-preview-bar no-print">
-          <span>👁️ معاينة التقرير الشهري</span>
-          <button type="button" class="pill pill-sm" id="btnFitMonthlyPreview" onclick="toggleReportPreviewFit('monthly')">🔍 عرض كامل الصفحة</button>
+          <span style="display:inline-flex; align-items:center; gap:5px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-eye"/></svg> معاينة التقرير الشهري</span>
+          <button type="button" class="pill pill-sm" id="btnFitMonthlyPreview" onclick="toggleReportPreviewFit('monthly')">تكبير وتمرير</button>
         </div>
         <div class="rep-paper-shell" id="monthlyPaperShell">
           <div id="monthlyReportPaper" class="report-paper"></div>
@@ -3990,8 +4102,8 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
         </div>
 
         <div class="rep-preview-bar no-print">
-          <span>👁️ معاينة ورقة الدروس والنشاطات</span>
-          <button type="button" class="pill pill-sm" id="btnFitLessonsPreview" onclick="toggleReportPreviewFit('lessons')">🔍 عرض كامل الصفحة</button>
+          <span style="display:inline-flex; align-items:center; gap:5px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-eye"/></svg> معاينة ورقة الدروس والنشاطات</span>
+          <button type="button" class="pill pill-sm" id="btnFitLessonsPreview" onclick="toggleReportPreviewFit('lessons')">تكبير وتمرير</button>
         </div>
         <div class="rep-paper-shell" id="lessonsPaperShell">
           <div id="lessonsReportPaper" class="report-paper"></div>
@@ -3999,24 +4111,34 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
       </div>
     </section>
 
-    <!-- TAB 5: STATS -->
+    <!-- TAB 5: STATS (v182 CALM ORGANIZED DASHBOARD) -->
     <section id="view-stats" class="view">
-      <div class="card no-print" style="padding:11px;">
+      <div class="card stats-top-card-v182 no-print">
         <div style="display:flex; align-items:center; gap:8px;">
           <select id="statsMonthFilter" onchange="renderStats()" style="display:none;"></select>
           <button type="button" id="statsMonthTrigger" class="exec-picker-trigger" onclick="openExecPicker('statsPeriod')">
-            <span class="ept-left"><span class="ept-ico gold">⭐</span><span class="ept-txt"><span class="ept-main">اختر الفترة...</span><span class="ept-sub">فترة الإحصائيات</span></span></span>
+            <span class="ept-left"><span class="ept-ico gold"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-star"/></svg></span><span class="ept-txt"><span class="ept-main">اختر الفترة...</span><span class="ept-sub">فترة الإحصائيات</span></span></span>
             <span class="ept-right"><span class="ept-chev">▾</span></span>
           </button>
         </div>
-        <div style="font-size:11px; font-weight:800; color:var(--ink-500); margin-top:8px;">📸 تصدير صور HD وملفات PDF (الكل + لوحة الأوائل بتصميم مستقل لكل فئة):</div>
-        <div class="stats-cat-dock-5" id="btnCopyPointsLeaderboard">
-          <button type="button" class="stats-cat-btn cat-all" onclick="openStatsExportModal('all','podium')"><span class="sc-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-crown"/></svg></span><span class="sc-lbl">الشامل</span></button>
-          <button type="button" class="stats-cat-btn cat-points" id="statsQuickPtsBtn" onclick="openStatsExportModal('points','podium')"><span class="sc-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-star"/></svg></span><span class="sc-lbl">النقاط</span></button>
-          <button type="button" class="stats-cat-btn cat-mem" onclick="openStatsExportModal('mem','podium')"><span class="sc-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-book-open"/></svg></span><span class="sc-lbl">الحفظ</span></button>
-          <button type="button" class="stats-cat-btn cat-rev" onclick="openStatsExportModal('rev','podium')"><span class="sc-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span class="sc-lbl">المراجعة</span></button>
-          <button type="button" class="stats-cat-btn cat-att" onclick="openStatsExportModal('att','podium')"><span class="sc-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-check-circle"/></svg></span><span class="sc-lbl">الحضور</span></button>
-        </div>
+        <details class="stats-export-drawer" id="statsExportDrawer">
+          <summary>
+            <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" style="color:#c8a14b;" aria-hidden="true"><use href="#ico-award"/></svg> تصدير لوحات الأوائل والنتائج (HD / PDF)</span>
+            <span style="font-size:11px; color:var(--blue);">عرض ▾</span>
+          </summary>
+          <div class="stats-cat-dock-5" id="btnCopyPointsLeaderboard" style="margin-top:2px;">
+            <button type="button" class="stats-cat-btn cat-all" onclick="openStatsExportModal('all','podium')"><span class="sc-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-crown"/></svg></span><span class="sc-lbl">الشامل</span></button>
+            <button type="button" class="stats-cat-btn cat-points" id="statsQuickPtsBtn" onclick="openStatsExportModal('points','podium')"><span class="sc-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-star"/></svg></span><span class="sc-lbl">النقاط</span></button>
+            <button type="button" class="stats-cat-btn cat-mem" onclick="openStatsExportModal('mem','podium')"><span class="sc-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-book-open"/></svg></span><span class="sc-lbl">الحفظ</span></button>
+            <button type="button" class="stats-cat-btn cat-rev" onclick="openStatsExportModal('rev','podium')"><span class="sc-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span class="sc-lbl">المراجعة</span></button>
+            <button type="button" class="stats-cat-btn cat-att" onclick="openStatsExportModal('att','podium')"><span class="sc-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-check-circle"/></svg></span><span class="sc-lbl">الحضور</span></button>
+          </div>
+        </details>
+      </div>
+      <div class="stats-subtabs-3 no-print">
+        <button type="button" class="stats-subtab-btn on" id="statsTabBtn_overview" onclick="setStatsSubtab('overview')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-bar-chart"/></svg><span>ملخص</span></button>
+        <button type="button" class="stats-subtab-btn" id="statsTabBtn_ranks" onclick="setStatsSubtab('ranks')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-trophy"/></svg><span>المتصدرون</span></button>
+        <button type="button" class="stats-subtab-btn" id="statsTabBtn_compare" onclick="setStatsSubtab('compare')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-trending"/></svg><span>المقارنة</span></button>
       </div>
       <div id="statsContent"></div>
     </section>
@@ -4189,14 +4311,21 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
   </div>
 </div>
 
-<!-- ===== MODAL: TEACHER ACCOUNT & SUPERVISOR LINKING ===== -->
-<div class="modal-backdrop" id="teacherAccountModal" style="z-index:139;">
-  <div class="modal-box" style="max-width:500px;">
-    <div class="modal-header">
-      <h3>🔐 حساب المعلم وربط المشرف</h3>
-      <button class="close-x" onclick="closeModal('teacherAccountModal')">×</button>
+<!-- ===== MODAL: TEACHER ACCOUNT & SUPERVISOR LINKING (v182 EXECUTIVE SHEET) ===== -->
+<div class="modal-backdrop exec-modal-backdrop" id="teacherAccountModal" style="z-index:139;" onclick="if(event.target===this) closeModal('teacherAccountModal')">
+  <div class="modal-box exec-modal-box" style="max-width:480px!important;">
+    <div class="exec-modal-hdr el-hdr-v166">
+      <div class="es-handle" style="margin:0 auto 7px;"></div>
+      <div class="exec-modal-hdr-row">
+        <div style="min-width:0; flex:1;">
+          <h3>حسابي والربط</h3>
+          <div class="exec-modal-sub">إدارة حساب المعلم وارتباط الصرح والمزامنة</div>
+        </div>
+        <button type="button" class="el-hdr-icon-btn" onclick="closeModal('teacherAccountModal')" aria-label="إغلاق"><svg class="mk-ico" aria-hidden="true"><use href="#ico-x"/></svg></button>
+      </div>
     </div>
-    <div id="teacherAccountModalBody"></div>
+    <div class="exec-modal-body" id="teacherAccountModalBody"></div>
+    <div class="exec-modal-footer" id="teacherAccountModalFooter" style="display:none;"></div>
   </div>
 </div>
 
@@ -4427,11 +4556,11 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
     <input type="hidden" id="stExtraMemJuzInput" value="">
 
     <div class="stm-tabs-bar" style="margin:8px 12px 0; flex-shrink:0; grid-template-columns:repeat(5, minmax(0, 1fr));">
-      <button type="button" class="stm-tab-btn on" id="stmTabBtn_info" onclick="setStudentModalTab('info')"><span class="stb-ico">👤</span><span class="stb-lbl">البيانات</span></button>
-      <button type="button" class="stm-tab-btn" id="stmTabBtn_hifz" onclick="setStudentModalTab('hifz')"><span class="stb-ico" id="stmTabIco_hifz">📖</span><span class="stb-lbl">الحفظ</span></button>
-      <button type="button" class="stm-tab-btn" id="stmTabBtn_rev" onclick="setStudentModalTab('rev')"><span class="stb-ico">📘</span><span class="stb-lbl">المراجعة</span></button>
-      <button type="button" class="stm-tab-btn" id="stmTabBtn_plan" onclick="setStudentModalTab('plan')"><span class="stm-tab-dot"></span><span class="stb-ico">🎯</span><span class="stb-lbl">الخطة</span></button>
-      <button type="button" class="stm-tab-btn" id="stmTabBtn_prior" onclick="setStudentModalTab('prior')"><span class="stm-tab-dot"></span><span class="stb-ico">📊</span><span class="stb-lbl">الرصيد</span></button>
+      <button type="button" class="stm-tab-btn on" id="stmTabBtn_info" onclick="setStudentModalTab('info')"><span class="stb-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-users"/></svg></span><span class="stb-lbl">البيانات</span></button>
+      <button type="button" class="stm-tab-btn" id="stmTabBtn_hifz" onclick="setStudentModalTab('hifz')"><span class="stb-ico" id="stmTabIco_hifz"><svg class="mk-ico" aria-hidden="true"><use href="#ico-book-open"/></svg></span><span class="stb-lbl">الحفظ</span></button>
+      <button type="button" class="stm-tab-btn" id="stmTabBtn_rev" onclick="setStudentModalTab('rev')"><span class="stb-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span class="stb-lbl">المراجعة</span></button>
+      <button type="button" class="stm-tab-btn" id="stmTabBtn_plan" onclick="setStudentModalTab('plan')"><span class="stm-tab-dot"></span><span class="stb-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-target"/></svg></span><span class="stb-lbl">الخطة</span></button>
+      <button type="button" class="stm-tab-btn" id="stmTabBtn_prior" onclick="setStudentModalTab('prior')"><span class="stm-tab-dot"></span><span class="stb-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-bar-chart"/></svg></span><span class="stb-lbl">الرصيد</span></button>
     </div>
 
     <div class="exec-modal-body">
@@ -4449,8 +4578,8 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
           </div>
           <details id="stmOptInfoDrawer" class="stm-opt-drawer">
             <summary>
-              <span>➕ بيانات إضافية اختيارية (العمر • الصف • ولي الأمر • ملاحظات)</span>
-              <span>▾</span>
+              <span>بيانات إضافية (العمر • الصف • ولي الأمر • ملاحظات)</span>
+              <span style="display:inline-flex; align-items:center; gap:5px;"><span id="stmOptInfoCountBadge" class="badge b-slate" style="display:none; font-size:10px; padding:1px 6px;"></span><span>▾</span></span>
             </summary>
             <div class="exec-grid-2" style="margin-bottom:8px;">
               <div class="field">
@@ -4810,17 +4939,18 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
         </div>
       </div>
 
-      <div id="stModalLivePreview" class="stm-live-box" style="margin-top:0; margin-bottom:9px;"></div>
-
-      <label class="check-inline" id="stApplyToSessionWrap" style="margin-bottom:2px;">
-        <input type="checkbox" id="stApplyToSessionCheck" checked>
-        <span>تطبيق نقطة البداية والمقدار على الجلسة الحالية (إن لم يُقيّم بعد)</span>
-      </label>
+      <div id="stModalLivePreview" class="stm-live-box v182-compact" style="display:none;"></div>
     </div>
 
-    <div class="exec-modal-footer">
-      <button type="button" class="btn btn-outline" style="min-width:92px;" onclick="closeModal('studentModal')">إلغاء</button>
-      <button type="button" class="btn es-btn-next" style="flex:1; padding:10px;" onclick="saveStudentModal()">✓ حفظ خطة الطالب</button>
+    <div class="exec-modal-footer stm-footer-v182">
+      <label class="stm-apply-bar" id="stApplyToSessionWrap">
+        <input type="checkbox" id="stApplyToSessionCheck" checked>
+        <span>تطبيق تعديل المسار والمقدار على جلسة اليوم تلقائياً</span>
+      </label>
+      <div class="stm-footer-btns">
+        <button type="button" class="btn btn-outline" style="min-width:86px;" onclick="closeModal('studentModal')">إلغاء</button>
+        <button type="button" class="btn es-btn-next" style="flex:1; padding:10px;" onclick="saveStudentModal()">حفظ خطة الطالب ✓</button>
+      </div>
     </div>
   </div>
 </div>
@@ -5362,11 +5492,15 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
 
         <div id="irWeekDaysPickerWrap" class="ir-wk-days-box" style="display:none; margin-bottom:9px;"></div>
 
-        <div class="ir-note-section">
-          <div class="ir-note-lbl-row">
-            <label id="irSheikhNoteLbl" for="irSheikhNoteInput">توصية المعلم لولي الأمر</label>
-            <span class="ir-note-saved-tag">حفظ تلقائي</span>
-          </div>
+        <details class="ir-opt-drawer" id="irNoteDrawer">
+          <summary>
+            <span class="ir-opt-sum-l">
+              <svg class="mk-ico" aria-hidden="true"><use href="#ico-edit"/></svg>
+              <span id="irSheikhNoteLbl">توصية المعلم لولي الأمر</span>
+              <span class="ir-opt-sum-preview" id="irNoteSummaryPreview">اختياري</span>
+            </span>
+            <span class="ir-opt-sum-r">تعديل ▾</span>
+          </summary>
           <div class="ir-note-inp-wrap">
             <input type="text" id="irSheikhNoteInput" placeholder="اكتب توصية مختصرة لولي الأمر..." oninput="onIndivReportNoteInput(this.value)">
             <button type="button" id="irNoteClearBtn" class="ir-note-clr-btn" onclick="setIndivQuickNote('')" title="مسح التوصية" aria-label="مسح">×</button>
@@ -5377,7 +5511,7 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
             <button type="button" class="ir-qnote-btn" onclick="setIndivQuickNote('نرجو من ولي الأمر متابعة المراجعة اليومية بالمنزل لتثبيت المحفوظ ورفع الإتقان.')">توصية مراجعة</button>
             <button type="button" class="ir-qnote-btn" onclick="setIndivQuickNote('نأمل الحرص على الانتظام في الحضور وعدم الغياب لتعويض ما فات من الحفظ.')">حثّ على الحضور</button>
           </div>
-        </div>
+        </details>
       </div>
 
       <div class="ir-preview-scroll" id="irPreviewScroll">
@@ -16008,7 +16142,7 @@ function syncStModalButtons() {
   if (tabsBar) tabsBar.style.gridTemplateColumns = isRashidi ? "repeat(4, minmax(0, 1fr))" : "repeat(5, minmax(0, 1fr))";
   if (typeof syncStPriorTrackUI === "function") syncStPriorTrackUI();
   if (hifzTabLbl) hifzTabLbl.textContent = isRashidi ? "الرشيدي" : "الحفظ";
-  if (hifzTabIco) hifzTabIco.textContent = isRashidi ? "🔤" : "📖";
+  if (hifzTabIco) hifzTabIco.innerHTML = mkIcon(isRashidi ? "edit" : "book-open");
   const rPaceVal = parseArabicNum(document.getElementById("stRashidiPaceInput")?.value, 1) || 1;
   [[0.5, "stmRPace_05"], [1, "stmRPace_1"], [2, "stmRPace_2"]].forEach(([v, id]) => {
     document.getElementById(id)?.classList.toggle("on", rPaceVal === v);
@@ -16206,9 +16340,8 @@ function updateStudentModalPreview() {
   const pathTxt = getStudentPathLabel({ direction: dir, juzOrder: jo }, h);
 
   box.innerHTML = `
-    <div>🧭 <b>مسار الحفظ:</b> ${escapeHtml(pathTxt)}</div>
-    <div>🎯 <b>مقطع البداية:</b> ${escapeHtml(firstHwTxt)}</div>
-    <div>📘 <b>المراجعة:</b> كبرى ${escapeHtml(formatRevPaceLabel(revPace))} (${escapeHtml(revSpec.resolvedLabel)}) • صغرى (${minWks === 2 ? 'آخر أسبوعين' : 'الأسبوع الأخير'})</div>
+    <div><b>المسار:</b> ${escapeHtml(pathTxt)} • <b>البداية:</b> ${escapeHtml(firstHwTxt)}</div>
+    <div style="color:var(--ink-700);"><b>المراجعة:</b> كبرى ${escapeHtml(formatRevPaceLabel(revPace))} • صغرى (${minWks === 2 ? 'آخر أسبوعين' : 'الأسبوع الأخير'})</div>
   `;
 
   if (revHint) {
@@ -16242,6 +16375,8 @@ function setStudentModalTab(tab) {
     document.getElementById("stmTabBtn_" + k)?.classList.toggle("on", k === safeTab);
     document.getElementById("stmPane_" + k)?.classList.toggle("active", k === safeTab);
   });
+  const prevBox = document.getElementById("stModalLivePreview");
+  if (prevBox) prevBox.style.display = (safeTab === "hifz" || safeTab === "rev") ? "block" : "none";
   if (safeTab === "plan" && typeof renderStModalPlanLiveStatus === "function") renderStModalPlanLiveStatus();
   if (safeTab === "prior" && typeof syncStPriorTrackUI === "function") syncStPriorTrackUI();
 }
@@ -16647,7 +16782,7 @@ function clearStModalPriorData() {
 function openAddStudentModal() {
   const h = getActiveHalaqa();
   const dir = h.defaultDir || "desc";
-  document.getElementById("stModalTitle").textContent = "➕ إضافة طالب جديد وتحديد خطته";
+  document.getElementById("stModalTitle").textContent = "إضافة طالب جديد";
   document.getElementById("stEditId").value = "";
   document.getElementById("stNameInput").value = "";
   document.getElementById("stAgeInput").value = "";
@@ -16672,10 +16807,11 @@ function openAddStudentModal() {
   document.getElementById("stStartSurahInput").innerHTML = surahOptionsHtml("", "-- اختر السورة التي يبدأ بها --", dir);
   populateRevSurahPicker("");
   const applyWrap = document.getElementById("stApplyToSessionWrap");
-  if (applyWrap) applyWrap.style.display = getCurrentSession() ? "inline-flex" : "none";
+  if (applyWrap) applyWrap.style.display = getCurrentSession() ? "flex" : "none";
   const applyCb = document.getElementById("stApplyToSessionCheck");
   if (applyCb) applyCb.checked = true;
   const _optDr = document.getElementById("stmOptInfoDrawer"); if (_optDr) _optDr.open = false;
+  const _optB0 = document.getElementById("stmOptInfoCountBadge"); if (_optB0) _optB0.style.display = "none";
   _stAutoInferredJuzIds = [];
   _stManualClearedJuz = false;
   const _ajh0 = document.getElementById("stAutoJuzHint"); if (_ajh0) _ajh0.style.display = "none";
@@ -16704,7 +16840,7 @@ function openEditStudentModal(id, initialTab = "info", planMonth = "") {
     suggestedAyah = parseArabicNum(curR.recFrom, 1) || 1;
   }
 
-  document.getElementById("stModalTitle").textContent = `✏️ خطة الطالب: ${st.name}`;
+  document.getElementById("stModalTitle").textContent = `خطة الطالب: ${st.name}`;
   document.getElementById("stEditId").value = st.id;
   document.getElementById("stNameInput").value = st.name;
   document.getElementById("stAgeInput").value = st.age || "";
@@ -16736,10 +16872,13 @@ function openEditStudentModal(id, initialTab = "info", planMonth = "") {
   document.getElementById("stStartSurahInput").innerHTML = surahOptionsHtml(suggestedSid, "-- اختر السورة التي يبدأ بها --", dir);
   populateRevSurahPicker(revPg, revSid);
   const applyWrap = document.getElementById("stApplyToSessionWrap");
-  if (applyWrap) applyWrap.style.display = curS ? "inline-flex" : "none";
+  if (applyWrap) applyWrap.style.display = curS ? "flex" : "none";
   const applyCb = document.getElementById("stApplyToSessionCheck");
   if (applyCb) applyCb.checked = true;
-  const _optDrE = document.getElementById("stmOptInfoDrawer"); if (_optDrE) _optDrE.open = Boolean(st.age || st.schoolGrade || st.parentName || st.bioNotes);
+  const _optDrE = document.getElementById("stmOptInfoDrawer"); if (_optDrE) _optDrE.open = false;
+  const _optCnt = [st.age, st.schoolGrade, st.parentName, st.bioNotes].filter(Boolean).length;
+  const _optBE = document.getElementById("stmOptInfoCountBadge");
+  if (_optBE) { _optBE.style.display = _optCnt ? "inline-block" : "none"; _optBE.textContent = `${_optCnt} مضاف`; }
   _stAutoInferredJuzIds = [];
   _stManualClearedJuz = false;
   if (st.track !== "rashidi" && suggestedSid) {
@@ -26278,48 +26417,67 @@ function renderStats() {
 
   const repeatAbsList = rows.filter(r => r.totalAbsences >= 3).sort((a, b) => b.totalAbsences - a.totalAbsences);
   const repeatAbsAlert = repeatAbsList.length ? `
-    <div class="repeat-abs-card">
-      <h4>
-        <span>⚠️ غياب متكرر (3 أيام فأكثر — ${repeatAbsList.length})</span>
-        <button class="btn btn-danger btn-sm" onclick="copyRepeatedAbsenceWA()">💬 واتساب</button>
-      </h4>
+    <details class="stats-compact-alert">
+      <summary>
+        <div class="sca-left">
+          <span class="sca-ico">${mkIcon("alert")}</span>
+          <div class="sca-txt">
+            <b>غياب متكرر (${repeatAbsList.length} طلاب)</b>
+            <span>3 أيام فأكثر — اضغط لعرض الأسماء</span>
+          </div>
+        </div>
+        <div class="sca-actions">
+          <button type="button" class="btn btn-danger btn-sm" style="padding:4px 8px; font-size:11px;" onclick="event.preventDefault(); event.stopPropagation(); copyRepeatedAbsenceWA();">واتساب</button>
+          <span style="font-size:11px; color:var(--ink-500); font-weight:800;">▾</span>
+        </div>
+      </summary>
       <div class="repeat-abs-pills">
         ${repeatAbsList.map(r => `<button type="button" class="pill pill-sm on-red" style="cursor:pointer;" onclick="openStudentProfile('${r.student.id}')">${escapeHtml(r.student.name)} (${r.totalAbsences})</button>`).join("")}
       </div>
-    </div>` : "";
+    </details>` : "";
 
   const cycSt = getPointsCycleStatus(h);
   const cycleBannerHtml = (ptsOn && (filterVal === "POINTS_CYCLE" || cycSt.expired)) ? `
-    <div class="pts-cycle-banner ${cycSt.expired ? 'expired' : ''}">
-      <div>
-        <b>⭐ ${escapeHtml(cycSt.pc.cycleName || 'دورة النقاط الحالية')}</b>
-        <div style="font-size:11px; color:var(--ink-700); margin-top:2px;">
+    <div class="stats-cycle-slim ${cycSt.expired ? 'expired' : ''}">
+      <div style="min-width:0; flex:1;">
+        <div style="font-size:12.4px; font-weight:800; color:var(--ink-900);">${escapeHtml(cycSt.pc.cycleName || 'دورة النقاط الحالية')}</div>
+        <div style="font-size:10.8px; color:var(--ink-500); font-weight:700; margin-top:1px;">
           ${cycSt.expired
-            ? `⏰ انتهت مدة الدورة بتاريخ ${cycSt.endDate} — يمكنك بدء دورة جديدة من الصفر`
-            : (cycSt.hasDuration ? `⏳ متبقٍ ${Math.max(0, cycSt.daysLeft)} يوماً (حتى ${cycSt.endDate})` : `مدة مفتوحة${cycSt.startDate ? ' • بدأت في ' + cycSt.startDate : ''}`)}
-          ${cycSt.totalPastPoints > 0 ? ` • تشمل +${cycSt.totalPastPoints} نقطة سابقة` : ''}
+            ? `انتهت بتاريخ ${cycSt.endDate} — جاهزة لدورة جديدة`
+            : (cycSt.hasDuration ? `متبقٍ ${Math.max(0, cycSt.daysLeft)} يوماً (حتى ${cycSt.endDate})` : `مدة مفتوحة${cycSt.startDate ? ' • من ' + cycSt.startDate : ''}`)}
+          ${cycSt.totalPastPoints > 0 ? ` • +${cycSt.totalPastPoints} سابقة` : ''}
         </div>
       </div>
-      <div style="display:flex; gap:5px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-soft btn-sm" onclick="openProgramsModal('points')">⚙️ إدارة الدورة</button>
-        ${cycSt.expired ? `<button type="button" class="btn btn-primary btn-sm" onclick="resetPointsCycleFromZero(true)">🔄 بدء من الصفر</button>` : ''}
+      <div style="display:flex; gap:5px; flex-shrink:0;">
+        <button type="button" class="btn btn-soft btn-sm" style="padding:5px 9px; font-size:11.2px;" onclick="openProgramsModal('points')">الإدارة</button>
+        ${cycSt.expired ? `<button type="button" class="btn btn-primary btn-sm" style="padding:5px 9px; font-size:11.2px;" onclick="resetPointsCycleFromZero(true)">تصفير</button>` : ''}
       </div>
     </div>` : "";
 
+  const curSub = window._statsSubtab || "overview";
+  ["overview", "ranks", "compare"].forEach(k => {
+    document.getElementById("statsTabBtn_" + k)?.classList.toggle("on", k === curSub);
+  });
+
   el.innerHTML = `
-    ${cycleBannerHtml}
-    ${repeatAbsAlert}
-    ${renderMonthlyPlanStatsBanner(h, filterVal)}
-    <div id="statsChartsHost"></div>
-    <div id="statsProgressCmpHost"></div>
-    <div class="kpi-grid">
-      <div class="kpi-box"><div class="kpi-val">${totals.sessionsCount}</div><div class="kpi-lbl">الجلسات</div></div>
-      <div class="kpi-box"><div class="kpi-val">${formatNum(totals.memPages)}</div><div class="kpi-lbl">صفحات الحفظ</div></div>
-      <div class="kpi-box"><div class="kpi-val">${formatNum(totals.revPages)}</div><div class="kpi-lbl">صفحات المراجعة</div></div>
-      <div class="kpi-box"><div class="kpi-val">${totals.sabrCount}</div><div class="kpi-lbl">أجزاء مسبورة</div></div>
-      ${ptsOn ? `<div class="kpi-box"><div class="kpi-val">${totals.totalPoints}</div><div class="kpi-lbl">مجموع النقاط</div></div>` : ''}
+    <div id="statsPane_overview" style="display:${curSub === 'overview' ? 'block' : 'none'};">
+      <div class="stats-kpi-5 ${ptsOn ? 'has-pts' : ''}">
+        <div class="kpi-box"><div class="kpi-val">${totals.sessionsCount}</div><div class="kpi-lbl">الجلسات</div></div>
+        <div class="kpi-box"><div class="kpi-val">${formatNum(totals.memPages)}</div><div class="kpi-lbl">الحفظ (ص)</div></div>
+        <div class="kpi-box"><div class="kpi-val">${formatNum(totals.revPages)}</div><div class="kpi-lbl">المراجعة (ص)</div></div>
+        <div class="kpi-box"><div class="kpi-val">${totals.sabrCount}</div><div class="kpi-lbl">السبر</div></div>
+        ${ptsOn ? `<div class="kpi-box"><div class="kpi-val">${totals.totalPoints}</div><div class="kpi-lbl">النقاط</div></div>` : ''}
+      </div>
+      ${cycleBannerHtml}
+      ${repeatAbsAlert}
+      ${renderMonthlyPlanStatsBanner(h, filterVal)}
+      <div id="statsChartsHost"></div>
     </div>
-    <div class="stats-grid">
+    <div id="statsPane_compare" style="display:${curSub === 'compare' ? 'block' : 'none'};">
+      <div id="statsProgressCmpHost"></div>
+    </div>
+    <div id="statsPane_ranks" style="display:${curSub === 'ranks' ? 'block' : 'none'};">
+      <div class="stats-grid">
       ${ptsOn ? (() => {
         const earned = [...rows].filter(x => x.totalPoints > 0).sort((a, b) => (b.totalPoints - a.totalPoints) || ((b.memPages + b.revPages) - (a.memPages + a.revPages)));
         const listHtml = earned.length
@@ -26348,11 +26506,21 @@ function renderStats() {
       ${card("✅ الأكثر حضوراً", [...rows].filter(x=>x.presentDays>0).sort((a,b)=>(b.presentDays-a.presentDays)||(a.lateDays-b.lateDays)||(a.totalAbsences-b.totalAbsences)), r=>`${r.presentDays} جلسة`, "لا توجد بيانات", "attendance", "att")}
       ${card("⚠️ الأكثر غياباً", [...rows].filter(x=>x.totalAbsences>0).sort((a,b)=>b.totalAbsences-a.totalAbsences), r=>`${r.totalAbsences} (${r.excusedDays} مبرر)`, "لا توجد غيابات 🎉")}
       ${card("⏰ الأكثر تأخراً", [...rows].filter(x=>x.lateDays>0).sort((a,b)=>b.lateDays-a.lateDays), r=>`${r.lateDays} مرة`, "لا توجد حالات تأخر 🎉")}
+      </div>
     </div>
   `;
   _statsChartActiveIdx = -1;
   renderStatsChartsCard();
   renderStatsComparisonCard();
+}
+
+function setStatsSubtab(tab) {
+  window._statsSubtab = (tab === "ranks" || tab === "compare") ? tab : "overview";
+  ["overview", "ranks", "compare"].forEach(k => {
+    document.getElementById("statsTabBtn_" + k)?.classList.toggle("on", k === window._statsSubtab);
+    const pane = document.getElementById("statsPane_" + k);
+    if (pane) pane.style.display = (k === window._statsSubtab) ? "block" : "none";
+  });
 }
 
 // ==================== ULTRA-HD UNCLIPPED PNG & IDENTICAL 1-PAGE A4 PDF ENGINE ====================
@@ -27497,22 +27665,32 @@ function renderIrWeekDaysPicker() {
     return;
   }
   const allOn = cands.every(s => _irSelectedWeekDates.has(s.date));
+  const wasOpen = Boolean(box.querySelector("#irDaysOptDrawer")?.open);
   box.innerHTML = `
-    <div class="ir-wk-days-hdr">
-      <span>📅 حدد أيام الأسبوع المشمولة (${_irSelectedWeekDates.size} من ${cands.length}):</span>
-      ${!allOn ? `<button type="button" class="pp-mode-link" onclick="selectAllIrWeekDays()">تحديد الكل</button>` : `<span style="color:var(--green); font-size:10.5px;">✓ كل أيام الأسبوع</span>`}
-    </div>
-    <div class="ir-wk-days-chips">
-      ${cands.map(s => {
-        const on = _irSelectedWeekDates.has(s.date);
-        const hj = getExactHijriInfo(s.date);
-        const ico = s.type === "saturday" ? "📘" : "📖";
-        return `<button type="button" class="ir-day-chip ${on ? "on" : ""}" onclick="toggleIrWeekDay('${s.date}')">
-          <span>${on ? "☑" : "☐"}</span>
-          <span>${ico} ${escapeHtml(s.dayName)} (${hj.day}/${hj.month})</span>
-        </button>`;
-      }).join("")}
-    </div>`;
+    <details class="ir-opt-drawer" id="irDaysOptDrawer" ${wasOpen ? "open" : ""}>
+      <summary>
+        <span class="ir-opt-sum-l">
+          ${mkIcon("calendar")}
+          <span>أيام الأسبوع المشمولة</span>
+          <span class="ir-opt-sum-preview" style="color:${allOn ? 'var(--green)' : 'var(--orange)'}; font-weight:800;">${_irSelectedWeekDates.size} من ${cands.length}</span>
+        </span>
+        <span class="ir-opt-sum-r">تخصيص ▾</span>
+      </summary>
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; font-size:10.8px; color:var(--ink-500); font-weight:700;">
+        <span>اختر الأيام التي تدخل في الحساب:</span>
+        ${!allOn ? `<button type="button" class="pp-mode-link" onclick="selectAllIrWeekDays()">تحديد الكل</button>` : `<span style="color:var(--green);">كل الأيام مفعّلة ✓</span>`}
+      </div>
+      <div class="ir-wk-days-chips-v182">
+        ${cands.map(s => {
+          const on = _irSelectedWeekDates.has(s.date);
+          const hj = getExactHijriInfo(s.date);
+          return `<button type="button" class="ir-day-chip ${on ? "on" : ""}" onclick="toggleIrWeekDay('${s.date}')">
+            <span>${on ? "✓" : "○"}</span>
+            <span>${escapeHtml(s.dayName)} ${hj.day}/${hj.month}</span>
+          </button>`;
+        }).join("")}
+      </div>
+    </details>`;
 }
 
 function setIrCompareBasis(basis) {
@@ -27646,7 +27824,13 @@ function _syncIrModalHeaderSub() {
 function _syncIrNoteClearBtn() {
   const inp = document.getElementById("irSheikhNoteInput");
   const clr = document.getElementById("irNoteClearBtn");
-  if (clr) clr.style.display = (inp && inp.value.trim()) ? "inline-flex" : "none";
+  const val = inp ? inp.value.trim() : "";
+  if (clr) clr.style.display = val ? "inline-flex" : "none";
+  const prev = document.getElementById("irNoteSummaryPreview");
+  if (prev) {
+    prev.textContent = val ? val : "اختياري";
+    prev.style.color = val ? "var(--green)" : "var(--ink-500)";
+  }
 }
 
 function loadIndivReportNoteInput() {
@@ -31746,20 +31930,24 @@ function openTeacherAccountModal() {
   const u = getCurrentAccountUser();
   const h = getActiveHalaqa();
   const body = document.getElementById("teacherAccountModalBody");
+  const foot = document.getElementById("teacherAccountModalFooter");
   if (!body) return;
 
   if (!u) {
+    if (foot) foot.style.display = "none";
     body.innerHTML = `
-      <div class="stm-live-box" style="margin-top:0; margin-bottom:10px;">
-        📌 أنشئ حسابك بالبريد الإلكتروني وكلمة السر لحفظ بيانات حلقتك بشكل دائم والربط مع مشرف الصرح.
-      </div>
-      <div class="field" style="margin-bottom:8px;"><label>الاسم</label><input type="text" id="quickAccName" value="${escapeHtml(h?.sheikh || '')}"></div>
-      <div class="field" style="margin-bottom:8px;"><label>البريد الإلكتروني</label><input type="email" id="quickAccEmail" placeholder="example@gmail.com" dir="ltr" style="text-align:right;"></div>
-      <div class="field" style="margin-bottom:8px;"><label>كلمة السر</label><input type="password" id="quickAccPass" placeholder="كلمة سر خاصة بك"></div>
-      <div class="field" style="margin-bottom:10px;"><label>رمز المشرف (اختياري)</label><input type="text" id="quickAccSupCode" placeholder="SUP-XXXX-XXXX" dir="ltr" style="text-align:right; text-transform:uppercase;"></div>
-      <div style="display:flex; gap:7px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-primary" style="flex:1;" onclick="quickCreateTeacherAccountFromModal()">✓ حفظ الحساب وربطه بحلقتي</button>
-        <button type="button" class="btn btn-outline" onclick="closeModal('teacherAccountModal'); openFullAuthScreen(true);">شاشة الدخول الكاملة</button>
+      <div class="exec-card">
+        <div style="font-size:12px; color:var(--ink-700); font-weight:700; margin-bottom:10px; line-height:1.55;">
+          أنشئ حسابك بالبريد الإلكتروني وكلمة السر لحفظ بيانات حلقتك تلقائياً والربط مع مشرف الصرح.
+        </div>
+        <div class="field" style="margin-bottom:8px;"><label>الاسم</label><input type="text" id="quickAccName" value="${escapeHtml(h?.sheikh || '')}"></div>
+        <div class="field" style="margin-bottom:8px;"><label>البريد الإلكتروني</label><input type="email" id="quickAccEmail" placeholder="example@gmail.com" dir="ltr" style="text-align:right;"></div>
+        <div class="field" style="margin-bottom:8px;"><label>كلمة السر</label><input type="password" id="quickAccPass" placeholder="كلمة سر خاصة بك"></div>
+        <div class="field" style="margin-bottom:11px;"><label>رمز المشرف (اختياري)</label><input type="text" id="quickAccSupCode" placeholder="SUP-XXXX-XXXX" dir="ltr" style="text-align:right; text-transform:uppercase;"></div>
+        <div style="display:grid; grid-template-columns:1fr auto; gap:7px;">
+          <button type="button" class="el-btn el-btn-navy el-btn-sm" onclick="quickCreateTeacherAccountFromModal()">حفظ الحساب والربط ✓</button>
+          <button type="button" class="el-btn el-btn-outline el-btn-sm" onclick="closeModal('teacherAccountModal'); openFullAuthScreen(true);">شاشة الدخول</button>
+        </div>
       </div>
     `;
     openModal("teacherAccountModal");
@@ -31779,30 +31967,34 @@ function openTeacherAccountModal() {
   const resolvedBranchName = u.supervisorBranchName || (u.supervisorId && tibyanAccounts.users[u.supervisorId]?.branchName) || (h?.branch || "الصرح");
   const isOfficiallyLinked = Boolean(u.supervisorStatus === "approved" && u.supervisorId);
   const allHals = Object.values(appState.halaqat || {});
+  const initials = String(u.name || "م").trim().split(/\s+/).slice(0, 2).map(w => w[0] || "").join("").toUpperCase() || "م";
+
   const statusTxt = isOfficiallyLinked
-    ? `<span class="badge badge-wrap-ok b-green">✓ مرتبط رسمياً بصرح: ${escapeHtml(resolvedBranchName)} (المشرف: ${escapeHtml(resolvedSupName)})</span>`
+    ? `<span class="badge badge-wrap-ok b-green">مرتبط رسمياً بصرح ${escapeHtml(resolvedBranchName)} • المشرف: ${escapeHtml(resolvedSupName)}</span>`
     : (u.supervisorStatus === "pending"
-      ? `<span class="badge badge-wrap-ok b-orange">⏳ بانتظار موافقة المشرف (${escapeHtml(resolvedSupName)} — ${escapeHtml(resolvedBranchName)})</span>`
+      ? `<span class="badge badge-wrap-ok b-orange">بانتظار موافقة المشرف (${escapeHtml(resolvedSupName)} — ${escapeHtml(resolvedBranchName)})</span>`
       : (u.supervisorStatus === "approved" && u.supervisorCodeUsed
-        ? `<span class="badge badge-wrap-ok b-orange">🔄 جاري استعادة بيانات الارتباط بالكود ${escapeHtml(u.supervisorCodeUsed)}...</span>`
+        ? `<span class="badge badge-wrap-ok b-orange">جاري استعادة بيانات الارتباط بالكود ${escapeHtml(u.supervisorCodeUsed)}...</span>`
         : `<span class="badge b-muted">غير مرتبط بمشرف حالياً</span>`));
 
-  const multiHalHtml = (u.supervisorId && allHals.length) ? `
-    <div class="panel-block">
-      <div class="panel-label">🕌 حلقاتي المرتبطة بحسابي (${allHals.length})</div>
+  const multiHalRows = (u.supervisorId && allHals.length) ? `
+    <div class="ta-row">
+      <div class="ta-row-hdr">
+        <span class="ta-row-ttl">${mkIcon("building")} حلقاتي (${allHals.length})</span>
+      </div>
       ${allHals.map(hal => {
         const lnk = getTeacherLinkRecord(u, hal.id);
         const stInfo = getTeacherUnsyncedState(hal);
         const stBadge = lnk?.status === "approved"
-          ? (stInfo.dirty ? `<span class="badge b-orange" style="font-size:10px;">تعديلات غير مرفوعة</span>` : `<span class="badge b-green" style="font-size:10px;">مرفوعة ✓</span>`)
+          ? (stInfo.dirty ? `<span class="badge b-orange" style="font-size:10px;">تعديلات بانتظار الرفع</span>` : `<span class="badge b-green" style="font-size:10px;">محدّثة ✓</span>`)
           : (lnk?.status === "pending" ? `<span class="badge b-orange" style="font-size:10px;">بانتظار الموافقة</span>` : `<span class="badge b-muted" style="font-size:10px;">غير مربوطة</span>`);
         const btnHtml = lnk?.status === "approved"
-          ? `<button type="button" class="btn btn-primary btn-sm" style="padding:3px 9px; font-size:11px;" onclick="uploadSpecificHalaqaToSupervisor('${hal.id}')">☁️ رفع الآن</button>`
-          : (lnk?.status === "pending" ? "" : `<button type="button" class="btn btn-soft btn-sm" style="padding:3px 9px; font-size:11px;" onclick="linkAdditionalHalaqaToSupervisor('${hal.id}')">+ ضمّ للمشرف</button>`);
-        return `<div class="multi-hal-row">
+          ? `<button type="button" class="el-btn el-btn-navy el-btn-xs" onclick="uploadSpecificHalaqaToSupervisor('${hal.id}')">${mkIcon("cloud-up")}<span>رفع الآن</span></button>`
+          : (lnk?.status === "pending" ? "" : `<button type="button" class="el-btn el-btn-soft el-btn-xs" onclick="linkAdditionalHalaqaToSupervisor('${hal.id}')">ضمّ للمشرف</button>`);
+        return `<div class="ta-hal-item">
           <div style="min-width:0; flex:1;">
-            <div style="font-weight:800; font-size:12.5px;">حلقة ${escapeHtml(hal.name)} <small style="color:var(--ink-500);">(${hal.students?.length || 0} ${getGenderTerms(hal).studentUnit})</small></div>
-            <div>${stBadge}</div>
+            <div style="font-weight:800; font-size:12.5px; color:var(--ink-900); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">حلقة ${escapeHtml(hal.name)} <small style="color:var(--ink-500); font-weight:700;">(${hal.students?.length || 0} ${getGenderTerms(hal).studentUnit})</small></div>
+            <div style="margin-top:2px;">${stBadge}</div>
           </div>
           ${btnHtml}
         </div>`;
@@ -31810,43 +32002,55 @@ function openTeacherAccountModal() {
     </div>` : "";
 
   body.innerHTML = `
-    <div class="profile-hero" style="margin-bottom:10px;">
-      <div>
-        <h4>👤 ${escapeHtml(u.name)}</h4>
-        <p>${escapeHtml(u.email)} • ${allHals.length} حلقة</p>
+    <div class="ta-profile-strip">
+      <span class="ta-avatar">${escapeHtml(initials)}</span>
+      <div class="ta-pinfo">
+        <div class="ta-pname">${escapeHtml(u.name)}</div>
+        <div class="ta-pemail">${escapeHtml(u.email)}</div>
       </div>
-      <span class="badge" style="background:rgba(255,255,255,0.16); color:#f6dc93;">حساب معلم</span>
+      <span class="badge b-slate" style="flex-shrink:0;">معلم</span>
     </div>
 
-    <div class="panel-block">
-      <div class="panel-label">🛡️ حالة الارتباط بمشرف الصرح</div>
-      <div style="margin-bottom:${isOfficiallyLinked ? '6px' : '8px'};">${statusTxt}</div>
-      ${isOfficiallyLinked ? `
-        <details class="mini-more" style="margin-top:4px; padding-top:5px;">
-          <summary><span>🔄 تغيير المشرف أو الانتقال لصرح آخر</span><span>▾</span></summary>
-          <div style="display:flex; gap:6px; align-items:center; margin-top:7px;">
-            <input type="text" id="teacherLinkSupCodeInp" value="${escapeHtml(u.supervisorCodeUsed || '')}" placeholder="أدخل رمز المشرف الجديد" dir="ltr" style="flex:1; padding:7px 9px; border:1px solid var(--line-strong); border-radius:8px; text-align:right; text-transform:uppercase;">
-            <button type="button" class="btn btn-primary btn-sm" onclick="teacherRequestSupervisorLink()">تغيير</button>
-          </div>
-        </details>` : `
-        <div style="display:flex; gap:6px; align-items:center;">
-          <input type="text" id="teacherLinkSupCodeInp" value="${escapeHtml(u.supervisorCodeUsed || '')}" placeholder="أدخل رمز المشرف (مثال: SUP-XXXX-XXXX)" dir="ltr" style="flex:1; padding:7px 9px; border:1px solid var(--line-strong); border-radius:8px; text-align:right; text-transform:uppercase;">
-          <button type="button" class="btn btn-primary btn-sm" onclick="teacherRequestSupervisorLink()">إرسال طلب</button>
-        </div>`}
-    </div>
+    <div class="ta-group-card">
+      <div class="ta-row">
+        <div class="ta-row-hdr">
+          <span class="ta-row-ttl">${mkIcon("shield")} ارتباط الصرح</span>
+        </div>
+        <div style="margin-bottom:${isOfficiallyLinked ? '5px' : '8px'};">${statusTxt}</div>
+        ${isOfficiallyLinked ? `
+          <details class="mini-more" style="margin-top:4px; padding-top:5px;">
+            <summary><span>تغيير المشرف أو الانتقال لصرح آخر</span><span>▾</span></summary>
+            <div style="display:flex; gap:6px; align-items:center; margin-top:7px;">
+              <input type="text" id="teacherLinkSupCodeInp" value="${escapeHtml(u.supervisorCodeUsed || '')}" placeholder="رمز المشرف الجديد" dir="ltr" style="flex:1; height:34px; padding:0 9px; border:1.5px solid var(--line-strong); border-radius:9px; text-align:right; text-transform:uppercase; background:var(--bg); color:var(--ink-900);">
+              <button type="button" class="el-btn el-btn-navy el-btn-sm" onclick="teacherRequestSupervisorLink()">تغيير</button>
+            </div>
+          </details>` : `
+          <div style="display:flex; gap:6px; align-items:center;">
+            <input type="text" id="teacherLinkSupCodeInp" value="${escapeHtml(u.supervisorCodeUsed || '')}" placeholder="رمز المشرف (SUP-XXXX-XXXX)" dir="ltr" style="flex:1; height:34px; padding:0 9px; border:1.5px solid var(--line-strong); border-radius:9px; text-align:right; text-transform:uppercase; background:var(--bg); color:var(--ink-900);">
+            <button type="button" class="el-btn el-btn-navy el-btn-sm" onclick="teacherRequestSupervisorLink()">إرسال</button>
+          </div>`}
+      </div>
 
-    ${multiHalHtml}
+      ${multiHalRows}
 
-    <div class="panel-block" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-      <span class="auth-cloud-pill">☁️ الحفظ السحابي التلقائي نشط ✓</span>
-      <button type="button" class="btn btn-soft btn-sm" onclick="syncCentralCloudNow(true)">🔄 مزامنة الآن</button>
-    </div>
-
-    <div style="display:flex; gap:7px; flex-wrap:wrap; justify-content:space-between;">
-      <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('teacherAccountModal'); openFullAuthScreen(true);">🔄 تبديل الحساب</button>
-      <button type="button" class="btn btn-danger btn-sm" onclick="closeModal('teacherAccountModal'); logoutCurrentAccount();">🚪 تسجيل الخروج</button>
+      <div class="ta-row">
+        <div class="ta-cloud-row">
+          <span class="ta-cloud-status"><span class="sync-dot"></span> الحفظ السحابي التلقائي نشط</span>
+          <button type="button" class="el-btn el-btn-soft el-btn-xs" onclick="syncCentralCloudNow(true)">${mkIcon("refresh")}<span>مزامنة الآن</span></button>
+        </div>
+      </div>
     </div>
   `;
+
+  if (foot) {
+    foot.style.display = "flex";
+    foot.innerHTML = `
+      <div class="ta-footer-2">
+        <button type="button" class="el-btn el-btn-outline el-btn-sm" onclick="closeModal('teacherAccountModal'); openFullAuthScreen(true);">${mkIcon("refresh")}<span>تبديل الحساب</span></button>
+        <button type="button" class="el-btn el-btn-danger el-btn-sm" onclick="closeModal('teacherAccountModal'); logoutCurrentAccount();">${mkIcon("logout")}<span>تسجيل الخروج</span></button>
+      </div>
+    `;
+  }
   openModal("teacherAccountModal");
 }
 
@@ -33649,12 +33853,18 @@ function renderMonthlyPlanStatsBanner(h, filterVal) {
   const sub = withGoal.length
     ? `${escapeHtml(m)} • ✅ أتمّوا: ${okCnt} | 🟢 على المسار: ${onTrackCnt} | 🔴 متأخرون: ${missCnt}`
     : `حدّد هدف كل طالب بالصفحات لهذا الشهر وتابع التزامه خطوة بخطوة`;
-  return `<div class="mp-stats-banner">
-    <div style="min-width:0; flex:1;">
-      <h4>🎯 الخطة الشهرية (أهداف الحفظ)</h4>
-      <p>${sub}</p>
+  const cleanSub = withGoal.length
+    ? `${escapeHtml(m)} • أتمّوا ${okCnt} • على المسار ${onTrackCnt} • متأخرون ${missCnt}`
+    : `متابعة أهداف الحفظ الشهرية لطلاب الحلقة`;
+  return `<div class="stats-mp-slim">
+    <div class="stats-mp-slim-l">
+      <span class="stats-mp-slim-ico">${mkIcon("target")}</span>
+      <div class="stats-mp-slim-txt">
+        <b>الخطة الشهرية للحلقة</b>
+        <span>${cleanSub}</span>
+      </div>
     </div>
-    <button type="button" class="btn btn-sm" style="background:#c8a14b; color:#0f233c; flex-shrink:0;" onclick="openMonthlyPlanModal('${escapeHtml(m)}')">فتح الخطة ←</button>
+    <button type="button" class="btn btn-soft btn-sm" style="padding:5px 10px; font-size:11.5px; flex-shrink:0;" onclick="openMonthlyPlanModal('${escapeHtml(m)}')">فتح ←</button>
   </div>`;
 }
 
@@ -35887,7 +36097,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v181";
+const TIBYAN_APP_VERSION = "v182";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -41813,5 +42023,5 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 
-<!-- Makin App v181 -->
+<!-- Makin App v182 -->
 </html>
