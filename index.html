@@ -3555,6 +3555,54 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
 .hal-sw-name{font-size:12.8px;font-weight:800;color:var(--ink-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hal-sw-sub{font-size:10.8px;font-weight:600;color:var(--ink-500);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 .hal-sw-acts{display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
+
+/* MAKIN v187: CLEAN EXECUTIVE AUTH SCREEN + INSTANT SPINNER */
+#authScreen.welcome-page{padding:10px 12px 18px;align-items:center}
+#authScreen .welcome-card{max-width:440px;border-radius:22px}
+#authScreen .welcome-top{padding:11px 15px 14px}
+#authScreen .ob-top-utils{margin-bottom:8px}
+#authScreen .welcome-logo-box{padding:6px 14px;border-radius:12px;margin-bottom:7px;box-shadow:0 4px 14px rgba(0,0,0,0.18)}
+#authScreen .welcome-logo-box img{height:28px}
+#authScreen .welcome-top h1{font-size:16.5px;line-height:1.25}
+#authScreen .welcome-top p{font-size:11px;margin-top:3px;opacity:0.86}
+#authScreen .welcome-hijri-pill{margin-top:7px;padding:3px 11px;font-size:11px}
+#authScreen .welcome-body{padding:12px 14px 15px}
+.auth-status-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(134,239,172,0.38);background:rgba(22,163,74,0.2);color:#dcfce7;border-radius:99px;padding:3.5px 10px;font-size:11px;font-weight:700}
+.auth-status-chip .as-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block;flex-shrink:0}
+.auth-status-chip.is-off{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.22);color:#e2e8f0}
+.auth-status-chip.is-off .as-dot{background:#94a3b8}
+#authScreen .auth-tabs-2{margin-bottom:12px;padding:3.5px;border-radius:12px}
+#authScreen .auth-tabs-2 .auth-tab-btn{padding:8px 6px;font-size:12.6px;border-radius:9px;gap:6px}
+#authScreen .auth-tabs-2 .auth-tab-btn .mk-ico{width:14.5px;height:14.5px}
+#authScreen .auth-tabs-2 .auth-tab-btn.on{background:#142a46;color:#f6dc93;box-shadow:0 2px 8px rgba(20,42,70,0.2)}
+[data-theme="dark"] #authScreen .auth-tabs-2 .auth-tab-btn.on{background:#c8a14b;color:#0f233c}
+#authScreen .ob-field{margin-bottom:9px}
+#authScreen .ob-field label{font-size:11.6px;margin-bottom:4px}
+#authScreen .ob-input-wrap input{padding:9.5px 36px 9.5px 12px;border-radius:11px;font-size:13.2px}
+#authScreen .ob-input-wrap.has-eye input{padding-left:38px}
+#authScreen .pwd-eye-btn{color:var(--ink-500);width:30px;height:30px}
+#authScreen .pwd-eye-btn .mk-ico{width:16px;height:16px}
+#authScreen .pwd-eye-btn.is-showing{color:#142a46}
+[data-theme="dark"] #authScreen .pwd-eye-btn.is-showing{color:#f6dc93}
+#authScreen .auth-role-grid-2{gap:7px;margin-bottom:10px}
+#authScreen .auth-role-card{padding:10px 8px;border-radius:13px;gap:4px}
+#authScreen .auth-role-card .arc-ico-box{width:34px;height:34px;border-radius:10px;background:var(--white);border:1px solid var(--line);color:#142a46;display:inline-flex;align-items:center;justify-content:center;margin-bottom:1px}
+#authScreen .auth-role-card .arc-ico-box .mk-ico{width:17px;height:17px}
+#authScreen .auth-role-card.on .arc-ico-box{background:rgba(246,220,147,0.18);border-color:rgba(246,220,147,0.45);color:#f6dc93}
+#authScreen .auth-role-card b{font-size:12.6px}
+#authScreen .auth-role-card span{font-size:10.4px;line-height:1.35}
+#authScreen .auth-gender-grid-2{gap:6px;margin-bottom:10px}
+#authScreen .auth-gender-pill{padding:7.5px 6px;font-size:12.2px;border-radius:10px;border-width:1.5px}
+#authScreen .auth-gender-pill.on{background:#142a46;border-color:#142a46;color:#f6dc93;box-shadow:0 2px 8px rgba(20,42,70,0.2)}
+[data-theme="dark"] #authScreen .auth-gender-pill.on{background:#c8a14b;border-color:#c8a14b;color:#0f233c}
+.auth-step-hdr{display:flex;align-items:center;gap:6px;font-size:11.8px;font-weight:800;color:var(--brand-slate);margin-bottom:6px}
+.auth-step-num{width:19px;height:19px;border-radius:6px;background:#142a46;color:#f6dc93;font-size:10.5px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+[data-theme="dark"] .auth-step-num{background:#c8a14b;color:#0f233c}
+.auth-btn-spin{width:14px;height:14px;border:2px solid rgba(255,255,255,0.38);border-top-color:#ffffff;border-radius:50%;display:inline-block;animation:authSpin 0.65s linear infinite;flex-shrink:0}
+@keyframes authSpin{to{transform:rotate(360deg)}}
+#authScreen .ob-btn-launch,#authScreen .ob-btn-next{border-radius:12px;padding:11px 14px;font-size:13.8px;gap:7px}
+#authScreen .ob-btn-launch .mk-ico,#authScreen .ob-btn-next .mk-ico{width:16px;height:16px}
+#authScreen .ob-btn-launch:disabled,#authScreen .ob-btn-next:disabled{opacity:0.86;cursor:wait}
 </style>
 </head>
 <body>
@@ -3644,45 +3692,46 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
   <button type="button" class="btn btn-sm" style="background:#d4af37; color:#1a1625; padding:4px 10px; font-size:11.5px; flex-shrink:0;" onclick="switchOwnerWorkspace('owner')">↩️ لوحة المؤسس</button>
 </div>
 
-<!-- ===== AUTHENTICATION SCREEN (v55: CLEAN 2-ROLE + GENDER IDENTITY + AUTO-FOUNDER LOGIN) ===== -->
+<!-- ===== AUTHENTICATION SCREEN (v187: CLEAN EXECUTIVE UI + INSTANT LOGIN) ===== -->
 <div id="authScreen" class="welcome-page" style="display:none;">
   <div class="welcome-card">
     <div class="welcome-top">
       <div class="ob-top-utils">
-        <button type="button" class="ob-util-btn" id="authReturnAppBtn" style="display:none;" onclick="closeAuthScreenToApp()">↩️ العودة</button>
-        <span class="ob-util-btn" id="authServerPill" style="cursor:default; background:rgba(22,163,74,0.22); border-color:rgba(134,239,172,0.4); color:#dcfce7;">☁️ حفظ سحابي تلقائي</span>
-        <button type="button" class="ob-util-btn" onclick="toggleTheme()">🌙 المظهر</button>
+        <button type="button" class="ob-util-btn" id="authReturnAppBtn" style="display:none;" onclick="closeAuthScreenToApp()">العودة</button>
+        <span class="auth-status-chip" id="authCloudStatusBadge"><span class="as-dot"></span><span>سحابي متصل</span></span>
+        <button type="button" class="ob-util-btn" onclick="toggleTheme()" title="تبديل المظهر"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-moon"/></svg><span>المظهر</span></button>
       </div>
       <div class="welcome-logo-box"><img id="authLogoImg" alt="شعار صروح مكين"></div>
       <h1>منصّة صروح مكين لإدارة الحلقات</h1>
-      <p>دخول فوري • مزامنة تلقائية لحسابك • تقارير رسمية مطابقة</p>
+      <p>حفظ سحابي تلقائي • تقارير رسمية مطابقة</p>
       <div class="welcome-hijri-pill" id="authTodayHijri">...</div>
     </div>
 
     <div class="welcome-body">
       <div class="auth-tabs-2">
         <button type="button" class="auth-tab-btn on" id="authTabLogin" onclick="setAuthTab('login')">
-          <span>🔑</span><span>تسجيل الدخول</span>
+          <svg class="mk-ico" aria-hidden="true"><use href="#ico-lock"/></svg><span>تسجيل الدخول</span>
         </button>
         <button type="button" class="auth-tab-btn" id="authTabSignup" onclick="setAuthTab('signup')">
-          <span>✨</span><span>حساب جديد</span>
+          <svg class="mk-ico" aria-hidden="true"><use href="#ico-user-plus"/></svg><span>حساب جديد</span>
         </button>
       </div>
 
-      <!-- TAB 1: UNIFIED SMART LOGIN (AUTO-RECOGNIZES FOUNDER, SUPERVISOR, OR TEACHER) -->
+      <!-- TAB 1: UNIFIED FAST LOGIN -->
       <div id="authPaneLogin">
         <div class="ob-field">
           <label>البريد الإلكتروني</label>
-          <div class="ob-input-wrap">
-            <span class="ob-input-ico">📧</span>
-            <input type="email" id="authLoginEmail" placeholder="example@gmail.com" dir="ltr" style="text-align:right;">
+          <div class="ob-input-wrap clean-ico">
+            <span class="ob-input-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-mail"/></svg></span>
+            <input type="email" id="authLoginEmail" autocomplete="email" placeholder="example@gmail.com" dir="ltr" style="text-align:right;">
           </div>
         </div>
-        <div class="ob-field" style="margin-bottom:6px;">
+        <div class="ob-field" style="margin-bottom:7px;">
           <label>كلمة السر</label>
-          <div class="ob-input-wrap">
-            <span class="ob-input-ico">🔒</span>
-            <input type="password" id="authLoginPass" placeholder="أدخل كلمة السر..." style="padding-left:38px;" onkeydown="if(event.key==='Enter') handleAuthLogin();"><button type="button" class="pwd-eye-btn" onclick="togglePasswordVisibility('authLoginPass', this)" aria-label="إظهار أو إخفاء كلمة السر">👁️</button>
+          <div class="ob-input-wrap clean-ico has-eye">
+            <span class="ob-input-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-lock"/></svg></span>
+            <input type="password" id="authLoginPass" autocomplete="current-password" placeholder="أدخل كلمة السر..." onkeydown="if(event.key==='Enter') handleAuthLogin();">
+            <button type="button" class="pwd-eye-btn" onclick="togglePasswordVisibility('authLoginPass', this)" aria-label="إظهار أو إخفاء كلمة السر"><svg class="mk-ico" aria-hidden="true"><use href="#ico-eye"/></svg></button>
           </div>
         </div>
         <div class="auth-remember-row">
@@ -3692,101 +3741,115 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
           </label>
           <button type="button" class="auth-link-btn" onclick="handleForgotPassword()">نسيت كلمة السر؟</button>
         </div>
-        <button type="button" class="ob-btn-launch" id="btnAuthLoginSubmit" style="width:100%;" onclick="handleAuthLogin()">🚀 دخول واستعادة بياناتي</button>
-        <div id="authQuickAccountsBox" style="margin-top:10px;"></div>
+        <button type="button" class="ob-btn-launch" id="btnAuthLoginSubmit" style="width:100%;" onclick="handleAuthLogin()">تسجيل الدخول</button>
+        <div id="authQuickAccountsBox" style="margin-top:9px;"></div>
       </div>
 
-      <!-- TAB 2: CLEAN 2-ROLE SIGNUP (TEACHER OR SUPERVISOR) + GENDER PICKER (MALE OR FEMALE) -->
+      <!-- TAB 2: CLEAN 2-ROLE SIGNUP (TEACHER OR SUPERVISOR) -->
       <div id="authPaneSignup" style="display:none;">
         <input type="hidden" id="authSignupRole" value="teacher">
         <input type="hidden" id="authSignupGender" value="male">
 
-        <div style="font-size:12px; font-weight:800; color:var(--ink-700); margin-bottom:6px;">1) اختر نوع الحساب:</div>
+        <div class="auth-step-hdr"><span class="auth-step-num">1</span><span>اختر نوع الحساب</span></div>
         <div class="auth-role-grid-2">
           <button type="button" class="auth-role-card on" id="authRoleTeacherBtn" onclick="selectAuthSignupRole('teacher')">
-            <span class="arc-ico">📖</span>
+            <span class="arc-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-book-open"/></svg></span>
             <b id="authRoleTeacherLbl">معلم / معلمة</b>
             <span>إدارة الحلقة والطلاب والتقارير</span>
           </button>
           <button type="button" class="auth-role-card" id="authRoleSupBtn" onclick="selectAuthSignupRole('supervisor')">
-            <span class="arc-ico">🏛️</span>
-            <b id="authRoleSupLbl">مشرف / مشرفة 🔒</b>
-            <span>إشراف الصرح ومتابعة الحلقات</span>
+            <span class="arc-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-building"/></svg></span>
+            <b id="authRoleSupLbl">مشرف / مشرفة</b>
+            <span>إشراف الصرح (بكود التفعيل)</span>
           </button>
         </div>
 
-        <div style="font-size:12px; font-weight:800; color:var(--ink-700); margin-bottom:6px;">2) حدد الهوية:</div>
+        <div class="auth-step-hdr"><span class="auth-step-num">2</span><span>حدد الهوية</span></div>
         <div class="auth-gender-grid-2">
           <button type="button" class="auth-gender-pill on" id="authGenMaleBtn" onclick="selectAuthSignupGender('male')">
-            <span>👨</span><span id="authGenMaleTxt">ذكر (معلم)</span>
+            <span id="authGenMaleTxt">ذكر (معلم)</span>
           </button>
           <button type="button" class="auth-gender-pill" id="authGenFemaleBtn" onclick="selectAuthSignupGender('female')">
-            <span>👩</span><span id="authGenFemaleTxt">أنثى (معلمة)</span>
+            <span id="authGenFemaleTxt">أنثى (معلمة)</span>
           </button>
         </div>
+
+        <div class="auth-step-hdr"><span class="auth-step-num">3</span><span>بيانات الحساب</span></div>
 
         <!-- TEACHER FIELDS -->
         <div id="authPaneTeacher">
           <div class="ob-field">
             <label id="authTNameLbl">الاسم الكامل (المعلم / الشيخ) *</label>
-            <div class="ob-input-wrap">
-              <span class="ob-input-ico">👤</span>
+            <div class="ob-input-wrap clean-ico">
+              <span class="ob-input-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-users"/></svg></span>
               <input type="text" id="authTName" placeholder="مثال: بشار الطه">
             </div>
           </div>
-          <div class="form-grid" style="grid-template-columns:1fr 1fr; gap:7px; margin-bottom:9px;">
-            <div class="field"><label>البريد الإلكتروني *</label><input type="email" id="authTEmail" placeholder="name@gmail.com" dir="ltr" style="text-align:right;"></div>
-            <div class="field"><label>كلمة السر *</label><div class="pwd-field-wrap"><input type="password" id="authTPass" placeholder="6 أحرف على الأقل"><button type="button" class="pwd-eye-btn" onclick="togglePasswordVisibility('authTPass', this)" aria-label="إظهار أو إخفاء كلمة السر">👁️</button></div></div>
-          </div>
-          <div class="ob-field" style="margin-bottom:12px;">
-            <label><span>رمز المشرف (اختياري)</span><span style="font-size:10.5px; color:var(--ink-500);">للربط بصرح المشرف</span></label>
-            <div class="ob-input-wrap">
-              <span class="ob-input-ico">🛡️</span>
-              <input type="text" id="authTSupCode" placeholder="مثال: SUP-7K4M-9Q2X" dir="ltr" style="text-align:right; text-transform:uppercase;">
+          <div class="ob-field">
+            <label>البريد الإلكتروني *</label>
+            <div class="ob-input-wrap clean-ico">
+              <span class="ob-input-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-mail"/></svg></span>
+              <input type="email" id="authTEmail" autocomplete="email" placeholder="name@gmail.com" dir="ltr" style="text-align:right;">
             </div>
           </div>
-          <button type="button" class="ob-btn-launch" id="btnAuthTeacherSubmit" style="width:100%;" onclick="handleRegisterTeacher()">✨ إنشاء الحساب والبدء فوراً</button>
+          <div class="ob-field">
+            <label>كلمة السر *</label>
+            <div class="ob-input-wrap clean-ico has-eye">
+              <span class="ob-input-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-lock"/></svg></span>
+              <input type="password" id="authTPass" autocomplete="new-password" placeholder="6 أحرف أو أرقام على الأقل">
+              <button type="button" class="pwd-eye-btn" onclick="togglePasswordVisibility('authTPass', this)" aria-label="إظهار أو إخفاء كلمة السر"><svg class="mk-ico" aria-hidden="true"><use href="#ico-eye"/></svg></button>
+            </div>
+          </div>
+          <div class="ob-field" style="margin-bottom:11px;">
+            <label><span>رمز المشرف (اختياري)</span><span style="font-size:10.5px; color:var(--ink-500);">للربط بصرح المشرف</span></label>
+            <div class="ob-input-wrap clean-ico">
+              <span class="ob-input-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-shield"/></svg></span>
+              <input type="text" id="authTSupCode" placeholder="SUP-7K4M-9Q2X" dir="ltr" style="text-align:right; text-transform:uppercase;">
+            </div>
+          </div>
+          <button type="button" class="ob-btn-launch" id="btnAuthTeacherSubmit" style="width:100%;" onclick="handleRegisterTeacher()">إنشاء الحساب والبدء فوراً</button>
         </div>
 
         <!-- SUPERVISOR FIELDS -->
         <div id="authPaneSupervisor" style="display:none;">
           <div class="auth-founder-box">
-            <div style="font-size:12px; font-weight:800; color:#8a5e10; margin-bottom:5px;">🔐 كود التفعيل الصادر عن المؤسس *</div>
-            <div class="ob-input-wrap">
-              <span class="ob-input-ico">🗝️</span>
-              <input type="text" id="authFounderCode" placeholder="أدخل كود التفعيل..." dir="ltr" style="text-align:right;">
+            <div style="font-size:11.6px; font-weight:800; color:#8a5e10; margin-bottom:5px; display:flex; align-items:center; gap:5px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-key"/></svg><span>كود التفعيل الصادر عن المؤسس *</span></div>
+            <div class="ob-input-wrap clean-ico">
+              <span class="ob-input-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-key"/></svg></span>
+              <input type="text" id="authFounderCode" placeholder="أدخل كود التفعيل..." dir="ltr" style="text-align:right; text-transform:uppercase;">
+            </div>
+          </div>
+          <div class="ob-grid-2">
+            <div class="ob-field">
+              <label id="authSNameLbl">اسم المشرف *</label>
+              <div class="ob-input-wrap">
+                <input type="text" id="authSName" placeholder="أ. محمد العبد الله">
+              </div>
+            </div>
+            <div class="ob-field">
+              <label>اسم الصرح *</label>
+              <div class="ob-input-wrap">
+                <input type="text" id="authSBranch" list="branchesList" placeholder="صرح إدلب">
+              </div>
             </div>
           </div>
           <div class="ob-field">
-            <label id="authSNameLbl">اسم المشرف *</label>
-            <div class="ob-input-wrap">
-              <span class="ob-input-ico">👤</span>
-              <input type="text" id="authSName" placeholder="مثال: أ. محمد العبد الله">
+            <label>البريد الإلكتروني *</label>
+            <div class="ob-input-wrap clean-ico">
+              <span class="ob-input-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-mail"/></svg></span>
+              <input type="email" id="authSEmail" autocomplete="email" placeholder="sup@gmail.com" dir="ltr" style="text-align:right;">
             </div>
           </div>
-          <div class="ob-field">
-            <label>اسم الصرح *</label>
-            <div class="ob-input-wrap">
-              <span class="ob-input-ico">🏛️</span>
-              <input type="text" id="authSBranch" list="branchesList" placeholder="مثال: صرح إدلب">
+          <div class="ob-field" style="margin-bottom:11px;">
+            <label>كلمة السر *</label>
+            <div class="ob-input-wrap clean-ico has-eye">
+              <span class="ob-input-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-lock"/></svg></span>
+              <input type="password" id="authSPass" autocomplete="new-password" placeholder="6 أحرف أو أرقام على الأقل">
+              <button type="button" class="pwd-eye-btn" onclick="togglePasswordVisibility('authSPass', this)" aria-label="إظهار أو إخفاء كلمة السر"><svg class="mk-ico" aria-hidden="true"><use href="#ico-eye"/></svg></button>
             </div>
           </div>
-          <div class="locked-brand-card" style="margin-bottom:9px;">
-            <div class="lbc-info">
-              <div class="lbc-org">🔒 الهوية المؤسسية والشعار</div>
-              <div class="lbc-sub">تُعتمد تلقائياً من كود التفعيل الصادر عن مؤسس مكين (صرح مكين أو مؤسسة مرخّصة)</div>
-            </div>
-          </div>
-          <div class="form-grid" style="grid-template-columns:1fr 1fr; gap:7px; margin-bottom:12px;">
-            <div class="field"><label>البريد الإلكتروني *</label><input type="email" id="authSEmail" placeholder="sup@gmail.com" dir="ltr" style="text-align:right;"></div>
-            <div class="field"><label>كلمة السر *</label><div class="pwd-field-wrap"><input type="password" id="authSPass" placeholder="6 أحرف على الأقل"><button type="button" class="pwd-eye-btn" onclick="togglePasswordVisibility('authSPass', this)" aria-label="إظهار أو إخفاء كلمة السر">👁️</button></div></div>
-          </div>
-          <button type="button" class="ob-btn-next" id="btnAuthSupSubmit" style="width:100%; background:#10375c;" onclick="handleRegisterSupervisor()">🏛️ إنشاء حساب المشرف وتوليد الكود</button>
+          <button type="button" class="ob-btn-next" id="btnAuthSupSubmit" style="width:100%; background:#142a46;" onclick="handleRegisterSupervisor()">إنشاء حساب المشرف وتوليد الكود</button>
         </div>
-      </div>
-
-      <div style="margin-top:11px; text-align:center;">
-        <span class="auth-cloud-pill" id="authCloudStatusBadge">☁️ متصل بسيرفر صروح مكين — الحفظ التلقائي نشط</span>
       </div>
     </div>
   </div>
@@ -4119,7 +4182,7 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v186</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v187</span>
         </button>
       </div>
     </div>
@@ -32357,8 +32420,9 @@ function updateAuthCloudBadge() {
   const url = getPlatformCloudUrl();
   if (inp && !inp.value && url) inp.value = url;
   if (b) {
-    b.textContent = url ? "سحابي متصل ☁️" : "محلي";
-    b.className = "badge " + (url ? "b-green" : "b-muted");
+    const online = (typeof navigator === "undefined" || navigator.onLine !== false) && Boolean(url);
+    b.className = "auth-status-chip" + (online ? "" : " is-off");
+    b.innerHTML = `<span class="as-dot"></span><span>${online ? "سحابي متصل" : "بدون إنترنت"}</span>`;
   }
 }
 
@@ -32371,6 +32435,10 @@ function prepareAuthScreen(canReturn = false) {
   selectAuthSignupGender("male");
   updateAuthCloudBadge();
   renderAuthQuickAccounts();
+  // Pre-warm Firebase SDK quietly in the background so login starts with 0ms wait
+  if (typeof ensureFirebaseReady === "function" && !isCentralCloudReady()) {
+    ensureFirebaseReady(6000).catch(() => {});
+  }
 }
 
 function closeAuthScreenToApp() {
@@ -32395,7 +32463,11 @@ function togglePasswordVisibility(inputId, btn) {
   if (!inp) return;
   const showing = inp.type === "text";
   inp.type = showing ? "password" : "text";
-  if (btn) btn.textContent = showing ? "👁️" : "🙈";
+  if (btn) {
+    btn.classList.toggle("is-showing", !showing);
+    btn.innerHTML = mkIcon("eye");
+    btn.style.opacity = !showing ? "1" : "0.62";
+  }
 }
 
 function renderAuthQuickAccounts() {
@@ -36998,7 +37070,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v186";
+const TIBYAN_APP_VERSION = "v187";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -37343,27 +37415,30 @@ async function platformCloudGet(path) {
 
 // Hydrate user profile, owner check, announcement, & private halaqat backup on login/startup
 let _lastHydratedUid = "";
-async function hydrateSignedInFirebaseUser(fbUser) {
+async function hydrateSignedInFirebaseUser(fbUser, opts = {}) {
   if (!fbUser || !_fbDb) return;
   try {
     const prevUser = getCurrentAccountUser();
     const prevRole = prevUser?.role || "";
     const prevUid = prevUser?.id || "";
+    const hasPrefetched = Boolean(opts && opts.prefetchedProfile && opts.prefetchedProfile.id);
 
-    const [ownerUid, profile, ann, latestVer] = await Promise.all([
-      fbDbGet("config/ownerUid"),
-      fbDbGet(`users/${fbUser.uid}`),
+    const [ownerUidFetched, profileFetched, ann, latestVer] = await Promise.all([
+      hasPrefetched && opts.prefetchedOwnerUid !== undefined ? Promise.resolve(opts.prefetchedOwnerUid) : fbDbGet("config/ownerUid"),
+      hasPrefetched ? Promise.resolve(opts.prefetchedProfile) : fbDbGet(`users/${fbUser.uid}`),
       fbDbGet("config/announcement"),
       fbDbGet("config/latestVersion")
     ]);
 
+    const ownerUid = ownerUidFetched || tibyanAccounts.ownerUid || "";
+    const profile = (profileFetched && profileFetched.id) ? profileFetched : (tibyanAccounts.users?.[fbUser.uid] || null);
     tibyanAccounts.ownerUid = ownerUid || "";
 
     if (profile && profile.id) {
       if (ownerUid && ownerUid === fbUser.uid) profile.isOwner = true;
       tibyanAccounts.users[fbUser.uid] = profile;
       tibyanAccounts.currentSession = { userId: fbUser.uid, role: profile.role, email: fbUser.email };
-    rememberDeviceAccount(fbUser.uid);
+      if (!opts.skipInitialRoute) rememberDeviceAccount(fbUser.uid);
       saveAccountsState();
 
       let merged = false;
@@ -37652,15 +37727,34 @@ function scheduleTeacherPrivateCloudBackup(immediate = false) {
 }
 
 // ===== REAL FIREBASE AUTH: LOGIN, FORGOT PASSWORD, TEACHER SIGNUP, SUPERVISOR SIGNUP =====
-function setAuthBusy(btnId, busy, idleText) {
+function setAuthBusy(btnId, busy, idleText, busyText = "جاري تسجيل الدخول...") {
   const b = document.getElementById(btnId);
   if (!b) return;
   b.disabled = busy;
-  b.textContent = busy ? "⏳ جاري الاتصال الآمن..." : idleText;
+  if (busy) {
+    b.innerHTML = `<span class="auth-btn-spin" aria-hidden="true"></span><span>${escapeHtml(busyText)}</span>`;
+  } else {
+    b.textContent = idleText;
+  }
+}
+
+function runWithTimeout(promise, ms, errCode = "auth/timeout") {
+  let timer = null;
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => {
+      timer = setTimeout(() => {
+        const e = new Error("انتهت مهلة الاتصال — تحقق من الإنترنت وحاول مجدداً");
+        e.code = errCode;
+        reject(e);
+      }, ms);
+    })
+  ]).finally(() => { if (timer) clearTimeout(timer); });
 }
 
 function translateFirebaseAuthError(err) {
   const code = err?.code || "";
+  if (code.includes("timeout")) return "الاتصال بطيء جداً — تحقق من الإنترنت وحاول مجدداً";
   if (code.includes("invalid-credential") || code.includes("wrong-password") || code.includes("user-not-found")) return "البريد الإلكتروني أو كلمة السر غير صحيحة";
   if (code.includes("email-already-in-use")) return "هذا البريد الإلكتروني مسجّل مسبقاً — استخدم تسجيل الدخول";
   if (code.includes("weak-password")) return "كلمة السر ضعيفة — أدخل 6 أحرف أو أرقام على الأقل";
@@ -37671,40 +37765,71 @@ function translateFirebaseAuthError(err) {
 }
 
 async function handleAuthLogin() {
+  if (_isAuthFlowBusy) return;
   try { document.activeElement?.blur?.(); } catch {}
   const email = normalizeEmail(document.getElementById("authLoginEmail")?.value);
   const pass = document.getElementById("authLoginPass")?.value || "";
   if (!email || !pass) { showToast("أدخل البريد الإلكتروني وكلمة السر"); return; }
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    showToast("لا يوجد اتصال بالإنترنت حالياً — تحقق من الشبكة");
+    return;
+  }
 
-  if (!await ensureFirebaseReady(12000)) { showToast("تعذّر الاتصال بسيرفر صروح مكين — تحقق من الإنترنت وحاول مجدداً"); return; }
-  setAuthBusy("btnAuthLoginSubmit", true, "🚀 دخول إلى حسابي");
+  setAuthBusy("btnAuthLoginSubmit", true, "تسجيل الدخول", "جاري تسجيل الدخول...");
   _isAuthFlowBusy = true;
   try {
+    if (!await ensureFirebaseReady(9000)) {
+      showToast("تعذّر الاتصال بالسيرفر — تحقق من الإنترنت وحاول مجدداً");
+      return;
+    }
+
     // Save previous account's local workspace cleanly before switching
     if (_activeStorageUid && Object.keys(appState.halaqat || {}).length) {
       saveState(true);
     }
-    const cred = await _fbAuth.signInWithEmailAndPassword(email, pass);
+
+    const cred = await runWithTimeout(_fbAuth.signInWithEmailAndPassword(email, pass), 18000, "auth/timeout");
     const fbUser = cred.user;
-    let profile = await fbDbGet(`users/${fbUser.uid}`);
-    const ownerUid = await fbDbGet("config/ownerUid");
+
+    // Fetch profile + ownerUid in parallel (fast single round-trip, never overwrites profile on timeout!)
+    const [profRes, ownerRes] = await Promise.all([
+      _fbRestRequest("GET", `users/${fbUser.uid}`, undefined, { retries: 2, timeoutMs: 8000, silent: false }),
+      _fbRestRequest("GET", "config/ownerUid", undefined, { retries: 1, timeoutMs: 6000, silent: false })
+    ]);
+
+    const ownerUid = (ownerRes.ok && ownerRes.data) ? ownerRes.data : (tibyanAccounts.ownerUid || "");
     tibyanAccounts.ownerUid = ownerUid || "";
 
+    let profile = (profRes.ok && profRes.data && profRes.data.id)
+      ? profRes.data
+      : (tibyanAccounts.users?.[fbUser.uid] || null);
+
     if (!profile) {
-      // Fallback profile creation if user existed in Auth without DB node
-      profile = {
-        id: fbUser.uid, role: ownerUid === fbUser.uid ? "owner" : "teacher",
-        name: fbUser.email.split("@")[0], email: fbUser.email,
-        createdAt: new Date().toISOString(), supervisorStatus: "none", active: true
-      };
-      await fbDbSet(`users/${fbUser.uid}`, profile);
+      if (profRes.ok) {
+        // Truly no DB node exists yet -> create clean fallback profile
+        profile = {
+          id: fbUser.uid, role: ownerUid === fbUser.uid ? "owner" : "teacher",
+          name: fbUser.email.split("@")[0], email: fbUser.email,
+          createdAt: new Date().toISOString(), supervisorStatus: "none", active: true
+        };
+        fbDbSet(`users/${fbUser.uid}`, profile).catch(() => {});
+      } else {
+        // Network error fetching profile on first-ever login on this device -> fallback locally without corrupting cloud!
+        profile = {
+          id: fbUser.uid, role: ownerUid === fbUser.uid ? "owner" : "teacher",
+          name: fbUser.email.split("@")[0], email: fbUser.email,
+          createdAt: new Date().toISOString(), supervisorStatus: "none", active: true
+        };
+      }
     }
+
     if (profile.active === false) {
-      await _fbAuth.signOut();
-      showToast("⛔ تم إيقاف هذا الحساب مؤقتاً من قِبل الإدارة");
+      try { await _fbAuth.signOut(); } catch {}
+      showToast("تم إيقاف هذا الحساب مؤقتاً من قِبل الإدارة");
       return;
     }
-    if (ownerUid === fbUser.uid) profile.isOwner = true;
+
+    if (ownerUid && ownerUid === fbUser.uid) profile.isOwner = true;
     tibyanAccounts.users[fbUser.uid] = profile;
     tibyanAccounts.currentSession = { userId: fbUser.uid, role: profile.role, email: fbUser.email };
     const shouldRemember = document.getElementById("authRememberDeviceCheck")?.checked !== false;
@@ -37719,13 +37844,45 @@ async function handleAuthLogin() {
     loadState(fbUser.uid, { allowLegacyMigration: true });
     await hydrateStateFromIndexedDB(fbUser.uid);
     document.getElementById("authLoginPass").value = "";
-    await hydrateSignedInFirebaseUser(fbUser);
+
+    const hasLocalHalaqat = Object.keys(appState.halaqat || {}).length > 0;
+    const isFreshTeacher = isUserTeacherCapable(profile) && !hasLocalHalaqat && profile.role === "teacher" && !profile.isOwner;
+
+    if (isFreshTeacher) {
+      // Fresh device for teacher: fetch only their halaqat quickly so they land straight in their circle
+      const quickHalsRes = await _fbRestRequest("GET", `teacher_halaqat/${fbUser.uid}`, undefined, { retries: 1, timeoutMs: 9000, silent: false });
+      if (quickHalsRes.ok && quickHalsRes.data && typeof quickHalsRes.data === "object") {
+        Object.entries(quickHalsRes.data).forEach(([hid, hObj]) => {
+          if (hid !== "_syncMeta" && hObj && hObj.id) appState.halaqat[hid] = hObj;
+        });
+        if (!appState.activeHalaqaId && Object.keys(appState.halaqat).length) {
+          appState.activeHalaqaId = Object.keys(appState.halaqat)[0];
+        }
+        try {
+          const sKey = getStorageKeyForUid(fbUser.uid);
+          const ser = JSON.stringify(appState);
+          writeFastBootMirror(sKey, appState, ser);
+          queueIdbStateSave(sKey, appState, ser);
+        } catch {}
+      }
+    }
+
+    // INSTANT ENTRY INTO APP — zero waiting for announcements / messages / supervisor delta sync!
+    _lastHydratedUid = fbUser.uid;
+    routeAppByCurrentUser();
     showToast(`أهلاً بك يا ${profile.name} ✓`);
+
+    // Finish full cloud delta sync smoothly in the background without blocking login
+    hydrateSignedInFirebaseUser(fbUser, {
+      prefetchedProfile: profile,
+      prefetchedOwnerUid: ownerUid,
+      skipInitialRoute: true
+    }).catch(() => {});
   } catch (e) {
     showToast(translateFirebaseAuthError(e));
   } finally {
     _isAuthFlowBusy = false;
-    setAuthBusy("btnAuthLoginSubmit", false, "🚀 دخول إلى حسابي");
+    setAuthBusy("btnAuthLoginSubmit", false, "تسجيل الدخول");
   }
 }
 
@@ -37778,20 +37935,19 @@ async function handleRegisterTeacher(preserveGuestLocal = false) {
 
   if (!name || !email || !email.includes("@")) { showToast("أدخل الاسم وبريداً إلكترونياً صحيحاً"); return; }
   if (pass.length < 6) { showToast("كلمة السر يجب أن تكون 6 أحرف أو أرقام على الأقل"); return; }
-  if (!await ensureFirebaseReady(12000)) { showToast("تأكد من الاتصال بالإنترنت وحاول مجدداً"); return; }
-
   const canCarryGuestHal = Boolean(preserveGuestLocal && !tibyanAccounts.currentSession && !_activeStorageUid && !localStorage.getItem(LEGACY_OWNER_KEY));
   const guestStateSnapshot = canCarryGuestHal ? JSON.parse(JSON.stringify(appState)) : null;
 
-  setAuthBusy("btnAuthTeacherSubmit", true, "✨ إنشاء الحساب والبدء فوراً");
+  setAuthBusy("btnAuthTeacherSubmit", true, "إنشاء الحساب والبدء فوراً", "جاري إنشاء الحساب...");
   _isAuthFlowBusy = true;
   try {
+    if (!await ensureFirebaseReady(9000)) { showToast("تأكد من الاتصال بالإنترنت وحاول مجدداً"); return; }
     // Preserve previous account's local state before creating a brand-new account
     if (_activeStorageUid && Object.keys(appState.halaqat || {}).length) {
       saveState(true);
     }
 
-    const cred = await _fbAuth.createUserWithEmailAndPassword(email, pass);
+    const cred = await runWithTimeout(_fbAuth.createUserWithEmailAndPassword(email, pass), 20000, "auth/timeout");
     const fbUser = cred.user;
 
     let matchedSup = null;
@@ -37862,7 +38018,7 @@ async function handleRegisterTeacher(preserveGuestLocal = false) {
     showToast(translateFirebaseAuthError(e));
   } finally {
     _isAuthFlowBusy = false;
-    setAuthBusy("btnAuthTeacherSubmit", false, "✨ إنشاء الحساب والبدء فوراً");
+    setAuthBusy("btnAuthTeacherSubmit", false, "إنشاء الحساب والبدء فوراً");
   }
 }
 
@@ -37879,15 +38035,14 @@ async function handleRegisterSupervisor() {
   if (!rawCode) { showToast("🔒 أدخل كود التفعيل الصادر عن المؤسس"); return; }
   if (!name || !branchName || !email || !email.includes("@")) { showToast("أدخل الاسم واسم الصرح والبريد الإلكتروني"); return; }
   if (pass.length < 6) { showToast("كلمة السر يجب أن تكون 6 أحرف على الأقل"); return; }
-  if (!await ensureFirebaseReady(12000)) { showToast("تأكد من الاتصال بالإنترنت وحاول مجدداً"); return; }
-
-  setAuthBusy("btnAuthSupSubmit", true, "🏛️ إنشاء حساب المشرف وتوليد الكود");
+  setAuthBusy("btnAuthSupSubmit", true, "إنشاء حساب المشرف وتوليد الكود", "جاري إنشاء الحساب...");
   _isAuthFlowBusy = true;
   try {
+    if (!await ensureFirebaseReady(9000)) { showToast("تأكد من الاتصال بالإنترنت وحاول مجدداً"); return; }
     if (_activeStorageUid && Object.keys(appState.halaqat || {}).length) {
       saveState(true);
     }
-    const cred = await _fbAuth.createUserWithEmailAndPassword(email, pass);
+    const cred = await runWithTimeout(_fbAuth.createUserWithEmailAndPassword(email, pass), 20000, "auth/timeout");
     const fbUser = cred.user;
 
     const [ownerUid, serverMasterKey, inviteObj] = await Promise.all([
@@ -37989,7 +38144,7 @@ async function handleRegisterSupervisor() {
     showToast(translateFirebaseAuthError(e));
   } finally {
     _isAuthFlowBusy = false;
-    setAuthBusy("btnAuthSupSubmit", false, "🏛️ إنشاء حساب المشرف وتوليد الكود");
+    setAuthBusy("btnAuthSupSubmit", false, "إنشاء حساب المشرف وتوليد الكود");
   }
 }
 
@@ -42963,5 +43118,5 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 
-<!-- Makin App v186 -->
+<!-- Makin App v187 -->
 </html>
