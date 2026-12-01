@@ -3307,6 +3307,93 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
 .ir-wk-days-chips-v182{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 @media (max-width: 380px){.ir-wk-days-chips-v182{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ir-wk-days-chips-v182 .ir-day-chip{justify-content:center;padding:6px 4px;font-size:11px;border-radius:9px;gap:4px}
+
+/* MAKIN v183: DECLUTTERED UX FOR POINTS STUDIO, POINTS MANAGER, ARCHIVE & ACTIVE SESSION */
+/* 1. Points & Stats Export Studio (#pointsReportModal) */
+#pointsReportModal{padding:10px!important}
+@media (max-width: 680px){#pointsReportModal{padding:0!important;align-items:flex-end!important}}
+#pointsReportModal .exec-modal-box{max-width:660px!important;max-height:94vh!important}
+@media (max-width: 680px){#pointsReportModal .exec-modal-box{max-width:100%!important;height:94vh!important;max-height:94vh!important;border-radius:20px 20px 0 0!important}}
+#pointsReportModal .exec-modal-body{padding:9px 11px 12px!important;background:var(--bg)}
+.pr-ctrl-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:8px 9px;margin-bottom:8px;box-shadow:0 1px 5px rgba(16,42,73,0.04)}
+.pr-ctrl-card .exec-picker-trigger{padding:6px 9px!important;border-radius:10px!important;margin-bottom:7px}
+.pr-ctrl-card .ept-ico{width:26px!important;height:26px!important;border-radius:8px!important}
+.pr-ctrl-card .ept-main{font-size:12.4px!important}
+.pr-ctrl-card .ept-sub{font-size:10.4px!important}
+.pr-ctrl-card .stats-cat-dock-5{margin-top:0!important;margin-bottom:7px!important}
+.pr-ctrl-card .stats-cat-btn{padding:5.5px 2px 5px!important;border-radius:10px!important}
+.pr-ctrl-card .stats-cat-btn .sc-ico{height:16px!important}
+.pr-ctrl-card .stats-cat-btn .sc-ico .mk-ico{width:15px!important;height:15px!important}
+.pr-ctrl-card .stats-cat-btn .sc-lbl{font-size:10.5px!important}
+.pr-mode-opt-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.pr-mode-seg-mini{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:2.5px;flex:1.15;min-width:165px}
+.pr-mode-seg-mini .sp-mode-tab{padding:5.5px 4px!important;font-size:11.2px!important;border-radius:7px!important;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.pr-mode-seg-mini .sp-mode-tab .mk-ico{width:13px;height:13px}
+.pr-subopts-inline{display:inline-flex;align-items:center;gap:3px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:2.5px;flex-shrink:0}
+.pr-subopts-inline .pill-sm{border:none;background:transparent;padding:4.5px 7px;font-size:10.8px;border-radius:6.5px}
+.pr-subopts-inline .pill-sm.on-slate{background:#142a46;color:#f6dc93}
+[data-theme="dark"] .pr-subopts-inline .pill-sm.on-slate{background:#c8a14b;color:#0f233c}
+.pr-footer-3{display:grid!important;grid-template-columns:1.35fr 1fr 0.85fr!important;gap:6px!important;padding:9px 11px calc(env(safe-area-inset-bottom,4px) + 9px)!important}
+
+/* 2. Points Program Manager (#programsModal) */
+#programsModal .pts-status-strip{padding:9px 11px!important;border-radius:13px!important;margin-bottom:8px!important}
+#programsModal .pts-ss-title{font-size:13.2px!important;gap:6px!important}
+#programsModal .pts-ss-title .mk-ico{width:15px;height:15px;color:#f4d98d}
+#programsModal .pts-kpi-3-v139{gap:6px!important;margin-bottom:8px!important}
+#programsModal .pts-kpi-card-v139{padding:7px 4px 6px!important;border-radius:11px!important}
+#programsModal .pts-kpi-card-v139 .pk-v{font-size:15px!important}
+#programsModal .pts-kpi-card-v139 .pk-l{font-size:10px!important}
+#programsModal .pts-subtabs-v139{margin-bottom:8px!important;padding:3px!important}
+#programsModal .pts-subtabs-v139 .pts-subtab-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:11.5px!important;padding:7px 3px!important}
+#programsModal .pts-subtabs-v139 .pts-subtab-btn .mk-ico{width:13.5px;height:13.5px}
+.pts-adv-drawer{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:8px}
+.pts-adv-drawer>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.8px;font-weight:800;color:var(--brand-slate);user-select:none}
+.pts-adv-drawer>summary::-webkit-details-marker{display:none}
+.pts-adv-drawer[open]>summary{margin-bottom:9px;padding-bottom:7px;border-bottom:1px dashed var(--line)}
+.pts-reset-slim{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:7px}
+.pts-reset-slim p{font-size:11.2px;color:var(--ink-700);font-weight:600;line-height:1.5}
+
+/* 3. Archive View (#view-archive) */
+.arc-head-v183{padding:10px 11px!important;margin-bottom:8px!important}
+.arc-head-v183 .phc-top{margin-bottom:8px!important}
+.arc-seg-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px}
+.arc-seg-3 .pill{border:none;background:transparent;padding:6px 4px;font-size:11.8px;border-radius:7.5px;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.arc-seg-3 .pill.on-slate{background:#142a46;color:#f6dc93;box-shadow:0 2px 6px rgba(20,42,70,0.18)}
+[data-theme="dark"] .arc-seg-3 .pill.on-slate{background:#c8a14b;color:#0f233c}
+.archive-month-hdr{padding:6px 10px!important;font-size:12.5px!important}
+.archive-card-v31{padding:9px 10px!important;margin-bottom:7px!important;border-radius:13px!important}
+.arc-date{font-size:13px!important}
+.arc-metrics{gap:4.5px!important;margin-bottom:7px!important}
+.arc-chip{font-size:11px!important;padding:2.5px 7px!important;border-radius:7px!important;background:var(--bg)!important;border:1px solid var(--line);color:var(--ink-700)!important;font-weight:700!important}
+.arc-chip.is-pres{background:var(--green-bg)!important;border-color:rgba(22,121,76,0.22);color:var(--green)!important}
+.arc-chip.is-abs{background:var(--red-bg)!important;border-color:rgba(185,34,34,0.22);color:var(--red)!important}
+.arc-chip.is-pts{background:#fdf9ef!important;border-color:#e5d29c;color:#8a5e10!important}
+[data-theme="dark"] .arc-chip.is-pts{background:#262012!important;border-color:#5e4918;color:#f4d98d!important}
+.arc-actions{padding-top:7px!important;gap:5px!important}
+.arc-actions .btn-sm{padding:6px 8px!important;font-size:11.6px!important;border-radius:9px!important}
+.arc-ico-btn{width:32px;height:32px;padding:0!important;border-radius:9px!important;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.arc-ico-btn .mk-ico,.st-del-icon-btn .mk-ico{width:14.5px;height:14.5px}
+
+/* 4. Active Session View (#view-session) */
+.pdn-day-pill.is-rev-day:not(.sel-daily):not(.sel-sat){border-color:rgba(184,145,46,0.45)}
+.pdn-rev-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#c8a14b;flex-shrink:0}
+.pdn-day-pill.sel-sat .pdn-rev-dot,.pdn-day-pill.sel-daily .pdn-rev-dot{background:#f6dc93}
+.pdn-util-btn .mk-ico{width:14.5px;height:14.5px}
+.ssb-zero-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--red-bg);border:1px solid rgba(185,34,34,0.28);border-radius:8px;padding:4px 8px;font-size:11px;font-weight:800;color:var(--red)}
+.ssb-zero-strip button{border:none;background:var(--red);color:#fff;border-radius:6px;padding:2px 8px;font-size:10.5px;font-weight:800;cursor:pointer}
+.modern-search-box .search-lead-ico{display:inline-flex;align-items:center;justify-content:center;color:var(--ink-500);opacity:0.8}
+.modern-search-box .search-lead-ico .mk-ico{width:15px;height:15px}
+.st-sub-tag{display:inline-block;font-size:9.8px;font-weight:800;padding:0.5px 5px;border-radius:5px;background:var(--brand-tint);color:var(--brand-slate);margin-left:3px;vertical-align:middle}
+.st-sub-tag.rev{background:#fef7e0;color:#8a5e10}
+[data-theme="dark"] .st-sub-tag.rev{background:#2b2412;color:#f4d274}
+.st-pts-badge{font-size:10.8px!important;padding:2px 6.5px!important;display:inline-flex!important;align-items:center;gap:2.5px}
+.st-pts-badge .mk-ico{width:10.5px;height:10.5px;color:#b8912e}
+.st-pts-badge.is-zero{opacity:0.55;background:var(--bg)!important;color:var(--ink-500)!important;border:1px solid var(--line)}
+.st-pts-badge.is-zero .mk-ico{color:var(--ink-500)}
+.wa-direct-btn,.queue-hand-btn{height:25px!important;min-width:26px!important;border-radius:7.5px!important;padding:0 6px!important}
+.wa-direct-btn .mk-ico,.queue-hand-btn .mk-ico{width:12.5px;height:12.5px}
+.qs-row-6 .pill,.qs-row-6 .quick-step-btn{border-color:var(--line-strong);background:var(--bg);color:var(--ink-900);padding:5.5px 2px!important;border-radius:8px!important}
+.qs-row-6 .quick-step-btn{background:var(--brand-tint);color:var(--brand-slate)}
 </style>
 </head>
 <body>
@@ -3869,7 +3956,7 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v182</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v183</span>
         </button>
       </div>
     </div>
@@ -3894,24 +3981,21 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
       <div id="sessionContent"></div>
     </section>
 
-    <!-- TAB 2: ARCHIVE -->
+    <!-- TAB 2: ARCHIVE (v183 CLEAN EXECUTIVE) -->
     <section id="view-archive" class="view">
-      <div class="page-head-card">
+      <div class="page-head-card arc-head-v183">
         <div class="phc-top">
-          <div class="phc-title">🗂️ الأرشيف <span class="phc-count" id="archiveCountBadge">0</span></div>
+          <div class="phc-title"><svg class="mk-ico" style="color:#c8a14b;" aria-hidden="true"><use href="#ico-archive"/></svg><span>الأرشيف</span><span class="phc-count" id="archiveCountBadge">0</span></div>
           <select id="archiveMonthFilter" onchange="renderArchiveView()" style="display:none;"></select>
           <button type="button" id="archiveMonthTrigger" class="exec-picker-trigger compact" onclick="openExecPicker('archiveMonth')">
-            <span class="ept-left"><span class="ept-ico slate">📅</span><span class="ept-txt"><span class="ept-main">جميع الأشهر</span></span></span>
+            <span class="ept-left"><span class="ept-ico slate"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-calendar"/></svg></span><span class="ept-txt"><span class="ept-main">جميع الأشهر</span></span></span>
             <span class="ept-right"><span class="ept-chev">▾</span></span>
           </button>
         </div>
-        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
-          <div class="pill-group" style="gap:5px;">
-            <button type="button" class="pill pill-sm on-slate" id="arcTypeAll" onclick="setArchiveTypeFilter('all')">الكل</button>
-            <button type="button" class="pill pill-sm" id="arcTypeDaily" onclick="setArchiveTypeFilter('daily')">📖 التسميع</button>
-            <button type="button" class="pill pill-sm" id="arcTypeSat" onclick="setArchiveTypeFilter('saturday')">📘 المراجعة</button>
-          </div>
-          <span class="badge b-green" style="font-size:10.5px;">✓ حفظ تلقائي كامل</span>
+        <div class="arc-seg-3">
+          <button type="button" class="pill pill-sm on-slate" id="arcTypeAll" onclick="setArchiveTypeFilter('all')">الكل</button>
+          <button type="button" class="pill pill-sm" id="arcTypeDaily" onclick="setArchiveTypeFilter('daily')">التسميع</button>
+          <button type="button" class="pill pill-sm" id="arcTypeSat" onclick="setArchiveTypeFilter('saturday')">المراجعة</button>
         </div>
       </div>
       <div id="archiveListWrap"></div>
@@ -5427,14 +5511,14 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
 <!-- ===== MODAL: HALAQA PROGRAMS & CUSTOM BOOKS MANAGER (v44) ===== -->
 <div class="modal-backdrop exec-modal-backdrop" id="programsModal" style="z-index:136;" onclick="if(event.target===this) closeModal('programsModal')">
   <div class="modal-box exec-modal-box" style="max-width:560px;">
-    <div class="exec-modal-hdr">
-      <div class="es-handle"></div>
+    <div class="exec-modal-hdr el-hdr-v166">
+      <div class="es-handle" style="margin:0 auto 7px;"></div>
       <div class="exec-modal-hdr-row">
         <div style="min-width:0; flex:1;">
-          <h3 id="programsModalHeading">⭐ برنامج النقاط والتحفيز</h3>
+          <h3 id="programsModalHeading">برنامج النقاط والتحفيز</h3>
           <div class="exec-modal-sub" id="programsModalSub">إدارة دورة النقاط، الرصيد السابق، ولائحة التوزيع</div>
         </div>
-        <button type="button" class="exec-modal-close" onclick="closeModal('programsModal')" aria-label="إغلاق">×</button>
+        <button type="button" class="el-hdr-icon-btn" onclick="closeModal('programsModal')" aria-label="إغلاق"><svg class="mk-ico" aria-hidden="true"><use href="#ico-x"/></svg></button>
       </div>
     </div>
 
@@ -5669,62 +5753,68 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
   </div>
 </div>
 
-<!-- ===== MODAL: 4-CATEGORY HONOR POSTERS & FULL SHEETS STUDIO (v76: POINTS | MEM | REV | ATT) ===== -->
-<div class="modal-backdrop" id="pointsReportModal" style="z-index:139;" onclick="if(event.target===this) closeModal('pointsReportModal')">
-  <div class="modal-box" style="max-width:670px; padding:15px;">
-    <div class="modal-header" style="margin-bottom:9px; padding-bottom:8px;">
-      <h3 id="prModalTitle" style="font-size:15px;">🏆 استوديو صور وملفات الإحصائيات</h3>
-      <button class="close-x" onclick="closeModal('pointsReportModal')">×</button>
-    </div>
-
-    <div style="margin-bottom:9px;">
-      <button type="button" id="prPeriodTrigger" class="exec-picker-trigger" onclick="openExecPicker('statsPeriod')">
-        <span class="ept-left"><span class="ept-ico green">📅</span><span class="ept-txt"><span class="ept-main">اختر الشهر / الفترة...</span><span class="ept-sub">فترة الكشف والإحصائيات</span></span></span>
-        <span class="ept-right"><span class="ept-pill">تغيير الشهر</span><span class="ept-chev">▾</span></span>
-      </button>
-    </div>
-
-    <div class="stats-cat-dock-5" id="prCatTabsRow" style="margin-top:0; margin-bottom:9px;">
-      <button type="button" class="stats-cat-btn cat-all" id="prCatBtn_all" onclick="setStatsExportCategory('all')"><span class="sc-ico">👑</span><span class="sc-lbl">الشامل</span></button>
-      <button type="button" class="stats-cat-btn cat-points on" id="prCatBtn_points" onclick="setStatsExportCategory('points')"><span class="sc-ico">⭐</span><span class="sc-lbl">النقاط</span></button>
-      <button type="button" class="stats-cat-btn cat-mem" id="prCatBtn_mem" onclick="setStatsExportCategory('mem')"><span class="sc-ico">📖</span><span class="sc-lbl">الحفظ</span></button>
-      <button type="button" class="stats-cat-btn cat-rev" id="prCatBtn_rev" onclick="setStatsExportCategory('rev')"><span class="sc-ico">🔄</span><span class="sc-lbl">المراجعة</span></button>
-      <button type="button" class="stats-cat-btn cat-att" id="prCatBtn_att" onclick="setStatsExportCategory('att')"><span class="sc-ico">✅</span><span class="sc-lbl">الحضور</span></button>
-    </div>
-
-    <div class="sp-mode-tabs" style="margin-bottom:9px;">
-      <button type="button" class="sp-mode-tab on" id="prTabPodiumBtn" onclick="setPointsReportMode('podium')">🏆 لوحة المتصدرين</button>
-      <button type="button" class="sp-mode-tab" id="prTabTableBtn" onclick="setPointsReportMode('table')">📋 كشف جميع الطلاب</button>
-    </div>
-
-    <div id="prTableOptsRow" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:9px;">
-      <span style="font-size:12px; font-weight:800; color:var(--ink-700);">نطاق الكشف:</span>
-      <div class="pill-group" style="gap:5px;">
-        <button type="button" class="pill pill-sm on-slate" id="prScopeEarnedBtn" onclick="setPointsTableScope('earned')">المُنجزون فقط</button>
-        <button type="button" class="pill pill-sm" id="prScopeAllBtn" onclick="setPointsTableScope('all')">جميع طلاب الحلقة</button>
+<!-- ===== MODAL: 4-CATEGORY HONOR POSTERS & FULL SHEETS STUDIO (v183 EXECUTIVE SHEET) ===== -->
+<div class="modal-backdrop exec-modal-backdrop" id="pointsReportModal" style="z-index:139;" onclick="if(event.target===this) closeModal('pointsReportModal')">
+  <div class="modal-box exec-modal-box">
+    <div class="exec-modal-hdr el-hdr-v166">
+      <div class="es-handle" style="margin:0 auto 7px;"></div>
+      <div class="exec-modal-hdr-row">
+        <button type="button" class="modal-back-btn on-dark" onclick="goBackFromModal('pointsReportModal')" title="رجوع خطوة للخلف" aria-label="رجوع">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </button>
+        <div style="min-width:0; flex:1;">
+          <h3 id="prModalTitle">لوحة الأوائل والنتائج</h3>
+          <div class="exec-modal-sub">تصدير صور عالية الدقة وملفات PDF</div>
+        </div>
+        <button type="button" class="el-hdr-icon-btn" onclick="closeModal('pointsReportModal')" aria-label="إغلاق"><svg class="mk-ico" aria-hidden="true"><use href="#ico-x"/></svg></button>
       </div>
     </div>
 
-    <div id="prPodiumOptsRow" style="display:none; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:9px;">
-      <span style="font-size:12px; font-weight:800; color:var(--ink-700);">عدد الأوائل باللوحة:</span>
-      <div class="pill-group" style="gap:5px;">
-        <button type="button" class="pill pill-sm" id="prTop3Btn" onclick="setPointsPodiumLimit(3)">أوائل 3</button>
-        <button type="button" class="pill pill-sm" id="prTop5Btn" onclick="setPointsPodiumLimit(5)">أوائل 5</button>
-        <button type="button" class="pill pill-sm on-slate" id="prTop10Btn" onclick="setPointsPodiumLimit(10)">أوائل 10</button>
+    <div class="exec-modal-body">
+      <div class="pr-ctrl-card">
+        <button type="button" id="prPeriodTrigger" class="exec-picker-trigger" onclick="openExecPicker('statsPeriod')">
+          <span class="ept-left"><span class="ept-ico green"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-calendar"/></svg></span><span class="ept-txt"><span class="ept-main">اختر الفترة...</span><span class="ept-sub">فترة الكشف والإحصائيات</span></span></span>
+          <span class="ept-right"><span class="ept-pill">تغيير</span><span class="ept-chev">▾</span></span>
+        </button>
+
+        <div class="stats-cat-dock-5" id="prCatTabsRow">
+          <button type="button" class="stats-cat-btn cat-all" id="prCatBtn_all" onclick="setStatsExportCategory('all')"><span class="sc-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-crown"/></svg></span><span class="sc-lbl">الشامل</span></button>
+          <button type="button" class="stats-cat-btn cat-points on" id="prCatBtn_points" onclick="setStatsExportCategory('points')"><span class="sc-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-star"/></svg></span><span class="sc-lbl">النقاط</span></button>
+          <button type="button" class="stats-cat-btn cat-mem" id="prCatBtn_mem" onclick="setStatsExportCategory('mem')"><span class="sc-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-book-open"/></svg></span><span class="sc-lbl">الحفظ</span></button>
+          <button type="button" class="stats-cat-btn cat-rev" id="prCatBtn_rev" onclick="setStatsExportCategory('rev')"><span class="sc-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span class="sc-lbl">المراجعة</span></button>
+          <button type="button" class="stats-cat-btn cat-att" id="prCatBtn_att" onclick="setStatsExportCategory('att')"><span class="sc-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-check-circle"/></svg></span><span class="sc-lbl">الحضور</span></button>
+        </div>
+
+        <div class="pr-mode-opt-row">
+          <div class="pr-mode-seg-mini">
+            <button type="button" class="sp-mode-tab on" id="prTabPodiumBtn" onclick="setPointsReportMode('podium')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-trophy"/></svg><span>الأوائل</span></button>
+            <button type="button" class="sp-mode-tab" id="prTabTableBtn" onclick="setPointsReportMode('table')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-table"/></svg><span>الكشف</span></button>
+          </div>
+
+          <div id="prTableOptsRow" class="pr-subopts-inline" style="display:flex;">
+            <button type="button" class="pill pill-sm on-slate" id="prScopeEarnedBtn" onclick="setPointsTableScope('earned')">المُنجزون</button>
+            <button type="button" class="pill pill-sm" id="prScopeAllBtn" onclick="setPointsTableScope('all')">الكل</button>
+          </div>
+
+          <div id="prPodiumOptsRow" class="pr-subopts-inline" style="display:none;">
+            <button type="button" class="pill pill-sm" id="prTop3Btn" onclick="setPointsPodiumLimit(3)">أوائل 3</button>
+            <button type="button" class="pill pill-sm" id="prTop5Btn" onclick="setPointsPodiumLimit(5)">أوائل 5</button>
+            <button type="button" class="pill pill-sm on-slate" id="prTop10Btn" onclick="setPointsPodiumLimit(10)">أوائل 10</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="poster-preview-shell" id="prPreviewScroll" style="margin-bottom:0;">
+        <div class="poster-scale-host" id="prScaleHost">
+          <div id="prPaperWrap"></div>
+        </div>
       </div>
     </div>
 
-    <div class="poster-preview-shell" id="prPreviewScroll" style="margin-bottom:10px;">
-      <div class="poster-scale-host" id="prScaleHost">
-        <div id="prPaperWrap"></div>
-      </div>
-    </div>
-
-    <div class="cert-actions-grid">
-      <button type="button" class="btn btn-primary" onclick="exportPointsReportPNG()">📸 حفظ صورة HD</button>
-      <button type="button" class="btn btn-soft" onclick="exportPointsReportPDF()">📑 حفظ ملف PDF</button>
-      <button type="button" class="btn btn-success" onclick="copyCurrentStatsCategoryWA()">💬 نسخ للواتساب</button>
-      <button type="button" class="btn btn-outline" onclick="closeModal('pointsReportModal')">إغلاق</button>
+    <div class="exec-modal-footer pr-footer-3">
+      <button type="button" class="el-btn el-btn-navy el-btn-sm" onclick="exportPointsReportPNG()"><svg class="mk-ico" aria-hidden="true"><use href="#ico-image"/></svg><span>حفظ صورة HD</span></button>
+      <button type="button" class="el-btn el-btn-soft el-btn-sm" onclick="exportPointsReportPDF()"><svg class="mk-ico" aria-hidden="true"><use href="#ico-file-pdf"/></svg><span>PDF</span></button>
+      <button type="button" class="el-btn el-btn-green el-btn-sm" onclick="copyCurrentStatsCategoryWA()"><svg class="mk-ico" aria-hidden="true"><use href="#ico-copy"/></svg><span>واتساب</span></button>
     </div>
   </div>
 </div>
@@ -17296,7 +17386,7 @@ function renderArchiveView() {
   let html = "";
   Object.entries(groups).forEach(([monthName, list]) => {
     html += `<div class="archive-month-group">
-      <div class="archive-month-hdr"><span>📅 ${escapeHtml(monthName)}</span><span class="badge b-slate">${list.length} جلسة</span></div>`;
+      <div class="archive-month-hdr"><span style="display:inline-flex; align-items:center; gap:6px;">${mkIcon("calendar", "sm")} ${escapeHtml(monthName)}</span><span class="badge b-slate">${list.length} جلسة</span></div>`;
     list.forEach(s => {
       let pres = 0, abs = 0, pts = 0, memPgs = 0, revPgs = 0;
       h.students.forEach(st => {
@@ -17324,19 +17414,19 @@ function renderArchiveView() {
           <div style="display:flex; gap:4px; align-items:center;">${carryBadge}${typeBadge}</div>
         </div>
         <div class="arc-metrics">
-          <span class="arc-chip">✅ حضور: <b>${pres}</b></span>
-          <span class="arc-chip">❌ غياب: <b>${abs}</b></span>
-          ${memPgs > 0 ? `<span class="arc-chip">📖 حفظ: <b>${formatNum(memPgs)} ص</b></span>` : ''}
-          ${revPgs > 0 ? `<span class="arc-chip">🔄 مراجعة: <b>${formatNum(revPgs)} ص</b></span>` : ''}
-          ${isPointsEnabled(h) ? `<span class="arc-chip">⭐ <b>${pts}</b></span>` : ""}
+          <span class="arc-chip is-pres">حضور <b>${pres}</b></span>
+          <span class="arc-chip ${abs > 0 ? 'is-abs' : ''}">غياب <b>${abs}</b></span>
+          ${memPgs > 0 ? `<span class="arc-chip">حفظ <b>${formatNum(memPgs)} ص</b></span>` : ''}
+          ${revPgs > 0 ? `<span class="arc-chip">مراجعة <b>${formatNum(revPgs)} ص</b></span>` : ''}
+          ${isPointsEnabled(h) ? `<span class="arc-chip is-pts"><b>${pts}</b> نقطة</span>` : ""}
         </div>
         <div class="arc-actions">
           <div style="display:flex; gap:5px; flex:1;">
-            <button class="btn btn-primary btn-sm" style="flex:1;" onclick="openArchivedForEdit('${s.id}')">✏️ فتح للتعديل</button>
-            <button class="btn btn-soft btn-sm" style="flex:1;" onclick="openArchivedReport('${s.id}')">📄 التقرير</button>
+            <button class="btn btn-primary btn-sm" style="flex:1;" onclick="openArchivedForEdit('${s.id}')">${mkIcon("edit", "sm")} فتح للتعديل</button>
+            <button class="btn btn-soft btn-sm" style="flex:1;" onclick="openArchivedReport('${s.id}')">${mkIcon("file-text", "sm")} التقرير</button>
           </div>
-          <button class="btn btn-outline btn-sm" style="padding:6px 8px;" onclick="toggleCarrySessionToNextMonth('${s.id}')" title="${isCarried ? 'إعادة للشهر الأصلي' : 'ضم للشهر التالي'}">${isCarried ? '↩️' : '↗️'}</button>
-          <button class="st-del-icon-btn" onclick="deleteSessionById('${s.id}')" title="حذف الجلسة">🗑️</button>
+          <button class="btn btn-outline btn-sm arc-ico-btn" onclick="toggleCarrySessionToNextMonth('${s.id}')" title="${isCarried ? 'إعادة للشهر الأصلي' : 'ضم للشهر التالي'}">${mkIcon(isCarried ? "refresh" : "share", "sm")}</button>
+          <button class="st-del-icon-btn" onclick="deleteSessionById('${s.id}')" title="حذف الجلسة">${mkIcon("trash", "sm")}</button>
         </div>
       </div>`;
     });
@@ -19206,6 +19296,13 @@ function openDayOptionsModal() {
       </button>
     ` : ''}
 
+    ${(!isNC && isPointsEnabled(getActiveHalaqa())) ? `
+      <button type="button" class="day-opt-btn" style="${s.pointsZeroed ? 'border-color:rgba(185,34,34,0.35); background:var(--red-bg); color:var(--red);' : ''}" onclick="closeModal('dayOptionsModal'); toggleZeroCurrentSessionPoints();">
+        <span>${s.pointsZeroed ? '↺ إلغاء تصفير نقاط هذا اليوم' : '⭐ تصفير نقاط هذا اليوم (0 نقطة للجميع)'}</span>
+        <span>${s.pointsZeroed ? '↺' : '›'}</span>
+      </button>
+    ` : ''}
+
     ${!isNC ? `
       <button type="button" class="day-opt-btn" style="border-color:rgba(22,121,76,0.35); background:var(--green-bg); color:var(--green);" onclick="closeModal('dayOptionsModal'); toggleSessionFinalized(${!s.finalized});">
         <span>${s.finalized ? '🔓 الجلسة مُغلقة — إعادة فتحها' : '✅ إنهاء الجلسة وفتح اليوم القادم'}</span>
@@ -19326,9 +19423,9 @@ function renderTodayBanner() {
     dateSub = isTodaySess
       ? `${curHj.year} هـ • اليوم`
       : `تاريخ اليوم: ${todShort}`;
-    if (cur.noClass) { modeLbl = "🚫 عطلة"; modeCls = "is-nc"; }
-    else if (cur.type === "saturday") { modeLbl = "📘 مراجعة"; modeCls = "is-sat"; }
-    else { modeLbl = "📖 تسميع"; modeCls = ""; }
+    if (cur.noClass) { modeLbl = "عطلة"; modeCls = "is-nc"; }
+    else if (cur.type === "saturday") { modeLbl = "مراجعة"; modeCls = "is-sat"; }
+    else { modeLbl = "تسميع"; modeCls = ""; }
   }
 
   // Always show the EXACT configured class days for the active week (consistent across ALL months!)
@@ -19354,8 +19451,8 @@ function renderTodayBanner() {
     const mShort = (HIJRI_MONTHS[d.hj.month] || "").split(" ")[0];
     const numLabel = compactNum ? `${d.hj.day} ${mShort}` : (activeClassDows.length <= 4 ? `${d.hj.day} ${mShort}` : `${d.hj.day}`);
 
-    return `<button type="button" class="pdn-day-pill ${todayCls} ${dataCls} ${ncCls} ${lockCls} ${doneCls} ${selCls}" onclick="onNavDayPillClick('${d.iso}');" title="${isLocked ? 'مقفول حتى إتمام اليوم الحالي' : (isCompletedDay ? 'يوم مكتمل — اضغط للتعديل' : escapeHtml(d.hj.fullText))}">
-      <span class="pdn-dp-name">${isLocked ? '🔒 ' : ''}${isCompletedDay ? '<span class="pdn-done-chk" aria-label="مكتمل">✓</span> ' : ''}${escapeHtml(shortName)}${!isLocked && isRevDay ? ' <span style="font-size:10px;">📘</span>' : ''}</span>
+    return `<button type="button" class="pdn-day-pill ${todayCls} ${dataCls} ${ncCls} ${lockCls} ${doneCls} ${isRevDay ? 'is-rev-day' : ''} ${selCls}" onclick="onNavDayPillClick('${d.iso}');" title="${isLocked ? 'مقفول حتى إتمام اليوم الحالي' : (isCompletedDay ? 'يوم مكتمل — اضغط للتعديل' : escapeHtml(d.hj.fullText))}">
+      <span class="pdn-dp-name">${isLocked ? mkIcon("lock", "sm") + ' ' : ''}${isCompletedDay ? '<span class="pdn-done-chk" aria-label="مكتمل">✓</span> ' : ''}${escapeHtml(shortName)}${!isLocked && isRevDay ? ' <span class="pdn-rev-dot" title="يوم مراجعة"></span>' : ''}</span>
       <span class="pdn-dp-num">${escapeHtml(numLabel)}</span>
       ${!isCompletedDay ? '<span class="pdn-dp-dot"></span>' : ''}
     </button>`;
@@ -19414,7 +19511,7 @@ function renderTodayBanner() {
       </button>
       <div class="pdn-utils">
         ${showTodayBtn ? `<button type="button" class="pdn-util-btn" onclick="jumpToTodayWeek()" title="العودة لأسبوع اليوم">اليوم</button>` : ''}
-        <button type="button" class="pdn-util-btn ${weekCalendarExpanded ? 'on' : ''}" onclick="calendarMonthShift=0; toggleWeekCalendar();" title="جدول أيام الشهر">📅</button>
+        <button type="button" class="pdn-util-btn ${weekCalendarExpanded ? 'on' : ''}" onclick="calendarMonthShift=0; toggleWeekCalendar();" title="جدول أيام الشهر" aria-label="التقويم">${mkIcon("calendar")}</button>
         <button type="button" class="pdn-util-btn" onclick="openDayOptionsModal()" title="خيارات الجلسة">⋮</button>
       </div>
     </div>
@@ -19526,7 +19623,7 @@ function renderSessionView() {
         <div id="sessionStatusBar" class="slim-status-bar">${statusHtml}</div>
         <div class="session-search-panel">
           <div class="search-input-wrap modern-search-box">
-            <span class="search-lead-ico" aria-hidden="true">🔍</span>
+            <span class="search-lead-ico" aria-hidden="true">${mkIcon("search")}</span>
             <input type="text" inputmode="text" enterkeyhint="done" id="sessionSearchInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="ابحث باسم الطالب..." value="${escapeHtml(currentSearch)}" onfocus="startSearchInputWatch(this, onSessionSearchInput)" onblur="stopSearchInputWatch()" oninput="onSessionSearchInput(this.value)" oncompositionupdate="onSessionSearchKey(this, event)" oncompositionend="onSessionSearchInput(this.value)" onkeyup="onSessionSearchKey(this, event)" onkeydown="onSessionSearchKey(this, event)" onchange="onSessionSearchInput(this.value)">
             <span id="sessionSearchCount" class="search-count-pill" style="display:none;"></span>
             <button type="button" id="sessionSearchClear" class="search-clear-btn" style="display:${currentSearch ? 'inline-flex' : 'none'};" onclick="clearSessionSearch()" aria-label="مسح البحث">×</button>
@@ -19623,8 +19720,8 @@ function buildSingleStudentCardHtml(h, s, item, _prePrevCandidates, _preRelevant
   const recSubText = isRashidi
     ? `الرشيدي: ص ${r.rashidiFrom || st.rashidiPage || 1}${r.rashidiTo && Number(r.rashidiTo) !== Number(r.rashidiFrom || st.rashidiPage || 1) ? '–' + r.rashidiTo : ''}`
     : (s.type === "daily"
-      ? [r.recIsSard && r.sardJuz ? `📚 سرد ${formatJuzCompactLabel(r.sardJuz)}` : (r.recIsSabr && r.sabrJuz ? `🎓 سبر ${formatJuzCompactLabel(r.sabrJuz)}` : formatSegmentsInline(getSegments(r, "rec"))), _exSardCardTxt, dRevCardLbl ? `📘 ${dRevCardLbl}${dRevCardEv}` : ""].filter(Boolean).join(" • ")
-      : [r.minText ? `صغرى: ${r.minText}` : "", r.majFrom ? `كبرى: ${formatMajStripDisplay(r.majFrom, r.majTo)}` : "", _satRecCardTxt, _exSardCardTxt].filter(Boolean).join(" • "));
+      ? [r.recIsSard && r.sardJuz ? `سرد ${formatJuzCompactLabel(r.sardJuz)}` : (r.recIsSabr && r.sabrJuz ? `سبر ${formatJuzCompactLabel(r.sabrJuz)}` : formatSegmentsInline(getSegments(r, "rec"))), _exSardCardTxt ? _exSardCardTxt.replace(/^📚\s*/, '') : "", dRevCardLbl ? `مراجعة: ${dRevCardLbl}${dRevCardEv}` : ""].filter(Boolean).join(" • ")
+      : [r.minText ? `صغرى: ${r.minText}` : "", r.majFrom ? `كبرى: ${formatMajStripDisplay(r.majFrom, r.majTo)}` : "", _satRecCardTxt ? _satRecCardTxt.replace(/^📖\s*/, '') : "", _exSardCardTxt ? _exSardCardTxt.replace(/^📚\s*/, '') : ""].filter(Boolean).join(" • "));
 
   const hwSubText = isRashidi
     ? (r.hwRashidiFrom ? `ص ${r.hwRashidiFrom}${r.hwRashidiTo && Number(r.hwRashidiTo) !== Number(r.hwRashidiFrom) ? '–' + r.hwRashidiTo : ''}` : "")
@@ -19635,13 +19732,13 @@ function buildSingleStudentCardHtml(h, s, item, _prePrevCandidates, _preRelevant
         : (r.nextMajSabrJuz ? `🎓 سبر ${getJuzByName(r.nextMajSabrJuz)?.shortName || r.nextMajSabrJuz}` : (r.nextMajFrom ? formatMajStripDisplay(r.nextMajFrom, r.nextMajTo) : ""))));
 
   const attn = getStudentAttentionAlert(h, s, st.id, _preRelevantAttn);
-  let memTag = isRashidi ? `<span class="attn-tag rashidi">🔤 رشيدي</span>` : "";
+  let memTag = isRashidi ? `<span class="attn-tag rashidi">رشيدي</span>` : "";
   if (attn) {
     memTag += `<span class="attn-tag ${attn.type === 'absent' ? 'abs' : 'rep'}">${attn.shortBadge}</span>`;
   } else if (hint.hadHwSabr || r.hwSabrJuz || r.sabrJuz) {
-    memTag += `<span class="mem-hint-tag sabr">🎓 سبر</span>`;
+    memTag += `<span class="mem-hint-tag sabr">سبر</span>`;
   } else if (hint.hadRepeat && isPend) {
-    memTag += `<span class="mem-hint-tag rep">🔁 إعادة</span>`;
+    memTag += `<span class="mem-hint-tag rep">إعادة</span>`;
   }
 
   let statusBadge = "";
@@ -19663,10 +19760,10 @@ function buildSingleStudentCardHtml(h, s, item, _prePrevCandidates, _preRelevant
   const lateTag = r.attendance === "متأخر" ? `<span class="badge b-orange">متأخر</span>` : "";
 
   const waQuickBtn = st.phone && String(st.phone).replace(/[^0-9]/g, "").length >= 7
-    ? `<button type="button" class="wa-direct-btn" onclick="event.stopPropagation(); openStudentWaHub('${st.id}');" title="إرسال مباشر لواتساب الطالب">💬</button>`
+    ? `<button type="button" class="wa-direct-btn" onclick="event.stopPropagation(); openStudentWaHub('${st.id}');" title="إرسال مباشر لواتساب الطالب" aria-label="واتساب">${mkIcon("message")}</button>`
     : "";
   const queueBtn = !isDone
-    ? `<button type="button" class="queue-hand-btn ${qPos >= 0 ? 'in-q' : (dPos >= 0 ? 'in-def' : '')}" onclick="event.stopPropagation(); toggleStudentQueue('${st.id}');" title="${qPos >= 0 ? 'اضغط لتأجيل دوره لآخر الطابور' : (dPos >= 0 ? 'مؤجّل لآخر الدور — اضغط لإلغاء التأجيل' : 'إضافة لدور التسميع بالترتيب')}">${dPos >= 0 ? '↩️ مؤجّل' : `✋${qPos >= 0 ? ` ${qPos + 1}` : ''}`}</button>`
+    ? `<button type="button" class="queue-hand-btn ${qPos >= 0 ? 'in-q' : (dPos >= 0 ? 'in-def' : '')}" onclick="event.stopPropagation(); toggleStudentQueue('${st.id}');" title="${qPos >= 0 ? 'اضغط لتأجيل دوره لآخر الطابور' : (dPos >= 0 ? 'مؤجّل لآخر الدور — اضغط لإلغاء التأجيل' : 'إضافة لدور التسميع بالترتيب')}">${dPos >= 0 ? 'مؤجّل' : `${mkIcon("clock")}${qPos >= 0 ? ` ${qPos + 1}` : ''}`}</button>`
     : "";
 
   // Show 1-tap quick-eval strip ONLY for pending / not-yet-completed students (eliminates duplication & doubles visible students!)
@@ -19716,10 +19813,11 @@ function buildSingleStudentCardHtml(h, s, item, _prePrevCandidates, _preRelevant
 
   const subLinesHtml = (recSubText || (!isAbs && hwSubText))
     ? `<div class="st-sub-lines">
-        ${recSubText ? `<div class="st-sub-line">📖 ${escapeHtml(recSubText)}</div>` : ''}
-        ${!isAbs && hwSubText ? `<div class="st-sub-line hw-line">📌 ${s.type === "saturday" && !r.manualSatHw ? 'القادم:' : 'الواجب:'} <b>${escapeHtml(hwSubText)}</b></div>` : ''}
+        ${recSubText ? `<div class="st-sub-line">${escapeHtml(recSubText)}</div>` : ''}
+        ${!isAbs && hwSubText ? `<div class="st-sub-line hw-line"><span class="st-sub-tag">${s.type === "saturday" && !r.manualSatHw ? 'القادم' : 'الواجب'}</span><b>${escapeHtml(hwSubText)}</b></div>` : ''}
       </div>`
     : '';
+  const _ptsNum = Number(r.points) || 0;
 
   return `<div class="st-card ${stClass} ${isDone ? 'is-compact-done' : ''} ${qPos >= 0 ? 'in-queue' : (dPos >= 0 ? 'in-deferred' : '')} ${isOpen ? 'eval-active' : ''}" id="card_${st.id}" data-st-name="${escapeHtml(normalizeSearchArabic(st.name))}" data-is-done="${isDone ? '1' : '0'}" data-is-abs="${isAbs ? '1' : '0'}">
     <div class="st-head" onclick="toggleCard('${st.id}')">
@@ -19732,7 +19830,7 @@ function buildSingleStudentCardHtml(h, s, item, _prePrevCandidates, _preRelevant
       </div>
       <div class="badges-wrap">
         ${waQuickBtn}${queueBtn}${lateTag}${statusBadge}
-        ${isPointsEnabled(h) ? `<span class="badge b-slate st-pts-badge">⭐ ${r.points || 0}</span>` : ''}
+        ${isPointsEnabled(h) ? `<span class="badge b-slate st-pts-badge ${_ptsNum === 0 ? 'is-zero' : ''}">${mkIcon("star")} ${_ptsNum}</span>` : ''}
       </div>
     </div>
     ${quickStrip}
@@ -19758,11 +19856,11 @@ function buildSessionStatusBarHtml(s, doneCnt, totalSt, absCnt, pendingCnt, done
       </div>
       <div class="ssb-primary-acts">${primaryActs}</div>
     </div>
-    <div class="${ptsOn ? 'ssb-tools-4' : 'ssb-tools-3'}">
+    ${(ptsOn && isZeroed) ? `<div class="ssb-zero-strip"><span>نقاط هذا اليوم مُصفّرة للجميع (0 نقطة)</span><button type="button" onclick="toggleZeroCurrentSessionPoints()">إلغاء التصفير ↺</button></div>` : ''}
+    <div class="ssb-tools-3">
       <button type="button" class="ssb-tool-btn" onclick="${prefillCall}" title="تحديث وتعبئة الواجبات تلقائياً">${mkIcon("refresh")} الواجبات</button>
       <button type="button" class="ssb-tool-btn ${hasDL ? 'is-done' : ''}" onclick="openSessionLessonsModal()" title="تسجيل دروس استهداء والحديث والنشاطات">${mkIcon("book-open")} الدروس${hasDL ? ' ✓' : ''}</button>
-      <button type="button" class="ssb-tool-btn" onclick="openQuickAttendanceModal()" title="التفقد السريع للحضور والغياب">${mkIcon("zap")} تفقد</button>
-      ${ptsOn ? `<button type="button" class="ssb-tool-btn ${isZeroed ? 'is-zeroed' : ''}" onclick="toggleZeroCurrentSessionPoints()" title="${isZeroed ? 'نقاط اليوم مُصفّرة — اضغط لإعادة الاحتساب' : 'تصفير نقاط جميع الطلاب لهذا اليوم فقط'}">${mkIcon("star")} ${isZeroed ? 'نقاط: 0 ↺' : 'تصفير النقاط'}</button>` : ''}
+      <button type="button" class="ssb-tool-btn" onclick="openQuickAttendanceModal()" title="التفقد السريع للحضور والغياب">${mkIcon("zap")} التفقد السريع</button>
     </div>
     <div class="ssb-prog-line"><div class="ssb-prog-fill" style="width:${donePct}%;"></div></div>`;
 }
@@ -26856,7 +26954,7 @@ function renderProgramsModalBody() {
   const progs = ensureHalaqaPrograms(h);
 
   if (_activeProgTab === "points") {
-    if (headingEl) headingEl.textContent = "⭐ برنامج النقاط والتحفيز";
+    if (headingEl) headingEl.textContent = "برنامج النقاط والتحفيز";
     if (subEl) subEl.textContent = "إدارة دورة النقاط، الرصيد السابق، ولائحة التوزيع";
     const ptsOn = isPointsEnabled(h);
     const cyc = getPointsCycleStatus(h);
@@ -26876,7 +26974,7 @@ function renderProgramsModalBody() {
     const durShortVal = cyc.expired
       ? "انتهت"
       : (cyc.hasDuration ? `${Math.max(0, cyc.daysLeft)} يوم` : "مفتوحة");
-    const durShortLbl = cyc.expired ? "⏰ حالة الدورة" : (cyc.hasDuration ? "⏳ المتبقي" : "♾️ المدة");
+    const durShortLbl = cyc.expired ? "حالة الدورة" : (cyc.hasDuration ? "المتبقي" : "المدة");
 
     let subBodyHtml = "";
 
@@ -26932,26 +27030,31 @@ function renderProgramsModalBody() {
         </details>` : "";
 
       subBodyHtml = `
-        <div class="exec-card" style="margin-bottom:9px;">
-          <div class="exec-card-ttl" style="margin-bottom:8px;">
-            <span>⏳ مدة دورة النقاط</span>
-            ${statusBadge}
+        <div class="exec-card" style="margin-bottom:8px;">
+          <div class="exec-card-ttl" style="margin-bottom:7px;">
+            <span style="display:inline-flex; align-items:center; gap:6px;">${mkIcon("clock", "sm")} مدة دورة النقاط</span>
           </div>
           ${progBarHtml}
           <div class="pts-dur-grid-4">${durBtns}</div>
-          <button type="button" class="pts-dur-open-btn ${isOpenDurActive ? 'on' : ''}" onclick="setPointsCycleDurationPreset(0)">
-            <span>♾️</span><span>دورة مفتوحة (بدون تاريخ نهاية)</span>
+          <button type="button" class="pts-dur-open-btn ${isOpenDurActive ? 'on' : ''}" style="margin-bottom:0;" onclick="setPointsCycleDurationPreset(0)">
+            <span>دورة مفتوحة (بدون تاريخ نهاية)</span>
           </button>
+        </div>
+
+        <details class="pts-adv-drawer">
+          <summary>
+            <span style="display:inline-flex; align-items:center; gap:6px;">${mkIcon("sliders", "sm")} التواريخ وتصفير الدورة</span>
+            <span style="font-size:11px; color:var(--blue);">خيارات ▾</span>
+          </summary>
           <div class="pts-dates-grid">
             <div class="field"><label>تاريخ البداية</label><input type="date" value="${escapeHtml(pc.startDate || '')}" onchange="onPointsCycleDateChange('startDate', this.value)"></div>
             <div class="field"><label>تاريخ النهاية (اختياري)</label><input type="date" value="${escapeHtml(pc.endDate || '')}" onchange="onPointsCycleDateChange('endDate', this.value)"></div>
           </div>
-        </div>
-
-        <div class="pts-reset-card-v139">
-          <div class="pts-reset-info">🔄 <b>بدء دورة جديدة من الصفر:</b> يحفظ أوائل الدورة الحالية في الأرشيف ويعيد عدّاد كل طالب إلى <b>0</b> دون حذف أي تقرير سابق.</div>
-          <button type="button" class="pts-reset-btn" onclick="resetPointsCycleFromZero(true)">🔄 تصفير وبدء دورة جديدة</button>
-        </div>
+          <div class="pts-reset-slim">
+            <p><b>بدء دورة جديدة من الصفر:</b> يحفظ أوائل الدورة الحالية في الأرشيف ويعيد عدّاد كل طالب إلى 0 دون حذف أي تقرير سابق.</p>
+            <button type="button" class="el-btn el-btn-danger el-btn-sm" style="width:100%;" onclick="resetPointsCycleFromZero(true)">${mkIcon("refresh")}<span>تصفير وبدء دورة جديدة</span></button>
+          </div>
+        </details>
         ${histHtml}
       `;
     } else if (subTab === "past") {
@@ -27032,11 +27135,11 @@ function renderProgramsModalBody() {
     body.innerHTML = `
       <div class="pts-status-strip ${ptsOn ? '' : 'is-off'}">
         <div class="pts-ss-info">
-          <div class="pts-ss-title">⭐ ${escapeHtml(pc.cycleName || 'الدورة الحالية')}</div>
+          <div class="pts-ss-title">${mkIcon("star")}<span>${escapeHtml(pc.cycleName || 'الدورة الحالية')}</span></div>
           <div class="pts-ss-sub">${ptsOn ? 'نشط في البطاقات والتقارير ولوحة الشرف' : 'متوقف حالياً — يمكنك تفعيله متى شئت'}</div>
         </div>
         <button type="button" class="pts-ss-toggle ${ptsOn ? 'on' : ''}" onclick="togglePointsMode();">
-          <span>${ptsOn ? '✓ مفعّل' : 'موقّف'}</span>
+          <span>${ptsOn ? 'مفعّل' : 'موقّف'}</span>
           <span class="m-switch ${ptsOn ? 'on' : ''}" aria-hidden="true"></span>
         </button>
       </div>
@@ -27044,7 +27147,7 @@ function renderProgramsModalBody() {
       <div class="pts-kpi-3-v139">
         <div class="pts-kpi-card-v139 gold">
           <div class="pk-v">${cycTotals.totalPoints}</div>
-          <div class="pk-l">🏆 نقاط الدورة</div>
+          <div class="pk-l">نقاط الدورة</div>
         </div>
         <div class="pts-kpi-card-v139 ${cyc.expired ? 'warn' : ''}">
           <div class="pk-v">${durShortVal}</div>
@@ -27052,14 +27155,14 @@ function renderProgramsModalBody() {
         </div>
         <div class="pts-kpi-card-v139 green">
           <div class="pk-v" id="ptsPastTotalBadge"><span dir="ltr">+${cyc.totalPastPoints}</span></div>
-          <div class="pk-l">➕ رصيد سابق</div>
+          <div class="pk-l">رصيد سابق</div>
         </div>
       </div>
 
       <div class="pts-subtabs-v139">
-        <button type="button" class="pts-subtab-btn ${subTab === 'cycle' ? 'on' : ''}" onclick="setPointsModalSubTab('cycle')">⏳ الدورة والمدة</button>
-        <button type="button" class="pts-subtab-btn ${subTab === 'past' ? 'on' : ''}" onclick="setPointsModalSubTab('past')">➕ نقاط سابقة</button>
-        <button type="button" class="pts-subtab-btn ${subTab === 'guide' ? 'on' : ''}" onclick="setPointsModalSubTab('guide')">📋 اللائحة</button>
+        <button type="button" class="pts-subtab-btn ${subTab === 'cycle' ? 'on' : ''}" onclick="setPointsModalSubTab('cycle')">${mkIcon("clock")}<span>الدورة</span></button>
+        <button type="button" class="pts-subtab-btn ${subTab === 'past' ? 'on' : ''}" onclick="setPointsModalSubTab('past')">${mkIcon("plus")}<span>نقاط سابقة</span></button>
+        <button type="button" class="pts-subtab-btn ${subTab === 'guide' ? 'on' : ''}" onclick="setPointsModalSubTab('guide')">${mkIcon("file-text")}<span>اللائحة</span></button>
       </div>
 
       ${subBodyHtml}
@@ -27068,8 +27171,8 @@ function renderProgramsModalBody() {
     if (footer) {
       footer.style.display = "grid";
       footer.innerHTML = `
-        <button type="button" class="btn btn-primary" onclick="closeModal('programsModal'); openPointsReportModal('table');">📋 جدول النقاط</button>
-        <button type="button" class="btn btn-soft" onclick="closeModal('programsModal'); openPointsReportModal('podium');">🏆 لوحة الأوائل</button>
+        <button type="button" class="el-btn el-btn-navy el-btn-sm" onclick="closeModal('programsModal'); openPointsReportModal('table');">${mkIcon("table")}<span>جدول النقاط</span></button>
+        <button type="button" class="el-btn el-btn-soft el-btn-sm" onclick="closeModal('programsModal'); openPointsReportModal('podium');">${mkIcon("trophy")}<span>لوحة الأوائل</span></button>
       `;
     }
     return;
@@ -29998,23 +30101,23 @@ function renderPointsReportModal() {
   });
 
   const modalTitleEl = document.getElementById("prModalTitle");
-  if (modalTitleEl) modalTitleEl.textContent = `${ds.title} — تصدير HD`;
+  if (modalTitleEl) modalTitleEl.textContent = ds.title;
 
   const prPerBtn = document.getElementById("prPeriodTrigger");
   if (prPerBtn) {
     const isCyc = m === "POINTS_CYCLE";
     const isAll = m === "ALL";
     const icoCls = isCyc ? "gold" : (isAll ? "slate" : "green");
-    const icoTxt = isCyc ? "⭐" : (isAll ? "📊" : "📅");
-    const subTxt = `${formatArabicSessionCount(totals.sessionsCount)}${totals.extraDays > 0 ? ' (شامل الرصيد السابق ✓)' : ''}`;
+    const icoName = isCyc ? "star" : (isAll ? "bar-chart" : "calendar");
+    const subTxt = `${formatArabicSessionCount(totals.sessionsCount)}${totals.extraDays > 0 ? ' • شامل الرصيد السابق' : ''}`;
     prPerBtn.innerHTML = `<span class="ept-left">
-      <span class="ept-ico ${icoCls}">${icoTxt}</span>
+      <span class="ept-ico ${icoCls}">${mkIcon(icoName, "sm")}</span>
       <span class="ept-txt">
         <span class="ept-main">${escapeHtml(periodLbl)}</span>
         <span class="ept-sub">${escapeHtml(subTxt)}</span>
       </span>
     </span>
-    <span class="ept-right"><span class="ept-pill ${isCyc ? 'gold' : 'ok'}">تغيير الشهر</span><span class="ept-chev">▾</span></span>`;
+    <span class="ept-right"><span class="ept-pill ${isCyc ? 'gold' : 'ok'}">تغيير</span><span class="ept-chev">▾</span></span>`;
   }
 
   document.getElementById("prTabTableBtn")?.classList.toggle("on", _prMode === "table");
@@ -36097,7 +36200,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v182";
+const TIBYAN_APP_VERSION = "v183";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -42023,5 +42126,5 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 
-<!-- Makin App v182 -->
+<!-- Makin App v183 -->
 </html>
