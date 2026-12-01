@@ -3394,6 +3394,50 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
 .wa-direct-btn .mk-ico,.queue-hand-btn .mk-ico{width:12.5px;height:12.5px}
 .qs-row-6 .pill,.qs-row-6 .quick-step-btn{border-color:var(--line-strong);background:var(--bg);color:var(--ink-900);padding:5.5px 2px!important;border-radius:8px!important}
 .qs-row-6 .quick-step-btn{background:var(--brand-tint);color:var(--brand-slate)}
+
+/* MAKIN v184: SMART END-OF-SESSION WRAP-UP STRIP & AUTO COLD ARCHIVE UI */
+.swu-card{background:var(--white);border:1px solid var(--line);border-right:4px solid #c8a14b;border-radius:13px;padding:8px 10px;margin-bottom:6px;box-shadow:0 2px 8px rgba(16,42,73,0.05);transition:border-color 0.16s ease,background 0.16s ease}
+.swu-card.is-all-done{border-right-color:var(--green);background:linear-gradient(90deg,var(--white) 72%,var(--green-bg) 100%)}
+.swu-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;user-select:none}
+.swu-hdr-l{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
+.swu-ico{width:24px;height:24px;border-radius:7px;background:rgba(200,161,75,0.16);color:#9a6e17;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.swu-card.is-all-done .swu-ico{background:var(--green-bg);color:var(--green)}
+[data-theme="dark"] .swu-ico{color:#f4d98d}
+.swu-ico .mk-ico{width:13.5px;height:13.5px}
+.swu-ttl{font-size:12.2px;font-weight:800;color:var(--ink-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.swu-hdr-r{display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
+.swu-prog-pill{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--brand-tint);color:var(--brand-slate);white-space:nowrap}
+.swu-card.is-all-done .swu-prog-pill{background:var(--green);color:#ffffff}
+.swu-tog-btn{border:none;background:transparent;color:var(--ink-500);font-size:12px;font-weight:800;padding:2px 4px;cursor:pointer;line-height:1}
+.swu-steps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:8px}
+.swu-steps-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width: 390px){.swu-steps-grid.cols-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.swu-step-btn{border:1px solid var(--line-strong);background:var(--bg);color:var(--ink-900);border-radius:9px;padding:6.5px 7px;font-size:11.2px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:5px;text-align:right;min-width:0;transition:transform 0.08s ease,background 0.14s ease,border-color 0.14s ease}
+.swu-step-btn:active{transform:scale(0.97)}
+.swu-step-btn .swu-st-l{display:inline-flex;align-items:center;gap:5px;min-width:0;overflow:hidden}
+.swu-step-btn .swu-st-l span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.swu-step-btn .mk-ico{width:13px;height:13px;flex-shrink:0}
+.swu-step-btn.is-done{background:var(--green-bg);border-color:rgba(22,121,76,0.32);color:var(--green)}
+.swu-step-btn.is-todo{background:var(--white);border-color:rgba(20,42,70,0.22);color:#142a46}
+[data-theme="dark"] .swu-step-btn.is-todo{background:#1b2936;border-color:rgba(200,161,75,0.32);color:#eef3f7}
+.swu-step-btn.is-warn{background:var(--orange-bg);border-color:rgba(184,86,16,0.32);color:var(--orange)}
+.swu-step-mark{font-size:11px;font-weight:900;flex-shrink:0}
+.swu-done-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;padding-top:7px;border-top:1px dashed var(--line);font-size:11.2px;font-weight:700;color:var(--green)}
+.cold-arc-sec{background:var(--white);border:1px solid var(--line);border-right:4px solid #15629a;border-radius:14px;padding:10px 11px;margin-top:12px;box-shadow:0 2px 8px rgba(16,42,73,0.04)}
+.cold-arc-sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;user-select:none}
+.cold-arc-sec>summary::-webkit-details-marker{display:none}
+.cold-arc-hdr-l{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.cold-arc-ico{width:30px;height:30px;border-radius:9px;background:var(--blue-bg);color:var(--blue);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.cold-arc-ico .mk-ico{width:15px;height:15px}
+.cold-arc-ttl{font-size:12.8px;font-weight:800;color:var(--ink-900);line-height:1.25}
+.cold-arc-sub{font-size:10.8px;font-weight:600;color:var(--ink-500);margin-top:1px}
+.cold-arc-list{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:7px}
+.cold-arc-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:8px 10px}
+.cold-arc-info{min-width:0;flex:1}
+.cold-arc-mname{font-size:13px;font-weight:800;color:var(--ink-900);line-height:1.25}
+.cold-arc-meta{font-size:11px;font-weight:700;color:var(--ink-500);margin-top:2px;display:flex;flex-wrap:wrap;gap:6px}
+.cold-arc-cloud-tag{font-size:10px;font-weight:800;color:var(--green)}
+.cold-pinned-banner{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--blue-bg);border:1px solid rgba(21,98,154,0.28);border-radius:10px;padding:6px 10px;margin-bottom:7px;font-size:11.5px;font-weight:700;color:var(--blue)}
 </style>
 </head>
 <body>
@@ -3956,7 +4000,7 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v183</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v184</span>
         </button>
       </div>
     </div>
@@ -14703,6 +14747,7 @@ function initApp() {
       await hydrateStateFromIndexedDB(_bootUid);
       if (runSilentDataSanitizer()) renderSessionView();
       ensureDailyAutoSnapshot();
+      setTimeout(() => { if (typeof runAutoColdArchiveSweep === "function") runAutoColdArchiveSweep(false); }, 1400);
       registerTibyanServiceWorker();
       ensureExactMushaf604Data(); if (typeof ensureExactMushafAyahWeights === "function") ensureExactMushafAyahWeights();
       setTimeout(() => { if (navigator.onLine) precacheOfflineExportSuite(false); }, 4500);
@@ -17371,8 +17416,43 @@ function renderArchiveView() {
   );
   const wrap = document.getElementById("archiveListWrap");
 
+  const coldMetaList = Object.values(h.coldArchivesMeta || {}).sort((a, b) =>
+    getHijriMonthSortKey(b.monthLabel || "").localeCompare(getHijriMonthSortKey(a.monthLabel || ""))
+  );
+  const coldSectionHtml = coldMetaList.length ? `
+    <details class="cold-arc-sec" ${!filtered.length ? "open" : ""}>
+      <summary>
+        <div class="cold-arc-hdr-l">
+          <span class="cold-arc-ico">${mkIcon("archive")}</span>
+          <div style="min-width:0; flex:1;">
+            <div class="cold-arc-ttl">الأرشيف البارد (${coldMetaList.length} ${coldMetaList.length === 1 ? 'شهر' : 'أشهر'})</div>
+            <div class="cold-arc-sub">أشهر أقدم من شهرين محفوظة تلقائياً لتسريع التطبيق والمزامنة</div>
+          </div>
+        </div>
+        <span class="badge b-blue" style="flex-shrink:0;">عرض ▾</span>
+      </summary>
+      <div class="cold-arc-list">
+        ${coldMetaList.map(cm => `
+          <div class="cold-arc-row">
+            <div class="cold-arc-info">
+              <div class="cold-arc-mname">شهر ${escapeHtml(cm.monthLabel)} هـ</div>
+              <div class="cold-arc-meta">
+                <span>${cm.sessionsCount} جلسة</span>
+                ${cm.memPages > 0 ? `<span>حفظ ${formatNum(cm.memPages)} ص</span>` : ''}
+                ${cm.revPages > 0 ? `<span>مراجعة ${formatNum(cm.revPages)} ص</span>` : ''}
+                ${cm.cloudSynced ? `<span class="cold-arc-cloud-tag">☁️ محفوظ سحابياً</span>` : ''}
+              </div>
+            </div>
+            <button type="button" class="el-btn el-btn-soft el-btn-xs" onclick="restoreColdArchivedMonth('${escapeHtml(cm.monthLabel)}')">استعادة للمعاينة</button>
+          </div>
+        `).join("")}
+      </div>
+    </details>` : "";
+
   if (!filtered.length) {
-    wrap.innerHTML = `<div class="card empty-state"><h3>لا توجد جلسات مؤرشفة هنا</h3><p>أي جلسة يمضي تاريخها أو تُنقل للأرشيف تظهر هنا تلقائياً مرتّبة بالشهر الهجري.</p></div>`;
+    wrap.innerHTML = coldSectionHtml
+      ? `<div class="card empty-state" style="padding:18px 14px;"><h3>لا توجد جلسات نشطة بهذا الفلتر</h3><p>الأشهر القديمة محفوظة بأمان في الأرشيف البارد أدناه.</p></div>${coldSectionHtml}`
+      : `<div class="card empty-state"><h3>لا توجد جلسات مؤرشفة هنا</h3><p>أي جلسة يمضي تاريخها أو تُنقل للأرشيف تظهر هنا تلقائياً مرتّبة بالشهر الهجري.</p></div>`;
     return;
   }
 
@@ -17385,8 +17465,10 @@ function renderArchiveView() {
 
   let html = "";
   Object.entries(groups).forEach(([monthName, list]) => {
+    const isPinnedCold = _isColdMonthPinned(h, monthName);
     html += `<div class="archive-month-group">
-      <div class="archive-month-hdr"><span style="display:inline-flex; align-items:center; gap:6px;">${mkIcon("calendar", "sm")} ${escapeHtml(monthName)}</span><span class="badge b-slate">${list.length} جلسة</span></div>`;
+      <div class="archive-month-hdr"><span style="display:inline-flex; align-items:center; gap:6px;">${mkIcon("calendar", "sm")} ${escapeHtml(monthName)}</span><span class="badge b-slate">${list.length} جلسة</span></div>
+      ${isPinnedCold ? `<div class="cold-pinned-banner"><span>مستعاد مؤقتاً من الأرشيف البارد</span><button type="button" class="el-btn el-btn-outline el-btn-xs" onclick="reArchivePinnedColdMonth('${escapeHtml(monthName)}')">إعادة للأرشيف البارد</button></div>` : ''} `;
     list.forEach(s => {
       let pres = 0, abs = 0, pts = 0, memPgs = 0, revPgs = 0;
       h.students.forEach(st => {
@@ -17432,7 +17514,7 @@ function renderArchiveView() {
     });
     html += `</div>`;
   });
-  wrap.innerHTML = html;
+  wrap.innerHTML = html + coldSectionHtml;
 }
 
 function openArchivedForEdit(id) {
@@ -19621,6 +19703,7 @@ function renderSessionView() {
     container.innerHTML = `
       <div id="sessionToolbarShell" class="no-print">
         <div id="sessionStatusBar" class="slim-status-bar">${statusHtml}</div>
+        <div id="sessionWrapUpHost">${buildSessionWrapUpHtml(h, s, doneCnt, totalSt, pendingCnt, donePct)}</div>
         <div class="session-search-panel">
           <div class="search-input-wrap modern-search-box">
             <span class="search-lead-ico" aria-hidden="true">${mkIcon("search")}</span>
@@ -19640,6 +19723,8 @@ function renderSessionView() {
   } else {
     const sb = document.getElementById("sessionStatusBar");
     if (sb) sb.innerHTML = statusHtml;
+    const wu = document.getElementById("sessionWrapUpHost");
+    if (wu) wu.innerHTML = buildSessionWrapUpHtml(h, s, doneCnt, totalSt, pendingCnt, donePct);
     const cAll = document.getElementById("sfsCntAll");
     const cPend = document.getElementById("sfsCntPend");
     const cAbs = document.getElementById("sfsCntAbs");
@@ -19838,6 +19923,119 @@ function buildSingleStudentCardHtml(h, s, item, _prePrevCandidates, _preRelevant
 }
 
 
+
+// ==================== MAKIN v184: SMART END-OF-SESSION WRAP-UP STRIP ====================
+const _wrapUpCollapsedSessions = new Set();
+
+function toggleSessionWrapUpCollapse(sessionId) {
+  if (!sessionId) return;
+  if (_wrapUpCollapsedSessions.has(sessionId)) _wrapUpCollapsedSessions.delete(sessionId);
+  else _wrapUpCollapsedSessions.add(sessionId);
+  updateSessionStatusBarOnly();
+}
+
+function buildSessionWrapUpHtml(h, s, doneCnt, totalSt, pendingCnt, donePct) {
+  if (!h || !s || s.noClass || totalSt <= 0) return "";
+  // Show calmly ONLY when session is nearing completion (>=70%) or fully evaluated/finalized
+  const shouldShow = Boolean(s.finalized || pendingCnt === 0 || donePct >= 70);
+  if (!shouldShow) return "";
+
+  const hasLessons = getSessionLessonsList(s).length > 0;
+  const unsync = typeof getTeacherUnsyncedState === "function" ? getTeacherUnsyncedState(h) : { linked: false, dirty: false };
+  const waDone = Boolean(s._waSharedAt);
+  const evalDone = pendingCnt === 0;
+  const supDone = unsync.linked ? !unsync.dirty : true;
+
+  const steps = [
+    {
+      key: "eval",
+      done: evalDone,
+      warn: !evalDone,
+      ico: evalDone ? "check-circle" : "alert",
+      label: evalDone ? "التقييم والغياب" : `اعتماد الغياب (${pendingCnt})`,
+      action: evalDone ? "openQuickAttendanceModal()" : "openAutoAbsentModal()"
+    },
+    {
+      key: "lessons",
+      done: hasLessons,
+      warn: false,
+      ico: "book-open",
+      label: hasLessons ? "درس اليوم" : "تسجيل درس اليوم",
+      action: "openSessionLessonsModal()"
+    }
+  ];
+  if (unsync.linked) {
+    steps.push({
+      key: "sup",
+      done: supDone,
+      warn: false,
+      ico: supDone ? "check-circle" : "cloud-up",
+      label: supDone ? "مرفوع للمشرف" : "رفع للمشرف",
+      action: "wrapUpUploadToSupervisor()"
+    });
+  }
+  steps.push({
+    key: "wa",
+    done: waDone,
+    warn: false,
+    ico: "share",
+    label: waDone ? "أُرسل للواتساب" : "تقرير الواتساب",
+    action: "wrapUpShareDailyWhatsApp()"
+  });
+
+  const doneSteps = steps.filter(x => x.done).length;
+  const totalSteps = steps.length;
+  const allDone = doneSteps === totalSteps;
+  const isCollapsed = _wrapUpCollapsedSessions.has(s.id) || (allDone && !window["_swuForceOpen_" + s.id]);
+
+  const toggleHandler = allDone
+    ? `window['_swuForceOpen_${s.id}']=!window['_swuForceOpen_${s.id}']; updateSessionStatusBarOnly();`
+    : `toggleSessionWrapUpCollapse('${s.id}');`;
+
+  const stepsHtml = !isCollapsed ? `
+    <div class="swu-steps-grid ${totalSteps === 3 ? 'cols-3' : ''}">
+      ${steps.map(st => `
+        <button type="button" class="swu-step-btn ${st.done ? 'is-done' : (st.warn ? 'is-warn' : 'is-todo')}" onclick="${st.action}">
+          <span class="swu-st-l">${mkIcon(st.ico)}<span>${escapeHtml(st.label)}</span></span>
+          <span class="swu-step-mark">${st.done ? '✓' : '‹'}</span>
+        </button>
+      `).join("")}
+    </div>
+    ${(allDone && !s.finalized) ? `
+      <div class="swu-done-foot">
+        <span>اكتملت خطوات ختام الجلسة</span>
+        <button type="button" class="btn btn-success btn-sm" style="padding:4px 10px; font-size:11px;" onclick="toggleSessionFinalized(true)">إنهاء وفتح التالي ✓</button>
+      </div>` : ''}
+  ` : "";
+
+  return `<div class="swu-card ${allDone ? 'is-all-done' : ''}">
+    <div class="swu-hdr" onclick="${toggleHandler}">
+      <div class="swu-hdr-l">
+        <span class="swu-ico">${mkIcon(allDone ? "check-circle" : "clipboard")}</span>
+        <span class="swu-ttl">${allDone ? 'تم ختام جلسة اليوم بنجاح' : 'ختام الجلسة'}</span>
+      </div>
+      <div class="swu-hdr-r">
+        <span class="swu-prog-pill">${allDone ? 'مكتمل ✓' : `${doneSteps} / ${totalSteps}`}</span>
+        <button type="button" class="swu-tog-btn" aria-label="طي أو توسيع">${isCollapsed ? '▾' : '▴'}</button>
+      </div>
+    </div>
+    ${stepsHtml}
+  </div>`;
+}
+
+async function wrapUpUploadToSupervisor() {
+  await uploadTeacherReportsToSupervisor("daily");
+  updateSessionStatusBarOnly();
+}
+
+async function wrapUpShareDailyWhatsApp() {
+  const s = getCurrentSession();
+  if (!s) return;
+  renderDailyReport();
+  await new Promise(r => setTimeout(r, 90));
+  await shareDailyReportImageToWhatsApp();
+}
+
 function buildSessionStatusBarHtml(s, doneCnt, totalSt, absCnt, pendingCnt, donePct) {
   const h = getActiveHalaqa();
   const hasDL = getSessionLessonsList(s).length > 0;
@@ -19882,6 +20080,8 @@ function updateSessionStatusBarOnly() {
   const absCnt = excused + absent;
   const donePct = totalSt > 0 ? Math.round((doneCnt / totalSt) * 100) : 0;
   sb.innerHTML = buildSessionStatusBarHtml(s, doneCnt, totalSt, absCnt, pendingCnt, donePct);
+  const wu = document.getElementById("sessionWrapUpHost");
+  if (wu) wu.innerHTML = buildSessionWrapUpHtml(h, s, doneCnt, totalSt, pendingCnt, donePct);
   const cAll = document.getElementById("sfsCntAll");
   const cPend = document.getElementById("sfsCntPend");
   const cAbs = document.getElementById("sfsCntAbs");
@@ -28873,6 +29073,9 @@ async function shareDailyReportImageToWhatsApp() {
   if (!paper || !paper.innerHTML.trim()) renderDailyReport();
   const caption = buildDailyWhatsAppText() || "";
   await shareReportImageToWhatsApp("dailyReportPaper", getDailyFileName(), caption, "");
+  s._waSharedAt = new Date().toISOString();
+  saveState(true);
+  if (typeof updateSessionStatusBarOnly === "function") updateSessionStatusBarOnly();
 }
 
 async function quickShareTodayReportFromSession() {
@@ -29772,7 +29975,12 @@ function copyDailyWhatsApp() {
     return;
   }
   const txt = buildDailyWhatsAppText();
-  if (txt) copyText(txt, "تم نسخ تقرير الواتساب المرتّب للأهالي بنجاح 💬");
+  if (txt) {
+    copyText(txt, "تم نسخ تقرير الواتساب المرتّب للأهالي بنجاح 💬");
+    s._waSharedAt = new Date().toISOString();
+    saveState(true);
+    if (typeof updateSessionStatusBarOnly === "function") updateSessionStatusBarOnly();
+  }
 }
 
 function buildMonthlyWhatsAppText() {
@@ -30701,9 +30909,340 @@ async function renderTechHardeningCard() {
       <button type="button" class="btn ${readyCnt === 4 ? "btn-soft" : "btn-primary"} btn-sm" style="width:100%;" ${_offlinePrecacheBusy ? "disabled" : ""} onclick="precacheOfflineExportSuite(true)">
         ${_offlinePrecacheBusy ? "⏳ جاري التحميل والتخزين المحلي..." : (readyCnt === 4 ? "🔄 تحديث محركات العمل بدون إنترنت" : "⚡ تجهيز التصدير بدون إنترنت الآن")}
       </button>
+      <button type="button" class="btn btn-soft btn-sm" style="width:100%; margin-top:6px;" onclick="runAutoColdArchiveSweep(true)">❄️ فحص وتشغيل الأرشفة الباردة التلقائية (${Object.keys(h?.coldArchivesMeta || {}).length} شهر)</button>
       ${myArchives.length > 0 ? `<button type="button" class="btn btn-outline btn-sm" style="width:100%; margin-top:6px;" onclick="closeModal('settingsModal'); openYearArchiveModal();">📦 أرشيفات سابقة محفوظة (${myArchives.length})</button>` : ""}
     </details>
   `;
+}
+
+
+// ==================== MAKIN v184: AUTOMATIC COLD ARCHIVING ENGINE (ZERO-DISRUPTION PERFORMANCE VAULT) ====================
+const COLD_ARCHIVE_MIN_DAYS = 75;
+const COLD_ARCHIVE_PIN_DAYS = 7;
+let _coldArchiveInFlight = false;
+
+function _makeColdMonthSafeKey(monthLabel) {
+  const sk = typeof getHijriMonthSortKey === "function" ? getHijriMonthSortKey(monthLabel) : "";
+  if (sk && /^\d{4}-\d{2}$/.test(sk)) return sk.replace("-", "_");
+  return encodeURIComponent(String(monthLabel || "old")).replace(/%/g, "_").replace(/[.#$\[\]\/]/g, "_");
+}
+
+function _makeColdArchiveId(halaqaId, monthLabel) {
+  return `cold_${halaqaId}_${_makeColdMonthSafeKey(monthLabel)}`;
+}
+
+function _isColdMonthPinned(h, monthLabel) {
+  const until = h?._coldPinnedUntil?.[monthLabel];
+  return Boolean(until && until >= todayISO());
+}
+
+function _preserveStudentContinuityForColdSessions(h, coldSessions) {
+  if (!h || !Array.isArray(coldSessions) || !coldSessions.length) return;
+  const sorted = [...coldSessions].sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+  const hotSessions = (h.sessions || []).filter(s => s && !coldSessions.some(c => c.id === s.id));
+  const dirDef = h.defaultDir || "desc";
+
+  (h.students || []).forEach(st => {
+    if (!st || st.track === "rashidi") return;
+    // 1) Preserve every passed Sabr Juz in extraMemJuzIds so memorized Juz count & Major Review NEVER lose history!
+    const savedSet = new Set(getStudentExtraEndJuzIds(st));
+    let savedChanged = false;
+    sorted.forEach(s => {
+      if (s.noClass || s.type !== "daily") return;
+      const r = s.records?.[st.id];
+      if (!r || r.sabrIsReview || r.sabrAtSheikh) return;
+      getRecordSabrEntries(r).forEach(ent => {
+        if (isSabrEntryPassed(s, r, ent) && ent.juzObj && !savedSet.has(ent.juzObj.id)) {
+          savedSet.add(ent.juzObj.id);
+          savedChanged = true;
+        }
+      });
+    });
+    if (savedChanged) {
+      st.extraMemJuzIds = Array.from(savedSet).sort((a, b) => a - b);
+    }
+
+    // 2) If student has NO newer graded hot session, preserve last reached surah/ayah & revPage
+    const hasNewerHotDaily = hotSessions.some(s => s && !s.noClass && s.type === "daily" && s.records?.[st.id]?.recEval);
+    if (!hasNewerHotDaily) {
+      const lastDaily = [...sorted].reverse().find(s => !s.noClass && s.type === "daily" && s.records?.[st.id]?.recEval);
+      if (lastDaily) {
+        const r = lastDaily.records[st.id];
+        const hwSegs = getSegments(r, "hw");
+        if (hwSegs.length) {
+          st.startSurahId = String(hwSegs[0].surahId);
+          st.startFromAyah = String(hwSegs[0].from || 1);
+        } else {
+          const recSegs = getSegments(r, "rec");
+          if (recSegs.length && r.recEval !== "إعادة") {
+            const lastSeg = recSegs[recSegs.length - 1];
+            const nxt = computeNextHomework(lastSeg.surahId, lastSeg.from, lastSeg.to, "", st.direction || dirDef, st.pace || 0.5);
+            if (nxt?.hwSurahId) {
+              st.startSurahId = String(nxt.hwSurahId);
+              st.startFromAyah = String(nxt.hwFrom || 1);
+            }
+          }
+        }
+      }
+    }
+    const hasNewerHotSat = hotSessions.some(s => s && !s.noClass && s.type === "saturday" && s.records?.[st.id]?.majEval);
+    if (!hasNewerHotSat) {
+      const lastSat = [...sorted].reverse().find(s => !s.noClass && s.type === "saturday" && s.records?.[st.id]?.majEval);
+      if (lastSat) {
+        const r = lastSat.records[st.id];
+        const nxtP = Number(r.nextMajStartPage) || Number(r.majStartPage) || 0;
+        if (nxtP >= 1 && nxtP <= 604) st.revPage = nxtP;
+      }
+    }
+  });
+}
+
+function getColdArchiveEligibleMonths(h) {
+  if (!h || !Array.isArray(h.sessions) || !h.sessions.length) return [];
+  const today = todayISO();
+  const todayHj = getExactHijriInfo(today);
+  const curMonth = todayHj.monthLabel;
+  const prevMonth = typeof getPrevHijriMonthLabel === "function" ? getPrevHijriMonthLabel(curMonth) : "";
+
+  const cutDt = new Date(today + "T12:00:00");
+  cutDt.setDate(cutDt.getDate() - COLD_ARCHIVE_MIN_DAYS);
+  const cutIso = dateToISO(cutDt);
+
+  const pc = typeof ensurePointsConfig === "function" ? ensurePointsConfig(h) : null;
+  const activeCycleStart = (isPointsEnabled(h) && pc?.startDate) ? pc.startDate : "";
+
+  const byMonth = {};
+  h.sessions.forEach(s => {
+    if (!s || !s.date) return;
+    const mLbl = getSessionReportMonth(s) || s.hijriMonth || "";
+    if (!mLbl) return;
+    if (!byMonth[mLbl]) byMonth[mLbl] = [];
+    byMonth[mLbl].push(s);
+  });
+
+  const eligible = [];
+  Object.entries(byMonth).forEach(([mLbl, list]) => {
+    if (mLbl === curMonth || (prevMonth && mLbl === prevMonth)) return;
+    if (_isColdMonthPinned(h, mLbl)) return;
+    if (list.some(s => s.id === activeSessionId)) return;
+    // Every session in this month must be strictly older than cutoff AND outside active Points Cycle
+    const allOld = list.every(s => s.date && s.date < cutIso && (!activeCycleStart || s.date < activeCycleStart));
+    if (allOld && list.length > 0) {
+      eligible.push({ monthLabel: mLbl, sessions: list.sort((a, b) => (a.date || "").localeCompare(b.date || "")) });
+    }
+  });
+  return eligible;
+}
+
+async function runAutoColdArchiveSweep(showFeedback = false) {
+  if (_coldArchiveInFlight || !_makinIdbAvailable) return 0;
+  _coldArchiveInFlight = true;
+  let totalMovedSessions = 0;
+  let totalMovedMonths = 0;
+  try {
+    const hals = Object.values(appState?.halaqat || {});
+    for (const h of hals) {
+      if (!h || !Array.isArray(h.sessions)) continue;
+      // Clean expired pins silently
+      if (h._coldPinnedUntil && typeof h._coldPinnedUntil === "object") {
+        const tod = todayISO();
+        Object.keys(h._coldPinnedUntil).forEach(k => {
+          if (!h._coldPinnedUntil[k] || h._coldPinnedUntil[k] < tod) delete h._coldPinnedUntil[k];
+        });
+      }
+      const eligibleMonths = getColdArchiveEligibleMonths(h);
+      if (!eligibleMonths.length) continue;
+
+      if (!h.coldArchivesMeta || typeof h.coldArchivesMeta !== "object") h.coldArchivesMeta = {};
+
+      for (const item of eligibleMonths) {
+        const { monthLabel, sessions } = item;
+        const archiveId = _makeColdArchiveId(h.id, monthLabel);
+        const safeKey = _makeColdMonthSafeKey(monthLabel);
+
+        // Merge with any previously saved cold sessions for the exact same month (idempotent!)
+        const existingArc = await idbGet(IDB_STORE_ARCHIVES, archiveId);
+        const mergedMap = new Map();
+        (existingArc?.sessions || []).forEach(s => { if (s && s.id) mergedMap.set(s.id, s); });
+        sessions.forEach(s => { if (s && s.id) mergedMap.set(s.id, JSON.parse(JSON.stringify(s))); });
+        const finalSessions = Array.from(mergedMap.values()).sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+
+        // Compute lightweight summary stats for instant Archive preview
+        let totMem = 0, totRev = 0, totSabr = 0;
+        const summaryRows = (h.students || []).map(st => {
+          const stStats = computeStudentStatsForSessions(st, finalSessions, h);
+          const mP = st.track === "rashidi" ? stStats.rashidiPages : stStats.memPages;
+          totMem += mP;
+          totRev += stStats.revPages;
+          totSabr += stStats.sabrList.length;
+          return {
+            studentId: st.id,
+            name: st.name,
+            track: st.track || "quran",
+            memPages: mP,
+            revPages: stStats.revPages,
+            presentDays: stStats.presentDays,
+            absences: stStats.totalAbsences,
+            sabrCount: stStats.sabrList.length,
+            totalPoints: stStats.totalPoints
+          };
+        });
+
+        _preserveStudentContinuityForColdSessions(h, finalSessions);
+
+        const archiveObj = {
+          id: archiveId,
+          isColdAuto: true,
+          halaqaId: h.id,
+          halaqaName: h.name,
+          monthLabel,
+          monthKey: safeKey,
+          label: `شهر ${monthLabel} هـ`,
+          createdAt: new Date().toISOString(),
+          fromDate: finalSessions[0]?.date || "",
+          toDate: finalSessions[finalSessions.length - 1]?.date || "",
+          fromHijri: finalSessions[0]?.hijriDate || finalSessions[0]?.date || "",
+          toHijri: finalSessions[finalSessions.length - 1]?.hijriDate || finalSessions[finalSessions.length - 1]?.date || "",
+          sessionsCount: finalSessions.length,
+          summary: {
+            totals: {
+              memPages: Math.round(totMem * 100) / 100,
+              revPages: Math.round(totRev * 100) / 100,
+              sabrCount: totSabr
+            },
+            rows: summaryRows
+          },
+          sessions: finalSessions
+        };
+
+        // CRITICAL SAFETY: Only trim from hot h.sessions AFTER IndexedDB write succeeds!
+        const savedLocal = await idbPut(IDB_STORE_ARCHIVES, archiveObj);
+        if (!savedLocal) continue;
+
+        let cloudSynced = false;
+        const fbUid = _fbAuth?.currentUser?.uid || "";
+        if (navigator.onLine && _fbDb && fbUid) {
+          try {
+            cloudSynced = Boolean(await fbDbSet(`teacher_cold_archives/${fbUid}/${h.id}/${safeKey}`, archiveObj));
+          } catch { cloudSynced = false; }
+        }
+
+        h.coldArchivesMeta[monthLabel] = {
+          archiveId,
+          monthLabel,
+          monthKey: safeKey,
+          sessionsCount: finalSessions.length,
+          fromDate: archiveObj.fromDate,
+          toDate: archiveObj.toDate,
+          memPages: archiveObj.summary.totals.memPages,
+          revPages: archiveObj.summary.totals.revPages,
+          sabrCount: archiveObj.summary.totals.sabrCount,
+          archivedAt: archiveObj.createdAt,
+          cloudSynced
+        };
+
+        const movedIds = new Set(sessions.map(s => s.id));
+        h.sessions = h.sessions.filter(s => !movedIds.has(s.id));
+        totalMovedSessions += sessions.length;
+        totalMovedMonths++;
+      }
+    }
+
+    if (totalMovedMonths > 0) {
+      saveState();
+      populateMonthFilters();
+      if (document.getElementById("view-archive")?.classList.contains("active")) renderArchiveView();
+      if (typeof renderTechHardeningCard === "function") renderTechHardeningCard();
+      if (showFeedback) {
+        showToast(`❄️ تمت الأرشفة الباردة لـ ${totalMovedMonths} شهر (${totalMovedSessions} جلسة) لتسريع التطبيق بنجاح`);
+      }
+    } else if (showFeedback) {
+      showToast("✓ جميع الجلسات الحالية ضمن النطاق النشط (آخر شهرين) — لا توجد أشهر قديمة للأرشفة الباردة حالياً");
+    }
+  } catch (e) {
+    console.warn("runAutoColdArchiveSweep error:", e);
+  } finally {
+    _coldArchiveInFlight = false;
+  }
+  return totalMovedMonths;
+}
+
+async function syncPendingColdArchivesToCloud(fbUid) {
+  if (!fbUid || !_fbDb || !navigator.onLine) return;
+  for (const h of Object.values(appState?.halaqat || {})) {
+    const metaMap = h?.coldArchivesMeta;
+    if (!metaMap || typeof metaMap !== "object") continue;
+    for (const [mLbl, meta] of Object.entries(metaMap)) {
+      if (!meta || meta.cloudSynced) continue;
+      const arc = await idbGet(IDB_STORE_ARCHIVES, meta.archiveId);
+      if (!arc) continue;
+      const ok = await fbDbSet(`teacher_cold_archives/${fbUid}/${h.id}/${meta.monthKey}`, arc).catch(() => false);
+      if (ok) {
+        meta.cloudSynced = true;
+      }
+    }
+  }
+}
+
+async function restoreColdArchivedMonth(monthLabel) {
+  const h = getActiveHalaqa();
+  if (!h || !monthLabel) return;
+  const meta = h.coldArchivesMeta?.[monthLabel];
+  if (!meta) return;
+
+  let arc = await idbGet(IDB_STORE_ARCHIVES, meta.archiveId);
+  if (!arc) {
+    // Pull transparently from Firebase Cloud Cold Archive (e.g., on a new phone!)
+    const ready = await ensureFirebaseReady(6000);
+    const fbUid = _fbAuth?.currentUser?.uid || "";
+    if (ready && _fbDb && fbUid) {
+      showToast(`☁️ جاري استدعاء شهر ${monthLabel} من الأرشيف السحابي...`);
+      try {
+        arc = await fbDbGet(`teacher_cold_archives/${fbUid}/${h.id}/${meta.monthKey}`);
+        if (arc && Array.isArray(arc.sessions)) {
+          await idbPut(IDB_STORE_ARCHIVES, arc);
+        }
+      } catch {}
+    }
+  }
+
+  if (!arc || !Array.isArray(arc.sessions) || !arc.sessions.length) {
+    showToast("⚠️ تعذّر العثور على جلسات هذا الشهر محلياً أو سحابياً — تأكد من الاتصال بالإنترنت");
+    return;
+  }
+
+  const existingIds = new Set((h.sessions || []).map(s => s.id));
+  const existingDates = new Set((h.sessions || []).map(s => s.date));
+  let added = 0;
+  arc.sessions.forEach(s => {
+    if (s && s.id && !existingIds.has(s.id) && !existingDates.has(s.date)) {
+      h.sessions.push(JSON.parse(JSON.stringify(s)));
+      added++;
+    }
+  });
+  h.sessions.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+
+  // Pin this month for 7 days so Auto Cold Archiver doesn't immediately re-archive while inspecting/printing
+  const pinDt = new Date();
+  pinDt.setDate(pinDt.getDate() + COLD_ARCHIVE_PIN_DAYS);
+  if (!h._coldPinnedUntil || typeof h._coldPinnedUntil !== "object") h._coldPinnedUntil = {};
+  h._coldPinnedUntil[monthLabel] = dateToISO(pinDt);
+  delete h.coldArchivesMeta[monthLabel];
+
+  saveState();
+  populateMonthFilters();
+  renderArchiveView();
+  if (typeof renderTechHardeningCard === "function") renderTechHardeningCard();
+  showToast(`✓ تم فتح شهر ${monthLabel} (${added} جلسة) للمعاينة والتعديل والطباعة`);
+}
+
+async function reArchivePinnedColdMonth(monthLabel) {
+  const h = getActiveHalaqa();
+  if (!h || !monthLabel) return;
+  if (h._coldPinnedUntil && h._coldPinnedUntil[monthLabel]) {
+    delete h._coldPinnedUntil[monthLabel];
+  }
+  await runAutoColdArchiveSweep(true);
 }
 
 // ===== ACADEMIC YEAR / SEMESTER ARCHIVER (PRESERVES STUDENT CONTINUITY 100%) =====
@@ -32027,6 +32566,9 @@ function updateUnsyncedIndicators() {
       }
     }
   });
+  if (document.getElementById("sessionWrapUpHost") && typeof updateSessionStatusBarOnly === "function") {
+    updateSessionStatusBarOnly();
+  }
 }
 
 function openTeacherAccountModal() {
@@ -36200,7 +36742,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v183";
+const TIBYAN_APP_VERSION = "v184";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -36494,8 +37036,14 @@ function mergeRemoteHalaqaIntoLocal(localH, remoteH) {
   const remSessions = Array.isArray(remoteH.sessions) ? remoteH.sessions : [];
   const locById = new Map(locSessions.map(s => [s.id, s]));
 
+  if (remoteH.coldArchivesMeta && typeof remoteH.coldArchivesMeta === "object") {
+    localH.coldArchivesMeta = { ...(localH.coldArchivesMeta || {}), ...remoteH.coldArchivesMeta };
+  }
+  const coldMonthsSet = new Set(Object.keys(localH.coldArchivesMeta || {}));
   remSessions.forEach(rs => {
     if (!rs || !rs.id) return;
+    const rMonth = typeof getSessionReportMonth === "function" ? getSessionReportMonth(rs) : (rs.hijriMonth || "");
+    if (rMonth && coldMonthsSet.has(rMonth) && !_isColdMonthPinned(localH, rMonth)) return;
     const ls = locById.get(rs.id);
     if (!ls) {
       locSessions.push(JSON.parse(JSON.stringify(rs)));
@@ -39226,6 +39774,9 @@ async function syncCentralCloudNow(showFeedback = false) {
         }
       }
       const metaHalsPayload = {};
+      if (typeof syncPendingColdArchivesToCloud === "function") {
+        await syncPendingColdArchivesToCloud(fbUser.uid).catch(() => {});
+      }
 
       for (const hid of localHids) {
         const h = localHals[hid];
@@ -42126,5 +42677,5 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 
-<!-- Makin App v183 -->
+<!-- Makin App v184 -->
 </html>
