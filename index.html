@@ -4182,7 +4182,7 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v187</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v188</span>
         </button>
       </div>
     </div>
@@ -8148,8 +8148,9 @@ function calcSmartPagesFromInputs(surahId, fromAyah, toAyah, endSurahId, fallbac
 function calcMajorPagesFallback(r, st, h) {
   const explicit = parseArabicNum(r.majPages, 0);
   if (explicit > 0) return explicit;
-  if (Array.isArray(r.majSardJuzIds) && r.majSardJuzIds.length) {
-    return formatSardJuzInfo(r.majSardJuzIds).totalPages;
+  const _majSardFb = extractSardJuzIds(r.majSardJuzIds, r.majSardLabel, r.majFrom, r.majTo);
+  if (_majSardFb.length) {
+    return formatSardJuzInfo(_majSardFb).totalPages;
   }
   const m1 = toAsciiDigits(r.majFrom || "").match(/ص\s*(\d+)/);
   const m2 = toAsciiDigits(r.majTo || "").match(/ص\s*(\d+)/);
@@ -8228,10 +8229,11 @@ function buildDailySabrNoteBadge(r, isHtml = true) {
 
 
 function buildExtraSardNoteBadge(r, isHtml = true) {
-  if (!r || !Array.isArray(r.extraSardJuzIds) || !r.extraSardJuzIds.length || !r.extraSardEval) {
+  const _exIds = r ? extractSardJuzIds(r.extraSardJuzIds) : [];
+  if (!r || !_exIds.length || !r.extraSardEval) {
     return { hasBadge: false, isRep: false, html: "", plain: "" };
   }
-  const info = formatSardJuzInfo(r.extraSardJuzIds);
+  const info = formatSardJuzInfo(_exIds);
   if (!info.ids.length) return { hasBadge: false, isRep: false, html: "", plain: "" };
   const isRep = r.extraSardEval === "إعادة";
   const plain = isRep
@@ -8289,11 +8291,11 @@ function recomputeAutoDailyHomework(st, r, h) {
   const sabrEv = sabrObj ? getDailySabrEval(r) : "";
   const sabrPassed = Boolean(sabrObj && sabrEv && sabrEv !== "إعادة");
 
-  // Step 2: Evaluating Sard of a completed Juz -> Pass moves to Sabr, Repeat keeps Sard!
+  // Step 2: Evaluating Sard of a completed Juz -> Pass (per majorGoodAsRepeat) moves to Sabr, else keeps Sard!
   const sardObj = (r.recIsSard && r.sardJuz) ? getJuzByName(r.sardJuz) : null;
   if (sardObj) {
     r.manualHw = false;
-    if (r.recEval === "إعادة") {
+    if (r.recEval && !isMajorPassEval(r.recEval, h)) {
       r.hwSardJuz = r.sardJuz;
       r.hwSabrJuz = "";
       r.hwSurahId = ""; r.hwEndSurahId = ""; r.hwFrom = ""; r.hwTo = ""; r.hwExtras = [];
@@ -8350,9 +8352,10 @@ function recomputeAutoDailyHomework(st, r, h) {
       if (nxtHw) Object.assign(r, nxtHw);
       return null;
     }
+    const _exSardIdsHw = extractSardJuzIds(r.extraSardJuzIds);
     const stackedSardPassed = Boolean(
-      Array.isArray(r.extraSardJuzIds) && r.extraSardJuzIds.includes(completedJuz.id) &&
-      r.extraSardEval && r.extraSardEval !== "إعادة"
+      _exSardIdsHw.includes(completedJuz.id) &&
+      isMajorPassEval(r.extraSardEval, h)
     );
     if (stackedSardPassed) {
       r.hwSardJuz = "";
@@ -8457,36 +8460,43 @@ function calcDailyReviewAssignedPages(r) {
   return raw > 0 ? snapCleanPages(raw) : 0;
 }
 
-// v142 STRICT RULE: Review pages count ONLY passed review & Sard (NEVER Sabr!).
-function calcPureDailyReviewPagesRaw(r) {
+function isReviewAttendanceBlocked(r) {
+  if (!r || !r.attendance) return false;
+  const att = String(r.attendance);
+  return att.includes("غياب") || isPresentNoRecite(att);
+}
+
+// v188 STRICT RULE: Review & ALL Sard types strictly obey the Halaqa's majorGoodAsRepeat rule (isMajorPassEval)! Sabr NEVER counts in pages!
+function calcPureDailyReviewPagesRaw(r, h = null) {
   if (!r || !hasIndependentDailyReview(r)) return 0;
-  if (r.attendance && (String(r.attendance).includes("غياب") || r.attendance === "لم يُسمّع" || isPresentNoRecite(r.attendance))) return 0;
-  if (!isMajorPassEval(r.dRevEval)) return 0;
+  if (isReviewAttendanceBlocked(r)) return 0;
+  if (!isMajorPassEval(r.dRevEval, h)) return 0;
   return calcDailyReviewAssignedPagesRaw(r);
 }
 
-function calcPureDailyReviewPages(r) {
-  const raw = calcPureDailyReviewPagesRaw(r);
+function calcPureDailyReviewPages(r, h = null) {
+  const raw = calcPureDailyReviewPagesRaw(r, h);
   return raw > 0 ? snapCleanPages(raw) : 0;
 }
 
-function calcDailyReviewPagesRaw(r) {
+function calcDailyReviewPagesRaw(r, h = null) {
   if (!r) return 0;
-  if (r.attendance && (String(r.attendance).includes("غياب") || r.attendance === "لم يُسمّع" || isPresentNoRecite(r.attendance))) return 0;
-  const pureRev = calcPureDailyReviewPagesRaw(r);
-  // Sard full Juz (سرد) counts in Review pages; Sabr (سبر) NEVER counts in pages!
+  if (isReviewAttendanceBlocked(r)) return 0;
+  const pureRev = calcPureDailyReviewPagesRaw(r, h);
+  // Sard full Juz (سرد) counts in Review pages strictly per majorGoodAsRepeat; Sabr (سبر) NEVER counts in pages!
   let sardPg = 0;
-  if (r.recIsSard && r.sardJuz && r.recEval && r.recEval !== "إعادة") {
+  if (r.recIsSard && r.sardJuz && isMajorPassEval(r.recEval, h)) {
     sardPg += getJuzByName(r.sardJuz)?.pages || 20;
   }
-  if (Array.isArray(r.extraSardJuzIds) && r.extraSardJuzIds.length && r.extraSardEval && r.extraSardEval !== "إعادة") {
-    sardPg += formatSardJuzInfo(r.extraSardJuzIds).totalPages;
+  const exSardIds = extractSardJuzIds(r.extraSardJuzIds);
+  if (exSardIds.length && isMajorPassEval(r.extraSardEval, h)) {
+    sardPg += formatSardJuzInfo(exSardIds).totalPages;
   }
   return pureRev + sardPg;
 }
 
-function calcDailyReviewPages(r) {
-  const raw = calcDailyReviewPagesRaw(r);
+function calcDailyReviewPages(r, h = null) {
+  const raw = calcDailyReviewPagesRaw(r, h);
   return raw > 0 ? snapCleanPages(raw) : 0;
 }
 
@@ -8659,16 +8669,16 @@ function computeStudentPeriodMemPagesRaw(st, sortedSessions, h) {
 
 function getRecordExactRevPagesRaw(s, st, r, h) {
   if (!s || !st || !r || st.track === "rashidi") return 0;
-  const isAbs = String(r.attendance || "").includes("غياب") || r.attendance === "لم يُسمّع" || isPresentNoRecite(r.attendance);
-  if (isAbs) return 0;
+  if (isReviewAttendanceBlocked(r)) return 0;
   if (s.type === "daily") {
-    return calcDailyReviewPagesRaw(r);
+    return calcDailyReviewPagesRaw(r, h);
   }
-  // Saturday / Review session
+  // Saturday / Review session (v188: Firebase-safe Sard extraction + unified majorGoodAsRepeat rule)
   let total = 0;
-  if (!r.minSkipped && isMajorPassEval(r.minEval)) {
-    if (Array.isArray(r.minSardJuzIds) && r.minSardJuzIds.length) {
-      total += formatSardJuzInfo(r.minSardJuzIds).totalPages;
+  if (!r.minSkipped && isMajorPassEval(r.minEval, h)) {
+    const minSardIds = extractSardJuzIds(r.minSardJuzIds, r.minText, r.minFrom, r.minTo);
+    if (minSardIds.length) {
+      total += formatSardJuzInfo(minSardIds).totalPages;
     } else if (r.minIsPages && (r.minPageFrom || r.minPageTo)) {
       const p1 = parseArabicNum(r.minPageFrom, 0), p2 = parseArabicNum(r.minPageTo, p1);
       total += (p1 >= 1 && p2 >= 1) ? Math.max(1, Math.abs(p2 - p1) + 1) : (parseArabicNum(r.minPages, 0));
@@ -8677,31 +8687,30 @@ function getRecordExactRevPagesRaw(s, st, r, h) {
       total += mSegs.length ? calcRawSegmentsPages(mSegs) : (parseArabicNum(r.minPages, 0) || calcRecordMinPages(r));
     }
   }
-  if (!r.majSkipped && isMajorPassEval(r.majEval)) {
-    // v142 STRICT RULE: Sabr NEVER enters Review pages! Sard DOES!
-    if (r.sabrJuz) {
+  if (!r.majSkipped && isMajorPassEval(r.majEval, h)) {
+    // v188: Check Sard FIRST so a stale sabrJuz can NEVER zero out Sard pages; pure Sabr remains 0 pages!
+    const sardIds = extractSardJuzIds(r.majSardJuzIds, r.majSardLabel, r.majFrom, r.majTo);
+    if (sardIds.length) {
+      total += formatSardJuzInfo(sardIds).totalPages;
+    } else if (r.sabrJuz) {
       // 0 pages for Sabr
+    } else if (r.majIsPages && (r.majStartPage || r.majEndPage)) {
+      const p1 = parseArabicNum(r.majStartPage, 0), p2 = parseArabicNum(r.majEndPage, p1);
+      total += (p1 >= 1 && p2 >= 1) ? Math.max(1, Math.abs(p2 - p1) + 1) : (parseArabicNum(r.majPages, 0));
     } else {
-      const sardIds = extractSardJuzIds(r.majSardJuzIds, r.majSardLabel, r.majFrom, r.majTo);
-      if (sardIds.length) {
-        total += formatSardJuzInfo(sardIds).totalPages;
-      } else if (r.majIsPages && (r.majStartPage || r.majEndPage)) {
-        const p1 = parseArabicNum(r.majStartPage, 0), p2 = parseArabicNum(r.majEndPage, p1);
-        total += (p1 >= 1 && p2 >= 1) ? Math.max(1, Math.abs(p2 - p1) + 1) : (parseArabicNum(r.majPages, 0));
+      const jSegs = getSegments(r, "maj");
+      if (jSegs.length) {
+        total += calcRawSegmentsPages(jSegs);
+      } else if (r.majStartSurahId && r.majEndSurahId && SURAH_MAP[Number(r.majStartSurahId)] && SURAH_MAP[Number(r.majEndSurahId)]) {
+        total += calcRawRangePages(r.majStartSurahId, r.majStartAyah || 1, r.majEndAyah || SURAH_MAP[Number(r.majEndSurahId)].a, r.majEndSurahId);
       } else {
-        const jSegs = getSegments(r, "maj");
-        if (jSegs.length) {
-          total += calcRawSegmentsPages(jSegs);
-        } else if (r.majStartSurahId && r.majEndSurahId && SURAH_MAP[Number(r.majStartSurahId)] && SURAH_MAP[Number(r.majEndSurahId)]) {
-          total += calcRawRangePages(r.majStartSurahId, r.majStartAyah || 1, r.majEndAyah || SURAH_MAP[Number(r.majEndSurahId)].a, r.majEndSurahId);
-        } else {
-          total += parseArabicNum(r.majPages, 0) || calcMajorPagesFallback(r, st, h);
-        }
+        total += parseArabicNum(r.majPages, 0) || calcMajorPagesFallback(r, st, h);
       }
     }
   }
-  if (Array.isArray(r.extraSardJuzIds) && r.extraSardJuzIds.length && r.extraSardEval && r.extraSardEval !== "إعادة") {
-    total += formatSardJuzInfo(r.extraSardJuzIds).totalPages;
+  const exSardIds = extractSardJuzIds(r.extraSardJuzIds);
+  if (exSardIds.length && isMajorPassEval(r.extraSardEval, h)) {
+    total += formatSardJuzInfo(exSardIds).totalPages;
   }
   return total;
 }
@@ -12875,6 +12884,22 @@ function reconcileAllMajorReviewChains(h, forceResetManualUneval = false) {
         if (!r.dRevSardLabel) r.dRevSardLabel = info.label;
         updated++;
       }
+      const exSard = extractSardJuzIds(r.extraSardJuzIds);
+      if (exSard.length && !Array.isArray(r.extraSardJuzIds)) {
+        r.extraSardJuzIds = [...exSard];
+        updated++;
+      }
+      const minSard = extractSardJuzIds(r.minSardJuzIds, r.minText, r.minFrom, r.minTo);
+      if (minSard.length && (!Array.isArray(r.minSardJuzIds) || !r.minSardJuzIds.length)) {
+        r.minSardJuzIds = [...minSard];
+        updated++;
+      }
+      // v188: Repair records stuck on default "لم يُسمّع" despite having an actual graded review or Sard
+      const hasGradedDRevFix = Boolean(r.dRevEval && r.dRevEval !== "بانتظار التقييم" && r.dRevEval !== "تثبيت" && r.dRevEval !== "تثبيت حفظ");
+      if ((!r.attendance || r.attendance === "لم يُسمّع") && (r.recEval || r.minEval || r.majEval || r.satRecEval || r.extraSardEval || hasGradedDRevFix)) {
+        r.attendance = "حاضر";
+        updated++;
+      }
     });
 
     const sMonth = getSessionReportMonth(s);
@@ -12931,7 +12956,8 @@ function syncUpcomingSaturdayMajorForStudent(h, fromSession, studentId) {
     const exIsAbs = Boolean(exRec.attendance && String(exRec.attendance || "").includes("غياب"));
     const exIsNoRec = isPresentNoRecite(exRec.attendance);
     if (fs.type === "saturday") {
-      if (exRec.majEval || exIsAbs || exIsNoRec) break;
+      if (exIsAbs || exIsNoRec) continue;
+      if (exRec.majEval) break;
       const plan = computeSmartMajorReviewForDate(h, fs.date, st, getSessionReportMonth(fs));
       if (plan) {
         exRec.manualMaj = false;
@@ -12942,10 +12968,10 @@ function syncUpcomingSaturdayMajorForStudent(h, fromSession, studentId) {
       const exEv = String(exRec.dRevEval || "").trim();
       const isLegTath = (exEv === "تثبيت" || exEv === "تثبيت حفظ") && !(Number(exRec.dRevPages) > 0) && !exRec.manualDRev;
       if (exEv && exEv !== "بانتظار التقييم" && !isLegTath) {
-        if (isMajorPassEval(exEv)) break;
+        if (isMajorPassEval(exEv, h)) break;
         continue;
       }
-      if (exRec.manualDRev) break;
+      if (exRec.manualDRev) continue;
       if (isLegTath) exRec.dRevEval = "";
       const plan = computeSmartMajorReviewForDate(h, fs.date, st, getSessionReportMonth(fs));
       if (plan) applySmartMajorPlanToDailyRecord(exRec, plan);
@@ -14619,6 +14645,10 @@ function applySurahPicker(quickEval = null) {
       r.dRevSabrJuz = ""; r.dRevAuto = false; r.manualDRev = true;
       r.dRevFrom = fromCol; r.dRevTo = toCol; r.dRevPages = pCount;
       if (!r.dRevEval && !quickEval) r.dRevEval = "ممتاز";
+      if (r.attendance === "لم يُسمّع" || r.attendance === "حضر ولم يُسمّع" || String(r.attendance || "").includes("غياب")) {
+        r.attendance = "حاضر";
+        ensureRecordBonuses(r);
+      }
       r.points = computeRecordPoints(s, r, st);
       syncUpcomingSaturdayMajorForStudent(h, s, st.id);
     } else if (k === "min") {
@@ -14688,6 +14718,10 @@ function applySurahPicker(quickEval = null) {
       r.dRevSabrJuz = ""; r.dRevAuto = false; r.manualDRev = true;
       r.dRevFrom = info.fromCol; r.dRevTo = info.toCol; r.dRevPages = info.totalPages;
       if (!r.dRevEval && !quickEval) r.dRevEval = "ممتاز";
+      if (r.attendance === "لم يُسمّع" || r.attendance === "حضر ولم يُسمّع" || String(r.attendance || "").includes("غياب")) {
+        r.attendance = "حاضر";
+        ensureRecordBonuses(r);
+      }
       r.points = computeRecordPoints(s, r, st);
       syncUpcomingSaturdayMajorForStudent(h, s, st.id);
     } else if (k === "min") {
@@ -14704,7 +14738,12 @@ function applySurahPicker(quickEval = null) {
       r.majStartSurahId = String(firstJ.startSurah); r.majStartAyah = firstJ.startAyah;
       r.majEndSurahId = String(lastJ.endSurah); r.majEndAyah = lastJ.endAyah;
       r.majFrom = info.fromCol; r.majTo = info.toCol; r.majPages = info.totalPages; r.manualMaj = true;
-      if (r.majEval && !quickEval) applyNextMajorReview(st, r, isMajorPassEval(r.majEval));
+      if (r.majEval && !quickEval) {
+        if (r.attendance === "لم يُسمّع" || r.attendance === "حضر ولم يُسمّع" || String(r.attendance || "").includes("غياب")) { r.attendance = "حاضر"; ensureRecordBonuses(r); }
+        applyNextMajorReview(st, r, isMajorPassEval(r.majEval, h));
+      } else if (!quickEval) {
+        syncUpcomingSaturdayMajorForStudent(h, s, st.id);
+      }
     } else if (k === "nextMaj") {
       r.nextMajSabrJuz = ""; r.nextMajIsPages = false;
       r.nextMajStartSurahId = ""; r.nextMajEndSurahId = "";
@@ -18396,6 +18435,11 @@ function getStudentRecord(session, studentId) {
     if (!Array.isArray(r.minExtras)) r.minExtras = [];
     if (!Array.isArray(r.dRevExtras)) r.dRevExtras = [];
     if (!Array.isArray(r.majExtras)) r.majExtras = [];
+    if (r.extraSardJuzIds && !Array.isArray(r.extraSardJuzIds)) r.extraSardJuzIds = extractSardJuzIds(r.extraSardJuzIds);
+    if (r.minSardJuzIds && !Array.isArray(r.minSardJuzIds)) r.minSardJuzIds = extractSardJuzIds(r.minSardJuzIds, r.minText, r.minFrom, r.minTo);
+    if (r.majSardJuzIds && !Array.isArray(r.majSardJuzIds)) r.majSardJuzIds = extractSardJuzIds(r.majSardJuzIds, r.majSardLabel, r.majFrom, r.majTo);
+    if (r.nextMajSardJuzIds && !Array.isArray(r.nextMajSardJuzIds)) r.nextMajSardJuzIds = extractSardJuzIds(r.nextMajSardJuzIds, r.nextMajSardLabel, r.nextMajFrom, r.nextMajTo);
+    if (r.dRevSardJuzIds && !Array.isArray(r.dRevSardJuzIds)) r.dRevSardJuzIds = extractSardJuzIds(r.dRevSardJuzIds, r.dRevSardLabel, r.dRevFrom, r.dRevTo);
   }
   return r;
 }
@@ -18403,8 +18447,10 @@ function getStudentRecord(session, studentId) {
 function isStudentPending(s, r, st = null) {
   if (r.attendance === "غياب مبرر" || r.attendance === "غياب غير مبرر" || r.attendance === "حضر ولم يُسمّع") return false;
   if (st?.track === "rashidi") return !r.recEval;
-  if (s.type === "daily") return !r.recEval && !(Array.isArray(r.extraSardJuzIds) && r.extraSardJuzIds.length && r.extraSardEval);
-  return !r.minEval && !r.majEval && !r.satRecEval;
+  const hasExSard = Boolean(extractSardJuzIds(r.extraSardJuzIds).length && r.extraSardEval);
+  const hasGradedDRev = Boolean(hasIndependentDailyReview(r) && r.dRevEval && r.dRevEval !== "بانتظار التقييم" && r.dRevEval !== "تثبيت" && r.dRevEval !== "تثبيت حفظ");
+  if (s.type === "daily") return !r.recEval && !hasExSard && !hasGradedDRev;
+  return !r.minEval && !r.majEval && !r.satRecEval && !hasExSard;
 }
 
 // Fully completed check (used for Auto-Sink & Auto-Advance):
@@ -19895,7 +19941,7 @@ function renderSessionView() {
     } else if (s.type === "daily") {
       totalMemPages += snapCleanPages(getRecordExactMemPagesRaw(s, st, r));
       totalRevPages += snapCleanPages(getRecordExactRevPagesRaw(s, st, r, h));
-    } else if (!isAbs) {
+    } else {
       totalRevPages += snapCleanPages(getRecordExactRevPagesRaw(s, st, r, h));
     }
   });
@@ -22559,11 +22605,12 @@ function setRecEval(studentId, ev, errCount = null) {
   const errTag = (errCount !== null && errCount > 0) ? ` (${errorCountArabicText(errCount)})` : "";
   let completedJuz = null;
 
-  // Case 0: Pure Full-Juz Sard Day after completing a Juz (سرد جزء عمّ -> الواجب التالي: سبر جزء عمّ!)
+  // Case 0: Pure Full-Juz Sard Day after completing a Juz (obeys majorGoodAsRepeat!)
   if (r.recIsSard && r.sardJuz) {
     const sardObj = getJuzByName(r.sardJuz);
     const jLbl = sardObj ? formatJuzCompactLabel(sardObj) : formatJuzClean(r.sardJuz);
-    if (ev === "إعادة") {
+    const sardPassed = isMajorPassEval(ev, h);
+    if (!sardPassed) {
       if (!checkSardSabrAutoAdvanceOnRepeat(h, s, st, r, sardObj)) {
         r.hwSardJuz = r.sardJuz;
         r.hwSabrJuz = "";
@@ -22580,7 +22627,7 @@ function setRecEval(studentId, ev, errCount = null) {
     saveState();
     advanceAfterEval(studentId, ev);
     if (ev === "إعادة") checkAndFireTripleAlert(studentId, "repeat");
-    showToast(ev === "إعادة" ? `📚 ${st.name}: إعادة سرد ${jLbl}` : `📚 أتمّ ${st.name} سرد ${jLbl} — الواجب القادم: سبر ${jLbl}`, { undo: true });
+    showToast(!sardPassed ? `📚 ${st.name}: يُعاد سرد ${jLbl} (${ev})` : `📚 أتمّ ${st.name} سرد ${jLbl} — الواجب القادم: سبر ${jLbl}`, { undo: true });
     return;
   }
 
@@ -23013,13 +23060,22 @@ function quickToggleSardJuz(studentId, juzId, targetKind = "auto") {
     r.majStartSurahId = String(firstJ.startSurah); r.majStartAyah = firstJ.startAyah;
     r.majEndSurahId = String(lastJ.endSurah); r.majEndAyah = lastJ.endAyah;
     r.majFrom = info.fromCol; r.majTo = info.toCol; r.majPages = info.totalPages; r.manualMaj = true;
-    if (r.majEval) applyNextMajorReview(st, r, isMajorPassEval(r.majEval));
+    if (r.majEval) {
+      if (r.attendance === "لم يُسمّع" || r.attendance === "حضر ولم يُسمّع" || String(r.attendance || "").includes("غياب")) { r.attendance = "حاضر"; ensureRecordBonuses(r); }
+      applyNextMajorReview(st, r, isMajorPassEval(r.majEval, h));
+    } else {
+      syncUpcomingSaturdayMajorForStudent(h, s, st.id);
+    }
   } else {
     r.dRevSurahId = ""; r.dRevFromAyah = ""; r.dRevToAyah = ""; r.dRevExtras = []; r.dRevIsPages = false;
     r.dRevSardJuzIds = [...info.ids]; r.dRevSardLabel = info.label;
     r.dRevSabrJuz = ""; r.dRevAuto = false; r.manualDRev = true;
     r.dRevFrom = info.fromCol; r.dRevTo = info.toCol; r.dRevPages = info.totalPages;
     if (!r.dRevEval) r.dRevEval = "ممتاز";
+    if (r.attendance === "لم يُسمّع" || r.attendance === "حضر ولم يُسمّع" || String(r.attendance || "").includes("غياب")) {
+      r.attendance = "حاضر";
+      ensureRecordBonuses(r);
+    }
     syncUpcomingSaturdayMajorForStudent(h, s, st.id);
   }
   r.points = computeRecordPoints(s, r, st);
@@ -23341,10 +23397,74 @@ function getNextSurahAyahByRevDir(endSurahId, endAyah, revDir = "asc") {
   return s.id < 114 ? { surahId: s.id + 1, ayah: 1 } : null;
 }
 
+// v188: Ensures advancing from any manually-reviewed Surah/Juz NEVER snaps back to start of Juz 30!
+function expandBoundsForMajorSurah(bounds, surahId, ayah) {
+  const sid = Number(surahId || 0);
+  const sObj = SURAH_MAP[sid];
+  if (!bounds || !sObj) return bounds;
+  if (isPointInsideRevBounds(sid, ayah || 1, bounds)) return bounds;
+  const pg = getPageForSurahAyah(sid, Math.max(1, Math.min(sObj.a, parseArabicNum(ayah, 1))));
+  const jObj = getJuzAtPage(pg);
+  if (!jObj) return bounds;
+  const baseSegs = (Array.isArray(bounds.segments) && bounds.segments.length)
+    ? bounds.segments.map(x => ({ ...x }))
+    : ((Array.isArray(bounds.actualMemSegments) && bounds.actualMemSegments.length && bounds.hasAnyMemorized)
+      ? bounds.actualMemSegments.map(x => ({ ...x }))
+      : []);
+  baseSegs.push({
+    startSurahId: jObj.startSurah,
+    startAyah: jObj.startAyah || 1,
+    startSurahMaxAyah: 0,
+    endSurahId: jObj.endSurah,
+    endAyah: jObj.endAyah || (SURAH_MAP[jObj.endSurah]?.a || 1),
+    startPage: jObj.startPage,
+    endPage: jObj.endPage
+  });
+  baseSegs.sort((a, b) => getMushafPos(a.startSurahId, a.startAyah || 1, false) - getMushafPos(b.startSurahId, b.startAyah || 1, false));
+  const merged = [];
+  baseSegs.forEach(sg => {
+    const pS = getMushafPos(sg.startSurahId, sg.startAyah || 1, false);
+    const pE = getMushafPos(sg.endSurahId, sg.endAyah || (SURAH_MAP[sg.endSurahId]?.a || 1), true);
+    if (!merged.length) {
+      merged.push({ ...sg, _pS: pS, _pE: pE });
+      return;
+    }
+    const last = merged[merged.length - 1];
+    if (pS <= last._pE + 0.18) {
+      if (pE > last._pE) {
+        last.endSurahId = sg.endSurahId;
+        last.endAyah = sg.endAyah;
+        last.endPage = sg.endPage;
+        last._pE = pE;
+      }
+      if (!sg.startSurahMaxAyah && sg.startSurahId === last.startSurahId) last.startSurahMaxAyah = 0;
+    } else {
+      merged.push({ ...sg, _pS: pS, _pE: pE });
+    }
+  });
+  const cleanSegs = merged.map(({ _pS, _pE, ...rest }) => rest);
+  const first = cleanSegs[0], last = cleanSegs[cleanSegs.length - 1] || first;
+  return {
+    ...bounds,
+    startPage: first.startPage,
+    endPage: last.endPage,
+    startSurahId: first.startSurahId,
+    startAyah: first.startAyah,
+    startSurahMaxAyah: first.startSurahMaxAyah || 0,
+    endSurahId: last.endSurahId,
+    endAyah: last.endAyah,
+    segments: cleanSegs,
+    actualMemSegments: cleanSegs,
+    hasMajorRange: true,
+    hasAnyMemorized: true
+  };
+}
+
 function advanceMajorRangeFromEndPoint(endSurahId, endAyah, revPace, bounds, sabrJuz = null, revSpecOrDir = null) {
-  const revSpec = normalizeRevSpecArg(revSpecOrDir, bounds);
+  const effBounds = sabrJuz ? bounds : expandBoundsForMajorSurah(bounds, endSurahId, endAyah);
+  const revSpec = normalizeRevSpecArg(revSpecOrDir, effBounds);
   const effectiveDir = revSpec.surahDir;
-  const orderedSegs = getOrderedRevSegments(bounds, revSpec, null);
+  const orderedSegs = getOrderedRevSegments(effBounds, revSpec, null);
   const sEndObj = SURAH_MAP[Number(endSurahId)];
   const curAyah = sEndObj ? Math.max(1, Math.min(sEndObj.a, parseArabicNum(endAyah, sEndObj.a))) : 1;
 
@@ -23354,10 +23474,10 @@ function advanceMajorRangeFromEndPoint(endSurahId, endAyah, revPace, bounds, sab
       const reachedEndOfJuz = (Number(endSurahId) < sabrJuz.startSurah) || (Number(endSurahId) === sabrJuz.startSurah && curAyah >= limA);
       if (reachedEndOfJuz) {
         const entry = getRevSegmentEntryPoint(orderedSegs[0], revSpec);
-        return buildMajorReviewFromPoint(entry.surahId, entry.ayah, revPace, bounds, null, revSpec);
+        return buildMajorReviewFromPoint(entry.surahId, entry.ayah, revPace, effBounds, null, revSpec);
       }
       const nxtPt = getNextSurahAyahByRevDir(endSurahId, curAyah, "desc");
-      return buildMajorReviewFromPoint(nxtPt ? nxtPt.surahId : sabrJuz.endSurah, nxtPt ? nxtPt.ayah : 1, revPace, bounds, sabrJuz, revSpec);
+      return buildMajorReviewFromPoint(nxtPt ? nxtPt.surahId : sabrJuz.endSurah, nxtPt ? nxtPt.ayah : 1, revPace, effBounds, sabrJuz, revSpec);
     }
     const curPos = getMushafPos(endSurahId, curAyah, true);
     let curSegIdx = orderedSegs.findIndex(sg =>
@@ -23382,7 +23502,7 @@ function advanceMajorRangeFromEndPoint(endSurahId, endAyah, revPace, bounds, sab
       nextStartId = nxtPt ? nxtPt.surahId : entry.surahId;
       nextStartA = nxtPt ? nxtPt.ayah : entry.ayah;
     }
-    return buildMajorReviewFromPoint(nextStartId, nextStartA, revPace, bounds, null, revSpec);
+    return buildMajorReviewFromPoint(nextStartId, nextStartA, revPace, effBounds, null, revSpec);
   }
 
   // Ascending inside segment (handles both asc_juz_asc and asc_juz_desc seamlessly via orderedSegs!)
@@ -23391,10 +23511,10 @@ function advanceMajorRangeFromEndPoint(endSurahId, endAyah, revPace, bounds, sab
     const limPos = getMushafPos(sabrJuz.endSurah, sabrJuz.endAyah, true);
     if (curEndPos >= limPos - 0.04) {
       const entry = getRevSegmentEntryPoint(orderedSegs[0], revSpec);
-      return buildMajorReviewFromPoint(entry.surahId, entry.ayah, revPace, bounds, null, revSpec);
+      return buildMajorReviewFromPoint(entry.surahId, entry.ayah, revPace, effBounds, null, revSpec);
     }
     const nxtPt = getNextSurahAyahForward(endSurahId, curAyah);
-    return buildMajorReviewFromPoint(nxtPt ? nxtPt.surahId : sabrJuz.startSurah, nxtPt ? nxtPt.ayah : sabrJuz.startAyah, revPace, bounds, sabrJuz, revSpec);
+    return buildMajorReviewFromPoint(nxtPt ? nxtPt.surahId : sabrJuz.startSurah, nxtPt ? nxtPt.ayah : sabrJuz.startAyah, revPace, effBounds, sabrJuz, revSpec);
   }
   let curSegIdx = orderedSegs.findIndex(sg =>
     curEndPos >= getMushafPos(sg.startSurahId, sg.startAyah, false) - 0.04 &&
@@ -23403,7 +23523,7 @@ function advanceMajorRangeFromEndPoint(endSurahId, endAyah, revPace, bounds, sab
   if (curSegIdx < 0) {
     const nxtPt = getNextSurahAyahForward(endSurahId, curAyah);
     const entry = getRevSegmentEntryPoint(orderedSegs[0], revSpec);
-    return buildMajorReviewFromPoint(nxtPt ? nxtPt.surahId : entry.surahId, nxtPt ? nxtPt.ayah : entry.ayah, revPace, bounds, null, revSpec);
+    return buildMajorReviewFromPoint(nxtPt ? nxtPt.surahId : entry.surahId, nxtPt ? nxtPt.ayah : entry.ayah, revPace, effBounds, null, revSpec);
   }
   const curSeg = orderedSegs[curSegIdx];
   const curSegEndPos = getMushafPos(curSeg.endSurahId, curSeg.endAyah, true);
@@ -23419,7 +23539,7 @@ function advanceMajorRangeFromEndPoint(endSurahId, endAyah, revPace, bounds, sab
     nextStartId = nxtPt ? nxtPt.surahId : entry.surahId;
     nextStartA = nxtPt ? nxtPt.ayah : entry.ayah;
   }
-  return buildMajorReviewFromPoint(nextStartId, nextStartA, revPace, bounds, null, revSpec);
+  return buildMajorReviewFromPoint(nextStartId, nextStartA, revPace, effBounds, null, revSpec);
 }
 
 // ==================== MAKIN v128: UNIFIED CONTINUOUS MAJOR REVIEW CHAIN (SAT <-> MON <-> WED <-> SAT) ====================
@@ -23512,8 +23632,7 @@ function buildCarryPlanFromDailyRecord(dr, bounds) {
 function computeSmartMajorReviewForDate(h, targetIso, st, targetMonthOverride = "") {
   if (!h || !st || !targetIso || st.track === "rashidi") return null;
   const bounds = getStudentRevCycleBounds(st, h);
-  if (!bounds.hasAnyMemorized) return null;
-  if (bounds.isSeniorsSystem && !bounds.hasMajorRange) return null;
+  const canUseInitFallback = Boolean(bounds.hasAnyMemorized && (!bounds.isSeniorsSystem || bounds.hasMajorRange));
   const targetMonth = targetMonthOverride || getExactHijriInfo(targetIso).monthLabel;
   const sabrJuzId = getStudentMonthlySabrJuzId(st, h, targetMonth);
   const sabrJuz = sabrJuzId ? JUZ_PAGE_MAP[sabrJuzId] : null;
@@ -23558,7 +23677,7 @@ function computeSmartMajorReviewForDate(h, targetIso, st, targetMonthOverride = 
         }
       }
       const ev = String(pr.dRevEval || "").trim();
-      const passed = !isAbs && !isNoRec && isMajorPassEval(ev);
+      const passed = !isAbs && !isNoRec && isMajorPassEval(ev, h);
       if (passed) {
         // Student PASSED review on Mon/Wed (ممتاز / جيد جداً) -> ADVANCE to NEW review assignment!
         const _revSpec = resolveStudentMajorRevSpec(st, h);
@@ -23599,11 +23718,11 @@ function computeSmartMajorReviewForDate(h, targetIso, st, targetMonthOverride = 
       const isAuthoritative = hasMajEval || isAbs || isNoRec || Boolean(pr.manualMaj && satCarryPlan) || Boolean(pr.manualNextMaj) || Boolean(satCarryPlan && isSessionHasRealActivity(ps));
       if (!isAuthoritative) continue;
 
-      const majPassed = hasMajEval && isMajorPassEval(pr.majEval) && !isAbs && !isNoRec;
+      const majPassed = hasMajEval && isMajorPassEval(pr.majEval, h) && !isAbs && !isNoRec;
 
-      // Did NOT pass Saturday Major Review (إعادة / جيد / غياب / حضر ولم يُسمّع / unevaluated) -> CARRY OVER EXACT SAME (if inside memorized bounds or manual)!
+      // Did NOT pass Saturday Major Review (إعادة / جيد / غياب / حضر ولم يُسمّع / unevaluated) -> CARRY OVER EXACT SAME!
       if (!majPassed && !pr.manualNextMaj) {
-        if (satCarryPlan && (pr.manualMaj || isPlanInsideRevBounds(satCarryPlan, bounds))) return satCarryPlan;
+        if (satCarryPlan && (pr.manualMaj || !canUseInitFallback || isPlanInsideRevBounds(satCarryPlan, bounds))) return satCarryPlan;
         // If maj* was empty on that Saturday (e.g. legacy absent record), fall back to nextMaj* if present, else continue to earlier session
         const legacyNextSard = extractSardJuzIds(pr.nextMajSardJuzIds, pr.nextMajSardLabel, pr.nextMajFrom, pr.nextMajTo);
         if (legacyNextSard.length) {
@@ -23650,7 +23769,7 @@ function computeSmartMajorReviewForDate(h, targetIso, st, targetMonthOverride = 
         const pgs = Math.max(0.25, calcRangePages(s1.id, a1, a2, s2.id));
         const rng = formatMajorRangeObject(s1, a1, s2, a2, p1, p2, pgs, Math.min(bounds.endPage, p2 + 1), false, bounds.startPage, bounds.endPage);
         const candPlan = { kind: "range", rng, source: "prevSat" };
-        if (pr.manualNextMaj || isPlanInsideRevBounds(candPlan, bounds)) return candPlan;
+        if (pr.manualNextMaj || pr.manualMaj || isPlanInsideRevBounds(candPlan, bounds) || !canUseInitFallback) return candPlan;
       }
       const prevPts = getMajorReviewStartEndPoints(pr, st, h, ps);
       const _revSpecSat = resolveStudentMajorRevSpec(st, h);
@@ -23659,8 +23778,9 @@ function computeSmartMajorReviewForDate(h, targetIso, st, targetMonthOverride = 
     }
   }
 
-  // Fallback: carry earlier unevaluated Saturday assignment ONLY if it is strictly inside memorized bounds!
-  if (fallbackSatPlan && isPlanInsideRevBounds(fallbackSatPlan, bounds)) return fallbackSatPlan;
+  // Fallback: carry earlier unevaluated Saturday assignment if inside bounds (or when no auto init bounds exist yet)
+  if (fallbackSatPlan && (isPlanInsideRevBounds(fallbackSatPlan, bounds) || !canUseInitFallback)) return fallbackSatPlan;
+  if (!canUseInitFallback) return null;
 
   // Initial Major Review fallback: respects Halaqa/Student revSpec AND explicit start Surah/Page in ALL directions!
   const revSpec = resolveStudentMajorRevSpec(st, h);
@@ -24527,15 +24647,13 @@ function renderDailyReport() {
     if (r.attendance === "غياب غير مبرر") absent++;
     totalPts += Number(r.points) || 0;
     const isAbs = String(r.attendance || "").includes("غياب") || r.attendance === "لم يُسمّع" || r.attendance === "حضر ولم يُسمّع";
-    if (!isAbs) {
-      if (st.track === "rashidi") {
-        if (r.recEval && r.recEval !== "إعادة") dayRashidiPgs += Number(r.rashidiPages) || 0;
-      } else if (s.type === "daily") {
-        dayMemPgs += snapCleanPages(getRecordExactMemPagesRaw(s, st, r));
-        dayRevPgs += snapCleanPages(getRecordExactRevPagesRaw(s, st, r, h));
-      } else {
-        dayRevPgs += snapCleanPages(getRecordExactRevPagesRaw(s, st, r, h));
-      }
+    if (st.track === "rashidi") {
+      if (!isAbs && r.recEval && r.recEval !== "إعادة") dayRashidiPgs += Number(r.rashidiPages) || 0;
+    } else if (s.type === "daily") {
+      if (!isAbs) dayMemPgs += snapCleanPages(getRecordExactMemPagesRaw(s, st, r));
+      dayRevPgs += snapCleanPages(getRecordExactRevPagesRaw(s, st, r, h));
+    } else {
+      dayRevPgs += snapCleanPages(getRecordExactRevPagesRaw(s, st, r, h));
     }
   });
 
@@ -25275,16 +25393,18 @@ function computeMonthlyData(monthFilter) {
           if (n2) lastMem = `${n2} - ${t2Val}`;
         }
         revPages += getRecordExactRevPagesRaw(s, st, r, h);
-      } else if (!isAbs) {
-        const satMemSegs = getPassedMemSegmentsForRecord(s, st, r);
-        if (satMemSegs.length) {
-          const firstS = satMemSegs[0], lastS = satMemSegs[satMemSegs.length - 1];
-          const sObj1 = SURAH_MAP[Number(firstS.surahId)], sObj2 = SURAH_MAP[Number(lastS.surahId)] || sObj1;
-          const n1 = sObj1?.n || "", n2 = sObj2?.n || n1;
-          const f1Val = Math.max(1, parseArabicNum(firstS.from, 1));
-          const t2Val = Math.max(1, parseArabicNum(lastS.to, sObj2?.a || 1));
-          if (!firstMem && n1) firstMem = `${n1} - ${f1Val}`;
-          if (n2) lastMem = `${n2} - ${t2Val}`;
+      } else {
+        if (!isAbs) {
+          const satMemSegs = getPassedMemSegmentsForRecord(s, st, r);
+          if (satMemSegs.length) {
+            const firstS = satMemSegs[0], lastS = satMemSegs[satMemSegs.length - 1];
+            const sObj1 = SURAH_MAP[Number(firstS.surahId)], sObj2 = SURAH_MAP[Number(lastS.surahId)] || sObj1;
+            const n1 = sObj1?.n || "", n2 = sObj2?.n || n1;
+            const f1Val = Math.max(1, parseArabicNum(firstS.from, 1));
+            const t2Val = Math.max(1, parseArabicNum(lastS.to, sObj2?.a || 1));
+            if (!firstMem && n1) firstMem = `${n1} - ${f1Val}`;
+            if (n2) lastMem = `${n2} - ${t2Val}`;
+          }
         }
         revPages += getRecordExactRevPagesRaw(s, st, r, h);
       }
@@ -36442,6 +36562,16 @@ function updateHalaqaRuleSetting(key, value) {
     showToast(`✓ مسار المراجعة الكبرى: ${getMajorRevModeLabel(h.majorRevMode)}`);
   } else if (key === "majorGoodAsRepeat") {
     h.majorGoodAsRepeat = Boolean(value);
+    (h.sessions || []).forEach(sx => {
+      if (!sx || sx.noClass || sx.type !== "saturday" || !sx.records) return;
+      (h.students || []).forEach(st => {
+        const rec = sx.records[st.id];
+        if (rec && rec.majEval === "جيد" && !rec.manualNextMaj) {
+          applyNextMajorReviewCore(st, rec, isMajorPassEval("جيد", h), h, sx);
+        }
+      });
+    });
+    reconcileAllMajorReviewChains(h, false);
   } else if (key === "sardSabrAutoAdvance") {
     h.sardSabrAutoAdvance = Boolean(value);
   } else if (key === "sardSabrMaxFails") {
@@ -37070,7 +37200,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v187";
+const TIBYAN_APP_VERSION = "v188";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -43118,5 +43248,5 @@ window.addEventListener("DOMContentLoaded", initApp);
 </script>
 </body>
 
-<!-- Makin App v187 -->
+<!-- Makin App v188 -->
 </html>
