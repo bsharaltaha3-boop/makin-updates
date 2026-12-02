@@ -3603,6 +3603,27 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
 #authScreen .ob-btn-launch,#authScreen .ob-btn-next{border-radius:12px;padding:11px 14px;font-size:13.8px;gap:7px}
 #authScreen .ob-btn-launch .mk-ico,#authScreen .ob-btn-next .mk-ico{width:16px;height:16px}
 #authScreen .ob-btn-launch:disabled,#authScreen .ob-btn-next:disabled{opacity:0.86;cursor:wait}
+
+/* MAKIN v189: ALPHABETICAL SORT BUTTON + POLITE DISMISSAL CARD FOR PARENTS */
+.pac-alert-strip.is-dismiss{border-color:#1e3a5f!important;background:#eef4fa!important}
+.pac-alert-strip.is-dismiss .pac-badge{background:#142a46!important;color:#f4d98d!important}
+.pac-alert-strip.is-dismiss-temp{border-color:#15629a!important;background:#edf6fc!important}
+.pac-alert-strip.is-dismiss-temp .pac-badge{background:#15629a!important;color:#ffffff!important}
+.pac-courtesy-box{background:#f4f7fb;border:1.5px solid #cbd5e1;border-right:4px solid #c8a14b;border-radius:11px;padding:11px 16px;margin-bottom:14px;font-size:14.8px;font-weight:700;color:#1e293b;line-height:1.7}
+.pa-type-tabs-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:3.5px;margin-bottom:9px}
+.pa-type-tab{border:none;background:transparent;color:var(--ink-700);border-radius:8px;padding:7px 3px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:all 0.14s ease}
+.pa-type-tab.on-abs{background:var(--red);color:#ffffff}
+.pa-type-tab.on-rep{background:var(--orange);color:#ffffff}
+.pa-type-tab.on-dis{background:#142a46;color:#f6dc93}
+[data-theme="dark"] .pa-type-tab.on-dis{background:#c8a14b;color:#0f233c}
+.pa-dismiss-box{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:8px 9px;margin-bottom:8px}
+.pa-dismiss-kind-2{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:7px}
+.pa-dk-btn{border:1.5px solid var(--line-strong);background:var(--white);color:var(--ink-700);border-radius:9px;padding:7px 5px;font-size:11.2px;font-weight:800;cursor:pointer;text-align:center;line-height:1.3}
+.pa-dk-btn.on{background:#142a46;border-color:#142a46;color:#f6dc93}
+[data-theme="dark"] .pa-dk-btn.on{background:#c8a14b;border-color:#c8a14b;color:#0f233c}
+.pa-reason-chips{display:grid;grid-template-columns:1fr 1fr;gap:4.5px}
+.pa-rchip{border:1px solid var(--line-strong);background:var(--white);color:var(--ink-700);border-radius:8px;padding:6px 6px;font-size:11px;font-weight:700;cursor:pointer;text-align:center;line-height:1.35}
+.pa-rchip.on{background:var(--blue-bg);border-color:var(--blue);color:var(--blue);font-weight:800}
 </style>
 </head>
 <body>
@@ -4151,7 +4172,7 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
           <span class="drawer-chev">‹</span>
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); openParentAlertsModal();">
-          <span class="drawer-item-l"><span class="drawer-ico-box danger"><svg class="mk-ico" aria-hidden="true"><use href="#ico-alert"/></svg></span><span>رسائل تنبيه للأهل</span></span>
+          <span class="drawer-item-l"><span class="drawer-ico-box danger"><svg class="mk-ico" aria-hidden="true"><use href="#ico-alert"/></svg></span><span>إشعارات وتنبيهات الأهل</span></span>
           <span class="badge b-muted" id="drawerParentAlertsBadge" style="font-size:10.5px;">0</span>
         </button>
       </div>
@@ -4182,7 +4203,7 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v188</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v189</span>
         </button>
       </div>
     </div>
@@ -4232,10 +4253,11 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
       <div class="page-head-card">
         <div class="phc-top">
           <div class="phc-title">👥 طلاب الحلقة <span class="phc-count" id="studentsCountBadge">0</span></div>
-          <div style="display:flex; gap:5px;">
+          <div style="display:flex; gap:4.5px; flex-wrap:wrap; justify-content:flex-end;">
             <button class="btn btn-primary btn-sm" onclick="openAddStudentModal()">+ طالب</button>
             <button class="btn btn-soft btn-sm" onclick="openBulkAddModal()">+ لصق</button>
-            <button class="btn btn-outline btn-sm" id="btnToggleReorder" onclick="toggleStudentsReorderMode()" title="ترتيب أسماء الطلاب">⇅</button>
+            <button class="btn btn-outline btn-sm" id="btnSortStudentsAlpha" onclick="toggleAutoSortStudentsAlpha()" title="ترتيب الطلاب أبجدياً وتفعيل الترتيب التلقائي لكل طالب جديد">أ-ي</button>
+            <button class="btn btn-outline btn-sm" id="btnToggleReorder" onclick="toggleStudentsReorderMode()" title="ترتيب يدوي بأسهم ↑↓">⇅</button>
           </div>
         </div>
         <div class="phc-controls">
@@ -5435,8 +5457,8 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
       <div class="es-handle"></div>
       <div class="exec-modal-hdr-row">
         <div style="min-width:0; flex:1;">
-          <h3>🚨 رسائل تنبيه للأهل (صورة رسمية)</h3>
-          <div class="exec-modal-sub">تنبيه فوري عند 3 غيابات متتالية أو 3 إعادات متتالية</div>
+          <h3>📩 إشعارات وتنبيهات الأهل (بطاقة رسمية)</h3>
+          <div class="exec-modal-sub">تنبيه الغياب • تنبيه الإعادة • بطاقة فصل لبق للأهل</div>
         </div>
         <button type="button" class="exec-modal-close" onclick="closeModal('parentAlertModal')" aria-label="إغلاق">×</button>
       </div>
@@ -5446,7 +5468,7 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
       <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('parentAlertModal')">إغلاق</button>
       <div style="display:flex; gap:6px; flex:1; justify-content:flex-end;">
         <button type="button" class="btn btn-soft btn-sm" onclick="downloadParentAlertImage()">🖼️ حفظ</button>
-        <button type="button" class="btn btn-success btn-sm" style="flex:1;" onclick="shareParentAlertImageWA()">📲 إرسال صورة التنبيه للأهل</button>
+        <button type="button" class="btn btn-success btn-sm" id="paShareWaBtn" style="flex:1;" onclick="shareParentAlertImageWA()">📲 إرسال البطاقة للأهل</button>
       </div>
     </div>
   </div>
@@ -15399,8 +15421,74 @@ function toggleStudentsReorderMode() {
     btn.classList.toggle("btn-outline", !studentsReorderMode);
   }
   renderStudentsListOnly();
-  showToast(studentsReorderMode ? "وضع الترتيب مفعّل: استخدم الأسهم ↑↓ لترتيب الطلاب" : "تم حفظ الترتيب ✓");
+  showToast(studentsReorderMode ? "وضع الترتيب اليدوي مفعّل: استخدم الأسهم ↑↓ لترتيب الطلاب" : "تم حفظ الترتيب ✓");
 }
+// ==================== MAKIN v189: ARABIC ALPHABETICAL STUDENT SORT ENGINE ====================
+function normalizeArabicSortKey(str) {
+  return String(str || "")
+    .replace(/[\u064B-\u065F\u0670\u0640\u200B-\u200F\uFEFF]/g, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/ى/g, "ي")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function compareArabicStudentNames(aName, bName) {
+  const ka = normalizeArabicSortKey(aName);
+  const kb = normalizeArabicSortKey(bName);
+  if (!ka && !kb) return 0;
+  if (!ka) return 1;
+  if (!kb) return -1;
+  const cmp = ka.localeCompare(kb, "ar");
+  if (cmp !== 0) return cmp;
+  return String(aName || "").localeCompare(String(bName || ""), "ar");
+}
+
+function sortHalaqaStudentsAlphabetically(h) {
+  if (!h || !Array.isArray(h.students) || h.students.length < 2) return false;
+  h.students.sort((a, b) => compareArabicStudentNames(a?.name, b?.name));
+  return true;
+}
+
+function syncStudentsAlphaSortButtonUI(h) {
+  const btn = document.getElementById("btnSortStudentsAlpha");
+  if (!btn || !h) return;
+  const on = Boolean(h.autoSortStudentsAlpha);
+  btn.classList.toggle("btn-success", on);
+  btn.classList.toggle("btn-outline", !on);
+  btn.textContent = on ? "أ-ي ✓" : "أ-ي";
+  btn.title = on
+    ? "الترتيب الأبجدي التلقائي مفعّل — اضغط لإيقافه"
+    : "اضغط لترتيب الطلاب أبجدياً (أ-ي) وتفعيل الترتيب التلقائي لكل طالب جديد";
+}
+
+function toggleAutoSortStudentsAlpha() {
+  const h = getActiveHalaqa();
+  if (!h) return;
+  const nextVal = !Boolean(h.autoSortStudentsAlpha);
+  h.autoSortStudentsAlpha = nextVal;
+  if (nextVal) {
+    if (studentsReorderMode) {
+      studentsReorderMode = false;
+      const rBtn = document.getElementById("btnToggleReorder");
+      if (rBtn) { rBtn.classList.remove("btn-primary"); rBtn.classList.add("btn-outline"); }
+    }
+    sortHalaqaStudentsAlphabetically(h);
+  }
+  saveState();
+  syncStudentsAlphaSortButtonUI(h);
+  renderStudentsTab();
+  renderSessionView();
+  if (document.getElementById("view-reports")?.classList.contains("active")) {
+    renderDailyReport();
+    renderMonthlyReport();
+  }
+  showToast(nextVal
+    ? "✓ تم ترتيب الطلاب أبجدياً (أ-ي) وسيُرتَّب كل طالب جديد تلقائياً"
+    : "تم إيقاف الترتيب الأبجدي التلقائي (يمكنك الترتيب يدوياً عبر ⇅)");
+}
+
 
 function normalizeSearchArabic(str) {
   return String(str || "")
@@ -15523,6 +15611,7 @@ function renderStudentsTab() {
   const h = getActiveHalaqa();
   if (!h) return;
   document.getElementById("studentsCountBadge").textContent = h.students.length;
+  syncStudentsAlphaSortButtonUI(h);
   const inp = document.getElementById("studentsSearchInput");
   if (inp && inp.value !== studentsSearchQuery) inp.value = studentsSearchQuery;
   renderHeader();
@@ -15597,6 +15686,7 @@ function moveStudentOrder(idx, delta) {
   const h = getActiveHalaqa();
   const targetIdx = idx + delta;
   if (!h || targetIdx < 0 || targetIdx >= h.students.length) return;
+  if (h.autoSortStudentsAlpha) h.autoSortStudentsAlpha = false;
   const tmp = h.students[idx];
   h.students[idx] = h.students[targetIdx];
   h.students[targetIdx] = tmp;
@@ -15900,7 +15990,10 @@ function renderStudentWaHub() {
         <div><b>صورة بطاقة المقارنة</b><span>تقدّم الطالب أسبوعي/شهري</span></div>
       </button>
     </div>
-    <button type="button" class="btn btn-soft btn-sm" style="width:100%; margin-bottom:10px;" onclick="closeModal('studentWaHubModal'); openCertificateModal('${st.id}');">🏅 إصدار شهادة تكريم / حفظ وإرسالها للرقم</button>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:10px;">
+      <button type="button" class="btn btn-soft btn-sm" style="width:100%;" onclick="closeModal('studentWaHubModal'); openCertificateModal('${st.id}');">🏅 شهادة تكريم / حفظ</button>
+      <button type="button" class="btn btn-outline btn-sm" style="width:100%;" onclick="closeModal('studentWaHubModal'); openParentAlertsModal('${st.id}', 'dismissal');">📩 بطاقة فصل لبق</button>
+    </div>
 
     <div class="field" style="margin-bottom:0;">
       <label>✉️ رسالة سريعة مخصّصة لرقم الطالب:</label>
@@ -17337,6 +17430,7 @@ function saveStudentModal() {
       savedSt = { id: uid("st"), name, age, schoolGrade, parentName, bioNotes, track, rashidiPage, rashidiPace, direction, juzOrder, schedule, pace, revPace, minorLookbackWeeks, startSurahId, startFromAyah, revPage, revStartSurahId, revMode, memorizedJuz, extraMemJuzIds, phone };
       h.students.push(savedSt);
     }
+    if (h.autoSortStudentsAlpha) sortHalaqaStudentsAlphabetically(h);
 
     // v161: Save per-student prior month balance + mark period days as ✓ + preserve any sessions recorded AFTER cutoff!
     let effStartSid = startSurahId;
@@ -17514,6 +17608,7 @@ function saveBulkStudents() {
   const lines = document.getElementById("bulkText").value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
   if (!lines.length) { showToast("أدخل اسماً واحداً على الأقل"); return; }
   lines.forEach(name => h.students.push({ id: uid("st"), name, direction: dir, schedule: "regular", pace: 0.5, revPace, startSurahId: "", revPage: "" }));
+  if (h.autoSortStudentsAlpha) sortHalaqaStudentsAlphabetically(h);
   saveState(); closeModal("bulkModal"); renderStudentsTab(); renderSessionView();
   showToast(`تمت إضافة ${lines.length} طالب بنجاح`);
 }
@@ -19960,7 +20055,6 @@ function renderSessionView() {
     container.innerHTML = `
       <div id="sessionToolbarShell" class="no-print">
         <div id="sessionStatusBar" class="slim-status-bar">${statusHtml}</div>
-        <div id="sessionWrapUpHost">${buildSessionWrapUpHtml(h, s, doneCnt, totalSt, pendingCnt, donePct)}</div>
         <div class="session-search-panel">
           <div class="search-input-wrap modern-search-box">
             <span class="search-lead-ico" aria-hidden="true">${mkIcon("search")}</span>
@@ -19980,8 +20074,6 @@ function renderSessionView() {
   } else {
     const sb = document.getElementById("sessionStatusBar");
     if (sb) sb.innerHTML = statusHtml;
-    const wu = document.getElementById("sessionWrapUpHost");
-    if (wu) wu.innerHTML = buildSessionWrapUpHtml(h, s, doneCnt, totalSt, pendingCnt, donePct);
     const cAll = document.getElementById("sfsCntAll");
     const cPend = document.getElementById("sfsCntPend");
     const cAbs = document.getElementById("sfsCntAbs");
@@ -20192,6 +20284,7 @@ function toggleSessionWrapUpCollapse(sessionId) {
 }
 
 function buildSessionWrapUpHtml(h, s, doneCnt, totalSt, pendingCnt, donePct) {
+  return ""; // Removed in v189 per user request
   if (!h || !s || s.noClass || totalSt <= 0) return "";
   // Show calmly ONLY when session is nearing completion (>=70%) or fully evaluated/finalized
   const shouldShow = Boolean(s.finalized || pendingCnt === 0 || donePct >= 70);
@@ -20337,8 +20430,6 @@ function updateSessionStatusBarOnly() {
   const absCnt = excused + absent;
   const donePct = totalSt > 0 ? Math.round((doneCnt / totalSt) * 100) : 0;
   sb.innerHTML = buildSessionStatusBarHtml(s, doneCnt, totalSt, absCnt, pendingCnt, donePct);
-  const wu = document.getElementById("sessionWrapUpHost");
-  if (wu) wu.innerHTML = buildSessionWrapUpHtml(h, s, doneCnt, totalSt, pendingCnt, donePct);
   const cAll = document.getElementById("sfsCntAll");
   const cPend = document.getElementById("sfsCntPend");
   const cAbs = document.getElementById("sfsCntAbs");
@@ -32989,9 +33080,7 @@ function updateUnsyncedIndicators() {
       }
     }
   });
-  if (document.getElementById("sessionWrapUpHost") && typeof updateSessionStatusBarOnly === "function") {
-    updateSessionStatusBarOnly();
-  }
+
 }
 
 function openTeacherAccountModal() {
@@ -36582,6 +36671,13 @@ function updateHalaqaRuleSetting(key, value) {
     h.sequentialDayLock = Boolean(value);
     const seqCb = document.getElementById("setSeqDayLock");
     if (seqCb) seqCb.checked = h.sequentialDayLock;
+  } else if (key === "autoSortStudentsAlpha") {
+    h.autoSortStudentsAlpha = Boolean(value);
+    if (h.autoSortStudentsAlpha) {
+      sortHalaqaStudentsAlphabetically(h);
+      showToast("✓ تم ترتيب الطلاب أبجدياً (أ-ي) وتفعيل الترتيب التلقائي");
+    }
+    if (typeof renderStudentsTab === "function") renderStudentsTab();
   }
   saveState();
   renderHalaqaSettingsModal();
@@ -36767,6 +36863,13 @@ function renderHalaqaSettingsModal() {
         </div>
         <span class="m-switch ${autoSinkDone ? 'on' : ''}" aria-hidden="true"></span>
       </button>
+      <button type="button" class="hs-toggle-row" onclick="updateHalaqaRuleSetting('autoSortStudentsAlpha', ${!Boolean(h.autoSortStudentsAlpha)})">
+        <div class="hs-toggle-txt">
+          <b>🔤 ترتيب أسماء الطلاب أبجدياً تلقائياً (أ-ي)</b>
+          <small>${h.autoSortStudentsAlpha ? "مفعّل — يرتّب الأسماء تلقائياً عند إضافة أو تعديل أي طالب" : "موقّف — يحافظ على الترتيب اليدوي للطلاب"}</small>
+        </div>
+        <span class="m-switch ${h.autoSortStudentsAlpha ? 'on' : ''}" aria-hidden="true"></span>
+      </button>
     </div>
 
     <div class="exec-card">
@@ -36781,8 +36884,17 @@ function renderHalaqaSettingsModal() {
 
 // ==================== MAKIN v133: TRIPLE ABSENCE / TRIPLE REPEAT PARENT ALERT STUDIO ====================
 let _paStudentId = "";
-let _paAlertType = "absent"; // "absent" | "repeat"
+let _paAlertType = "absent"; // "absent" | "repeat" | "dismissal"
 let _paCustomNote = "";
+let _paDismissKind = "final"; // "final" | "temp"
+let _paDismissReasonKey = "absences"; // "absences" | "prep" | "conduct" | "custom"
+
+const PA_DISMISS_REASONS = [
+  { key: "absences", short: "تجاوز حد الغياب", phrase: "تكرّر الغياب وتجاوز الحد المسموح به في نظام الحلقة" },
+  { key: "prep", short: "ضعف المتابعة والتحضير", phrase: "عدم الانتظام في التحضير ومتابعة مقرر الحفظ والمراجعة" },
+  { key: "conduct", short: "ضوابط وآداب الحلقة", phrase: "عدم الالتزام بضوابط وآداب الحلقة بعد عدّة تنبيهات سابقة" },
+  { key: "custom", short: "سبب مخصّص", phrase: "عدم توافق الظروف الحالية مع ضوابط الاستمرار في الحلقة" }
+];
 
 function getStudentConsecutiveStreaks(h, refSession, studentId) {
   if (!h || !studentId) return { absStreak: 0, absSessions: [], repStreak: 0, repSessions: [] };
@@ -36886,15 +36998,19 @@ function openParentAlertsModal(studentId = "", alertType = "") {
   const h = getActiveHalaqa(), s = getCurrentSession();
   if (!h || !h.students?.length) { showToast("أضف طلاباً أولاً"); return; }
   const flagged = getFlaggedParentAlertsList(h, s);
+  const validType = (alertType === "repeat" || alertType === "absent" || alertType === "dismissal") ? alertType : "";
   if (studentId && h.students.some(x => x.id === studentId)) {
     _paStudentId = studentId;
-    _paAlertType = alertType === "repeat" ? "repeat" : (alertType === "absent" ? "absent" : (flagged.find(x => x.student.id === studentId)?.type || "absent"));
+    _paAlertType = validType || (flagged.find(x => x.student.id === studentId)?.type || "absent");
+  } else if (validType === "dismissal") {
+    _paStudentId = h.students[0].id;
+    _paAlertType = "dismissal";
   } else if (flagged.length) {
     _paStudentId = flagged[0].student.id;
-    _paAlertType = flagged[0].type;
+    _paAlertType = validType || flagged[0].type;
   } else {
     _paStudentId = h.students[0].id;
-    _paAlertType = "absent";
+    _paAlertType = validType || "absent";
   }
   _paCustomNote = "";
   renderParentAlertsModal();
@@ -36907,15 +37023,80 @@ function selectParentAlertTarget(studentId, alertType) {
   renderParentAlertsModal();
 }
 
+function setParentDismissKind(kind) {
+  _paDismissKind = kind === "temp" ? "temp" : "final";
+  renderParentAlertsModal();
+}
+
+function setParentDismissReason(reasonKey) {
+  _paDismissReasonKey = reasonKey || "absences";
+  renderParentAlertsModal();
+}
+
+function getDismissReasonPhrase(customNote = "") {
+  if (_paDismissReasonKey === "custom" && String(customNote || "").trim()) {
+    return String(customNote).trim();
+  }
+  const found = PA_DISMISS_REASONS.find(x => x.key === _paDismissReasonKey) || PA_DISMISS_REASONS[0];
+  return found.phrase;
+}
+
 function buildParentAlertCardHtml(st, h, s, alertType, customNote = "") {
   const bm = getBrandMeta(h);
   const gt = getGenderTerms(h);
+  const todayH = getExactHijriInfo(s?.date || todayISO()).formatted;
+
+  if (alertType === "dismissal") {
+    const isTemp = _paDismissKind === "temp";
+    const reasonPhrase = getDismissReasonPhrase(customNote);
+    const parentGreeting = st.parentName
+      ? `وليّ الأمر الفاضل الأستاذ / ${escapeHtml(st.parentName)} حفظكم الله،`
+      : `وليّ الأمر الفاضل حفظكم الله،`;
+    const titleTxt = isTemp
+      ? `إشعار إيقاف مؤقت لوليّ الأمر`
+      : `إشعار اعتذار عن متابعة ${gt.student}`;
+    const badgeTxt = isTemp ? `⏸️ إيقاف مؤقت لحين المراجعة` : `📩 إشعار إداري من الحلقة`;
+    const mainMsg = isTemp
+      ? `${parentGreeting}<br>نحيّيكم أطيب تحية من حلقة «${escapeHtml(bm.name)}» (${escapeHtml(bm.branch)})، ونقدّر لكم ثقتكم وتعاونكم الدائم معنا.<br>حرصاً على مصلحة ${gt.boyGirl} «<b>${escapeHtml(st.name)}</b>» وانتظام سير الحلقة، ونظراً لـ <b>${escapeHtml(reasonPhrase)}</b>، نودّ إعلامكم بكل ودّ وتقدير بتعليق دوام ${gt.student} مؤقتاً لحين تواصلكم الكريم مع إدارة الحلقة للاتفاق على خطة الالتزام والعودة المباركة بإذن الله.`
+      : `${parentGreeting}<br>نحيّيكم أطيب تحية من حلقة «${escapeHtml(bm.name)}» (${escapeHtml(bm.branch)})، ونشكر لكم ثقتكم الغالية وتعاونكم معنا خلال الفترة الماضية.<br>حرصاً على انضباط الحلقة وتحقيق أهدافها التربوية، ونظراً لـ <b>${escapeHtml(reasonPhrase)}</b>، نعتذر منكم بكل ودّ واحترام عن استمرار ${gt.boyGirl} «<b>${escapeHtml(st.name)}</b>» في الحلقة خلال هذه المرحلة، سائلين المولى عزّ وجلّ أن يبارك في ${gt.isFem ? "عمرها وعلمها" : "عمره وعلمه"} ويوفّق${gt.isFem ? "ها" : "ه"} للتمسّك بكتاب الله الكريم.`;
+    const courtesyTxt = isTemp
+      ? `🤝 يسعدنا تواصلكم المباشر مع إدارة الحلقة لتجاوز هذه المرحلة والعودة بجدّ وهمّة عالية.`
+      : `🌿 باب التواصل والتفاهم مع إدارة الصرح مفتوح دائماً، ونسأل الله أن يجمعنا بكم دائماً على خير وبركة.`;
+    const showExtraNote = Boolean(customNote && customNote.trim() && _paDismissReasonKey !== "custom");
+
+    return `<div class="pa-card-canvas" id="parentAlertCardCanvas">
+      <div class="pac-hdr">
+        <div class="pac-hdr-org">${escapeHtml(bm.org)}<br>${escapeHtml(bm.branch)}</div>
+        <div class="pac-hdr-mid">
+          <h2>${escapeHtml(titleTxt)}</h2>
+          <p>حلقة ${escapeHtml(bm.name)} • ${escapeHtml(todayH)}</p>
+        </div>
+        <div class="ccp-logo-box"><img src="${bm.logoSrc}" alt="الشعار"></div>
+      </div>
+      <div class="pac-body">
+        <div class="pac-alert-strip ${isTemp ? "is-dismiss-temp" : "is-dismiss"}">
+          <div>
+            <div class="pac-st-sub">اسم ${gt.student}</div>
+            <div class="pac-st-name">${escapeHtml(st.name)}</div>
+          </div>
+          <span class="pac-badge">${escapeHtml(badgeTxt)}</span>
+        </div>
+        <div class="pac-msg-box">${mainMsg}</div>
+        <div class="pac-courtesy-box">${courtesyTxt}</div>
+        ${showExtraNote ? `<div class="pac-note-box">💬 <b>ملاحظة ${gt.supervisorTitle}:</b> ${escapeHtml(customNote.trim())}</div>` : ""}
+        <div class="pac-footer">
+          <span>${gt.supervisorTitle}: ${escapeHtml(bm.sheikh)}</span>
+          <span>مع خالص التقدير والاحترام 🌿</span>
+        </div>
+      </div>
+    </div>`;
+  }
+
   const sk = getStudentConsecutiveStreaks(h, s, st.id);
   const isAbs = alertType !== "repeat";
   const thr = Math.max(2, Number(h.parentAlertThreshold) || 3);
   const cnt = isAbs ? Math.max(thr, sk.absStreak) : Math.max(thr, sk.repStreak);
   const sessList = isAbs ? sk.absSessions.slice(0, 5) : sk.repSessions.slice(0, 5);
-  const todayH = getExactHijriInfo(s?.date || todayISO()).formatted;
 
   const titleTxt = isAbs ? "إشعار وتنبيه انقطاع لوليّ الأمر" : "إشعار متابعة وتنبيه لوليّ الأمر";
   const badgeTxt = isAbs ? `🚨 ${cnt} غيابات متتالية` : `⚠️ ${cnt} إعادات متتالية`;
@@ -36979,7 +37160,8 @@ function renderParentAlertsModal() {
   _paStudentId = st.id;
 
   const thr = Math.max(2, Number(h.parentAlertThreshold) || 3);
-  const flaggedHtml = flagged.length
+  const isDismiss = _paAlertType === "dismissal";
+  const flaggedHtml = (!isDismiss && flagged.length)
     ? `<div class="exec-card">
         <div class="exec-card-ttl"><span>🚨 طلاب بلغوا ${thr} غيابات أو ${thr} إعادات متتالية (${flagged.length})</span></div>
         <div class="pa-flagged-list">
@@ -36995,40 +37177,85 @@ function renderParentAlertsModal() {
           }).join("")}
         </div>
       </div>`
-    : `<div class="exec-card" style="background:var(--green-bg); border-color:rgba(22,121,76,0.28); color:var(--green); font-size:12.5px; font-weight:800; text-align:center;">
-        ✅ لا يوجد حالياً أي طالب بلغ ${thr} غيابات متتالية أو ${thr} إعادات متتالية — يمكنك توليد بطاقة تنبيه لأي طالب يدوياً أدناه.
-      </div>`;
+    : (!isDismiss ? `<div class="exec-card" style="background:var(--green-bg); border-color:rgba(22,121,76,0.28); color:var(--green); font-size:12px; font-weight:800; text-align:center; padding:8px 10px;">
+        ✅ لا يوجد حالياً طلاب بلغوا ${thr} غيابات أو إعادات متتالية — يمكنك إصدار أي بطاقة يدوياً أدناه.
+      </div>` : "");
 
   const stOpts = h.students.map(x => `<option value="${x.id}" ${x.id === st.id ? "selected" : ""}>${escapeHtml(x.name)}</option>`).join("");
+  const dismissControlsHtml = isDismiss ? `
+    <div class="pa-dismiss-box">
+      <div class="pa-dismiss-kind-2">
+        <button type="button" class="pa-dk-btn ${_paDismissKind === 'final' ? 'on' : ''}" onclick="setParentDismissKind('final')">📩 اعتذار عن المتابعة (فصل)</button>
+        <button type="button" class="pa-dk-btn ${_paDismissKind === 'temp' ? 'on' : ''}" onclick="setParentDismissKind('temp')">⏸️ إيقاف مؤقت للمراجعة</button>
+      </div>
+      <div style="font-size:11px; font-weight:800; color:var(--ink-500); margin-bottom:5px;">السبب اللبق الظاهر في البطاقة:</div>
+      <div class="pa-reason-chips">
+        ${PA_DISMISS_REASONS.map(r => `<button type="button" class="pa-rchip ${_paDismissReasonKey === r.key ? 'on' : ''}" onclick="setParentDismissReason('${r.key}')">${escapeHtml(r.short)}</button>`).join("")}
+      </div>
+    </div>` : "";
+
+  const noteLabel = isDismiss && _paDismissReasonKey === "custom"
+    ? "اكتب السبب اللبق هنا (يظهر داخل نص البطاقة)"
+    : "ملاحظة إضافية لولي الأمر (اختياري)";
+  const notePlaceholder = isDismiss && _paDismissReasonKey === "custom"
+    ? "مثال: تكرار الغياب بدون عذر مسبق..."
+    : "مثال: نرجو التواصل معنا هاتفياً للتنسيق...";
+
+  const shareBtn = document.getElementById("paShareWaBtn");
+  if (shareBtn) {
+    shareBtn.textContent = isDismiss ? "📲 إرسال بطاقة الفصل للأهل" : "📲 إرسال صورة التنبيه للأهل";
+  }
 
   body.innerHTML = `
+    <div class="pa-type-tabs-3">
+      <button type="button" class="pa-type-tab ${_paAlertType === 'absent' ? 'on-abs' : ''}" onclick="selectParentAlertTarget(_paStudentId, 'absent')">🚨 غياب متكرر</button>
+      <button type="button" class="pa-type-tab ${_paAlertType === 'repeat' ? 'on-rep' : ''}" onclick="selectParentAlertTarget(_paStudentId, 'repeat')">⚠️ إعادة متكررة</button>
+      <button type="button" class="pa-type-tab ${_paAlertType === 'dismissal' ? 'on-dis' : ''}" onclick="selectParentAlertTarget(_paStudentId, 'dismissal')">📩 فصل لبق</button>
+    </div>
     ${flaggedHtml}
     <div class="exec-card">
-      <div class="exec-grid-2" style="margin-bottom:8px;">
-        <div class="field"><label>اختيار الطالب</label><select onchange="selectParentAlertTarget(this.value, _paAlertType)">${stOpts}</select></div>
-        <div class="field"><label>نوع التنبيه</label>
-          <select onchange="selectParentAlertTarget(_paStudentId, this.value)">
-            <option value="absent" ${_paAlertType === "absent" ? "selected" : ""}>🚨 غياب متكرر (${thr} متتالية)</option>
-            <option value="repeat" ${_paAlertType === "repeat" ? "selected" : ""}>⚠️ إعادة متكررة (${thr} متتالية)</option>
-          </select>
-        </div>
-      </div>
       <div class="field" style="margin-bottom:8px;">
-        <label>ملاحظة إضافية لولي الأمر (اختياري)</label>
-        <input type="text" id="paCustomNoteInp" value="${escapeHtml(_paCustomNote)}" placeholder="مثال: نرجو التواصل معنا هاتفياً للتنسيق..." oninput="_paCustomNote=this.value; updateParentAlertPreviewOnly();">
+        <label>اختيار ${getGenderTerms(h).student}</label>
+        <select onchange="selectParentAlertTarget(this.value, _paAlertType)">${stOpts}</select>
+      </div>
+      ${dismissControlsHtml}
+      <div class="field" style="margin-bottom:8px;">
+        <label>${noteLabel}</label>
+        <input type="text" id="paCustomNoteInp" value="${escapeHtml(_paCustomNote)}" placeholder="${notePlaceholder}" oninput="_paCustomNote=this.value; updateParentAlertPreviewOnly();">
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
-        <span style="font-size:11.5px; font-weight:800; color:var(--brand-slate);">🖼️ معاينة صورة التنبيه للأهل:</span>
+        <span style="font-size:11.5px; font-weight:800; color:var(--brand-slate);">🖼️ معاينة البطاقة الرسمية للأهل:</span>
         <button type="button" class="btn btn-soft btn-sm" style="padding:3px 9px; font-size:11px;" onclick="sendParentAlertTextWA()">💬 إرسال كنص</button>
       </div>
-      <div class="ir-preview-scroll" style="margin-bottom:0;">
+      <div class="ir-preview-scroll" style="margin-bottom:${isDismiss ? '9px' : '0'};">
         <div class="ir-scale-host" id="paPreviewScaleHost">
           ${buildParentAlertCardHtml(st, h, s, _paAlertType, _paCustomNote)}
         </div>
       </div>
+      ${isDismiss ? `
+        <button type="button" class="btn btn-danger btn-sm" style="width:100%;" onclick="dismissAndRemoveStudentFromHalaqa('${st.id}')">
+          🗑️ إزالة ${escapeHtml(st.name)} من قائمة الحلقة بعد إرسال البطاقة
+        </button>` : ""}
     </div>`;
   if (typeof enhanceAllVisibleSelects === "function") enhanceAllVisibleSelects(body);
   requestAnimationFrame(fitParentAlertPreview);
+}
+
+async function dismissAndRemoveStudentFromHalaqa(studentId) {
+  const h = getActiveHalaqa();
+  const target = h?.students?.find(x => x.id === studentId);
+  if (!h || !target) return;
+  if (!(await makinConfirm(`إزالة «${target.name}» من قائمة الحلقة نهائياً بعد تجهيز بطاقة الفصل؟\n(تبقى سجلاته السابقة محفوظة في الأرشيف والتقارير السابقة)`, { title: "📩 إزالة طالب بعد الفصل", danger: true, okText: "نعم، إزالة" }))) return;
+  h.students = h.students.filter(x => x.id !== studentId);
+  if (openCardId === studentId) openCardId = null;
+  saveState();
+  closeModal("parentAlertModal");
+  renderHeader();
+  renderStudentsTab();
+  renderSessionView();
+  renderDailyReport();
+  renderMonthlyReport();
+  showToast(`تمت إزالة ${target.name} من قائمة الحلقة ✓`);
 }
 
 function updateParentAlertPreviewOnly() {
@@ -37045,10 +37272,14 @@ async function shareParentAlertImageWA() {
   const st = h?.students?.find(x => x.id === _paStudentId);
   if (!st || !h) return;
   const phone = getCleanStudentPhone(st);
-  const kindLbl = _paAlertType === "absent" ? "تنبيه_غياب" : "تنبيه_إعادة";
+  const gt = getGenderTerms(h);
+  const kindLbl = _paAlertType === "dismissal"
+    ? (_paDismissKind === "temp" ? "إيقاف_مؤقت" : "إشعار_اعتذار_وفصل")
+    : (_paAlertType === "absent" ? "تنبيه_غياب" : "تنبيه_إعادة");
   const fname = `${kindLbl}_${cleanFilePart(st.name)}_${todayISO()}`;
-  const caption = `السلام عليكم ورحمة الله وبركاته 🌿
-مرفق إشعار متابعة وتنبيه بخصوص ${getGenderTerms(h).student} *${st.name}* — نرجو الاطلاع والتعاون معنا مشكورين.`;
+  const caption = _paAlertType === "dismissal"
+    ? `السلام عليكم ورحمة الله وبركاته 🌿\nوليّ الأمر الكريم، مرفق إشعار إداري رسمي بخصوص ${gt.student} *${st.name}* مع خالص التقدير والاحترام.`
+    : `السلام عليكم ورحمة الله وبركاته 🌿\nمرفق إشعار متابعة وتنبيه بخصوص ${gt.student} *${st.name}* — نرجو الاطلاع والتعاون معنا مشكورين.`;
   await shareReportImageToWhatsApp("parentAlertCardCanvas", fname, caption, phone);
 }
 
@@ -37056,7 +37287,9 @@ async function downloadParentAlertImage() {
   const h = getActiveHalaqa();
   const st = h?.students?.find(x => x.id === _paStudentId);
   if (!st) return;
-  const kindLbl = _paAlertType === "absent" ? "تنبيه_غياب" : "تنبيه_إعادة";
+  const kindLbl = _paAlertType === "dismissal"
+    ? (_paDismissKind === "temp" ? "إيقاف_مؤقت" : "إشعار_اعتذار_وفصل")
+    : (_paAlertType === "absent" ? "تنبيه_غياب" : "تنبيه_إعادة");
   await exportHighResPNG("parentAlertCardCanvas", `${kindLbl}_${cleanFilePart(st.name)}_${todayISO()}`);
 }
 
@@ -37064,6 +37297,26 @@ function sendParentAlertTextWA() {
   const h = getActiveHalaqa(), s = getCurrentSession();
   const st = h?.students?.find(x => x.id === _paStudentId);
   if (!st || !h) return;
+  if (_paAlertType === "dismissal") {
+    const gt = getGenderTerms(h), bm = getBrandMeta(h);
+    const isTemp = _paDismissKind === "temp";
+    const reasonPhrase = getDismissReasonPhrase(_paCustomNote);
+    const greeting = st.parentName ? `السلام عليكم ورحمة الله وبركاته أستاذنا الفاضل ${st.parentName}،` : "السلام عليكم ورحمة الله وبركاته وليّ الأمر الفاضل،";
+    const body = isTemp
+      ? `نحيّيكم أطيب تحية من حلقة *${bm.name}* (${bm.branch})، ونقدّر لكم ثقتكم وتعاونكم معنا.\nحرصاً على مصلحة ${gt.boyGirl} *${st.name}* وانتظام سير الحلقة، ونظراً لـ *${reasonPhrase}*، نودّ إعلامكم بكل ودّ وتقدير بتعليق دوام ${gt.student} مؤقتاً لحين تواصلكم الكريم مع إدارة الحلقة للاتفاق على خطة الالتزام القادمة بإذن الله.`
+      : `نحيّيكم أطيب تحية من حلقة *${bm.name}* (${bm.branch})، ونشكر لكم ثقتكم الغالية وتعاونكم معنا خلال الفترة الماضية.\nحرصاً على انضباط الحلقة وتحقيق أهدافها التربوية، ونظراً لـ *${reasonPhrase}*، نعتذر منكم بكل ودّ واحترام عن استمرار ${gt.boyGirl} *${st.name}* في الحلقة خلال هذه المرحلة، مع خالص دعواتنا ${gt.isFem ? "لها" : "له"} بالتوفيق والسداد والتمسّك بكتاب الله الكريم.\nوباب التواصل مع إدارة الصرح مفتوح دائماً.`;
+    const extraLine = (_paCustomNote && _paCustomNote.trim() && _paDismissReasonKey !== "custom") ? `\n\nملاحظة: ${_paCustomNote.trim()}` : "";
+    const fullTxt = `${greeting}\n\n${body}${extraLine}\n\nمع خالص التقدير والاحترام،\n${gt.teacher} ${bm.sheikh}`;
+    const cleanPhone = toAsciiDigits(st.phone || "").replace(/[^0-9]/g, "");
+    if (cleanPhone.length >= 8) {
+      window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(fullTxt)}`, "_blank");
+      showToast("جاري فتح رسالة الإشعار عبر واتساب 📲");
+    } else {
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(fullTxt);
+      showToast("تم نسخ نص الإشعار للواتساب 💬");
+    }
+    return;
+  }
   const sk = getStudentConsecutiveStreaks(h, s, st.id);
   const thr = Math.max(2, Number(h.parentAlertThreshold) || 3);
   const cnt = _paAlertType === "absent" ? Math.max(thr, sk.absStreak) : Math.max(thr, sk.repStreak);
@@ -37200,7 +37453,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v188";
+const TIBYAN_APP_VERSION = "v189";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
