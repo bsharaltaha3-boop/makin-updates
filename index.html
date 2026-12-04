@@ -4272,7 +4272,7 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v190</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v191</span>
         </button>
       </div>
     </div>
@@ -17988,11 +17988,10 @@ function renderArchiveView() {
         if (isCountedPresent(r.attendance)) pres++;
         else if (String(r.attendance || "").includes("غياب")) abs++;
         pts += Number(r.points) || 0;
-        const isAbs = String(r.attendance || "").includes("غياب") || r.attendance === "لم يُسمّع" || r.attendance === "حضر ولم يُسمّع";
         if (s.type === "daily") {
           memPgs += snapCleanPages(getRecordExactMemPagesRaw(s, st, r));
           revPgs += snapCleanPages(getRecordExactRevPagesRaw(s, st, r, h));
-        } else if (!isAbs) {
+        } else {
           revPgs += snapCleanPages(getRecordExactRevPagesRaw(s, st, r, h));
         }
       });
@@ -25380,7 +25379,9 @@ function updateMonthDaysTarget(val) { const h = getActiveHalaqa(); h.monthDays =
 const _hijriMonthBoundsCache = {};
 function _findHijriMonthIsoBounds(monthLbl) {
   if (!monthLbl || monthLbl === "ALL") return { firstIso: "", lastIso: "", days: [] };
-  const cacheKey = `${todayISO()}::${monthLbl}`;
+  const _hOff = getActiveHalaqa();
+  const _offVal = (_hOff && typeof _hOff.hijriOffset === "number") ? _hOff.hijriOffset : 1;
+  const cacheKey = `${todayISO()}::${_offVal}::${monthLbl}`;
   if (_hijriMonthBoundsCache[cacheKey]) return _hijriMonthBoundsCache[cacheKey];
   const baseDate = new Date(todayISO() + "T12:00:00");
   let firstIso = "", lastIso = "";
@@ -26934,7 +26935,7 @@ function collectHalaqaChartSeries(h, filterVal, granPref) {
         } else if (s.type === "daily") {
           mem += getRecordExactMemPagesRaw(s, st, r);
           rev += getRecordExactRevPagesRaw(s, st, r, h);
-        } else if (!isAbs) {
+        } else {
           rev += getRecordExactRevPagesRaw(s, st, r, h);
         }
       });
@@ -27025,7 +27026,7 @@ function collectStudentChartSeries(h, st) {
     } else if (s.type === "daily") {
       mem = getRecordExactMemPagesRaw(s, st, r);
       rev = getRecordExactRevPagesRaw(s, st, r, h);
-    } else if (!isAbs) {
+    } else {
       rev = getRecordExactRevPagesRaw(s, st, r, h);
     }
     const evLbl = isAbs ? (att || "غياب") : (s.type === "daily" ? (r.recEval || "—") : (r.majEval || r.minEval || "—"));
@@ -28159,30 +28160,31 @@ function computeStudentStatsForSessions(st, sessions, h, extraBase = null) {
     else if (r.attendance === "غياب مبرر") excusedDays++;
     else if (r.attendance === "غياب غير مبرر") absentDays++;
     totalPoints += Number(r.points) || 0;
-    if (isPassedNewMemSabrForMonthly(s, r)) {
-      const cleanSabrJuz = formatJuzClean(r.sabrJuz);
-      if (cleanSabrJuz && !sabrList.some(x => x === cleanSabrJuz || x.startsWith(cleanSabrJuz + " "))) sabrList.push(cleanSabrJuz);
+    if (s.type === "daily" && !r.sabrIsReview) {
+      getRecordSabrEntries(r).forEach(ent => {
+        if (!isSabrEntryPassed(s, r, ent)) return;
+        const cleanSabrJuz = formatJuzClean(ent.juzName);
+        if (cleanSabrJuz && !sabrList.some(x => x === cleanSabrJuz || x.startsWith(cleanSabrJuz + " "))) sabrList.push(cleanSabrJuz);
+      });
     }
     const isAbs = String(r.attendance || "").includes("غياب") || r.attendance === "لم يُسمّع" || r.attendance === "حضر ولم يُسمّع";
-    if (!isAbs) {
-      if (st.track === "rashidi") {
-        if (r.recEval && r.recEval !== "إعادة") {
-          const rf = parseArabicNum(r.rashidiFrom, 0), rt = parseArabicNum(r.rashidiTo, rf);
-          if (!firstMem && rf) firstMem = `الرشيدي ص ${rf}`;
-          if (rt) lastMem = `الرشيدي ص ${rt}`;
-          rashidiPages += Number(r.rashidiPages) || 0;
-        }
-      } else if (s.type === "daily") {
+    if (st.track === "rashidi") {
+      if (!isAbs && r.recEval && r.recEval !== "إعادة") {
+        const rf = parseArabicNum(r.rashidiFrom, 0), rt = parseArabicNum(r.rashidiTo, rf);
+        if (!firstMem && rf) firstMem = `الرشيدي ص ${rf}`;
+        if (rt) lastMem = `الرشيدي ص ${rt}`;
+        rashidiPages += Number(r.rashidiPages) || 0;
+      }
+    } else {
+      if (!isAbs) {
         const segs = getPassedMemSegmentsForRecord(s, st, r);
         if (segs.length) {
           const s1 = SURAH_MAP[Number(segs[0].surahId)], s2 = SURAH_MAP[Number(segs[segs.length - 1].surahId)] || s1;
           if (!firstMem && s1) firstMem = `${s1.n}${segs[0].from ? " - " + segs[0].from : ""}`;
           if (s2) lastMem = `${s2.n}${segs[segs.length - 1].to ? " - " + segs[segs.length - 1].to : ""}`;
         }
-        revPages += getRecordExactRevPagesRaw(s, st, r, h);
-      } else {
-        revPages += getRecordExactRevPagesRaw(s, st, r, h);
       }
+      revPages += getRecordExactRevPagesRaw(s, st, r, h);
     }
   });
 
@@ -29746,7 +29748,7 @@ async function exportHighResPDF(paperId, filename) {
     const imgRatio = canvas.width / Math.max(1, canvas.height);
 
     // Smart A4 Orientation: Wide Landscape for Daily, Weekly Review, Monthly & Certificates; Portrait for Individual Cards & Posters!
-    const usePortrait = paperId === "indivReportCanvas" || paperId === "supTeacherCardCanvas" || paperId === "supBranchPosterCanvas" || paperId === "pointsTablePaper" || paperId === "pointsPodiumPaper" || paperId === "mpExportPaper" || paperId === "eliteMeetingReportPaper" || paperId === "eliteSummaryReportPaper" || paperId === "eliteOrgReportPaper" || paperId === "lessonsReportPaper" || (paperId === "supBranchTablePaper" && imgRatio < 1.0);
+    const usePortrait = paperId === "indivReportCanvas" || paperId === "supTeacherCardCanvas" || paperId === "supBranchPosterCanvas" || paperId === "pointsTablePaper" || paperId === "pointsPodiumPaper" || paperId === "mpExportPaper" || paperId === "mpStudentCardCanvas" || paperId === "parentAlertCardCanvas" || paperId === "eliteMeetingReportPaper" || paperId === "eliteSummaryReportPaper" || paperId === "eliteOrgReportPaper" || paperId === "lessonsReportPaper" || (paperId === "supBranchTablePaper" && imgRatio < 1.0);
     const { jsPDF } = window.jspdf;
     const pdf = new jsPDF({ orientation: usePortrait ? "portrait" : "landscape", unit: "mm", format: "a4", compress: true });
     const pageW = usePortrait ? 210 : 297;
@@ -29843,15 +29845,13 @@ async function exportDailyExcelStyled() {
       else if (isCountedPresent(r.attendance)) presentCnt++;
       totalPts += Number(r.points) || 0;
       const isAbs = String(r.attendance || "").includes("غياب") || r.attendance === "لم يُسمّع" || r.attendance === "حضر ولم يُسمّع";
-      if (!isAbs) {
-        if (st.track === "rashidi") {
-          if (r.recEval && r.recEval !== "إعادة") xlRashidiPgs += Number(r.rashidiPages) || 0;
-        } else if (!isSat) {
-          xlMemPgs += snapCleanPages(getRecordExactMemPagesRaw(s, st, r));
-          xlRevPgs += snapCleanPages(getRecordExactRevPagesRaw(s, st, r, h));
-        } else {
-          xlRevPgs += snapCleanPages(getRecordExactRevPagesRaw(s, st, r, h));
-        }
+      if (st.track === "rashidi") {
+        if (!isAbs && r.recEval && r.recEval !== "إعادة") xlRashidiPgs += Number(r.rashidiPages) || 0;
+      } else if (!isSat) {
+        if (!isAbs) xlMemPgs += snapCleanPages(getRecordExactMemPagesRaw(s, st, r));
+        xlRevPgs += snapCleanPages(getRecordExactRevPagesRaw(s, st, r, h));
+      } else {
+        xlRevPgs += snapCleanPages(getRecordExactRevPagesRaw(s, st, r, h));
       }
     });
     const xlRashTag = xlRashidiPgs > 0 ? `  |  صفحات الرشيدي: ${formatNum(xlRashidiPgs)}` : "";
@@ -31365,7 +31365,22 @@ function saveHalaqaSettings() {
   if (document.getElementById("setHalaqaGender")) h.gender = document.getElementById("setHalaqaGender").value || "male";
   h.defaultDir = document.getElementById("setDefaultDir").value || "desc";
   if (document.getElementById("setMajorRevSystem")) h.majorRevSystem = document.getElementById("setMajorRevSystem").value === "seniors" ? "seniors" : "juniors";
-  h.hijriOffset = Number(document.getElementById("setHijriOffset").value);
+  const _prevHijriOffset = (typeof h.hijriOffset === "number") ? h.hijriOffset : 1;
+  const _nextHijriOffset = Number(document.getElementById("setHijriOffset").value);
+  h.hijriOffset = Number.isFinite(_nextHijriOffset) ? _nextHijriOffset : 1;
+  if (h.hijriOffset !== _prevHijriOffset) {
+    try { for (const k in _hijriInfoCache) delete _hijriInfoCache[k]; _hijriCacheCount = 0; } catch {}
+    try { for (const k in _hijriMonthBoundsCache) delete _hijriMonthBoundsCache[k]; } catch {}
+    (h.sessions || []).forEach(sx => {
+      if (sx && sx.date) {
+        const hjNew = getExactHijriInfo(sx.date, h.hijriOffset);
+        sx.hijriDate = hjNew.formatted;
+        sx.hijriMonth = hjNew.monthLabel;
+      }
+    });
+    if (typeof populateSessionSelectors === "function") populateSessionSelectors();
+    if (typeof populateMonthFilters === "function") populateMonthFilters();
+  }
   h.monthDays = Number(document.getElementById("setMonthDays").value) || 12;
   h.defaultRevPace = Number(document.getElementById("setDefaultRevPace").value) || 2;
   h.gradingRules = readGradingRulesFromSettings();
@@ -37980,7 +37995,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v190";
+const TIBYAN_APP_VERSION = "v191";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -40174,6 +40189,7 @@ async function toggleTibyanNotifications() {
       try { await Notification.requestPermission(); } catch {}
     }
     startLiveNotificationListeners();
+    if (typeof syncNativeClassDayAlarm === "function") syncNativeClassDayAlarm();
     updateNotifToggleUI();
     fireTibyanNotification("notif_enabled_" + Date.now(), "🔔 تم تفعيل إشعارات مكين", "ستصلك رسائل المشرف وطلبات الانضمام وتحديثات التقارير فور وصولها.", "🔔", null, true);
     return;
@@ -40196,6 +40212,7 @@ async function toggleTibyanNotifications() {
   // Otherwise toggle off
   tibyanNotifPrefs.enabled = false;
   saveNotifPrefs();
+  if (typeof syncNativeClassDayAlarm === "function") syncNativeClassDayAlarm();
   updateNotifToggleUI();
   showToast("🔕 تم إيقاف الإشعارات مؤقتاً");
 }
@@ -40355,12 +40372,14 @@ async function pollLiveNotificationsOnce(forceInitial = false) {
       tibyanAccounts.messages[u.supervisorId] = arr;
       saveAccountsState();
       updateTeacherAccountDrawerUI();
-      if (forceInitial || _notifPollState.initMsgs) {
-        _notifPollState.initMsgs = false;
-      } else {
-        const myUnread = arr.filter(m => m && (m.toTeacherId === "all" || m.toTeacherId === u.id) && !(m.readBy && m.readBy[u.id]));
-        if (myUnread.length) {
-          const latest = myUnread[0];
+      const _wasInitMsgs = Boolean(forceInitial || _notifPollState.initMsgs);
+      _notifPollState.initMsgs = false;
+      const myUnread = arr.filter(m => m && (m.toTeacherId === "all" || m.toTeacherId === u.id) && !(m.readBy && m.readBy[u.id]));
+      if (myUnread.length) {
+        const latest = myUnread[0];
+        const sentMs = latest.sentAt ? Date.parse(latest.sentAt) : 0;
+        const isRecent = !sentMs || (Date.now() - sentMs) <= (7 * 24 * 60 * 60 * 1000);
+        if (!_wasInitMsgs || isRecent) {
           fireTibyanNotification(
             `msg_${latest.id || latest.sentAt}`,
             `📩 رسالة من المشرف: ${latest.title || "تنبيه"}`,
