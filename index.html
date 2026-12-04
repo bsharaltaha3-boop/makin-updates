@@ -4230,7 +4230,7 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); openTeacherMessagesModal();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-mail"/></svg></span><span>رسائل المشرف</span></span>
-          <span class="badge b-slate" id="drawerSupMsgBadge" style="font-size:10.5px;">0</span>
+          <span class="badge b-red" id="drawerSupMsgBadge" style="font-size:10.5px; display:none;"></span>
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); openQuickCompareCard();">
           <span class="drawer-item-l"><span class="drawer-ico-box gold"><svg class="mk-ico" aria-hidden="true"><use href="#ico-trending"/></svg></span><span>بطاقة المقارنة (أسبوعي / شهري)</span></span>
@@ -4242,7 +4242,7 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); openParentAlertsModal();">
           <span class="drawer-item-l"><span class="drawer-ico-box danger"><svg class="mk-ico" aria-hidden="true"><use href="#ico-alert"/></svg></span><span>إشعارات وتنبيهات الأهل</span></span>
-          <span class="badge b-muted" id="drawerParentAlertsBadge" style="font-size:10.5px;">0</span>
+          <span class="badge b-red" id="drawerParentAlertsBadge" style="font-size:10.5px; display:none;"></span>
         </button>
       </div>
 
@@ -4272,7 +4272,7 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v191</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v192</span>
         </button>
       </div>
     </div>
@@ -15433,10 +15433,16 @@ function updateDrawerQuickStates() {
     hrb.textContent = _hR?.majorRevSystem === "seniors" ? "الكبار" : "الصغار";
   }
   const pab = document.getElementById("drawerParentAlertsBadge");
-  if (pab && typeof getFlaggedParentAlertsList === "function") {
-    const flg = getFlaggedParentAlertsList();
-    pab.textContent = String(flg.length);
-    pab.className = "badge " + (flg.length > 0 ? "b-red" : "b-muted");
+  if (pab && typeof getUnseenParentAlertsCount === "function") {
+    const unseenPa = getUnseenParentAlertsCount();
+    if (unseenPa > 0) {
+      pab.style.display = "inline-flex";
+      pab.textContent = `${unseenPa} جديد`;
+      pab.className = "badge b-red";
+    } else {
+      pab.style.display = "none";
+      pab.textContent = "";
+    }
   }
   if (typeof updateEliteDrawerBadgeUI === "function") updateEliteDrawerBadgeUI();
 }
@@ -33139,6 +33145,97 @@ async function repairTeacherSupervisorLinkIfMissing(u = null) {
   }
 }
 
+const READ_MSG_IDS_KEY = "makin_read_msg_ids_v192";
+
+function getMsgStableKey(m) {
+  if (!m) return "";
+  return String(m.id || m.sentAt || "").trim();
+}
+
+function getLocalReadMsgIdsMap() {
+  try {
+    const raw = localStorage.getItem(READ_MSG_IDS_KEY);
+    const obj = raw ? JSON.parse(raw) : {};
+    return (obj && typeof obj === "object") ? obj : {};
+  } catch { return {}; }
+}
+
+function getReadMsgIdsSet(uid) {
+  const set = new Set();
+  if (!uid) return set;
+  const localMap = getLocalReadMsgIdsMap();
+  if (Array.isArray(localMap[uid])) localMap[uid].forEach(k => { if (k) set.add(String(k)); });
+  const cloudMap = tibyanAccounts?.users?.[uid]?.readMsgIds;
+  if (cloudMap && typeof cloudMap === "object") {
+    Object.keys(cloudMap).forEach(k => { if (cloudMap[k]) set.add(String(k)); });
+  }
+  return set;
+}
+
+function markMsgIdsReadPersistent(uid, msgsArr = []) {
+  if (!uid || !Array.isArray(msgsArr) || !msgsArr.length) return false;
+  const localMap = getLocalReadMsgIdsMap();
+  const prevSet = getReadMsgIdsSet(uid);
+  let added = false;
+  const newlyReadKeys = [];
+  msgsArr.forEach(m => {
+    const k = getMsgStableKey(m);
+    if (k && !prevSet.has(k)) {
+      prevSet.add(k);
+      newlyReadKeys.push(k);
+      added = true;
+    }
+  });
+  const arr = Array.from(prevSet).slice(-120);
+  localMap[uid] = arr;
+  try { localStorage.setItem(READ_MSG_IDS_KEY, JSON.stringify(localMap)); } catch {}
+
+  if (tibyanAccounts?.users?.[uid]) {
+    if (!tibyanAccounts.users[uid].readMsgIds || typeof tibyanAccounts.users[uid].readMsgIds !== "object") {
+      tibyanAccounts.users[uid].readMsgIds = {};
+    }
+    arr.forEach(k => { tibyanAccounts.users[uid].readMsgIds[k] = true; });
+  }
+  // Mark matching notification history & dedup seen entries as read immediately
+  if (newlyReadKeys.length) {
+    try {
+      newlyReadKeys.forEach(k => {
+        if (typeof tibyanNotifPrefs !== "undefined" && tibyanNotifPrefs.seen) {
+          tibyanNotifPrefs.seen[`msg_${k}`] = Date.now();
+        }
+      });
+      if (typeof saveNotifPrefs === "function") saveNotifPrefs();
+      if (typeof getNotifHistory === "function") {
+        const hist = getNotifHistory();
+        let hChanged = false;
+        hist.forEach(hItem => {
+          if (hItem && !hItem.read && newlyReadKeys.some(k => hItem.id === `msg_${k}`)) {
+            hItem.read = true;
+            hChanged = true;
+          }
+        });
+        if (hChanged) localStorage.setItem(NOTIF_HISTORY_KEY, JSON.stringify(hist));
+      }
+    } catch {}
+    if (_fbDb && _fbAuth?.currentUser && _fbAuth.currentUser.uid === uid) {
+      const patchObj = {};
+      newlyReadKeys.forEach(k => { patchObj[k.replace(/[.#$\[\]\/]/g, "_")] = true; });
+      fbDbUpdate(`users/${uid}/readMsgIds`, patchObj).catch(() => {});
+    }
+  }
+  return added;
+}
+
+function isTeacherMsgRead(m, uid) {
+  if (!m || !uid) return true;
+  if (m.readBy && m.readBy[uid]) return true;
+  const k = getMsgStableKey(m);
+  if (!k) return true;
+  const set = getReadMsgIdsSet(uid);
+  const safeK = k.replace(/[.#$\[\]\/]/g, "_");
+  return set.has(k) || set.has(safeK);
+}
+
 function getTeacherMessagesList(u = null) {
   const user = u || getCurrentAccountUser();
   if (!isUserTeacherCapable(user) || !user.supervisorId || user.supervisorStatus !== "approved") return [];
@@ -33149,7 +33246,7 @@ function getTeacherMessagesList(u = null) {
 function getTeacherUnreadMsgCount(u = null) {
   const user = u || getCurrentAccountUser();
   if (!user) return 0;
-  return getTeacherMessagesList(user).filter(m => !m.readBy?.[user.id]).length;
+  return getTeacherMessagesList(user).filter(m => !isTeacherMsgRead(m, user.id)).length;
 }
 
 function updateTeacherAccountDrawerUI() {
@@ -33189,8 +33286,14 @@ function updateTeacherAccountDrawerUI() {
 
   const unread = u ? getTeacherUnreadMsgCount(u) : 0;
   if (msgBadge) {
-    msgBadge.textContent = unread > 0 ? `${unread} جديد` : String(getTeacherMessagesList(u).length);
-    msgBadge.className = "badge " + (unread > 0 ? "b-red" : "b-slate");
+    if (unread > 0) {
+      msgBadge.style.display = "inline-flex";
+      msgBadge.textContent = `${unread} جديد`;
+      msgBadge.className = "badge b-red";
+    } else {
+      msgBadge.style.display = "none";
+      msgBadge.textContent = "";
+    }
   }
   if (bellBtn) {
     bellBtn.style.display = (u && u.supervisorStatus === "approved") ? "inline-flex" : "none";
@@ -33564,6 +33667,7 @@ async function openTeacherMessagesModal() {
   const rawAll = normalizeMessagesArray(tibyanAccounts.messages[u.supervisorId]);
   tibyanAccounts.messages[u.supervisorId] = rawAll;
   const msgs = getTeacherMessagesList(u).sort((a, b) => (b.sentAt || "").localeCompare(a.sentAt || ""));
+  const hadLocalUnread = markMsgIdsReadPersistent(u.id, msgs);
   const readWrites = [];
   rawAll.forEach((m, idx) => {
     if (!m || (m.toTeacherId !== "all" && m.toTeacherId !== u.id)) return;
@@ -33573,11 +33677,13 @@ async function openTeacherMessagesModal() {
       readWrites.push(fbDbSet(`messages/${u.supervisorId}/${idx}/readBy/${u.id}`, true));
     }
   });
-  if (readWrites.length) {
+  _lastNotifiedMsgCount = 0;
+  if (readWrites.length || hadLocalUnread) {
     saveAccountsState();
-    Promise.all(readWrites).catch(() => {});
-    updateTeacherAccountDrawerUI();
+    if (readWrites.length) Promise.all(readWrites).catch(() => {});
   }
+  updateTeacherAccountDrawerUI();
+  if (typeof updateNotifToggleUI === "function") updateNotifToggleUI();
 
   if (!msgs.length) {
     body.innerHTML = `<div class="empty-state" style="padding:20px;"><p>لا توجد رسائل من المشرف (${escapeHtml(u.supervisorName)}) حتى الآن.</p></div>`;
@@ -34672,7 +34778,11 @@ async function supSendMessage() {
   const body = (document.getElementById("supMsgBody")?.value || "").trim();
   if (!body) { showToast("اكتب نص الرسالة أولاً"); return; }
 
-  if (!tibyanAccounts.messages[sup.id]) tibyanAccounts.messages[sup.id] = [];
+  try {
+    const freshRemote = await fbDbGet(`messages/${sup.id}`);
+    if (freshRemote) tibyanAccounts.messages[sup.id] = normalizeMessagesArray(freshRemote);
+  } catch {}
+  if (!Array.isArray(tibyanAccounts.messages[sup.id])) tibyanAccounts.messages[sup.id] = [];
   tibyanAccounts.messages[sup.id].unshift({
     id: uid("msg"),
     fromName: sup.name,
@@ -35712,7 +35822,7 @@ function buildStudentMonthlyPlanCardHtml(st, h, monthLabel, toneOverride = "auto
     <div class="mpcc-hdr">
       <div class="mpcc-hdr-brand">
         <div class="mpcc-logo-wrap"><img src="${bm.logoSrc}" alt="الشعار"></div>
-        <div class="mpcc-org-txt">${escapeHtml(bm.org)}<span>${escapeHtml(bm.branch)} • حلقة ${escapeHtml(bm.name)}</span></div>
+        <div class="mpcc-org-txt">حلقة ${escapeHtml(bm.name)}<span>${escapeHtml(bm.branch)}</span></div>
       </div>
       <div class="mpcc-hdr-meta">
         <div class="mpcc-doc-title">${escapeHtml(docTitle)}</div>
@@ -35838,9 +35948,9 @@ function renderStudentMonthlyPlanCardModal() {
 
       <div style="font-size:11px; font-weight:800; color:var(--ink-500); margin-bottom:4px;">نبرة البطاقة والرسالة:</div>
       <div class="mp-tone-seg-3">
-        <button type="button" class="mp-tone-btn ${_mpCardTone === 'auto' ? 'on' : ''}" onclick="setMpCardTone('auto')">⚡ تلقائي حسب الإنجاز</button>
-        <button type="button" class="mp-tone-btn ${_mpCardTone === 'exceeded' ? 'on-g' : ''}" onclick="setMpCardTone('exceeded')">🌟 رسالة تحفيز</button>
-        <button type="button" class="mp-tone-btn ${_mpCardTone === 'short' ? 'on-o' : ''}" onclick="setMpCardTone('short')">💪 رسالة شدّ همّة</button>
+        <button type="button" class="mp-tone-btn ${_mpCardTone === 'auto' ? 'on' : ''}" onclick="setMpCardTone('auto')">⚡ تلقائي</button>
+        <button type="button" class="mp-tone-btn ${_mpCardTone === 'exceeded' ? 'on-g' : ''}" onclick="setMpCardTone('exceeded')">🌟 تحفيز</button>
+        <button type="button" class="mp-tone-btn ${_mpCardTone === 'short' ? 'on-o' : ''}" onclick="setMpCardTone('short')">💪 شدّ همّة</button>
       </div>
 
       <div class="field" style="margin-bottom:0;">
@@ -37536,10 +37646,43 @@ function checkAndFireTripleAlert(studentId, triggerKind) {
   }, true);
 }
 
+const SEEN_PARENT_ALERTS_KEY = "makin_seen_parent_alerts_v192";
+
+function _getSeenParentAlertsSet() {
+  try {
+    const raw = localStorage.getItem(SEEN_PARENT_ALERTS_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return new Set(Array.isArray(arr) ? arr : []);
+  } catch { return new Set(); }
+}
+
+function _makeParentAlertSeenKey(h, item) {
+  return `${h?.id || ""}_${item?.student?.id || ""}_${item?.type || ""}_${item?.count || 0}`;
+}
+
+function getUnseenParentAlertsCount(hOverride = null, sOverride = null) {
+  const h = hOverride || getActiveHalaqa();
+  const s = sOverride || getCurrentSession();
+  if (!h) return 0;
+  const flg = getFlaggedParentAlertsList(h, s);
+  if (!flg.length) return 0;
+  const seen = _getSeenParentAlertsSet();
+  return flg.filter(item => !seen.has(_makeParentAlertSeenKey(h, item))).length;
+}
+
+function markParentAlertsSeen(h, flaggedList) {
+  if (!h || !Array.isArray(flaggedList) || !flaggedList.length) return;
+  const seen = _getSeenParentAlertsSet();
+  flaggedList.forEach(item => seen.add(_makeParentAlertSeenKey(h, item)));
+  try { localStorage.setItem(SEEN_PARENT_ALERTS_KEY, JSON.stringify(Array.from(seen).slice(-160))); } catch {}
+}
+
 function openParentAlertsModal(studentId = "", alertType = "") {
   const h = getActiveHalaqa(), s = getCurrentSession();
   if (!h || !h.students?.length) { showToast("أضف طلاباً أولاً"); return; }
   const flagged = getFlaggedParentAlertsList(h, s);
+  markParentAlertsSeen(h, flagged);
+  if (typeof updateDrawerQuickStates === "function") updateDrawerQuickStates();
   const validType = (alertType === "repeat" || alertType === "absent" || alertType === "dismissal") ? alertType : "";
   if (studentId && h.students.some(x => x.id === studentId)) {
     _paStudentId = studentId;
@@ -37995,7 +38138,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v191";
+const TIBYAN_APP_VERSION = "v192";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -38500,9 +38643,10 @@ async function hydrateSignedInFirebaseUser(fbUser, opts = {}) {
       }
       // v144: Immediately fire unseen founder announcement on startup (sound + heads-up + urgent modal if enabled!)
       if (ann && ann.active) deliverFounderAnnouncementIfNew(ann);
-      // Seed notification baseline from already-hydrated data and start poller + instant real-time announcement listener!
+      // Seed notification baseline from already-hydrated data, start poller, and run an immediate unread check!
       seedNotifPollBaselineFromLocal(profile);
       startLiveNotificationListeners(true);
+      setTimeout(() => { pollLiveNotificationsOnce(true); }, 900);
 
       const anyModalOpen = Boolean(document.querySelector(".modal-backdrop.show"));
       const activeTag = document.activeElement?.tagName || "";
@@ -39311,7 +39455,9 @@ async function refreshTeacherSupervisorNotifications(showAlert = false, forceRef
   }
   updateTeacherAccountDrawerUI();
   const unread = getTeacherUnreadMsgCount(u);
-  if (unread > 0 && (_lastNotifiedMsgCount !== unread || showAlert)) {
+  if (unread === 0) {
+    _lastNotifiedMsgCount = 0;
+  } else if (_lastNotifiedMsgCount !== unread || showAlert) {
     _lastNotifiedMsgCount = unread;
     showToast(`📩 لديك ${unread === 1 ? 'رسالة جديدة' : unread + ' رسائل جديدة'} من المشرف!`);
   }
@@ -40165,8 +40311,17 @@ function updateNotifToggleUI() {
   const badgeTxt = fullSys ? "مفعّلة ✓" : (isOn ? "داخل التطبيق" : "متوقفة");
   const badgeCls = fullSys ? "badge b-green" : (isOn ? "badge b-blue" : "badge b-muted");
 
+  const unreadHist = (typeof getNotifHistory === "function") ? getNotifHistory().filter(x => x && !x.read).length : 0;
   const dBadge = document.getElementById("drawerNotifBadge");
-  if (dBadge) { dBadge.textContent = badgeTxt; dBadge.className = badgeCls; }
+  if (dBadge) {
+    if (unreadHist > 0) {
+      dBadge.textContent = `${unreadHist} جديد`;
+      dBadge.className = "badge b-red";
+    } else {
+      dBadge.textContent = badgeTxt;
+      dBadge.className = badgeCls;
+    }
+  }
 
   ["supNotifBtn", "ownerNotifBtn"].forEach(id => {
     const el = document.getElementById(id);
@@ -40279,7 +40434,7 @@ async function fireTibyanNotification(dedupKey, title, body, iconEmoji = "🔔",
     saveNotifPrefs();
   }
 
-  // Record in Notification Center history
+  // Record in Notification Center history & refresh unread indicators
   pushNotifHistoryItem({
     id: dedupKey || ("n_" + Date.now()),
     title: title || "إشعار مكين",
@@ -40288,6 +40443,7 @@ async function fireTibyanNotification(dedupKey, title, body, iconEmoji = "🔔",
     time: new Date().toISOString(),
     read: false
   });
+  if (typeof updateNotifToggleUI === "function") updateNotifToggleUI();
 
   // 1) WhatsApp/Instagram-Style Heads-Up Banner
   const banner = document.getElementById("liveNotifBanner");
@@ -40309,8 +40465,15 @@ async function fireTibyanNotification(dedupKey, title, body, iconEmoji = "🔔",
   playGentleNotifChime();
   try { if (navigator.vibrate) navigator.vibrate([90, 45, 120]); } catch {}
 
-  // 3) Native Android / Browser System Notification via Service Worker
-  if (getSystemNotifPermission() === "granted") {
+  // 3) Direct Native Android System Status-Bar Notification (guarantees delivery even if onPageFinished wrapper wasn't attached yet)
+  if (!window.__makinNotifWrapped && window.MakinAndroid && typeof window.MakinAndroid.showNativeNotification === "function") {
+    try {
+      window.MakinAndroid.showNativeNotification(String(title || "صروح مكين"), String(body || ""));
+    } catch {}
+  }
+
+  // 4) Browser / PWA System Notification via Service Worker
+  if (!window.MakinAndroid && getSystemNotifPermission() === "granted") {
     try {
       const reg = ("serviceWorker" in navigator) ? await navigator.serviceWorker.getRegistration() : null;
       const opts = {
@@ -40374,14 +40537,16 @@ async function pollLiveNotificationsOnce(forceInitial = false) {
       updateTeacherAccountDrawerUI();
       const _wasInitMsgs = Boolean(forceInitial || _notifPollState.initMsgs);
       _notifPollState.initMsgs = false;
-      const myUnread = arr.filter(m => m && (m.toTeacherId === "all" || m.toTeacherId === u.id) && !(m.readBy && m.readBy[u.id]));
+      const myUnread = arr
+        .filter(m => m && (m.toTeacherId === "all" || m.toTeacherId === u.id) && !isTeacherMsgRead(m, u.id))
+        .sort((a, b) => (b.sentAt || "").localeCompare(a.sentAt || ""));
       if (myUnread.length) {
         const latest = myUnread[0];
         const sentMs = latest.sentAt ? Date.parse(latest.sentAt) : 0;
         const isRecent = !sentMs || (Date.now() - sentMs) <= (7 * 24 * 60 * 60 * 1000);
         if (!_wasInitMsgs || isRecent) {
           fireTibyanNotification(
-            `msg_${latest.id || latest.sentAt}`,
+            `msg_${getMsgStableKey(latest)}`,
             `📩 رسالة من المشرف: ${latest.title || "تنبيه"}`,
             String(latest.body || "").slice(0, 120),
             "📩",
@@ -40417,8 +40582,36 @@ async function pollLiveNotificationsOnce(forceInitial = false) {
         }
       }
       if (forceInitial || _notifPollState.initLinks) {
+        const nowMs = Date.now();
         Object.entries(idxObj).forEach(([k, v]) => {
-          if (k !== "_idx" && v) _notifPollState.prevUploadMap[k] = { status: v.status, lastUploadAt: v.lastUploadAt || "" };
+          if (k === "_idx" || !v) return;
+          _notifPollState.prevUploadMap[k] = { status: v.status, lastUploadAt: v.lastUploadAt || "" };
+          if (v.status === "pending") {
+            fireTibyanNotification(
+              `join_${k}_${v.requestedAt || ""}`,
+              "🔔 طلب انضمام معلم جديد",
+              `${v.teacherName || "معلم"} (حلقة ${v.halaqaName || "—"}) يطلب الانضمام إلى ${u.branchName || "صرحك"}.`,
+              "🏛️",
+              () => {
+                if (u.role === "owner") switchOwnerWorkspace("supervisor");
+                switchSupTab("overview");
+              }
+            );
+          } else if (v.status === "approved" && v.lastUploadAt) {
+            const upMs = Date.parse(v.lastUploadAt) || 0;
+            if (upMs && (nowMs - upMs) <= (48 * 60 * 60 * 1000)) {
+              fireTibyanNotification(
+                `rep_${k}_${v.lastUploadAt}`,
+                "☁️ تم رفع تقرير حلقة جديد",
+                `قام ${v.teacherName || "المعلم"} بتحديث تقارير «حلقة ${v.halaqaName || "—"}».`,
+                "📄",
+                () => {
+                  if (u.role === "owner") switchOwnerWorkspace("supervisor");
+                  openSupInspectModal(k);
+                }
+              );
+            }
+          }
         });
         _notifPollState.initLinks = false;
       } else {
@@ -40498,7 +40691,7 @@ function seedNotifPollBaselineFromLocal(u) {
 function onAppReturnToForegroundPoll() {
   if (!navigator.onLine || !_fbAuth?.currentUser) return;
   const elapsed = Date.now() - (_notifPollState.lastPollAt || 0);
-  if (elapsed >= 90000) { // v162: 90s foreground cooldown -> near-instant check on return with 0 open sockets!
+  if (elapsed >= 15000) { // v192: Fast 15s foreground check on return with 0 open sockets
     pollLiveNotificationsOnce(false);
   }
 }
@@ -40511,9 +40704,9 @@ function startLiveNotificationListeners(skipImmediate = false) {
   if (!skipImmediate) {
     pollLiveNotificationsOnce(true);
   }
-  // v162: Pure REST lightweight polling with random jitter (3.5m Supervisor / 4.5m Teacher) -> 0 concurrent socket limit!
-  const baseMs = isUserSupervisorCapable(u) ? 210000 : 270000;
-  const jitterMs = Math.floor(Math.random() * 20000);
+  // v192: Fast lightweight REST polling (45s Supervisor / 60s Teacher) -> prompt delivery with 0 WebSockets!
+  const baseMs = isUserSupervisorCapable(u) ? 45000 : 60000;
+  const jitterMs = Math.floor(Math.random() * 6000);
   _notifPollTimer = setInterval(() => {
     if (document.visibilityState === "visible" && navigator.onLine) {
       pollLiveNotificationsOnce(false);
@@ -40864,11 +41057,12 @@ function openNotifCenterModal() {
   const hasNativeAlarm = hasNativeClassDayAlarmSupport();
   const hist = getNotifHistory();
 
-  // Mark history read
+  // Mark all notification history read immediately and clear badges
   if (hist.some(x => !x.read)) {
     hist.forEach(x => { x.read = true; });
     try { localStorage.setItem(NOTIF_HISTORY_KEY, JSON.stringify(hist)); } catch {}
   }
+  updateNotifToggleUI();
 
   const sysHint = perm === "granted" || window.MakinAndroid
     ? `<span class="badge b-green">إشعارات الهاتف مفعّلة ✓</span>`
