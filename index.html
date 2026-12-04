@@ -3693,6 +3693,64 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
 .mp-tone-btn.on-g{background:var(--green);color:#ffffff}
 .mp-tone-btn.on-o{background:var(--orange);color:#ffffff}
 [data-theme="dark"] .mp-tone-btn.on{background:#c8a14b;color:#0f233c}
+
+/* MAKIN v193: PROMINENT STATS MONTHLY PLAN TAB + AUTO SCHEDULE HD CARD */
+.stats-subtabs-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:3.5px;margin-bottom:9px;box-shadow:0 1px 4px rgba(16,42,73,0.04)}
+.stats-subtabs-4 .stats-subtab-btn{padding:7.5px 2px;font-size:11.4px;gap:3.5px}
+.stats-subtabs-4 .stats-subtab-btn .mk-ico{width:13.5px;height:13.5px}
+@media (max-width: 390px){
+.stats-subtabs-4 .stats-subtab-btn{font-size:10.4px;gap:2.5px}
+.stats-subtabs-4 .stats-subtab-btn .mk-ico{width:12.5px;height:12.5px}
+}
+.stats-mp-hero-v193{background:linear-gradient(135deg,#132a47 0%,#1d3d63 100%);color:#ffffff;border:1px solid rgba(200,161,75,0.45);border-right:5px solid #c8a14b;border-radius:14px;padding:12px 13px;margin-bottom:10px;box-shadow:0 5px 16px rgba(16,42,73,0.14)}
+.smph-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.smph-l{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.smph-ico{width:36px;height:36px;border-radius:10px;background:rgba(200,161,75,0.2);border:1px solid rgba(244,217,141,0.45);color:#f6dc93;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.smph-ico .mk-ico{width:18px;height:18px}
+.smph-txt{min-width:0;flex:1}
+.smph-txt b{display:block;font-size:13.8px;font-weight:800;color:#ffffff;line-height:1.25}
+.smph-txt span{display:block;font-size:11.2px;font-weight:600;color:#d2e2f2;margin-top:2px;line-height:1.4}
+.smph-btns{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.smph-btn-main{border:none;background:#c8a14b;color:#0f233c;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.smph-btn-sec{border:1px solid rgba(255,255,255,0.28);background:rgba(255,255,255,0.12);color:#ffffff;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.mp-inline-shell{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:10px;box-shadow:var(--shadow)}
+.mp-inline-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:3.5px;margin-bottom:9px}
+.mp-inline-tbtn{border:none;background:transparent;color:var(--ink-700);border-radius:8px;padding:8px 6px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.mp-inline-tbtn.on{background:#142a46;color:#f6dc93;box-shadow:0 2px 7px rgba(20,42,70,0.2)}
+[data-theme="dark"] .mp-inline-tbtn.on{background:#c8a14b;color:#0f233c}
+.mp-plan-proj-strip{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--blue-bg);border:1px solid rgba(21,98,154,0.22);border-right:3.5px solid #15629a;border-radius:9px;padding:5.5px 9px;margin:6px 0;font-size:11.2px;font-weight:700;color:var(--ink-900)}
+.mp-plan-proj-strip b{color:#0f4c81;font-weight:800}
+[data-theme="dark"] .mp-plan-proj-strip b{color:#93c5fd}
+.mp-card-mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--white);padding:8px 12px;border-bottom:1px solid var(--line);flex-shrink:0}
+.mp-cm-btn{border:1px solid transparent;background:var(--bg);color:var(--ink-700);border-radius:10px;padding:8px 4px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.mp-cm-btn.on-plan{background:#1b4d3e;color:#ffffff;box-shadow:0 2px 8px rgba(27,77,62,0.22)}
+.mp-cm-btn.on-prog{background:#142a46;color:#f6dc93;box-shadow:0 2px 8px rgba(20,42,70,0.22)}
+[data-theme="dark"] .mp-cm-btn.on-plan{background:#16794c;color:#ffffff}
+[data-theme="dark"] .mp-cm-btn.on-prog{background:#c8a14b;color:#0f233c}
+.mp-sched-tbl-wrap{background:#ffffff;border:1.5px solid #dce3ec;border-radius:12px;overflow:hidden;margin-bottom:14px}
+.mp-sched-tbl-hdr{background:#243b53;color:#ffffff;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;font-size:13.5px;font-weight:800}
+.mp-sched-tbl-hdr span:last-child{background:rgba(255,255,255,0.16);color:#f1f5f9;padding:2px 10px;border-radius:99px;font-size:12px}
+table.t-mp-sched{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}
+table.t-mp-sched th,table.t-mp-sched td{border-bottom:1px solid #e2e8f0;border-left:1px solid #e2e8f0;padding:7.5px 8px;text-align:center;vertical-align:middle;color:#102233}
+table.t-mp-sched th:last-child,table.t-mp-sched td:last-child{border-left:none}
+table.t-mp-sched tbody tr:last-child td{border-bottom:none}
+table.t-mp-sched th{background:#f1f5f9;color:#334e68;font-weight:800;font-size:12px}
+table.t-mp-sched tbody tr:nth-child(even){background:#f8fafc}
+table.t-mp-sched td.ms-day{font-weight:800;color:#243b53;white-space:nowrap}
+table.t-mp-sched td.ms-portion{text-align:right;font-weight:800;color:#102233;padding-right:11px;line-height:1.4}
+table.t-mp-sched td.ms-pg{font-weight:800;color:#165c3f;background:#f4fbf7;white-space:nowrap}
+table.t-mp-sched td.ms-chk{font-size:15px;font-weight:900;color:#94a3b8}
+table.t-mp-sched td.ms-chk.done{color:#16794c;background:#e6f4ee}
+table.t-mp-sched.is-compact th,table.t-mp-sched.is-compact td{padding:5px 6px;font-size:12.5px}
+.mpcc-surah-sub{font-size:13px;font-weight:800;color:#334e68;margin-top:4px;text-align:center}
+.mp-st-card-canvas.is-schedule .mpcc-top-bar{background:#1b4d3e}
+.mp-st-card-canvas.is-schedule .mpcc-hero{border-right-color:#1b4d3e}
+.mp-st-card-canvas.is-schedule .mpcc-status-pill{background:#e6f4ee;color:#165c3f}
+.mp-st-card-canvas.is-schedule .mpcc-msg-box{background:#f3faf6;border-color:#c6e6d5;border-right-color:#1b4d3e;color:#123c2a;font-size:15px;padding:12px 16px}
+.mp-st-card-canvas.is-schedule .mp-sched-tbl-hdr{background:#1b4d3e}
+.mp-setup-card-acts{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:7px;padding-top:6px;border-top:1px dashed var(--line)}
+.mp-dual-btns{display:flex;align-items:center;gap:4px;flex-shrink:0}
+
 </style>
 </head>
 <body>
@@ -4272,7 +4330,7 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v192</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v193</span>
         </button>
       </div>
     </div>
@@ -4536,8 +4594,9 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
           </div>
         </details>
       </div>
-      <div class="stats-subtabs-3 no-print">
+      <div class="stats-subtabs-4 no-print">
         <button type="button" class="stats-subtab-btn on" id="statsTabBtn_overview" onclick="setStatsSubtab('overview')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-bar-chart"/></svg><span>ملخص</span></button>
+        <button type="button" class="stats-subtab-btn" id="statsTabBtn_plan" onclick="setStatsSubtab('plan')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-target"/></svg><span>خطة الطلاب</span></button>
         <button type="button" class="stats-subtab-btn" id="statsTabBtn_ranks" onclick="setStatsSubtab('ranks')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-trophy"/></svg><span>المتصدرون</span></button>
         <button type="button" class="stats-subtab-btn" id="statsTabBtn_compare" onclick="setStatsSubtab('compare')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-trending"/></svg><span>المقارنة</span></button>
       </div>
@@ -4841,6 +4900,10 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
         </div>
         <button type="button" class="exec-modal-close" onclick="closeModal('studentMonthlyPlanCardModal')" aria-label="إغلاق">×</button>
       </div>
+    </div>
+    <div class="mp-card-mode-tabs">
+      <button type="button" class="mp-cm-btn on-plan" id="mpCardModeBtn_plan" onclick="setMpCardMode('plan')">📅 خطة الشهر والجدول</button>
+      <button type="button" class="mp-cm-btn" id="mpCardModeBtn_progress" onclick="setMpCardMode('progress')">📊 متابعة الإنجاز</button>
     </div>
     <div class="exec-modal-body" id="mpCardModalBody"></div>
     <div class="exec-modal-footer" style="gap:6px;">
@@ -16585,7 +16648,16 @@ function renderStModalPlanLiveStatus() {
         ? `<div class="mp-metric-box extra"><span>زيادة</span><b>+${formatNum(extra)} ص</b></div>`
         : `<div class="mp-metric-box ${rem > 0 ? 'rem' : 'done'}"><span>المتبقي</span><b>${rem > 0 ? `${formatNum(rem)} ص` : 'مكتمل ✓'}</b></div>`}
     </div>
-    <button type="button" class="btn btn-success btn-sm" style="width:100%;" onclick="openStudentPlanCardFromStudentModal()">📸 معاينة وإرسال بطاقة الخطة (${extra > 0 ? 'تحفيز' : (rem > 0 ? 'شدّ همّة' : 'إنجاز')})</button>
+    ${(() => {
+      const proj = computeStudentMonthlyPlanProjection(st, h, m, target);
+      return (proj && proj.planFromLabel !== "—" && proj.planToLabel !== "—")
+        ? `<div class="mp-plan-proj-strip" style="margin-bottom:8px;"><span>📅 خطة ${formatNum(target)} ص: <b>${escapeHtml(proj.planFromLabel)}</b> ← <b>${escapeHtml(proj.planToLabel)}</b> (${proj.schedule.length} أيام)</span></div>`
+        : "";
+    })()}
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+      <button type="button" class="btn btn-success btn-sm" style="width:100%;" onclick="openStudentPlanCardFromStudentModal('plan')">📅 بطاقة خطة وجدول</button>
+      <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="openStudentPlanCardFromStudentModal('progress')">📊 بطاقة المتابعة</button>
+    </div>
   </div>`;
 }
 
@@ -16595,7 +16667,7 @@ function openFullHalaqaMonthlyPlanFromStudentModal() {
   openMonthlyPlanModal(m);
 }
 
-function openStudentPlanCardFromStudentModal() {
+function openStudentPlanCardFromStudentModal(initialMode = "plan") {
   const h = getActiveHalaqa();
   const stId = (document.getElementById("stEditId")?.value || "").trim();
   const m = (document.getElementById("stPlanMonthSelect")?.value || _stPlanActiveMonth || getExactHijriInfo(todayISO()).monthLabel).trim();
@@ -16619,7 +16691,7 @@ function openStudentPlanCardFromStudentModal() {
     if (st && planTarget > 0) st.monthlyGoalPages = planTarget;
     saveState();
   }
-  openStudentMonthlyPlanCardModal(stId, m);
+  openStudentMonthlyPlanCardModal(stId, m, initialMode);
 }
 
 function parseExtraMemJuzStr(str) {
@@ -25392,7 +25464,7 @@ function _findHijriMonthIsoBounds(monthLbl) {
   const baseDate = new Date(todayISO() + "T12:00:00");
   let firstIso = "", lastIso = "";
   const days = [];
-  for (let off = -150; off <= 55; off++) {
+  for (let off = -210; off <= 240; off++) {
     const d = new Date(baseDate.getTime());
     d.setDate(d.getDate() + off);
     const iso = dateToISO(d);
@@ -27348,12 +27420,13 @@ function renderStats() {
     </div>` : "";
 
   const curSub = window._statsSubtab || "overview";
-  ["overview", "ranks", "compare"].forEach(k => {
+  ["overview", "plan", "ranks", "compare"].forEach(k => {
     document.getElementById("statsTabBtn_" + k)?.classList.toggle("on", k === curSub);
   });
 
   el.innerHTML = `
     <div id="statsPane_overview" style="display:${curSub === 'overview' ? 'block' : 'none'};">
+      ${renderMonthlyPlanStatsBanner(h, filterVal)}
       <div class="stats-kpi-5 ${ptsOn ? 'has-pts' : ''}">
         <div class="kpi-box"><div class="kpi-val">${totals.sessionsCount}</div><div class="kpi-lbl">الجلسات</div></div>
         <div class="kpi-box"><div class="kpi-val">${formatNum(totals.memPages)}</div><div class="kpi-lbl">الحفظ (ص)</div></div>
@@ -27363,8 +27436,10 @@ function renderStats() {
       </div>
       ${cycleBannerHtml}
       ${repeatAbsAlert}
-      ${renderMonthlyPlanStatsBanner(h, filterVal)}
       <div id="statsChartsHost"></div>
+    </div>
+    <div id="statsPane_plan" style="display:${curSub === 'plan' ? 'block' : 'none'};">
+      <div id="statsMonthlyPlanInlineHost"></div>
     </div>
     <div id="statsPane_compare" style="display:${curSub === 'compare' ? 'block' : 'none'};">
       <div id="statsProgressCmpHost"></div>
@@ -27405,15 +27480,21 @@ function renderStats() {
   _statsChartActiveIdx = -1;
   renderStatsChartsCard();
   renderStatsComparisonCard();
+  if (typeof renderStatsMonthlyPlanInline === "function") renderStatsMonthlyPlanInline(filterVal);
 }
 
-function setStatsSubtab(tab) {
-  window._statsSubtab = (tab === "ranks" || tab === "compare") ? tab : "overview";
-  ["overview", "ranks", "compare"].forEach(k => {
+function setStatsSubtab(tab, preferMonth = "", preferInnerTab = "") {
+  window._statsSubtab = (tab === "plan" || tab === "ranks" || tab === "compare") ? tab : "overview";
+  ["overview", "plan", "ranks", "compare"].forEach(k => {
     document.getElementById("statsTabBtn_" + k)?.classList.toggle("on", k === window._statsSubtab);
     const pane = document.getElementById("statsPane_" + k);
     if (pane) pane.style.display = (k === window._statsSubtab) ? "block" : "none";
   });
+  if (window._statsSubtab === "plan" && typeof renderStatsMonthlyPlanInline === "function") {
+    if (preferMonth) _mpSelectedMonth = preferMonth;
+    if (preferInnerTab) _mpActiveTab = preferInnerTab;
+    renderStatsMonthlyPlanInline();
+  }
 }
 
 // ==================== ULTRA-HD UNCLIPPED PNG & IDENTICAL 1-PAGE A4 PDF ENGINE ====================
@@ -35153,6 +35234,349 @@ function getStudentPlanFallbackStartLabel(st) {
   return "—";
 }
 
+function getNextPlanSurahId(curSurahId, dir = "desc") {
+  const id = Number(curSurahId);
+  if (!id || !SURAH_MAP[id]) return null;
+  if (dir === "asc") return id < 114 ? id + 1 : null;
+  return id > 2 ? id - 1 : (id === 2 ? 1 : null);
+}
+
+function stepOneAyahInPlanDir(surahId, ayahNum, dir = "desc") {
+  const s = SURAH_MAP[Number(surahId)];
+  if (!s) return null;
+  const a = Math.max(1, Math.min(s.a, parseArabicNum(ayahNum, s.a)));
+  if (a < s.a) return { surahId: s.id, ayah: a + 1 };
+  const nxtId = getNextPlanSurahId(s.id, dir);
+  if (!nxtId || !SURAH_MAP[nxtId]) return { surahId: s.id, ayah: s.a };
+  return { surahId: nxtId, ayah: 1 };
+}
+
+// v193: Auto-detect where the student last reached before `monthLabel` (or manual planStart override)
+function getStudentPlanStartCursor(st, h, monthLabel, gEntry = null) {
+  if (!st || !h) return null;
+  const g = gEntry || getMonthlyGoalEntry(h, monthLabel, st.id);
+  const dir = st.direction || h.defaultDir || "desc";
+  const bounds = _findHijriMonthIsoBounds(monthLabel);
+  const monthFirstIso = bounds.firstIso || "";
+
+  if (st.track === "rashidi") {
+    if (Number(g.planStartPage) > 0) {
+      const p = Math.max(1, Math.round(Number(g.planStartPage)));
+      return { track: "rashidi", page: p, label: `الرشيدي ص ${p}`, surahName: `ص ${p}`, isManual: true };
+    }
+    const allSess = (h.sessions || [])
+      .filter(s => !s.noClass && (!monthFirstIso || (s.date || "") < monthFirstIso))
+      .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    for (const s of allSess) {
+      const r = s.records?.[st.id];
+      if (!r || String(r.attendance || "").includes("غياب") || isPresentNoRecite(r.attendance)) continue;
+      if (r.recEval === "إعادة") continue;
+      const toP = parseArabicNum(r.rashidiTo, 0);
+      if (toP > 0) {
+        return { track: "rashidi", page: toP + 1, label: `الرشيدي ص ${toP + 1}`, surahName: `ص ${toP + 1}`, isManual: false };
+      }
+    }
+    const p0 = Math.max(1, parseArabicNum(st.rashidiPage, 1));
+    return { track: "rashidi", page: p0, label: `الرشيدي ص ${p0}`, surahName: `ص ${p0}`, isManual: false };
+  }
+
+  // 1) Explicit manual start point on this month's goal
+  if (g.planStartSurahId && SURAH_MAP[Number(g.planStartSurahId)]) {
+    const sm = SURAH_MAP[Number(g.planStartSurahId)];
+    const am = Math.max(1, Math.min(sm.a, parseArabicNum(g.planStartAyah, 1)));
+    return { track: "quran", surahId: sm.id, ayah: am, label: `${sm.n} - ${am}`, surahName: sm.n, isManual: true };
+  }
+
+  // 2) Latest PASSED recitation BEFORE monthFirstIso (daily OR Saturday satRec)
+  const extractPassedEnd = (s, r) => {
+    if (!r || String(r.attendance || "").includes("غياب") || isPresentNoRecite(r.attendance)) return null;
+    if (s.type === "daily") {
+      if (!r.recEval || r.recEval === "إعادة" || r.recIsSabr) return null;
+      const segs = getSegments(r, "rec");
+      if (!segs.length) return null;
+      const last = segs[segs.length - 1];
+      const sl = SURAH_MAP[Number(last.surahId)];
+      if (!sl) return null;
+      return { surahId: sl.id, ayah: Math.max(1, Math.min(sl.a, parseArabicNum(last.to, sl.a))) };
+    }
+    if (s.type === "saturday" && r.satRecEval && r.satRecEval !== "إعادة") {
+      const segs = getSegments(r, "satRec");
+      if (!segs.length) return null;
+      const last = segs[segs.length - 1];
+      const sl = SURAH_MAP[Number(last.surahId)];
+      if (!sl) return null;
+      return { surahId: sl.id, ayah: Math.max(1, Math.min(sl.a, parseArabicNum(last.to, sl.a))) };
+    }
+    return null;
+  };
+
+  const priorSessions = (h.sessions || [])
+    .filter(s => !s.noClass && (!monthFirstIso || (s.date || "") < monthFirstIso))
+    .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  for (const s of priorSessions) {
+    const endPt = extractPassedEnd(s, s.records?.[st.id]);
+    if (endPt) {
+      const nxt = stepOneAyahInPlanDir(endPt.surahId, endPt.ayah, dir);
+      if (nxt && SURAH_MAP[nxt.surahId]) {
+        const sn = SURAH_MAP[nxt.surahId];
+        return { track: "quran", surahId: sn.id, ayah: nxt.ayah, label: `${sn.n} - ${nxt.ayah}`, surahName: sn.n, isManual: false };
+      }
+    }
+  }
+
+  // 3) First recorded recitation INSIDE `monthLabel` itself (if month already started and no prior sessions exist)
+  const inMonthSessions = getMonthDailySessionsForPlan(h, monthLabel);
+  for (const s of inMonthSessions) {
+    const r = s.records?.[st.id];
+    if (!r || String(r.attendance || "").includes("غياب") || isPresentNoRecite(r.attendance)) continue;
+    const segs = s.type === "daily" ? (!r.recIsSabr ? getSegments(r, "rec") : []) : (r.satRecEval ? getSegments(r, "satRec") : []);
+    if (segs.length) {
+      const first = segs[0];
+      const sf = SURAH_MAP[Number(first.surahId)];
+      if (sf) {
+        const af = Math.max(1, Math.min(sf.a, parseArabicNum(first.from, 1)));
+        return { track: "quran", surahId: sf.id, ayah: af, label: `${sf.n} - ${af}`, surahName: sf.n, isManual: false };
+      }
+    }
+  }
+
+  // 4) Check prior monthlyBaselines if available
+  const baseEntries = Object.entries(h.monthlyBaselines || {}).filter(([mk]) => mk !== monthLabel);
+  for (let i = baseEntries.length - 1; i >= 0; i--) {
+    const sb = baseEntries[i][1]?.students?.[st.id];
+    if (sb && sb.toSurahId && SURAH_MAP[Number(sb.toSurahId)]) {
+      const nxt = stepOneAyahInPlanDir(Number(sb.toSurahId), parseArabicNum(sb.toAyah, SURAH_MAP[Number(sb.toSurahId)].a), dir);
+      if (nxt && SURAH_MAP[nxt.surahId]) {
+        const sn = SURAH_MAP[nxt.surahId];
+        return { track: "quran", surahId: sn.id, ayah: nxt.ayah, label: `${sn.n} - ${nxt.ayah}`, surahName: sn.n, isManual: false };
+      }
+    }
+  }
+
+  // 5) Fallback to student profile starting surah/ayah
+  const fallbackSid = (st.startSurahId && SURAH_MAP[Number(st.startSurahId)]) ? Number(st.startSurahId) : (dir === "asc" ? 2 : 114);
+  const sf = SURAH_MAP[fallbackSid];
+  const af = Math.max(1, Math.min(sf.a, parseArabicNum(st.startFromAyah, 1)));
+  return { track: "quran", surahId: sf.id, ayah: af, label: `${sf.n} - ${af}`, surahName: sf.n, isManual: false };
+}
+
+// v193: Exact Mushaf multi-page walker (e.g. 10 pages from التغابن -> الحشر in desc, or البقرة -> ... in asc)
+function advancePlanSpanByPages(startSurahId, startAyah, totalPages, direction = "desc") {
+  const s0 = SURAH_MAP[Number(startSurahId)];
+  const budget = Math.max(0.25, Math.min(250, Number(totalPages) || 0));
+  if (!s0 || budget <= 0) return null;
+
+  const segs = [];
+  let remPages = budget;
+  let curSid = s0.id;
+  let curFrom = Math.max(1, Math.min(s0.a, parseArabicNum(startAyah, 1)));
+  let guard = 0;
+
+  while (curSid && SURAH_MAP[curSid] && remPages > 0.08 && guard < 120) {
+    guard++;
+    const s = SURAH_MAP[curSid];
+    const remSurahPages = calcRawRangePages(s.id, curFrom, s.a);
+    if (remSurahPages <= remPages + 0.08) {
+      segs.push({ surahId: s.id, from: curFrom, to: s.a, pages: Math.round(remSurahPages * 100) / 100 });
+      remPages -= remSurahPages;
+      curSid = getNextPlanSurahId(curSid, direction);
+      curFrom = 1;
+      if (remPages <= 0.12) break;
+    } else {
+      const nextTo = getEndAyahByExactMushafPages(s.id, curFrom, remPages);
+      const actualP = calcRawRangePages(s.id, curFrom, nextTo);
+      segs.push({ surahId: s.id, from: curFrom, to: nextTo, pages: Math.round(actualP * 100) / 100 });
+      if (nextTo < s.a) {
+        curFrom = nextTo + 1;
+      } else {
+        curSid = getNextPlanSurahId(curSid, direction);
+        curFrom = 1;
+      }
+      break;
+    }
+  }
+  if (!segs.length) return null;
+
+  const first = segs[0];
+  const last = segs[segs.length - 1];
+  const sf = SURAH_MAP[first.surahId];
+  const sl = SURAH_MAP[last.surahId];
+  const nextCursor = curSid && SURAH_MAP[curSid] ? { surahId: curSid, ayah: curFrom } : null;
+
+  const formatSegShort = seg => {
+    const s = SURAH_MAP[seg.surahId];
+    if (!s) return "";
+    if (seg.from === 1 && seg.to === s.a) return `${s.n} (كاملة)`;
+    return `${s.n} (${seg.from} - ${seg.to})`;
+  };
+  const portionText = segs.length <= 2
+    ? segs.map(formatSegShort).join(" + ")
+    : `${sf.n} (${first.from}) ← ${sl.n} (${last.to})`;
+
+  return {
+    segs,
+    startSurahId: first.surahId,
+    startAyah: first.from,
+    endSurahId: last.surahId,
+    endAyah: last.to,
+    startSurahName: sf.n,
+    endSurahName: sl.n,
+    startLabel: `${sf.n} - ${first.from}`,
+    endLabel: `${sl.n} - ${last.to}`,
+    portionText,
+    totalPages: Math.round(segs.reduce((a, b) => a + b.pages, 0) * 10) / 10,
+    nextCursor
+  };
+}
+
+function distributePagesCleanlyAcrossDays(totalPages, numDays) {
+  const tot = Math.max(0, Number(totalPages) || 0);
+  const n = Math.max(1, Math.round(numDays || 1));
+  if (tot <= 0) return Array(n).fill(0);
+  const useHalf = (Math.abs(tot * 2 - Math.round(tot * 2)) < 0.02) && (Math.round(tot * 2) >= n);
+  const step = useHalf ? 0.5 : 0.25;
+  const totalUnits = Math.max(1, Math.round(tot / step));
+  const out = [];
+  if (totalUnits < n) {
+    for (let i = 0; i < n; i++) out.push(i < totalUnits ? step : 0);
+    return out;
+  }
+  const baseUnits = Math.floor(totalUnits / n);
+  const extraUnits = totalUnits - (baseUnits * n);
+  for (let i = 0; i < n; i++) {
+    const prevBucket = Math.floor((i * extraUnits) / n);
+    const curBucket = Math.floor(((i + 1) * extraUnits) / n);
+    const addOne = curBucket > prevBucket ? 1 : 0;
+    out.push(Math.round((baseUnits + addOne) * step * 100) / 100);
+  }
+  return out;
+}
+
+function getMonthlyPlanClassDays(h, monthLabel) {
+  const bounds = _findHijriMonthIsoBounds(monthLabel);
+  const cDays = getHalaqaClassDays(h);
+  const rDays = getHalaqaReviewDays(h);
+  const dailyDows = cDays.filter(d => !rDays.includes(d));
+  const targetDows = dailyDows.length ? dailyDows : cDays;
+  const matched = (bounds.days || []).filter(d => targetDows.includes(d.dow));
+  if (matched.length) {
+    return matched.map(d => ({
+      iso: d.iso,
+      dow: d.dow,
+      dayName: ARABIC_DAYS[d.dow] || "",
+      hijriShort: `${d.hj.day} ${d.hj.monthName}`,
+      hijriDay: d.hj.day
+    }));
+  }
+  const est = getExpectedDailySessionsPerMonth(h);
+  const arr = [];
+  for (let i = 0; i < est; i++) {
+    const dow = targetDows[i % targetDows.length];
+    arr.push({
+      iso: "",
+      dow,
+      dayName: ARABIC_DAYS[dow] || `جلسة ${i + 1}`,
+      hijriShort: `الجلسة ${i + 1}`,
+      hijriDay: i + 1
+    });
+  }
+  return arr;
+}
+
+function computeStudentMonthlyPlanProjection(st, h, monthLabel, targetPagesOverride = null, startOverride = null) {
+  if (!st || !h || !monthLabel) return null;
+  const g = getMonthlyGoalEntry(h, monthLabel, st.id);
+  const target = Math.max(0, targetPagesOverride !== null ? Number(targetPagesOverride) : (Number(g.targetPages) || 0));
+  const dir = st.direction || h.defaultDir || "desc";
+  const startCur = startOverride || getStudentPlanStartCursor(st, h, monthLabel, g);
+  const classDays = getMonthlyPlanClassDays(h, monthLabel);
+
+  const doneDateSet = new Set();
+  getMonthDailySessionsForPlan(h, monthLabel).forEach(s => {
+    const r = s.records?.[st.id];
+    if (!r || String(r.attendance || "").includes("غياب") || isPresentNoRecite(r.attendance)) return;
+    if (s.type === "daily" && r.recEval && r.recEval !== "إعادة" && !r.recIsSabr) doneDateSet.add(s.date);
+    if (s.type === "saturday" && r.satRecEval && r.satRecEval !== "إعادة") doneDateSet.add(s.date);
+  });
+
+  if (!startCur) return null;
+
+  if (st.track === "rashidi") {
+    const startP = Math.max(1, startCur.page || 1);
+    const endP = target > 0 ? Math.max(startP, Math.round(startP + target - 1)) : startP;
+    const perDayList = distributePagesCleanlyAcrossDays(target, classDays.length);
+    const schedule = [];
+    let curP = startP;
+    classDays.forEach((d, idx) => {
+      const pg = perDayList[idx] || 0;
+      if (pg <= 0) return;
+      const toP = Math.max(curP, Math.round((curP + pg - 1) * 10) / 10);
+      schedule.push({
+        index: schedule.length + 1,
+        ...d,
+        pages: pg,
+        portionText: curP === Math.floor(toP) ? `الرشيدي ص ${curP}` : `الرشيدي ص ${curP} ← ص ${Math.ceil(toP)}`,
+        isDone: Boolean(d.iso && doneDateSet.has(d.iso))
+      });
+      curP = Math.floor(toP) + 1;
+    });
+    return {
+      track: "rashidi",
+      target,
+      startCursor: startCur,
+      planFromLabel: `الرشيدي ص ${startP}`,
+      planToLabel: target > 0 ? `الرشيدي ص ${endP}` : "—",
+      planFromSurah: `ص ${startP}`,
+      planToSurah: target > 0 ? `ص ${endP}` : "—",
+      classDaysCount: classDays.length,
+      schedule
+    };
+  }
+
+  const totalSpan = target > 0 ? advancePlanSpanByPages(startCur.surahId, startCur.ayah, target, dir) : null;
+  const perDayList = target > 0 ? distributePagesCleanlyAcrossDays(target, classDays.length) : [];
+  const schedule = [];
+  let cursor = { surahId: startCur.surahId, ayah: startCur.ayah };
+  if (target > 0) {
+    classDays.forEach((d, idx) => {
+      const pg = perDayList[idx] || 0;
+      if (pg <= 0 || !cursor) return;
+      const daySpan = advancePlanSpanByPages(cursor.surahId, cursor.ayah, pg, dir);
+      if (!daySpan) return;
+      schedule.push({
+        index: schedule.length + 1,
+        ...d,
+        pages: pg,
+        portionText: daySpan.portionText,
+        startLabel: daySpan.startLabel,
+        endLabel: daySpan.endLabel,
+        isDone: Boolean(d.iso && doneDateSet.has(d.iso))
+      });
+      cursor = daySpan.nextCursor;
+    });
+  }
+
+  const finalEndLabel = schedule.length
+    ? schedule[schedule.length - 1].endLabel
+    : (totalSpan ? totalSpan.endLabel : "—");
+  const finalEndSurah = schedule.length
+    ? (finalEndLabel.split(" - ")[0] || (totalSpan?.endSurahName || "—"))
+    : (totalSpan ? totalSpan.endSurahName : "—");
+
+  return {
+    track: "quran",
+    target,
+    direction: dir,
+    startCursor: startCur,
+    planFromLabel: startCur.label,
+    planToLabel: finalEndLabel,
+    planFromSurah: startCur.surahName,
+    planToSurah: finalEndSurah,
+    classDaysCount: classDays.length,
+    schedule
+  };
+}
+
 function getMonthlyPlanMonthsList(h) {
   const curInfo = getExactHijriInfo(todayISO());
   const curM = curInfo.monthLabel;
@@ -35164,7 +35588,6 @@ function getMonthlyPlanMonthsList(h) {
     }
   });
   Object.keys(h?.monthlyGoals || {}).forEach(m => { if (m) set.add(m); });
-  // v190: Include upcoming months + full current Hijri year so teacher can pick ANY month for the plan
   for (let delta = 1; delta <= 6; delta++) {
     let mIdx = curInfo.month + delta;
     let yr = curInfo.year;
@@ -35186,7 +35609,11 @@ function getMonthDailySessionsForPlan(h, monthLabel) {
     .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
 }
 
-function getExpectedDailySessionsPerMonth(h) {
+function getExpectedDailySessionsPerMonth(h, monthLabel = "") {
+  if (monthLabel) {
+    const days = getMonthlyPlanClassDays(h, monthLabel);
+    if (days.length) return days.length;
+  }
   const cDays = getHalaqaClassDays(h);
   const rDays = getHalaqaReviewDays(h);
   const dailyPerWeek = Math.max(1, cDays.filter(d => !rDays.includes(d)).length);
@@ -35233,9 +35660,9 @@ function analyzeStudentMonthlyPlan(st, h, monthLabel, monthSessions) {
   });
 
   const curHijriMonth = getExactHijriInfo(todayISO()).monthLabel;
-  const expectedSessions = getExpectedDailySessionsPerMonth(h);
+  const expectedSessions = getExpectedDailySessionsPerMonth(h, monthLabel);
   const remainingSessions = Math.max(0, expectedSessions - dailyTotal);
-  const isMonthInProgress = (monthLabel === curHijriMonth) && remainingSessions > 0;
+  const isMonthInProgress = (monthLabel === curHijriMonth || dailyTotal === 0) && remainingSessions > 0;
   const expectedByNow = expectedSessions > 0
     ? Math.round((target * (Math.min(dailyTotal, expectedSessions) / expectedSessions)) * 10) / 10
     : target;
@@ -35253,7 +35680,7 @@ function analyzeStudentMonthlyPlan(st, h, monthLabel, monthSessions) {
       status = "ok"; statusLbl = "✅ أتمّ الهدف"; badgeCls = "b-green";
     } else if (isMonthInProgress) {
       if (dailyTotal === 0) {
-        status = "ontrack"; statusLbl = "⏳ بداية الشهر"; badgeCls = "b-slate";
+        status = "ontrack"; statusLbl = "⏳ خطة جاهزة"; badgeCls = "b-slate";
       } else if (achieved >= expectedByNow * 0.85 || pct >= 75) {
         status = "ontrack"; statusLbl = "🟢 على المسار"; badgeCls = "b-blue";
       } else if (achieved >= expectedByNow * 0.55 || pct >= 45) {
@@ -35270,7 +35697,6 @@ function analyzeStudentMonthlyPlan(st, h, monthLabel, monthSessions) {
     }
   }
 
-  // Clear, Human-Readable Explanation & Next Step
   const causes = [];
   if (unexcusedAbs > 0) causes.push(`غياب بدون عذر (${unexcusedAbs})`);
   if (excusedAbs > 0) causes.push(`غياب بعذر (${excusedAbs})`);
@@ -35286,7 +35712,7 @@ function analyzeStudentMonthlyPlan(st, h, monthLabel, monthSessions) {
         : `أتمّ خطة الشهر بنجاح (${formatNum(achieved)} ص).`;
     } else if (dailyTotal === 0) {
       const perS = Math.round((target / Math.max(1, expectedSessions)) * 10) / 10;
-      diagnosisText = `المطلوب ${formatNum(perS)} ص في كل جلسة تسميع خلال الشهر.`;
+      diagnosisText = `المطلوب ≈ ${formatNum(perS)} ص في كل جلسة (${expectedSessions} جلسات خلال الشهر).`;
     } else if (status === "ontrack") {
       diagnosisText = `يسير بانتظام! المتبقي ${formatNum(remaining)} ص (${formatNum(neededPerSession)} ص لكل جلسة من ${remainingSessions} جلسات متبقية).`;
     } else {
@@ -35302,12 +35728,16 @@ function analyzeStudentMonthlyPlan(st, h, monthLabel, monthSessions) {
     }
   }
 
+  const projection = computeStudentMonthlyPlanProjection(st, h, monthLabel, target);
   const extraPages = target > 0 ? Math.max(0, Math.round((achieved - target) * 100) / 100) : 0;
-  const autoFromMem = (stats.fromMem && stats.fromMem !== "—") ? stats.fromMem : getStudentPlanFallbackStartLabel(st);
+  const autoFromMem = (stats.fromMem && stats.fromMem !== "—")
+    ? stats.fromMem
+    : (projection?.planFromLabel || getStudentPlanFallbackStartLabel(st));
   const autoToMem = (stats.toMem && stats.toMem !== "—") ? stats.toMem : "—";
   const fromMem = String(g.fromText || "").trim() || autoFromMem || "—";
   const toMem = String(g.toText || "").trim() || autoToMem || "—";
   const planOutcome = target <= 0 ? "unset" : (achieved > target ? "exceeded" : (achieved >= target ? "completed" : "short"));
+
   return {
     st,
     target,
@@ -35322,6 +35752,11 @@ function analyzeStudentMonthlyPlan(st, h, monthLabel, monthSessions) {
     autoToMem,
     manualFromText: g.fromText || "",
     manualToText: g.toText || "",
+    planFromLabel: projection?.planFromLabel || autoFromMem || "—",
+    planToLabel: projection?.planToLabel || "—",
+    planFromSurah: projection?.planFromSurah || "—",
+    planToSurah: projection?.planToSurah || "—",
+    projection,
     status,
     statusLbl,
     badgeCls,
@@ -35362,22 +35797,48 @@ function renderMonthlyPlanStatsBanner(h, filterVal) {
   const okCnt = withGoal.filter(x => x.status === "ok").length;
   const onTrackCnt = withGoal.filter(x => x.status === "ontrack").length;
   const missCnt = withGoal.filter(x => x.status === "miss").length;
-  const sub = withGoal.length
-    ? `${escapeHtml(m)} • ✅ أتمّوا: ${okCnt} | 🟢 على المسار: ${onTrackCnt} | 🔴 متأخرون: ${missCnt}`
-    : `حدّد هدف كل طالب بالصفحات لهذا الشهر وتابع التزامه خطوة بخطوة`;
   const cleanSub = withGoal.length
-    ? `${escapeHtml(m)} • أتمّوا ${okCnt} • على المسار ${onTrackCnt} • متأخرون ${missCnt}`
-    : `متابعة أهداف الحفظ الشهرية لطلاب الحلقة`;
-  return `<div class="stats-mp-slim">
-    <div class="stats-mp-slim-l">
-      <span class="stats-mp-slim-ico">${mkIcon("target")}</span>
-      <div class="stats-mp-slim-txt">
-        <b>الخطة الشهرية للحلقة</b>
-        <span>${cleanSub}</span>
+    ? `${escapeHtml(m)} • مخطط لـ ${withGoal.length}/${h.students.length} طلاب • أتمّوا ${okCnt} • منتظم ${onTrackCnt} • متأخر ${missCnt}`
+    : `حدّد لكل طالب مقدار حفظه للشهر ليحسب البرنامج البداية والنهاية ويوزّعه على أيام الدوام`;
+  return `<div class="stats-mp-hero-v193">
+    <div class="smph-top">
+      <div class="smph-l">
+        <span class="smph-ico">${mkIcon("target")}</span>
+        <div class="smph-txt">
+          <b>🎯 خطة الحفظ الشهرية للطلاب</b>
+          <span>${cleanSub}</span>
+        </div>
       </div>
     </div>
-    <button type="button" class="btn btn-soft btn-sm" style="padding:5px 10px; font-size:11.5px; flex-shrink:0;" onclick="openMonthlyPlanModal('${escapeHtml(m)}')">فتح ←</button>
+    <div class="smph-btns">
+      <button type="button" class="smph-btn-main" onclick="setStatsSubtab('plan','${escapeHtml(m)}','setup')">📅 إعداد خطة وجدول الشهر</button>
+      <button type="button" class="smph-btn-sec" onclick="setStatsSubtab('plan','${escapeHtml(m)}','track')">📊 متابعة الإنجاز (${withGoal.length})</button>
+    </div>
   </div>`;
+}
+
+function syncAllMonthlyPlanViews() {
+  if (document.getElementById("monthlyPlanModal")?.classList.contains("show")) {
+    renderMonthlyPlanModal();
+  }
+  const inlineHost = document.getElementById("statsMonthlyPlanInlineHost");
+  if (inlineHost && document.getElementById("view-stats")?.classList.contains("active")) {
+    renderStatsMonthlyPlanInline();
+  }
+}
+
+function renderStatsMonthlyPlanInline(filterValOverride = "") {
+  const h = getActiveHalaqa();
+  const host = document.getElementById("statsMonthlyPlanInlineHost");
+  if (!h || !host) return;
+  const months = getMonthlyPlanMonthsList(h);
+  if (!_mpSelectedMonth || !months.includes(_mpSelectedMonth)) {
+    const f = filterValOverride || document.getElementById("statsMonthFilter")?.value || "";
+    _mpSelectedMonth = (f && f !== "ALL" && f !== "POINTS_CYCLE" && months.includes(f))
+      ? f
+      : (months[0] || getExactHijriInfo(todayISO()).monthLabel);
+  }
+  renderMonthlyPlanContentInto(host, true);
 }
 
 function openMonthlyPlanModal(monthLabel = "", initialTab = "") {
@@ -35395,22 +35856,22 @@ function openMonthlyPlanModal(monthLabel = "", initialTab = "") {
 
 function switchMonthlyPlanTab(tab) {
   _mpActiveTab = tab === "setup" ? "setup" : "track";
-  renderMonthlyPlanModal();
+  syncAllMonthlyPlanViews();
 }
 
 function onMonthlyPlanMonthChange(m) {
   _mpSelectedMonth = m;
-  renderMonthlyPlanModal();
+  syncAllMonthlyPlanViews();
 }
 
 function setMonthlyPlanFilter(f) {
   _mpFilterStatus = (_mpFilterStatus === f && f !== "all") ? "all" : f;
-  renderMonthlyPlanModal();
+  syncAllMonthlyPlanViews();
 }
 
 function onMonthlyPlanSearchInput(val) {
   _mpSearchVal = String(val || "");
-  renderMonthlyPlanModal();
+  syncAllMonthlyPlanViews();
 }
 
 async function editStudentMonthlyGoalQuick(studentId) {
@@ -35422,7 +35883,7 @@ async function editStudentMonthlyGoalQuick(studentId) {
     title: "🎯 تعديل هدف الطالب",
     inputType: "number",
     okText: "حفظ الهدف ✓",
-    presets: [4, 8, 10, 15, 20]
+    presets: [5, 8, 10, 15, 20]
   });
   if (ans === null) return;
   setStudentMonthlyGoal(studentId, ans, true);
@@ -35445,7 +35906,7 @@ function setStudentMonthlyGoal(studentId, pagesVal, rerender = true) {
   const st = h.students.find(x => x.id === studentId);
   if (st) st.monthlyGoalPages = val;
   saveStateDebounced(260);
-  if (rerender) renderMonthlyPlanModal();
+  if (rerender) syncAllMonthlyPlanViews();
 }
 
 function stepStudentMonthlyGoal(studentId, delta) {
@@ -35473,8 +35934,8 @@ function updateStudentMonthlyReasonNote(studentId, noteTxt) {
 async function autoFillMonthlyGoalsFromPace() {
   const h = getActiveHalaqa();
   if (!h || !h.students.length) return;
-  const estSessions = getExpectedDailySessionsPerMonth(h);
-  if (!(await makinConfirm(`سيتم توزيع هدف شهري تلقائياً لكل طالب بناءً على مقداره اليومي × ${estSessions} جلسات تسميع بالشهر (يمكنك تعديل أي طالب بعدها).`, { title: "⚡ توزيع الأهداف الشهرية", okText: "توزيع الآن" }))) return;
+  const estSessions = getExpectedDailySessionsPerMonth(h, _mpSelectedMonth);
+  if (!(await makinConfirm(`سيتم توزيع هدف شهري تلقائياً لكل طالب بناءً على مقداره اليومي × ${estSessions} جلسات تسميع في شهر ${_mpSelectedMonth} (يمكنك تعديل أي طالب بعدها).`, { title: "⚡ توزيع الأهداف الشهرية", okText: "توزيع الآن" }))) return;
   const mg = ensureMonthlyGoalsMap(h);
   if (!mg[_mpSelectedMonth]) mg[_mpSelectedMonth] = {};
   h.students.forEach(st => {
@@ -35490,7 +35951,7 @@ async function autoFillMonthlyGoalsFromPace() {
     st.monthlyGoalPages = suggested;
   });
   saveState();
-  renderMonthlyPlanModal();
+  syncAllMonthlyPlanViews();
   showToast(`✓ تم توزيع الأهداف الشهرية تلقائياً لـ ${h.students.length} طلاب 🎯`);
 }
 
@@ -35510,24 +35971,28 @@ function copyPreviousMonthGoals() {
     }
   });
   saveState();
-  renderMonthlyPlanModal();
+  syncAllMonthlyPlanViews();
   showToast(`✓ تم نسخ ${cnt} هدف من شهر ${srcMonth}`);
 }
 
 function renderMonthlyPlanModal() {
-  const h = getActiveHalaqa();
   const body = document.getElementById("mpModalBody");
-  if (!h || !body) return;
-  const prevScroll = body.scrollTop;
-  const hadSearchFocus = document.activeElement?.id === "mpSearchInput";
-
+  if (!body) return;
   document.getElementById("mpTabBtn_track")?.classList.toggle("on", _mpActiveTab === "track");
   document.getElementById("mpTabBtn_setup")?.classList.toggle("on", _mpActiveTab === "setup");
+  renderMonthlyPlanContentInto(body, false);
+}
 
-  const months = getMonthlyPlanMonthsList(h);
+function renderMonthlyPlanContentInto(container, isInline = false) {
+  const h = getActiveHalaqa();
+  if (!h || !container) return;
+  const prevScroll = container.scrollTop;
+  const searchInpId = isInline ? "mpSearchInputInline" : "mpSearchInput";
+  const hadSearchFocus = document.activeElement?.id === searchInpId;
+
   const monthSessions = getMonthDailySessionsForPlan(h, _mpSelectedMonth);
   const dailyDoneCount = monthSessions.filter(s => s.type === "daily").length;
-  const estSessions = getExpectedDailySessionsPerMonth(h);
+  const estSessions = getExpectedDailySessionsPerMonth(h, _mpSelectedMonth);
   const items = h.students.map(st => analyzeStudentMonthlyPlan(st, h, _mpSelectedMonth, monthSessions));
   const withGoal = items.filter(x => x.target > 0);
   const okCnt = withGoal.filter(x => x.status === "ok").length;
@@ -35542,49 +36007,69 @@ function renderMonthlyPlanModal() {
   const qNorm = normalizeSearchArabic(_mpSearchVal);
   const matchesSearch = x => !qNorm || normalizeSearchArabic(x.st.name).includes(qNorm);
 
+  const inlineHeaderHtml = isInline ? `
+    <div class="mp-inline-tabs">
+      <button type="button" class="mp-inline-tbtn ${_mpActiveTab === 'setup' ? 'on' : ''}" onclick="switchMonthlyPlanTab('setup')">✏️ تحديد خطة الشهر والجدول</button>
+      <button type="button" class="mp-inline-tbtn ${_mpActiveTab === 'track' ? 'on' : ''}" onclick="switchMonthlyPlanTab('track')">📊 متابعة الإنجاز</button>
+    </div>` : "";
+
   const monthBarHtml = `
     <div style="display:flex; align-items:center; gap:6px; margin-bottom:8px;">
       <button type="button" class="exec-picker-trigger" style="padding:6px 10px;" onclick="openExecPicker('mpMonth')">
         <span class="ept-left">
           <span class="ept-ico green" style="width:26px; height:26px; font-size:13px;">📅</span>
-          <span class="ept-txt"><span class="ept-main">${escapeHtml(_mpSelectedMonth)}</span></span>
+          <span class="ept-txt"><span class="ept-main">شهر ${escapeHtml(_mpSelectedMonth)} هـ</span><span class="ept-sub">اضغط لاختيار شهر آخر (مثل رجب أو شعبان)</span></span>
         </span>
         <span class="ept-right">
-          <span class="ept-pill">${dailyDoneCount}/${estSessions} جلسة</span>
+          <span class="ept-pill">${estSessions} أيام تسميع</span>
           <span class="ept-chev">▾</span>
         </span>
       </button>
     </div>
     <div class="qa-search-row" style="margin-bottom:8px;">
       <span class="qa-search-ico">🔍</span>
-      <input type="text" id="mpSearchInput" value="${escapeHtml(_mpSearchVal)}" placeholder="ابحث باسم الطالب..." oninput="onMonthlyPlanSearchInput(this.value)">
+      <input type="text" id="${searchInpId}" value="${escapeHtml(_mpSearchVal)}" placeholder="ابحث باسم الطالب..." oninput="onMonthlyPlanSearchInput(this.value)">
       ${_mpSearchVal ? `<button type="button" class="qa-search-clr" onclick="onMonthlyPlanSearchInput('')">×</button>` : ''}
     </div>`;
 
+  const inlineFooterActions = isInline ? `
+    <div style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:10px; padding-top:9px; border-top:1px dashed var(--line);">
+      <button type="button" class="btn btn-soft btn-sm" onclick="exportMonthlyPlanHD('png')">📸 صورة الكل</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="exportMonthlyPlanHD('pdf')">📑 PDF</button>
+      <button type="button" class="btn btn-success btn-sm" onclick="copyMonthlyPlanWA()">💬 واتساب</button>
+    </div>` : "";
+
   if (_mpActiveTab === "setup") {
     const setupList = items.filter(matchesSearch);
-    body.innerHTML = `
+    const bodyHtml = `
+      ${inlineHeaderHtml}
       ${monthBarHtml}
       <div class="mp-guide-strip">
-        💡 حدّد لكل طالب <b>عدد صفحات الحفظ</b> المتفق عليها في شهر <b>${escapeHtml(_mpSelectedMonth)}</b> (نصف جزء = 10 ص • جزء كامل = 20 ص).
+        💡 اختر الشهر ثم حدّد <b>عدد الصفحات</b> لكل طالب — يحسب التطبيق تلقائياً <b>آخر موضع وصل إليه</b> ويحدّد السورة النهائية ويوزّع الصفحات على أيام الدوام (${estSessions} أيام).
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:9px;">
-        <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="autoFillMonthlyGoalsFromPace()">⚡ توزيع تلقائي (${estSessions} جلسات)</button>
+        <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="autoFillMonthlyGoalsFromPace()">⚡ توزيع تلقائي (${estSessions} أيام)</button>
         <button type="button" class="btn btn-soft btn-sm" style="width:100%;" onclick="copyPreviousMonthGoals()">📋 نسخ الشهر السابق</button>
       </div>
       ${setupList.map((x, idx) => {
         const curPace = Number(x.st.track === "rashidi" ? (x.st.rashidiPace || 1) : (x.st.pace || 0.5));
         const perS = x.target > 0 ? Math.round((x.target / Math.max(1, estSessions)) * 10) / 10 : 0;
+        const projStrip = x.target > 0 && x.planFromLabel !== "—"
+          ? `<div class="mp-plan-proj-strip">
+               <span>📍 خطة ${formatNum(x.target)} ص: <b>${escapeHtml(x.planFromLabel)}</b> ← <b>${escapeHtml(x.planToLabel)}</b></span>
+             </div>`
+          : `<div style="font-size:11px; color:var(--ink-500); font-weight:700; margin-bottom:6px;">📍 آخر موضع: <b>${escapeHtml(x.planFromLabel)}</b></div>`;
         return `<div class="mp-setup-card">
           <div class="mp-setup-top">
             <span class="mp-st-name">${idx + 1}. ${escapeHtml(x.st.name)}</span>
             <div style="display:inline-flex; align-items:center; gap:4px; flex-shrink:0;">
-              ${x.target > 0 ? `<span class="mp-pace-calc">≈ ${formatNum(perS)} ص/جلسة</span>` : `<span class="badge b-muted" style="font-size:10px;">يومي: ${formatNum(curPace)} ص</span>`}
+              ${x.target > 0 ? `<span class="mp-pace-calc">≈ ${formatNum(perS)} ص/يوم</span>` : `<span class="badge b-muted" style="font-size:10px;">يومي: ${formatNum(curPace)} ص</span>`}
             </div>
           </div>
+          ${projStrip}
           <div class="mp-setup-ctrl">
             <div class="mp-preset-pills">
-              ${[4, 8, 10, 15, 20].map(v => `<button type="button" class="mp-ppill ${x.target === v ? 'on' : ''}" onclick="setStudentMonthlyGoal('${x.st.id}',${v},true)">${v === 20 ? '20 (جزء)' : v}</button>`).join("")}
+              ${[5, 8, 10, 15, 20].map(v => `<button type="button" class="mp-ppill ${x.target === v ? 'on' : ''}" onclick="setStudentMonthlyGoal('${x.st.id}',${v},true)">${v === 20 ? '20 (جزء)' : v}</button>`).join("")}
             </div>
             <div class="sp-mini-step">
               <button type="button" onclick="stepStudentMonthlyGoal('${x.st.id}', -1)">−</button>
@@ -35592,27 +36077,35 @@ function renderMonthlyPlanModal() {
               <button type="button" onclick="stepStudentMonthlyGoal('${x.st.id}', 1)">+</button>
             </div>
           </div>
+          ${x.target > 0 ? `
+            <div class="mp-setup-card-acts">
+              <button type="button" class="btn btn-success btn-sm" style="flex:1; padding:6px 8px; font-size:11.5px;" onclick="openStudentMonthlyPlanCardModal('${x.st.id}', _mpSelectedMonth, 'plan')">📅 بطاقة الخطة وجدول الأيام</button>
+              <button type="button" class="btn btn-soft btn-sm" style="padding:6px 9px; font-size:11.5px;" onclick="openStudentMonthlyPlanCardModal('${x.st.id}', _mpSelectedMonth, 'progress')">📊 المتابعة</button>
+            </div>` : ''}
         </div>`;
       }).join("") || `<div class="empty-state"><p>لا يوجد طلاب مطابقون للبحث.</p></div>`}
-      ${withGoal.length ? `<button type="button" class="btn btn-success" style="width:100%; margin-top:8px;" onclick="switchMonthlyPlanTab('track')">✓ حفظ وعرض شاشة المتابعة (${withGoal.length} أهداف) ←</button>` : ''}
+      ${withGoal.length ? `<button type="button" class="btn btn-primary" style="width:100%; margin-top:8px;" onclick="switchMonthlyPlanTab('track')">📊 عرض شاشة المتابعة (${withGoal.length} أهداف) ←</button>` : ''}
+      ${inlineFooterActions}
     `;
-    body.scrollTop = prevScroll;
-    if (hadSearchFocus) { const inp = document.getElementById("mpSearchInput"); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } }
+    container.innerHTML = isInline ? `<div class="mp-inline-shell">${bodyHtml}</div>` : bodyHtml;
+    container.scrollTop = prevScroll;
+    if (hadSearchFocus) { const inp = document.getElementById(searchInpId); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } }
     return;
   }
 
-  // TAB 1: CRYSTAL-CLEAR TRACKING & PROGRESS
+  // TAB: TRACKING & PROGRESS
   const filtered = items.filter(x => {
     if (!matchesSearch(x)) return false;
     if (_mpFilterStatus === "all") return true;
     return x.status === _mpFilterStatus;
   });
 
-  body.innerHTML = `
+  const bodyHtml = `
+    ${inlineHeaderHtml}
     ${monthBarHtml}
     <div class="mp-hero-card">
       <div class="mp-hero-top">
-        <span>إنجاز الحلقة: <b>${formatNum(sumAch)}</b> من <b>${formatNum(sumTarget)} ص</b></span>
+        <span>إنجاز الحلقة: <b>${formatNum(sumAch)}</b> من <b>${formatNum(sumTarget)} ص</b> (${dailyDoneCount}/${estSessions} جلسة)</span>
         <span class="mp-hero-pct">${overallPct}%</span>
       </div>
       <div class="mp-hero-track"><div class="mp-hero-fill" style="width:${Math.min(100, overallPct)}%;"></div></div>
@@ -35627,16 +36120,16 @@ function renderMonthlyPlanModal() {
 
     ${!withGoal.length ? `
       <div class="empty-state" style="padding:18px 10px;">
-        <h3>لم تُحدد أهداف هذا الشهر بعد 🎯</h3>
-        <p style="font-size:12px; margin-bottom:10px;">اضغط أدناه لتحديد عدد الصفحات المطلوبة من كل طالب هذا الشهر (أو وزّعها تلقائياً بضغطة واحدة).</p>
-        <button type="button" class="btn btn-primary btn-sm" onclick="switchMonthlyPlanTab('setup')">✏️ تحديد أهداف الطلاب الآن</button>
+        <h3>لم تُحدد خطة شهر ${escapeHtml(_mpSelectedMonth)} بعد 🎯</h3>
+        <p style="font-size:12px; margin-bottom:10px;">حدّد عدد الصفحات لكل طالب ليحسب التطبيق المسار تلقائياً ويوزّعه على أيام الدوام.</p>
+        <button type="button" class="btn btn-primary btn-sm" onclick="switchMonthlyPlanTab('setup')">✏️ تحديد خطة الطلاب الآن</button>
       </div>
     ` : filtered.map(x => {
       if (x.status === "unset") {
         return `<div class="mp-card">
           <div class="mp-card-top" style="margin-bottom:0;">
             <span class="mp-st-name">${escapeHtml(x.st.name)}</span>
-            <button type="button" class="lms-btn accent" onclick="editStudentMonthlyGoalQuick('${x.st.id}')">+ تحديد هدف</button>
+            <button type="button" class="lms-btn accent" onclick="editStudentMonthlyGoalQuick('${x.st.id}')">+ تحديد خطة</button>
           </div>
         </div>`;
       }
@@ -35659,15 +36152,19 @@ function renderMonthlyPlanModal() {
           </div>
         </div>
         <div class="mp-metrics-3">
-          <div class="mp-metric-box"><span>الهدف</span><b>${formatNum(x.target)} ص</b></div>
+          <div class="mp-metric-box"><span>خطة الشهر</span><b>${formatNum(x.target)} ص</b></div>
           <div class="mp-metric-box done"><span>المنجز (${x.pct}%)</span><b>${formatNum(x.achieved)} ص</b></div>
           ${x.extraPages > 0
             ? `<div class="mp-metric-box extra"><span>زيادة</span><b>+${formatNum(x.extraPages)} ص</b></div>`
             : `<div class="mp-metric-box ${x.remaining > 0 ? 'rem' : 'done'}"><span>المتبقي</span><b>${x.remaining > 0 ? `${formatNum(x.remaining)} ص` : 'مكتمل ✓'}</b></div>`}
         </div>
-        ${(x.fromMem !== "—" || x.toMem !== "—") ? `
+        ${x.planFromLabel !== "—" && x.planToLabel !== "—" ? `
+          <div class="mp-plan-proj-strip">
+            <span>📅 خطة الشهر: <b>${escapeHtml(x.planFromLabel)}</b> ← <b>${escapeHtml(x.planToLabel)}</b></span>
+          </div>` : ''}
+        ${(x.achieved > 0 && (x.fromMem !== "—" || x.toMem !== "—")) ? `
           <div class="mp-range-strip">
-            <span class="mp-range-pt">بدأ من: <b>${escapeHtml(x.fromMem)}</b></span>
+            <span class="mp-range-pt">حفظ فعلياً من: <b>${escapeHtml(x.fromMem)}</b></span>
             <span class="mp-range-arrow">←</span>
             <span class="mp-range-pt" style="text-align:left;">وصل إلى: <b>${escapeHtml(x.toMem)}</b></span>
           </div>` : ''}
@@ -35676,16 +36173,18 @@ function renderMonthlyPlanModal() {
         <div class="mp-diag-box ${diagCls}">${escapeHtml(x.diagnosisText)}</div>
         <div class="mp-note-row">
           <input type="text" value="${escapeHtml(x.reasonNote)}" placeholder="ملاحظة المعلم (امتحانات، سفر، تشجيع...)" oninput="updateStudentMonthlyReasonNote('${x.st.id}', this.value)">
-          <div class="mp-card-btn-row">
-            <button type="button" class="btn btn-primary btn-sm" style="padding:5px 8px; font-size:11px;" onclick="openStudentMonthlyPlanCardModal('${x.st.id}', _mpSelectedMonth)" title="معاينة وإرسال بطاقة صورة الخطة للطالب">📸 بطاقة</button>
-            <button type="button" class="btn btn-success btn-sm" style="padding:5px 8px; font-size:11px;" onclick="sendStudentMonthlyPlanWA('${x.st.id}')" title="إرسال نص الخطة لواتساب الطالب">💬</button>
+          <div class="mp-dual-btns">
+            <button type="button" class="btn btn-success btn-sm" style="padding:5px 7px; font-size:11px;" onclick="openStudentMonthlyPlanCardModal('${x.st.id}', _mpSelectedMonth, 'plan')" title="بطاقة خطة الشهر وتوزيع الأيام">📅 خطة</button>
+            <button type="button" class="btn btn-primary btn-sm" style="padding:5px 7px; font-size:11px;" onclick="openStudentMonthlyPlanCardModal('${x.st.id}', _mpSelectedMonth, 'progress')" title="بطاقة متابعة الإنجاز (تحفيز أو شدّ همّة)">📊 متابعة</button>
           </div>
         </div>
       </div>`;
     }).join("") || `<div class="empty-state"><p>لا يوجد طلاب في هذا التصنيف.</p></div>`}
+    ${inlineFooterActions}
   `;
-  body.scrollTop = prevScroll;
-  if (hadSearchFocus) { const inp = document.getElementById("mpSearchInput"); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } }
+  container.innerHTML = isInline ? `<div class="mp-inline-shell">${bodyHtml}</div>` : bodyHtml;
+  container.scrollTop = prevScroll;
+  if (hadSearchFocus) { const inp = document.getElementById(searchInpId); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } }
 }
 
 function getDefaultMonthlyPlanCardMessage(x, h, monthLabel, toneOverride = "auto") {
@@ -35709,7 +36208,21 @@ function getDefaultMonthlyPlanCardMessage(x, h, monthLabel, toneOverride = "auto
   return `خطتك في شهر ${monthLabel} هي (${targetStr})، وقد حفظت${isFem ? "ِ" : ""} منها (${formatNum(x.achieved)} ص)${remStr}. نثق بقدرتك وهمّتك — شدّ${isFem ? "ي" : ""} حالك قليلاً بالتكرار اليومي لتُتمّ${isFem ? "ي" : ""} خطتك وتصل${isFem ? "ي" : ""} إلى هدفك بإذن الله.`;
 }
 
-function sendStudentMonthlyPlanWA(studentId, monthOverride = "", customMsgOverride = "") {
+function getDefaultMonthlyPlanScheduleMessage(x, h, monthLabel) {
+  const gt = getGenderTerms(h);
+  const isFem = gt.isFem;
+  const proj = x.projection;
+  const rangePhrase = (proj && proj.planFromSurah !== "—" && proj.planToSurah !== "—")
+    ? (proj.track === "rashidi"
+      ? `من ${proj.planFromLabel} إلى ${proj.planToLabel}`
+      : (proj.planFromSurah === proj.planToSurah
+        ? `في سورة ${proj.planFromSurah} (${proj.planFromLabel} ← ${proj.planToLabel})`
+        : `من سورة ${proj.planFromSurah} إلى سورة ${proj.planToSurah}`))
+    : "";
+  return `خطتك المباركة في شهر ${monthLabel} هـ هي حفظ (${formatNum(x.target)} صفحات)${rangePhrase ? " " + rangePhrase : ""}، موزّعة على أيام الدوام لتسهيل المداومة والإتقان. استعن${isFem ? "ي" : ""} بالله وبارك الله في همّتك!`;
+}
+
+function sendStudentMonthlyPlanWA(studentId, monthOverride = "", customMsgOverride = "", modeOverride = "progress") {
   const h = getActiveHalaqa();
   const st = h?.students?.find(x => x.id === studentId);
   if (!h || !st) return;
@@ -35717,6 +36230,29 @@ function sendStudentMonthlyPlanWA(studentId, monthOverride = "", customMsgOverri
   const bm = getBrandMeta(h), gt = getGenderTerms(h);
   const sessions = getMonthDailySessionsForPlan(h, mLbl);
   const x = analyzeStudentMonthlyPlan(st, h, mLbl, sessions);
+
+  if (modeOverride === "plan") {
+    const proj = x.projection;
+    const msgTxt = (customMsgOverride && customMsgOverride.trim())
+      ? customMsgOverride.trim()
+      : getDefaultMonthlyPlanScheduleMessage(x, h, mLbl);
+    let txt = `السلام عليكم ورحمة الله وبركاته 🌿\n*📅 خطة الحفظ الشهرية — ${st.name}*\n🕌 حلقة ${bm.name} | شهر ${mLbl} هـ\n━━━━━━━━━━━━━\n`;
+    txt += `🎯 *المقدار المطلوب:* ${formatNum(x.target)} صفحة\n`;
+    if (proj && proj.planFromLabel !== "—") {
+      txt += `📖 *المسار:* من ${proj.planFromLabel} ← إلى ${proj.planToLabel}\n`;
+    }
+    if (proj && proj.schedule && proj.schedule.length) {
+      txt += `\n🗓️ *توزيع الحفظ على أيام الشهر (${proj.schedule.length} أيام):*\n`;
+      proj.schedule.forEach(row => {
+        txt += `${row.isDone ? "✅" : "▫️"} *${row.dayName} (${row.hijriShort}):* ${row.portionText} — (${formatNum(row.pages)} ص)\n`;
+      });
+    }
+    txt += `\n💬 ${msgTxt}\n`;
+    txt += `━━━━━━━━━━━━━\n*${gt.supervisorTitle}: ${bm.sheikh}*`;
+    openWhatsAppToStudentNumber(st, txt);
+    return;
+  }
+
   const msgTxt = (customMsgOverride && customMsgOverride.trim())
     ? customMsgOverride.trim()
     : getDefaultMonthlyPlanCardMessage(x, h, mLbl, "auto");
@@ -35735,13 +36271,15 @@ function sendStudentMonthlyPlanWA(studentId, monthOverride = "", customMsgOverri
   openWhatsAppToStudentNumber(st, txt);
 }
 
-// ==================== MAKIN v190: INDIVIDUAL STUDENT MONTHLY PLAN HD CARD STUDIO ====================
+// ==================== MAKIN v193: DUAL-MODE STUDENT MONTHLY PLAN HD CARD STUDIO ====================
 let _mpCardStudentId = "";
 let _mpCardMonth = "";
+let _mpCardMode = "plan"; // "plan" (start-of-month schedule) | "progress" (follow-up / motivation / nudge)
 let _mpCardTone = "auto"; // "auto" | "exceeded" | "short"
 let _mpCardCustomMsg = "";
+let _mpCardIncludeSchedule = true;
 
-function openStudentMonthlyPlanCardModal(studentId, monthLabel = "") {
+function openStudentMonthlyPlanCardModal(studentId, monthLabel = "", initialMode = "") {
   const h = getActiveHalaqa();
   const st = h?.students?.find(x => x.id === studentId);
   if (!h || !st) return;
@@ -35750,10 +36288,22 @@ function openStudentMonthlyPlanCardModal(studentId, monthLabel = "") {
   _mpCardMonth = (monthLabel && months.includes(monthLabel))
     ? monthLabel
     : (_mpSelectedMonth && months.includes(_mpSelectedMonth) ? _mpSelectedMonth : months[0]);
+  const sessions = getMonthDailySessionsForPlan(h, _mpCardMonth);
+  const x = analyzeStudentMonthlyPlan(st, h, _mpCardMonth, sessions);
+  _mpCardMode = (initialMode === "plan" || initialMode === "progress")
+    ? initialMode
+    : (x.achieved > 0 ? "progress" : "plan");
   _mpCardTone = "auto";
   _mpCardCustomMsg = "";
+  _mpCardIncludeSchedule = true;
   renderStudentMonthlyPlanCardModal();
   openModal("studentMonthlyPlanCardModal");
+}
+
+function setMpCardMode(mode) {
+  _mpCardMode = mode === "progress" ? "progress" : "plan";
+  _mpCardCustomMsg = "";
+  renderStudentMonthlyPlanCardModal();
 }
 
 function onMpCardMonthChange(m) {
@@ -35766,6 +36316,48 @@ function setMpCardTone(tone) {
   _mpCardTone = tone || "auto";
   _mpCardCustomMsg = "";
   renderStudentMonthlyPlanCardModal();
+}
+
+function toggleMpCardIncludeSchedule(checked) {
+  _mpCardIncludeSchedule = Boolean(checked);
+  updateStudentMonthlyPlanCardPreviewOnly();
+}
+
+function onMpCardPlanStartChange(surahId, ayahVal) {
+  const h = getActiveHalaqa();
+  if (!h || !_mpCardStudentId || !_mpCardMonth) return;
+  const mg = ensureMonthlyGoalsMap(h);
+  if (!mg[_mpCardMonth]) mg[_mpCardMonth] = {};
+  const prev = getMonthlyGoalEntry(h, _mpCardMonth, _mpCardStudentId);
+  const s = SURAH_MAP[Number(surahId)];
+  const safeAyah = s ? Math.max(1, Math.min(s.a, parseArabicNum(ayahVal, 1))) : 1;
+  mg[_mpCardMonth][_mpCardStudentId] = {
+    ...prev,
+    targetPages: Number(prev.targetPages) || 0,
+    planStartSurahId: s ? String(s.id) : "",
+    planStartAyah: s ? safeAyah : 1,
+    updatedAt: new Date().toISOString()
+  };
+  saveStateDebounced(260);
+  _mpCardCustomMsg = "";
+  renderStudentMonthlyPlanCardModal();
+  syncAllMonthlyPlanViews();
+}
+
+function resetMpCardPlanStartAuto() {
+  const h = getActiveHalaqa();
+  if (!h || !_mpCardStudentId || !_mpCardMonth) return;
+  const mg = ensureMonthlyGoalsMap(h);
+  if (mg[_mpCardMonth]?.[_mpCardStudentId]) {
+    delete mg[_mpCardMonth][_mpCardStudentId].planStartSurahId;
+    delete mg[_mpCardMonth][_mpCardStudentId].planStartAyah;
+    delete mg[_mpCardMonth][_mpCardStudentId].planStartPage;
+    saveState();
+  }
+  _mpCardCustomMsg = "";
+  renderStudentMonthlyPlanCardModal();
+  syncAllMonthlyPlanViews();
+  showToast("✓ تمت استعادة نقطة البداية التلقائية من آخر تسميع للطالب");
 }
 
 function onMpCardRangeFieldInput(field, val) {
@@ -35783,6 +36375,106 @@ function onMpCardRangeFieldInput(field, val) {
   };
   saveStateDebounced(300);
   updateStudentMonthlyPlanCardPreviewOnly();
+}
+
+function buildStudentMonthlyPlanScheduleCardHtml(st, h, monthLabel, customMsg = "", includeSchedule = true) {
+  const bm = getBrandMeta(h);
+  const gt = getGenderTerms(h);
+  const sessions = getMonthDailySessionsForPlan(h, monthLabel);
+  const x = analyzeStudentMonthlyPlan(st, h, monthLabel, sessions);
+  const proj = x.projection;
+  const msgBody = (customMsg && customMsg.trim())
+    ? customMsg.trim()
+    : getDefaultMonthlyPlanScheduleMessage(x, h, monthLabel);
+  const sched = (proj && Array.isArray(proj.schedule)) ? proj.schedule : [];
+  const isCompactTbl = sched.length >= 11;
+  const surahSummary = (proj && proj.track === "quran" && proj.planFromSurah !== "—" && proj.planToSurah !== "—")
+    ? (proj.planFromSurah === proj.planToSurah
+      ? `سورة ${proj.planFromSurah}`
+      : `من سورة ${proj.planFromSurah} إلى سورة ${proj.planToSurah}`)
+    : "";
+
+  const schedTableHtml = (includeSchedule && sched.length) ? `
+    <div class="mp-sched-tbl-wrap">
+      <div class="mp-sched-tbl-hdr">
+        <span>جدول توزيع الحفظ على أيام شهر ${escapeHtml(monthLabel)} هـ</span>
+        <span>${sched.length} أيام تسميع</span>
+      </div>
+      <table class="t-mp-sched ${isCompactTbl ? 'is-compact' : ''}">
+        <colgroup>
+          <col style="width:7%;">
+          <col style="width:24%;">
+          <col style="width:48%;">
+          <col style="width:13%;">
+          <col style="width:8%;">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>اليوم والتاريخ</th>
+            <th>المقدار المقرّر للحفظ</th>
+            <th>الصفحات</th>
+            <th>تم</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${sched.map(row => `
+            <tr>
+              <td style="font-weight:800; color:#627488;">${row.index}</td>
+              <td class="ms-day">${escapeHtml(row.dayName)} • ${escapeHtml(row.hijriShort)}</td>
+              <td class="ms-portion">${escapeHtml(row.portionText)}</td>
+              <td class="ms-pg">${formatNum(row.pages)} ص</td>
+              <td class="ms-chk ${row.isDone ? 'done' : ''}">${row.isDone ? '✓' : '☐'}</td>
+            </tr>`).join("")}
+        </tbody>
+      </table>
+    </div>` : "";
+
+  return `<div class="mp-st-card-canvas is-schedule" id="mpStudentCardCanvas">
+    <div class="mpcc-top-bar"></div>
+    <div class="mpcc-hdr">
+      <div class="mpcc-hdr-brand">
+        <div class="mpcc-logo-wrap"><img src="${bm.logoSrc}" alt="الشعار"></div>
+        <div class="mpcc-org-txt">حلقة ${escapeHtml(bm.name)}<span>${escapeHtml(bm.branch)}</span></div>
+      </div>
+      <div class="mpcc-hdr-meta">
+        <div class="mpcc-doc-title">خطة الحفظ الشهرية</div>
+        <div class="mpcc-month-tag">شهر ${escapeHtml(monthLabel)} هـ</div>
+      </div>
+    </div>
+    <div class="mpcc-body">
+      <div class="mpcc-hero">
+        <div>
+          <div class="mpcc-st-kicker">اسم ${gt.student}</div>
+          <div class="mpcc-st-name">${escapeHtml(st.name)}</div>
+        </div>
+        <div class="mpcc-status-pill">المقدار: ${formatNum(x.target)} صفحة</div>
+      </div>
+
+      ${(proj && proj.planFromLabel !== "—") ? `
+      <div class="mpcc-range-grid" style="margin-bottom:14px;">
+        <div class="mpcc-range-box">
+          <span>تبدأ الخطة من</span>
+          <b>${escapeHtml(proj.planFromLabel)}</b>
+        </div>
+        <div class="mpcc-range-sep">←</div>
+        <div class="mpcc-range-box">
+          <span>تنتهي الخطة عند</span>
+          <b>${escapeHtml(proj.planToLabel)}</b>
+        </div>
+        ${surahSummary ? `<div style="grid-column:1 / -1;" class="mpcc-surah-sub">المسار الشهري: ${escapeHtml(surahSummary)} (${formatNum(x.target)} ص)</div>` : ""}
+      </div>` : ""}
+
+      ${schedTableHtml}
+
+      <div class="mpcc-msg-box">${escapeHtml(msgBody)}</div>
+
+      <div class="mpcc-footer">
+        <span>${gt.supervisorTitle}: ${escapeHtml(bm.sheikh)}</span>
+        <span>${escapeHtml(bm.branch)} • ${escapeHtml(monthLabel)}</span>
+      </div>
+    </div>
+  </div>`;
 }
 
 function buildStudentMonthlyPlanCardHtml(st, h, monthLabel, toneOverride = "auto", customMsg = "") {
@@ -35854,13 +36546,13 @@ function buildStudentMonthlyPlanCardHtml(st, h, monthLabel, toneOverride = "auto
       <div class="mpcc-stats-3">
         <div class="mpcc-stat-tile">
           <span>خطة الشهر (الهدف)</span>
-          <b>${x.target > 0 ? `${formatNum(x.target)} ص` : "غير محدّد"}</b>
+          <b>${formatNum(x.target)} ص</b>
           <small>${escapeHtml(monthLabel)}</small>
         </div>
         <div class="mpcc-stat-tile t-done">
           <span>المحفوظ الفعلي</span>
           <b>${formatNum(x.achieved)} ص</b>
-          <small>${x.target > 0 ? `نسبة الإنجاز ${x.pct}%` : "إجمالي الشهر"}</small>
+          <small>نسبة الإنجاز ${x.pct}%</small>
         </div>
         ${diffTile}
       </div>
@@ -35902,7 +36594,9 @@ function updateStudentMonthlyPlanCardPreviewOnly() {
   const st = h?.students?.find(x => x.id === _mpCardStudentId);
   const host = document.getElementById("mpCardPreviewScaleHost");
   if (!h || !st || !host) return;
-  host.innerHTML = buildStudentMonthlyPlanCardHtml(st, h, _mpCardMonth, _mpCardTone, _mpCardCustomMsg);
+  host.innerHTML = _mpCardMode === "plan"
+    ? buildStudentMonthlyPlanScheduleCardHtml(st, h, _mpCardMonth, _mpCardCustomMsg, _mpCardIncludeSchedule)
+    : buildStudentMonthlyPlanCardHtml(st, h, _mpCardMonth, _mpCardTone, _mpCardCustomMsg);
   requestAnimationFrame(fitStudentMonthlyPlanCardPreview);
 }
 
@@ -35911,14 +36605,93 @@ function renderStudentMonthlyPlanCardModal() {
   const st = h?.students?.find(x => x.id === _mpCardStudentId);
   const body = document.getElementById("mpCardModalBody");
   if (!h || !st || !body) return;
+
+  const btnPlan = document.getElementById("mpCardModeBtn_plan");
+  const btnProg = document.getElementById("mpCardModeBtn_progress");
+  if (btnPlan) btnPlan.className = "mp-cm-btn " + (_mpCardMode === "plan" ? "on-plan" : "");
+  if (btnProg) btnProg.className = "mp-cm-btn " + (_mpCardMode === "progress" ? "on-prog" : "");
+
   const months = getMonthlyPlanMonthsList(h);
   const sessions = getMonthDailySessionsForPlan(h, _mpCardMonth);
   const x = analyzeStudentMonthlyPlan(st, h, _mpCardMonth, sessions);
-  const defaultMsg = getDefaultMonthlyPlanCardMessage(x, h, _mpCardMonth, _mpCardTone);
-  const activeMsg = _mpCardCustomMsg ? _mpCardCustomMsg : defaultMsg;
+  const proj = x.projection;
 
   const ttlEl = document.getElementById("mpCardModalTitle");
-  if (ttlEl) ttlEl.textContent = `🎯 بطاقة الخطة — ${st.name}`;
+  const subEl = document.getElementById("mpCardModalSub");
+  if (ttlEl) ttlEl.textContent = _mpCardMode === "plan" ? `📅 بطاقة خطة الشهر — ${st.name}` : `📊 بطاقة متابعة الإنجاز — ${st.name}`;
+  if (subEl) subEl.textContent = _mpCardMode === "plan"
+    ? "تحديد مقدار الشهر مع حساب البداية والنهاية تلقائياً وتوزيع الأيام"
+    : "تقييم إنجاز الطالب (تحفيز للزيادة أو شدّ همّة للتقصير) وإرساله للواتساب";
+
+  if (_mpCardMode === "plan") {
+    const defaultMsg = getDefaultMonthlyPlanScheduleMessage(x, h, _mpCardMonth);
+    const activeMsg = _mpCardCustomMsg ? _mpCardCustomMsg : defaultMsg;
+    const startCur = proj?.startCursor;
+    const isQuran = st.track !== "rashidi";
+    const gEntry = getMonthlyGoalEntry(h, _mpCardMonth, st.id);
+    const hasCustomStart = Boolean(gEntry.planStartSurahId || gEntry.planStartPage);
+
+    body.innerHTML = `
+      <div class="exec-card" style="padding:10px 11px; margin-bottom:9px;">
+        <div class="exec-grid-2" style="margin-bottom:7px;">
+          <div class="field" style="margin-bottom:0;">
+            <label style="font-size:11px;">شهر الخطة</label>
+            <select onchange="onMpCardMonthChange(this.value)" style="padding:6px 8px; font-size:12.5px; font-weight:800;">
+              ${months.map(m => `<option value="${escapeHtml(m)}" ${m === _mpCardMonth ? "selected" : ""}>${escapeHtml(m)} هـ</option>`).join("")}
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label style="font-size:11px;">مقدار الخطة (صفحات)</label>
+            <input type="number" min="0.5" max="200" step="0.5" value="${x.target || ''}" placeholder="مثال: 10" style="text-align:center; font-weight:800; direction:ltr;" onchange="setMpCardGoalPages(this.value)">
+          </div>
+        </div>
+
+        <div class="mp-preset-pills" style="margin-bottom:8px; justify-content:space-between;">
+          ${[5, 8, 10, 15, 20].map(v => `<button type="button" class="mp-ppill ${x.target === v ? 'on' : ''}" style="flex:1;" onclick="setMpCardGoalPages(${v})">${v === 20 ? '20 (جزء)' : v + ' ص'}</button>`).join("")}
+        </div>
+
+        ${isQuran && startCur ? `
+        <div style="background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:7px 8px; margin-bottom:8px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:5px;">
+            <span style="font-size:11px; font-weight:800; color:var(--brand-slate);">📍 نقطة بداية الخطة (${hasCustomStart ? 'معدّلة يدوياً' : 'تلقائي من آخر موضع وصل إليه'})</span>
+            ${hasCustomStart ? `<button type="button" class="lms-btn" style="padding:2px 6px; font-size:10px;" onclick="resetMpCardPlanStartAuto()">↺ تلقائي</button>` : ''}
+          </div>
+          <div style="display:grid; grid-template-columns:2fr 0.85fr; gap:6px;">
+            <select onchange="onMpCardPlanStartChange(this.value, 1)" style="padding:5px 7px; font-size:12px; font-weight:800;">
+              ${SURAHS.slice().reverse().map(s => `<option value="${s.id}" ${s.id === startCur.surahId ? "selected" : ""}>${s.id}. ${escapeHtml(s.n)}</option>`).join("")}
+            </select>
+            <input type="number" min="1" max="${SURAH_MAP[startCur.surahId]?.a || 286}" value="${startCur.ayah}" style="text-align:center; font-weight:800; direction:ltr; padding:5px;" onchange="onMpCardPlanStartChange(${startCur.surahId}, this.value)" title="رقم الآية">
+          </div>
+          ${proj && proj.planToLabel !== "—" ? `<div style="font-size:11px; font-weight:800; color:var(--green); margin-top:5px;">✓ يحسب تلقائياً: من <b>${escapeHtml(proj.planFromLabel)}</b> ← إلى <b>${escapeHtml(proj.planToLabel)}</b> (${proj.schedule.length} أيام)</div>` : ''}
+        </div>` : ''}
+
+        <label class="check-inline" style="margin-bottom:8px; display:flex;">
+          <input type="checkbox" ${_mpCardIncludeSchedule ? "checked" : ""} onchange="toggleMpCardIncludeSchedule(this.checked)">
+          <span>تضمين جدول توزيع الصفحات على أيام شهر ${escapeHtml(_mpCardMonth)} داخل البطاقة</span>
+        </label>
+
+        <div class="field" style="margin-bottom:0;">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:3px;">
+            <label style="font-size:11px; margin:0;">رسالة التحفيز أسفل الجدول (قابلة للتعديل)</label>
+            ${_mpCardCustomMsg ? `<button type="button" class="lms-btn" style="padding:2px 7px; font-size:10.5px;" onclick="_mpCardCustomMsg=''; renderStudentMonthlyPlanCardModal();">↺ استعادة التلقائي</button>` : ''}
+          </div>
+          <textarea rows="2" style="font-size:12px; line-height:1.55; padding:7px 9px;" oninput="_mpCardCustomMsg=this.value; updateStudentMonthlyPlanCardPreviewOnly();">${escapeHtml(activeMsg)}</textarea>
+        </div>
+      </div>
+
+      <div class="ir-preview-scroll" style="margin-bottom:0;">
+        <div class="ir-scale-host" id="mpCardPreviewScaleHost">
+          ${buildStudentMonthlyPlanScheduleCardHtml(st, h, _mpCardMonth, _mpCardCustomMsg, _mpCardIncludeSchedule)}
+        </div>
+      </div>`;
+    if (typeof enhanceAllVisibleSelects === "function") enhanceAllVisibleSelects(body);
+    requestAnimationFrame(fitStudentMonthlyPlanCardPreview);
+    return;
+  }
+
+  // MODE 2: PROGRESS FOLLOW-UP CARD (Exceeded / Completed / Short)
+  const defaultMsg = getDefaultMonthlyPlanCardMessage(x, h, _mpCardMonth, _mpCardTone);
+  const activeMsg = _mpCardCustomMsg ? _mpCardCustomMsg : defaultMsg;
 
   body.innerHTML = `
     <div class="exec-card" style="padding:10px 11px; margin-bottom:9px;">
@@ -35931,18 +36704,18 @@ function renderStudentMonthlyPlanCardModal() {
         </div>
         <div class="field" style="margin-bottom:0;">
           <label style="font-size:11px;">هدف الصفحات في هذا الشهر</label>
-          <input type="number" min="0" max="200" step="0.5" value="${x.target || ''}" placeholder="مثال: 5" style="text-align:center; font-weight:800; direction:ltr;" onchange="setMpCardGoalPages(this.value)">
+          <input type="number" min="0" max="200" step="0.5" value="${x.target || ''}" placeholder="مثال: 10" style="text-align:center; font-weight:800; direction:ltr;" onchange="setMpCardGoalPages(this.value)">
         </div>
       </div>
 
       <div class="exec-grid-2" style="margin-bottom:8px;">
         <div class="field" style="margin-bottom:0;">
           <label style="font-size:11px;">بدأ من (سورة وآية)</label>
-          <input type="text" value="${escapeHtml(x.manualFromText)}" placeholder="${escapeHtml(x.autoFromMem !== '—' ? `تلقائي: ${x.autoFromMem}` : 'مثال: النبأ - 1')}" oninput="onMpCardRangeFieldInput('fromText', this.value)">
+          <input type="text" value="${escapeHtml(x.manualFromText)}" placeholder="${escapeHtml(x.autoFromMem !== '—' ? `تلقائي: ${x.autoFromMem}` : 'مثال: التغابن - 1')}" oninput="onMpCardRangeFieldInput('fromText', this.value)">
         </div>
         <div class="field" style="margin-bottom:0;">
           <label style="font-size:11px;">وصل إلى (سورة وآية)</label>
-          <input type="text" value="${escapeHtml(x.manualToText)}" placeholder="${escapeHtml(x.autoToMem !== '—' ? `تلقائي: ${x.autoToMem}` : 'مثال: عبس - 42')}" oninput="onMpCardRangeFieldInput('toText', this.value)">
+          <input type="text" value="${escapeHtml(x.manualToText)}" placeholder="${escapeHtml(x.autoToMem !== '—' ? `تلقائي: ${x.autoToMem}` : 'مثال: الحشر - 9')}" oninput="onMpCardRangeFieldInput('toText', this.value)">
         </div>
       </div>
 
@@ -35988,7 +36761,7 @@ function setMpCardGoalPages(val) {
   saveState();
   _mpCardCustomMsg = "";
   renderStudentMonthlyPlanCardModal();
-  if (document.getElementById("monthlyPlanModal")?.classList.contains("show")) renderMonthlyPlanModal();
+  syncAllMonthlyPlanViews();
 }
 
 async function shareStudentMonthlyPlanCardImageWA() {
@@ -35997,6 +36770,12 @@ async function shareStudentMonthlyPlanCardImageWA() {
   if (!h || !st) return;
   const phone = getCleanStudentPhone(st);
   const gt = getGenderTerms(h);
+  if (_mpCardMode === "plan") {
+    const fname = `خطة_وجداول_${cleanFilePart(st.name)}_${cleanFilePart(_mpCardMonth)}`;
+    const caption = `السلام عليكم ورحمة الله وبركاته 🌿\nمرفق بطاقة خطة الحفظ الشهرية وجدول الأيام (${_mpCardMonth}) ${gt.forStudent} *${st.name}* 📸`;
+    await shareReportImageToWhatsApp("mpStudentCardCanvas", fname, caption, phone);
+    return;
+  }
   const sessions = getMonthDailySessionsForPlan(h, _mpCardMonth);
   const x = analyzeStudentMonthlyPlan(st, h, _mpCardMonth, sessions);
   const kindTag = x.extraPages > 0 ? "تحفيز_خطة" : (x.remaining > 0 ? "متابعة_خطة" : "إنجاز_خطة");
@@ -36009,12 +36788,13 @@ async function downloadStudentMonthlyPlanCardImage() {
   const h = getActiveHalaqa();
   const st = h?.students?.find(x => x.id === _mpCardStudentId);
   if (!h || !st) return;
-  await exportHighResPNG("mpStudentCardCanvas", `خطة_${cleanFilePart(st.name)}_${cleanFilePart(_mpCardMonth)}`);
+  const prefix = _mpCardMode === "plan" ? "خطة_وجداول" : "متابعة_خطة";
+  await exportHighResPNG("mpStudentCardCanvas", `${prefix}_${cleanFilePart(st.name)}_${cleanFilePart(_mpCardMonth)}`);
 }
 
 function sendStudentMonthlyPlanCardTextWA() {
   if (!_mpCardStudentId) return;
-  sendStudentMonthlyPlanWA(_mpCardStudentId, _mpCardMonth, _mpCardCustomMsg);
+  sendStudentMonthlyPlanWA(_mpCardStudentId, _mpCardMonth, _mpCardCustomMsg, _mpCardMode);
 }
 
 function copyMonthlyPlanWA() {
@@ -38138,7 +38918,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v192";
+const TIBYAN_APP_VERSION = "v193";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
