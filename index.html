@@ -3624,6 +3624,75 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
 .pa-reason-chips{display:grid;grid-template-columns:1fr 1fr;gap:4.5px}
 .pa-rchip{border:1px solid var(--line-strong);background:var(--white);color:var(--ink-700);border-radius:8px;padding:6px 6px;font-size:11px;font-weight:700;cursor:pointer;text-align:center;line-height:1.35}
 .pa-rchip.on{background:var(--blue-bg);border-color:var(--blue);color:var(--blue);font-weight:800}
+
+/* MAKIN v190: STUDENT MONTHLY PLAN RANGE & MATTE MINIMALIST SHAREABLE CARD */
+.mp-range-strip{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--bg);border:1px solid var(--line);border-right:3px solid #2b4560;border-radius:9px;padding:5.5px 9px;margin-bottom:7px;font-size:11.2px;color:var(--ink-700);font-weight:700}
+[data-theme="dark"] .mp-range-strip{border-right-color:#7ba4cc}
+.mp-range-pt{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-range-pt b{color:var(--ink-900);font-weight:800}
+.mp-range-arrow{color:var(--ink-500);font-weight:900;flex-shrink:0}
+.mp-metric-box.extra b{color:var(--green)}
+.mp-card-btn-row{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.mp-st-card-canvas,.mp-st-card-canvas *{letter-spacing:0!important;font-kerning:none;box-sizing:border-box}
+.mp-st-card-canvas{width:760px;min-width:760px;background:#f8fafc;color:#1b2a38;font-family:'Cairo','Tajawal',Arial,sans-serif;border:2px solid #cbd5e1;overflow:hidden}
+.mpcc-top-bar{height:8px;background:#243b53}
+.mp-st-card-canvas.is-exceeded .mpcc-top-bar{background:#1b6b4a}
+.mp-st-card-canvas.is-completed .mpcc-top-bar{background:#1e5f74}
+.mp-st-card-canvas.is-short .mpcc-top-bar{background:#b86b1b}
+.mpcc-hdr{background:#ffffff;padding:20px 26px 16px;border-bottom:1.5px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.mpcc-hdr-brand{display:flex;align-items:center;gap:12px}
+.mpcc-logo-wrap{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 12px;display:inline-flex;align-items:center;justify-content:center}
+.mpcc-logo-wrap img{height:44px;width:auto;max-width:140px;object-fit:contain;display:block}
+.mpcc-org-txt{font-size:13px;font-weight:800;color:#243b53;line-height:1.45}
+.mpcc-org-txt span{display:block;font-size:11.8px;font-weight:700;color:#627488}
+.mpcc-hdr-meta{text-align:left}
+.mpcc-doc-title{font-size:19px;font-weight:900;color:#1b2a38;line-height:1.25}
+.mpcc-month-tag{display:inline-block;margin-top:5px;background:#eef2f6;color:#243b53;border:1px solid #cbd5e1;padding:3px 12px;border-radius:8px;font-size:13px;font-weight:800}
+.mpcc-body{padding:20px 26px 22px}
+.mpcc-hero{background:#ffffff;border:1.5px solid #dce3ec;border-right:5px solid #243b53;border-radius:12px;padding:15px 18px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.mp-st-card-canvas.is-exceeded .mpcc-hero{border-right-color:#1b6b4a}
+.mp-st-card-canvas.is-completed .mpcc-hero{border-right-color:#1e5f74}
+.mp-st-card-canvas.is-short .mpcc-hero{border-right-color:#b86b1b}
+.mpcc-st-kicker{font-size:12px;font-weight:700;color:#627488;margin-bottom:2px}
+.mpcc-st-name{font-size:25px;font-weight:900;color:#102233;line-height:1.2}
+.mpcc-status-pill{padding:7px 16px;border-radius:9px;font-size:15px;font-weight:800;white-space:nowrap;flex-shrink:0;background:#eef2f6;color:#243b53}
+.mp-st-card-canvas.is-exceeded .mpcc-status-pill{background:#e6f4ee;color:#165c3f}
+.mp-st-card-canvas.is-completed .mpcc-status-pill{background:#e6f2f6;color:#184f61}
+.mp-st-card-canvas.is-short .mpcc-status-pill{background:#fdf3e6;color:#995511}
+.mpcc-range-grid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:#ffffff;border:1.5px solid #dce3ec;border-radius:12px;padding:12px 16px;margin-bottom:14px}
+.mpcc-range-box{background:#f4f7fa;border:1px solid #e2e8f0;border-radius:9px;padding:9px 12px;text-align:center}
+.mpcc-range-box span{display:block;font-size:11.5px;font-weight:700;color:#627488;margin-bottom:3px}
+.mpcc-range-box b{display:block;font-size:16.5px;font-weight:800;color:#102233;line-height:1.3}
+.mpcc-range-sep{width:34px;height:34px;border-radius:8px;background:#eef2f6;color:#243b53;font-size:18px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.mpcc-stats-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.mpcc-stat-tile{background:#ffffff;border:1.5px solid #dce3ec;border-top:4px solid #334e68;border-radius:11px;padding:12px 10px;text-align:center}
+.mpcc-stat-tile.t-done{border-top-color:#1b6b4a}
+.mpcc-stat-tile.t-short{border-top-color:#b86b1b}
+.mpcc-stat-tile.t-extra{border-top-color:#1b6b4a;background:#f4fbf7}
+.mpcc-stat-tile span{display:block;font-size:12px;font-weight:700;color:#627488;margin-bottom:3px}
+.mpcc-stat-tile b{display:block;font-size:23px;font-weight:900;color:#102233;line-height:1.15}
+.mpcc-stat-tile.t-done b,.mpcc-stat-tile.t-extra b{color:#165c3f}
+.mpcc-stat-tile.t-short b{color:#995511}
+.mpcc-stat-tile small{display:block;font-size:11.5px;font-weight:700;color:#627488;margin-top:2px}
+.mpcc-prog-wrap{background:#ffffff;border:1px solid #dce3ec;border-radius:10px;padding:9px 14px;margin-bottom:14px}
+.mpcc-prog-hdr{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:800;color:#334e68;margin-bottom:6px}
+.mpcc-prog-track{width:100%;height:10px;border-radius:99px;background:#e6edf4;overflow:hidden}
+.mpcc-prog-fill{height:100%;border-radius:99px;background:#243b53}
+.mp-st-card-canvas.is-exceeded .mpcc-prog-fill{background:#1b6b4a}
+.mp-st-card-canvas.is-completed .mpcc-prog-fill{background:#1e5f74}
+.mp-st-card-canvas.is-short .mpcc-prog-fill{background:#c27827}
+.mpcc-msg-box{background:#ffffff;border:1.5px solid #dce3ec;border-right:5px solid #243b53;border-radius:12px;padding:15px 18px;margin-bottom:14px;font-size:16.5px;font-weight:700;color:#1e293b;line-height:1.8}
+.mp-st-card-canvas.is-exceeded .mpcc-msg-box{background:#f3faf6;border-color:#c6e6d5;border-right-color:#1b6b4a;color:#123c2a}
+.mp-st-card-canvas.is-completed .mpcc-msg-box{background:#f2f8fa;border-color:#c4dfe8;border-right-color:#1e5f74;color:#143b49}
+.mp-st-card-canvas.is-short .mpcc-msg-box{background:#fdf8f1;border-color:#eed7b8;border-right-color:#b86b1b;color:#5c340b}
+.mpcc-footer{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1.5px solid #dce3ec;font-size:14px;font-weight:800;color:#334e68}
+#hdExportStage.is-indiv-stage .mp-st-card-canvas{width:100%!important;min-width:0!important}
+.mp-tone-seg-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:8px}
+.mp-tone-btn{border:none;background:transparent;color:var(--ink-700);border-radius:7.5px;padding:6.5px 3px;font-size:11.2px;font-weight:800;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-tone-btn.on{background:#142a46;color:#ffffff}
+.mp-tone-btn.on-g{background:var(--green);color:#ffffff}
+.mp-tone-btn.on-o{background:var(--orange);color:#ffffff}
+[data-theme="dark"] .mp-tone-btn.on{background:#c8a14b;color:#0f233c}
 </style>
 </head>
 <body>
@@ -4203,7 +4272,7 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v189</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v190</span>
         </button>
       </div>
     </div>
@@ -4760,6 +4829,28 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
     </div>
   </div>
 </div>
+<!-- ===== MODAL: INDIVIDUAL STUDENT MONTHLY PLAN CARD (HD IMAGE + MOTIVATION / NUDGE — v190) ===== -->
+<div class="modal-backdrop exec-modal-backdrop" id="studentMonthlyPlanCardModal" style="z-index:156;" onclick="if(event.target===this) closeModal('studentMonthlyPlanCardModal')">
+  <div class="exec-modal-box" style="max-width:580px;">
+    <div class="exec-modal-hdr">
+      <div class="es-handle"></div>
+      <div class="exec-modal-hdr-row">
+        <div style="min-width:0; flex:1;">
+          <h3 id="mpCardModalTitle">🎯 بطاقة متابعة الخطة الشهرية</h3>
+          <div class="exec-modal-sub" id="mpCardModalSub">معاينة وتعديل بطاقة الطالب وإرسالها كصورة HD عبر واتساب</div>
+        </div>
+        <button type="button" class="exec-modal-close" onclick="closeModal('studentMonthlyPlanCardModal')" aria-label="إغلاق">×</button>
+      </div>
+    </div>
+    <div class="exec-modal-body" id="mpCardModalBody"></div>
+    <div class="exec-modal-footer" style="gap:6px;">
+      <button type="button" class="btn btn-outline btn-sm" onclick="sendStudentMonthlyPlanCardTextWA()">💬 نص</button>
+      <button type="button" class="btn btn-soft btn-sm" onclick="downloadStudentMonthlyPlanCardImage()">🖼️ حفظ</button>
+      <button type="button" class="btn btn-success btn-sm" style="flex:1;" onclick="shareStudentMonthlyPlanCardImageWA()">📲 إرسال الصورة للواتساب</button>
+    </div>
+  </div>
+</div>
+
 
 <!-- ===== MODAL: FOUNDER — EXTERNAL ORG BRAND LICENSE MANAGER (v98) ===== -->
 <div class="modal-backdrop exec-modal-backdrop" id="ownerBrandLicenseModal" style="z-index:160;" onclick="if(event.target===this) closeModal('ownerBrandLicenseModal')">
@@ -5148,6 +5239,16 @@ table.t-daily td.td-note-sabr-sheikh,#hdExportStage table.t-daily td.td-note-sab
             <button type="button" class="stm-plan-preset-btn" data-pg="10" onclick="setStModalPlanGoalPreset(10)">10 ص</button>
             <button type="button" class="stm-plan-preset-btn" data-pg="15" onclick="setStModalPlanGoalPreset(15)">15 ص</button>
             <button type="button" class="stm-plan-preset-btn" data-pg="20" onclick="setStModalPlanGoalPreset(20)">20 ص</button>
+          </div>
+          <div class="exec-grid-2" style="margin-bottom:7px;">
+            <div class="field" style="margin-bottom:0;">
+              <label style="font-size:11px;">بدأ من (اختياري — يُقرأ تلقائياً)</label>
+              <input type="text" id="stPlanFromInput" placeholder="تلقائي من جلسات الشهر" oninput="onStModalPlanInputChange()">
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label style="font-size:11px;">وصل إلى (اختياري — يُقرأ تلقائياً)</label>
+              <input type="text" id="stPlanToInput" placeholder="تلقائي من جلسات الشهر" oninput="onStModalPlanInputChange()">
+            </div>
           </div>
           <div class="field" style="margin-bottom:0;">
             <label style="font-size:11px;">ملاحظة الخطة الشهرية (اختياري)</label>
@@ -15990,10 +16091,11 @@ function renderStudentWaHub() {
         <div><b>صورة بطاقة المقارنة</b><span>تقدّم الطالب أسبوعي/شهري</span></div>
       </button>
     </div>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:10px;">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px;">
+      <button type="button" class="btn btn-soft btn-sm" style="width:100%;" onclick="closeModal('studentWaHubModal'); openStudentMonthlyPlanCardModal('${st.id}');">🎯 بطاقة الخطة الشهرية</button>
       <button type="button" class="btn btn-soft btn-sm" style="width:100%;" onclick="closeModal('studentWaHubModal'); openCertificateModal('${st.id}');">🏅 شهادة تكريم / حفظ</button>
-      <button type="button" class="btn btn-outline btn-sm" style="width:100%;" onclick="closeModal('studentWaHubModal'); openParentAlertsModal('${st.id}', 'dismissal');">📩 بطاقة فصل لبق</button>
     </div>
+    <button type="button" class="btn btn-outline btn-sm" style="width:100%; margin-bottom:10px;" onclick="closeModal('studentWaHubModal'); openParentAlertsModal('${st.id}', 'dismissal');">📩 بطاقة فصل لبق للأهل</button>
 
     <div class="field" style="margin-bottom:0;">
       <label>✉️ رسالة سريعة مخصّصة لرقم الطالب:</label>
@@ -16356,14 +16458,20 @@ function loadStModalPlanValuesForMonth(studentId, monthLabel) {
   const h = getActiveHalaqa();
   const pgInp = document.getElementById("stPlanTargetPages");
   const noteInp = document.getElementById("stPlanNoteInput");
+  const fromInp = document.getElementById("stPlanFromInput");
+  const toInp = document.getElementById("stPlanToInput");
   if (!h || !pgInp || !noteInp) return;
   if (studentId) {
     const g = getMonthlyGoalEntry(h, monthLabel, studentId);
     pgInp.value = g.targetPages > 0 ? String(g.targetPages) : "";
     noteInp.value = g.reasonNote || "";
+    if (fromInp) fromInp.value = g.fromText || "";
+    if (toInp) toInp.value = g.toText || "";
   } else {
     pgInp.value = "";
     noteInp.value = "";
+    if (fromInp) fromInp.value = "";
+    if (toInp) toInp.value = "";
   }
   syncStModalPlanPresetButtons();
   renderStModalPlanLiveStatus();
@@ -16428,28 +16536,50 @@ function renderStModalPlanLiveStatus() {
   const base = getStudentBaselineTotals(h, m, st.id);
   const stats = computeStudentStatsForSessions(st, sessions, h, base);
   const achieved = Math.round((st.track === "rashidi" ? stats.rashidiPages : stats.memPages) * 100) / 100;
+  const fromInp = document.getElementById("stPlanFromInput");
+  const toInp = document.getElementById("stPlanToInput");
+  const autoFrom = (stats.fromMem && stats.fromMem !== "—") ? stats.fromMem : getStudentPlanFallbackStartLabel(st);
+  const autoTo = (stats.toMem && stats.toMem !== "—") ? stats.toMem : "—";
+  if (fromInp) fromInp.placeholder = autoFrom && autoFrom !== "—" ? `تلقائي: ${autoFrom}` : "تلقائي من جلسات الشهر";
+  if (toInp) toInp.placeholder = autoTo && autoTo !== "—" ? `تلقائي: ${autoTo}` : "تلقائي من جلسات الشهر";
+  const dispFrom = (fromInp?.value || "").trim() || autoFrom || "—";
+  const dispTo = (toInp?.value || "").trim() || autoTo || "—";
+  const rangeBar = (dispFrom !== "—" || dispTo !== "—")
+    ? `<div class="mp-range-strip" style="margin-bottom:7px;">
+        <span class="mp-range-pt">بدأ من: <b>${escapeHtml(dispFrom)}</b></span>
+        <span class="mp-range-arrow">←</span>
+        <span class="mp-range-pt" style="text-align:left;">وصل إلى: <b>${escapeHtml(dispTo)}</b></span>
+      </div>` : "";
   if (target <= 0) {
     box.innerHTML = `<div class="exec-card" style="margin-bottom:9px; padding:9px 11px;">
-      <div style="font-size:12px; font-weight:800; color:var(--brand-slate);">📊 إنجاز الطالب الحالي في ${escapeHtml(m)}: <span style="color:var(--green);">${formatNum(achieved)} صفحة</span></div>
-      <div style="font-size:11px; color:var(--ink-500); margin-top:3px;">أدخل هدف الصفحات بالأعلى لتفعيل شريط المتابعة ونسبة الإنجاز.</div>
+      <div style="font-size:12px; font-weight:800; color:var(--brand-slate); margin-bottom:5px;">📊 إنجاز الطالب الحالي في ${escapeHtml(m)}: <span style="color:var(--green);">${formatNum(achieved)} صفحة</span></div>
+      ${rangeBar}
+      <div style="font-size:11px; color:var(--ink-500);">أدخل هدف الصفحات بالأعلى لتفعيل شريط المتابعة وبطاقة الإرسال للأهل.</div>
     </div>`;
     return;
   }
   const pct = Math.round((achieved / target) * 100);
   const rem = Math.max(0, Math.round((target - achieved) * 100) / 100);
+  const extra = Math.max(0, Math.round((achieved - target) * 100) / 100);
   const fillCls = pct >= 100 ? "" : (pct >= 70 ? "ontrack" : (pct >= 45 ? "near" : "miss"));
-  const badge = pct >= 100 ? `<span class="badge b-green">✅ أتمّ الهدف (${pct}%)</span>` : (pct >= 70 ? `<span class="badge b-blue">🟢 على المسار (${pct}%)</span>` : `<span class="badge b-orange">⏳ متبقٍ ${formatNum(rem)} ص (${pct}%)</span>`);
+  const badge = extra > 0
+    ? `<span class="badge b-green">تجاوز الهدف (+${formatNum(extra)} ص)</span>`
+    : (pct >= 100 ? `<span class="badge b-green">أتمّ الهدف (${pct}%)</span>` : (pct >= 70 ? `<span class="badge b-blue">على المسار (${pct}%)</span>` : `<span class="badge b-orange">متبقٍ ${formatNum(rem)} ص (${pct}%)</span>`));
   box.innerHTML = `<div class="exec-card" style="margin-bottom:9px; padding:10px 11px;">
     <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:7px;">
       <b style="font-size:12.5px; color:var(--ink-900);">تقدم شهر ${escapeHtml(m)}</b>
       ${badge}
     </div>
+    ${rangeBar}
     <div class="mp-bar-track" style="margin-bottom:7px;"><div class="mp-bar-fill ${fillCls}" style="width:${Math.min(100, pct)}%;"></div></div>
-    <div class="mp-metrics-3" style="margin-bottom:0;">
+    <div class="mp-metrics-3" style="margin-bottom:8px;">
       <div class="mp-metric-box"><span>الهدف</span><b>${formatNum(target)} ص</b></div>
       <div class="mp-metric-box done"><span>أُنجز</span><b>${formatNum(achieved)} ص</b></div>
-      <div class="mp-metric-box rem"><span>المتبقي</span><b>${formatNum(rem)} ص</b></div>
+      ${extra > 0
+        ? `<div class="mp-metric-box extra"><span>زيادة</span><b>+${formatNum(extra)} ص</b></div>`
+        : `<div class="mp-metric-box ${rem > 0 ? 'rem' : 'done'}"><span>المتبقي</span><b>${rem > 0 ? `${formatNum(rem)} ص` : 'مكتمل ✓'}</b></div>`}
     </div>
+    <button type="button" class="btn btn-success btn-sm" style="width:100%;" onclick="openStudentPlanCardFromStudentModal()">📸 معاينة وإرسال بطاقة الخطة (${extra > 0 ? 'تحفيز' : (rem > 0 ? 'شدّ همّة' : 'إنجاز')})</button>
   </div>`;
 }
 
@@ -16457,6 +16587,33 @@ function openFullHalaqaMonthlyPlanFromStudentModal() {
   const m = document.getElementById("stPlanMonthSelect")?.value || _stPlanActiveMonth || "";
   closeModal("studentModal");
   openMonthlyPlanModal(m);
+}
+
+function openStudentPlanCardFromStudentModal() {
+  const h = getActiveHalaqa();
+  const stId = (document.getElementById("stEditId")?.value || "").trim();
+  const m = (document.getElementById("stPlanMonthSelect")?.value || _stPlanActiveMonth || getExactHijriInfo(todayISO()).monthLabel).trim();
+  if (!h || !stId) return;
+  const planTarget = Math.max(0, Math.min(200, Math.round(parseArabicNum(document.getElementById("stPlanTargetPages")?.value, 0) * 2) / 2));
+  const planNote = (document.getElementById("stPlanNoteInput")?.value || "").trim();
+  const planFrom = (document.getElementById("stPlanFromInput")?.value || "").trim();
+  const planTo = (document.getElementById("stPlanToInput")?.value || "").trim();
+  const mg = ensureMonthlyGoalsMap(h);
+  if (!mg[m]) mg[m] = {};
+  if (planTarget > 0 || planNote || planFrom || planTo) {
+    mg[m][stId] = {
+      ...(mg[m][stId] || {}),
+      targetPages: planTarget,
+      reasonNote: planNote,
+      fromText: planFrom,
+      toText: planTo,
+      updatedAt: new Date().toISOString()
+    };
+    const st = h.students.find(x => x.id === stId);
+    if (st && planTarget > 0) st.monthlyGoalPages = planTarget;
+    saveState();
+  }
+  openStudentMonthlyPlanCardModal(stId, m);
 }
 
 function parseExtraMemJuzStr(str) {
@@ -17513,15 +17670,24 @@ function saveStudentModal() {
       }
     }
 
-    // v181: Save Student Monthly Plan (Goal & Note) directly from Student Modal
+    // v190: Save Student Monthly Plan (Month, Goal, From/To & Note) directly from Student Modal
     const planMonthLbl = (document.getElementById("stPlanMonthSelect")?.value || _stPlanActiveMonth || "").trim();
     if (planMonthLbl && savedSt) {
       const planTarget = Math.max(0, Math.min(200, Math.round(parseArabicNum(document.getElementById("stPlanTargetPages")?.value, 0) * 2) / 2));
       const planNote = (document.getElementById("stPlanNoteInput")?.value || "").trim();
+      const planFrom = (document.getElementById("stPlanFromInput")?.value || "").trim();
+      const planTo = (document.getElementById("stPlanToInput")?.value || "").trim();
       const mg = ensureMonthlyGoalsMap(h);
       if (!mg[planMonthLbl]) mg[planMonthLbl] = {};
-      if (planTarget > 0 || planNote) {
-        mg[planMonthLbl][savedSt.id] = { targetPages: planTarget, reasonNote: planNote };
+      if (planTarget > 0 || planNote || planFrom || planTo) {
+        mg[planMonthLbl][savedSt.id] = {
+          ...(mg[planMonthLbl][savedSt.id] || {}),
+          targetPages: planTarget,
+          reasonNote: planNote,
+          fromText: planFrom,
+          toText: planTo,
+          updatedAt: new Date().toISOString()
+        };
       } else if (mg[planMonthLbl][savedSt.id]) {
         delete mg[planMonthLbl][savedSt.id];
       }
@@ -27253,7 +27419,7 @@ async function renderReportToHDCanvas(paperId) {
   const stage = document.getElementById("hdExportStage");
   const isCert = paperId === "certPaperCanvas";
   const isMonthly = paperId === "monthlyReportPaper" || (paperId === "supInspectPaperHost" && Boolean(source.querySelector(".official-monthly-wrap")));
-  const isIndiv = paperId === "indivReportCanvas" || paperId === "supTeacherCardCanvas" || paperId === "pointsTablePaper" || paperId === "waTempDailyCard" || paperId === "mpExportPaper" || paperId === "parentAlertCardCanvas" || paperId === "eliteMeetingReportPaper" || paperId === "eliteSummaryReportPaper" || paperId === "eliteOrgReportPaper" || paperId === "lessonsReportPaper";
+  const isIndiv = paperId === "indivReportCanvas" || paperId === "supTeacherCardCanvas" || paperId === "pointsTablePaper" || paperId === "waTempDailyCard" || paperId === "mpExportPaper" || paperId === "mpStudentCardCanvas" || paperId === "parentAlertCardCanvas" || paperId === "eliteMeetingReportPaper" || paperId === "eliteSummaryReportPaper" || paperId === "eliteOrgReportPaper" || paperId === "lessonsReportPaper";
   const isPoster = paperId === "supBranchPosterCanvas" || paperId === "pointsPodiumPaper";
 
   stage.classList.remove("is-cert-stage", "is-monthly-stage", "is-indiv-stage", "is-poster-stage");
@@ -34851,8 +35017,20 @@ function getMonthlyGoalEntry(h, monthLabel, studentId) {
   return { targetPages: 0, reasonNote: "", inherited: false };
 }
 
+function getStudentPlanFallbackStartLabel(st) {
+  if (!st) return "—";
+  if (st.track === "rashidi") return st.rashidiPage ? `الرشيدي ص ${st.rashidiPage}` : "—";
+  if (st.startSurahId && SURAH_MAP[Number(st.startSurahId)]) {
+    const s0 = SURAH_MAP[Number(st.startSurahId)];
+    const a0 = Math.max(1, parseArabicNum(st.startFromAyah, 1));
+    return `${s0.n} - ${a0}`;
+  }
+  return "—";
+}
+
 function getMonthlyPlanMonthsList(h) {
-  const curM = getExactHijriInfo(todayISO()).monthLabel;
+  const curInfo = getExactHijriInfo(todayISO());
+  const curM = curInfo.monthLabel;
   const set = new Set([curM]);
   (h?.sessions || []).forEach(s => {
     if (!s.noClass) {
@@ -34861,6 +35039,19 @@ function getMonthlyPlanMonthsList(h) {
     }
   });
   Object.keys(h?.monthlyGoals || {}).forEach(m => { if (m) set.add(m); });
+  // v190: Include upcoming months + full current Hijri year so teacher can pick ANY month for the plan
+  for (let delta = 1; delta <= 6; delta++) {
+    let mIdx = curInfo.month + delta;
+    let yr = curInfo.year;
+    while (mIdx > 12) { mIdx -= 12; yr++; }
+    if (HIJRI_MONTHS[mIdx]) set.add(`${HIJRI_MONTHS[mIdx]} ${yr}`);
+  }
+  for (let delta = 1; delta <= 6; delta++) {
+    let mIdx = curInfo.month - delta;
+    let yr = curInfo.year;
+    while (mIdx < 1) { mIdx += 12; yr--; }
+    if (HIJRI_MONTHS[mIdx]) set.add(`${HIJRI_MONTHS[mIdx]} ${yr}`);
+  }
   return Array.from(set);
 }
 
@@ -34986,12 +35177,26 @@ function analyzeStudentMonthlyPlan(st, h, monthLabel, monthSessions) {
     }
   }
 
+  const extraPages = target > 0 ? Math.max(0, Math.round((achieved - target) * 100) / 100) : 0;
+  const autoFromMem = (stats.fromMem && stats.fromMem !== "—") ? stats.fromMem : getStudentPlanFallbackStartLabel(st);
+  const autoToMem = (stats.toMem && stats.toMem !== "—") ? stats.toMem : "—";
+  const fromMem = String(g.fromText || "").trim() || autoFromMem || "—";
+  const toMem = String(g.toText || "").trim() || autoToMem || "—";
+  const planOutcome = target <= 0 ? "unset" : (achieved > target ? "exceeded" : (achieved >= target ? "completed" : "short"));
   return {
     st,
     target,
     achieved,
     pct,
     remaining,
+    extraPages,
+    planOutcome,
+    fromMem,
+    toMem,
+    autoFromMem,
+    autoToMem,
+    manualFromText: g.fromText || "",
+    manualToText: g.toText || "",
     status,
     statusLbl,
     badgeCls,
@@ -35107,6 +35312,7 @@ function setStudentMonthlyGoal(studentId, pagesVal, rerender = true) {
   if (!mg[_mpSelectedMonth]) mg[_mpSelectedMonth] = {};
   const prev = mg[_mpSelectedMonth][studentId] || {};
   mg[_mpSelectedMonth][studentId] = {
+    ...prev,
     targetPages: val,
     reasonNote: prev.reasonNote || "",
     updatedAt: new Date().toISOString()
@@ -35131,6 +35337,7 @@ function updateStudentMonthlyReasonNote(studentId, noteTxt) {
   if (!mg[_mpSelectedMonth]) mg[_mpSelectedMonth] = {};
   const prev = getMonthlyGoalEntry(h, _mpSelectedMonth, studentId);
   mg[_mpSelectedMonth][studentId] = {
+    ...prev,
     targetPages: Number(prev.targetPages) || 0,
     reasonNote: String(noteTxt || ""),
     updatedAt: new Date().toISOString()
@@ -35150,6 +35357,7 @@ async function autoFillMonthlyGoalsFromPace() {
     const suggested = Math.max(2, Math.round(pace * estSessions));
     const prev = mg[_mpSelectedMonth][st.id] || {};
     mg[_mpSelectedMonth][st.id] = {
+      ...prev,
       targetPages: suggested,
       reasonNote: prev.reasonNote || "",
       updatedAt: new Date().toISOString()
@@ -35328,14 +35536,25 @@ function renderMonthlyPlanModal() {
         <div class="mp-metrics-3">
           <div class="mp-metric-box"><span>الهدف</span><b>${formatNum(x.target)} ص</b></div>
           <div class="mp-metric-box done"><span>المنجز (${x.pct}%)</span><b>${formatNum(x.achieved)} ص</b></div>
-          <div class="mp-metric-box ${x.remaining > 0 ? 'rem' : 'done'}"><span>المتبقي</span><b>${x.remaining > 0 ? `${formatNum(x.remaining)} ص` : 'مكتمل ✓'}</b></div>
+          ${x.extraPages > 0
+            ? `<div class="mp-metric-box extra"><span>زيادة</span><b>+${formatNum(x.extraPages)} ص</b></div>`
+            : `<div class="mp-metric-box ${x.remaining > 0 ? 'rem' : 'done'}"><span>المتبقي</span><b>${x.remaining > 0 ? `${formatNum(x.remaining)} ص` : 'مكتمل ✓'}</b></div>`}
         </div>
+        ${(x.fromMem !== "—" || x.toMem !== "—") ? `
+          <div class="mp-range-strip">
+            <span class="mp-range-pt">بدأ من: <b>${escapeHtml(x.fromMem)}</b></span>
+            <span class="mp-range-arrow">←</span>
+            <span class="mp-range-pt" style="text-align:left;">وصل إلى: <b>${escapeHtml(x.toMem)}</b></span>
+          </div>` : ''}
         <div class="mp-bar-track"><div class="mp-bar-fill ${barCls}" style="width:${barPct}%;"></div></div>
         ${factPills ? `<div class="mp-facts-row">${factPills}</div>` : ''}
         <div class="mp-diag-box ${diagCls}">${escapeHtml(x.diagnosisText)}</div>
         <div class="mp-note-row">
           <input type="text" value="${escapeHtml(x.reasonNote)}" placeholder="ملاحظة المعلم (امتحانات، سفر، تشجيع...)" oninput="updateStudentMonthlyReasonNote('${x.st.id}', this.value)">
-          <button type="button" class="btn btn-success btn-sm" style="padding:5px 9px; font-size:11px; flex-shrink:0;" onclick="sendStudentMonthlyPlanWA('${x.st.id}')" title="إرسال نتيجة الخطة لواتساب الطالب">💬</button>
+          <div class="mp-card-btn-row">
+            <button type="button" class="btn btn-primary btn-sm" style="padding:5px 8px; font-size:11px;" onclick="openStudentMonthlyPlanCardModal('${x.st.id}', _mpSelectedMonth)" title="معاينة وإرسال بطاقة صورة الخطة للطالب">📸 بطاقة</button>
+            <button type="button" class="btn btn-success btn-sm" style="padding:5px 8px; font-size:11px;" onclick="sendStudentMonthlyPlanWA('${x.st.id}')" title="إرسال نص الخطة لواتساب الطالب">💬</button>
+          </div>
         </div>
       </div>`;
     }).join("") || `<div class="empty-state"><p>لا يوجد طلاب في هذا التصنيف.</p></div>`}
@@ -35344,25 +35563,333 @@ function renderMonthlyPlanModal() {
   if (hadSearchFocus) { const inp = document.getElementById("mpSearchInput"); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } }
 }
 
-function sendStudentMonthlyPlanWA(studentId) {
+function getDefaultMonthlyPlanCardMessage(x, h, monthLabel, toneOverride = "auto") {
+  const gt = getGenderTerms(h);
+  const isFem = gt.isFem;
+  const effectiveTone = toneOverride === "auto"
+    ? (x.extraPages > 0 ? "exceeded" : (x.target > 0 && x.achieved >= x.target ? "completed" : "short"))
+    : toneOverride;
+
+  if (effectiveTone === "exceeded") {
+    const extraTxt = x.extraPages > 0
+      ? ` وتجاوزت${isFem ? "ِ" : ""} الهدف بزيادة مباركة قدرها (+${formatNum(x.extraPages)} صفحة)`
+      : "";
+    return `ما شاء الله تبارك الله! جهد رائع وهمّة عالية في شهر ${monthLabel} — أنجزت${isFem ? "ِ" : ""} (${formatNum(x.achieved)} ص) من أصل (${formatNum(x.target)} ص)${extraTxt}. واصل${isFem ? "ي" : ""} هذا التميّز والثبات، بارك الله في حفظك ونفع بك.`;
+  }
+  if (effectiveTone === "completed") {
+    return `أحسنت${isFem ? "ِ" : ""} وبارك الله في همّتك! أتممت${isFem ? "ِ" : ""} خطة شهر ${monthLabel} بالكامل (${formatNum(x.achieved)} من ${formatNum(x.target)} ص) بالتزام وإتقان. نسأل الله لك دوام التوفيق والثبات على كتابه الكريم.`;
+  }
+  const targetStr = x.target > 0 ? `${formatNum(x.target)} ص` : "الخطة المقررة";
+  const remStr = x.remaining > 0 ? ` وبقيت (${formatNum(x.remaining)} ص) فقط لإتمام الخطة` : "";
+  return `خطتك في شهر ${monthLabel} هي (${targetStr})، وقد حفظت${isFem ? "ِ" : ""} منها (${formatNum(x.achieved)} ص)${remStr}. نثق بقدرتك وهمّتك — شدّ${isFem ? "ي" : ""} حالك قليلاً بالتكرار اليومي لتُتمّ${isFem ? "ي" : ""} خطتك وتصل${isFem ? "ي" : ""} إلى هدفك بإذن الله.`;
+}
+
+function sendStudentMonthlyPlanWA(studentId, monthOverride = "", customMsgOverride = "") {
   const h = getActiveHalaqa();
   const st = h?.students?.find(x => x.id === studentId);
   if (!h || !st) return;
+  const mLbl = monthOverride || _mpSelectedMonth || getExactHijriInfo(todayISO()).monthLabel;
   const bm = getBrandMeta(h), gt = getGenderTerms(h);
-  const sessions = getMonthDailySessionsForPlan(h, _mpSelectedMonth);
-  const x = analyzeStudentMonthlyPlan(st, h, _mpSelectedMonth, sessions);
-  let txt = `السلام عليكم ورحمة الله وبركاته 🌿\n*متابعة الخطة الشهرية — ${st.name}*\n🕌 حلقة ${bm.name} | 📅 ${_mpSelectedMonth}\n━━━━━━━━━━━━━\n`;
-  txt += `🎯 *الهدف الشهري:* ${formatNum(x.target)} صفحة\n`;
-  txt += `📖 *المنجز حتى الآن:* ${formatNum(x.achieved)} صفحة (*${x.pct}%*)\n`;
-  if (x.remaining > 0) txt += `⏳ *المتبقي:* ${formatNum(x.remaining)} صفحة\n`;
-  txt += `📊 *الحالة:* ${x.statusLbl}\n`;
-  if (x.diagnosisText) txt += `📌 ${x.diagnosisText}\n`;
-  if (x.reasonNote) txt += `💬 *ملاحظة:* ${x.reasonNote}\n`;
-  txt += x.status === "ok"
-    ? `✨ بارك الله في همتك وثباتك، وإلى مزيد من الإتقان!\n`
-    : `💪 نأمل استمرار الهمة والمثابرة لإتمام الهدف بإذن الله.\n`;
+  const sessions = getMonthDailySessionsForPlan(h, mLbl);
+  const x = analyzeStudentMonthlyPlan(st, h, mLbl, sessions);
+  const msgTxt = (customMsgOverride && customMsgOverride.trim())
+    ? customMsgOverride.trim()
+    : getDefaultMonthlyPlanCardMessage(x, h, mLbl, "auto");
+
+  let txt = `السلام عليكم ورحمة الله وبركاته 🌿\n*متابعة الخطة الشهرية — ${st.name}*\n🕌 حلقة ${bm.name} | 📅 ${mLbl}\n━━━━━━━━━━━━━\n`;
+  if (x.fromMem !== "—" || x.toMem !== "—") {
+    txt += `📖 *المسار:* من ${x.fromMem} ← إلى ${x.toMem}\n`;
+  }
+  txt += `🎯 *خطة الشهر (الهدف):* ${formatNum(x.target)} صفحة\n`;
+  txt += `✅ *المحفوظ الفعلي:* ${formatNum(x.achieved)} صفحة (*${x.pct}%*)\n`;
+  if (x.extraPages > 0) txt += `🌟 *الزيادة فوق الخطة:* +${formatNum(x.extraPages)} صفحة\n`;
+  else if (x.remaining > 0) txt += `⏳ *المتبقي لإتمام الخطة:* ${formatNum(x.remaining)} صفحة\n`;
+  txt += `\n💬 ${msgTxt}\n`;
+  if (x.reasonNote) txt += `📝 *ملاحظة:* ${x.reasonNote}\n`;
   txt += `━━━━━━━━━━━━━\n*${gt.supervisorTitle}: ${bm.sheikh}*`;
   openWhatsAppToStudentNumber(st, txt);
+}
+
+// ==================== MAKIN v190: INDIVIDUAL STUDENT MONTHLY PLAN HD CARD STUDIO ====================
+let _mpCardStudentId = "";
+let _mpCardMonth = "";
+let _mpCardTone = "auto"; // "auto" | "exceeded" | "short"
+let _mpCardCustomMsg = "";
+
+function openStudentMonthlyPlanCardModal(studentId, monthLabel = "") {
+  const h = getActiveHalaqa();
+  const st = h?.students?.find(x => x.id === studentId);
+  if (!h || !st) return;
+  const months = getMonthlyPlanMonthsList(h);
+  _mpCardStudentId = st.id;
+  _mpCardMonth = (monthLabel && months.includes(monthLabel))
+    ? monthLabel
+    : (_mpSelectedMonth && months.includes(_mpSelectedMonth) ? _mpSelectedMonth : months[0]);
+  _mpCardTone = "auto";
+  _mpCardCustomMsg = "";
+  renderStudentMonthlyPlanCardModal();
+  openModal("studentMonthlyPlanCardModal");
+}
+
+function onMpCardMonthChange(m) {
+  _mpCardMonth = m;
+  _mpCardCustomMsg = "";
+  renderStudentMonthlyPlanCardModal();
+}
+
+function setMpCardTone(tone) {
+  _mpCardTone = tone || "auto";
+  _mpCardCustomMsg = "";
+  renderStudentMonthlyPlanCardModal();
+}
+
+function onMpCardRangeFieldInput(field, val) {
+  const h = getActiveHalaqa();
+  if (!h || !_mpCardStudentId || !_mpCardMonth) return;
+  const mg = ensureMonthlyGoalsMap(h);
+  if (!mg[_mpCardMonth]) mg[_mpCardMonth] = {};
+  const prev = getMonthlyGoalEntry(h, _mpCardMonth, _mpCardStudentId);
+  mg[_mpCardMonth][_mpCardStudentId] = {
+    ...prev,
+    targetPages: Number(prev.targetPages) || 0,
+    reasonNote: prev.reasonNote || "",
+    [field]: String(val || "").trim(),
+    updatedAt: new Date().toISOString()
+  };
+  saveStateDebounced(300);
+  updateStudentMonthlyPlanCardPreviewOnly();
+}
+
+function buildStudentMonthlyPlanCardHtml(st, h, monthLabel, toneOverride = "auto", customMsg = "") {
+  const bm = getBrandMeta(h);
+  const gt = getGenderTerms(h);
+  const sessions = getMonthDailySessionsForPlan(h, monthLabel);
+  const x = analyzeStudentMonthlyPlan(st, h, monthLabel, sessions);
+
+  const effOutcome = toneOverride === "auto"
+    ? (x.extraPages > 0 ? "exceeded" : (x.target > 0 && x.achieved >= x.target ? "completed" : "short"))
+    : (toneOverride === "exceeded" ? "exceeded" : "short");
+
+  const themeCls = effOutcome === "exceeded" ? "is-exceeded" : (effOutcome === "completed" ? "is-completed" : "is-short");
+  const docTitle = effOutcome === "exceeded"
+    ? "بطاقة تحفيز وتقدير — الخطة الشهرية"
+    : (effOutcome === "completed" ? "بطاقة إنجاز — الخطة الشهرية" : "بطاقة متابعة وتشجيع — الخطة الشهرية");
+  const statusPillTxt = x.target <= 0
+    ? `المنجز: ${formatNum(x.achieved)} ص`
+    : (x.extraPages > 0
+      ? `تجاوز الخطة (+${formatNum(x.extraPages)} ص)`
+      : (x.achieved >= x.target ? "أتمّ الخطة بنجاح ✓" : `متبقٍ ${formatNum(x.remaining)} ص لإتمام الخطة`));
+
+  const msgBody = (customMsg && customMsg.trim())
+    ? customMsg.trim()
+    : getDefaultMonthlyPlanCardMessage(x, h, monthLabel, toneOverride);
+
+  const barPct = x.target > 0 ? Math.min(100, Math.max(0, x.pct)) : (x.achieved > 0 ? 100 : 0);
+  const showRange = (x.fromMem && x.fromMem !== "—") || (x.toMem && x.toMem !== "—");
+  const diffTile = x.extraPages > 0
+    ? `<div class="mpcc-stat-tile t-extra"><span>زيادة فوق الخطة</span><b>+${formatNum(x.extraPages)} ص</b><small>تفوّق وإنجاز</small></div>`
+    : (x.remaining > 0
+      ? `<div class="mpcc-stat-tile t-short"><span>المتبقي للهدف</span><b>${formatNum(x.remaining)} ص</b><small>قابل للتعويض بإذن الله</small></div>`
+      : `<div class="mpcc-stat-tile t-done"><span>حالة الهدف</span><b>مكتمل ✓</b><small>إتمام 100%</small></div>`);
+
+  return `<div class="mp-st-card-canvas ${themeCls}" id="mpStudentCardCanvas">
+    <div class="mpcc-top-bar"></div>
+    <div class="mpcc-hdr">
+      <div class="mpcc-hdr-brand">
+        <div class="mpcc-logo-wrap"><img src="${bm.logoSrc}" alt="الشعار"></div>
+        <div class="mpcc-org-txt">${escapeHtml(bm.org)}<span>${escapeHtml(bm.branch)} • حلقة ${escapeHtml(bm.name)}</span></div>
+      </div>
+      <div class="mpcc-hdr-meta">
+        <div class="mpcc-doc-title">${escapeHtml(docTitle)}</div>
+        <div class="mpcc-month-tag">شهر ${escapeHtml(monthLabel)} هـ</div>
+      </div>
+    </div>
+    <div class="mpcc-body">
+      <div class="mpcc-hero">
+        <div>
+          <div class="mpcc-st-kicker">اسم ${gt.student}</div>
+          <div class="mpcc-st-name">${escapeHtml(st.name)}</div>
+        </div>
+        <div class="mpcc-status-pill">${escapeHtml(statusPillTxt)}</div>
+      </div>
+
+      ${showRange ? `
+      <div class="mpcc-range-grid">
+        <div class="mpcc-range-box">
+          <span>بدأ الحفظ من</span>
+          <b>${escapeHtml(x.fromMem)}</b>
+        </div>
+        <div class="mpcc-range-sep">←</div>
+        <div class="mpcc-range-box">
+          <span>وصل الحفظ إلى</span>
+          <b>${escapeHtml(x.toMem)}</b>
+        </div>
+      </div>` : ""}
+
+      <div class="mpcc-stats-3">
+        <div class="mpcc-stat-tile">
+          <span>خطة الشهر (الهدف)</span>
+          <b>${x.target > 0 ? `${formatNum(x.target)} ص` : "غير محدّد"}</b>
+          <small>${escapeHtml(monthLabel)}</small>
+        </div>
+        <div class="mpcc-stat-tile t-done">
+          <span>المحفوظ الفعلي</span>
+          <b>${formatNum(x.achieved)} ص</b>
+          <small>${x.target > 0 ? `نسبة الإنجاز ${x.pct}%` : "إجمالي الشهر"}</small>
+        </div>
+        ${diffTile}
+      </div>
+
+      ${x.target > 0 ? `
+      <div class="mpcc-prog-wrap">
+        <div class="mpcc-prog-hdr">
+          <span>تقدّم إنجاز الخطة الشهرية</span>
+          <span>${x.pct}%</span>
+        </div>
+        <div class="mpcc-prog-track"><div class="mpcc-prog-fill" style="width:${barPct}%;"></div></div>
+      </div>` : ""}
+
+      <div class="mpcc-msg-box">${escapeHtml(msgBody)}</div>
+
+      ${x.reasonNote ? `<div class="pac-note-box" style="margin-bottom:14px;">ملاحظة ${gt.supervisorTitle}: ${escapeHtml(x.reasonNote)}</div>` : ""}
+
+      <div class="mpcc-footer">
+        <span>${gt.supervisorTitle}: ${escapeHtml(bm.sheikh)}</span>
+        <span>${escapeHtml(bm.branch)} • ${escapeHtml(monthLabel)}</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function fitStudentMonthlyPlanCardPreview() {
+  const host = document.getElementById("mpCardPreviewScaleHost");
+  const card = document.getElementById("mpStudentCardCanvas");
+  if (!host || !card) return;
+  const avail = Math.max(240, host.clientWidth - 2);
+  const scale = Math.min(1, avail / 760);
+  card.style.transform = `scale(${scale})`;
+  card.style.transformOrigin = "top right";
+  host.style.height = Math.ceil(card.offsetHeight * scale) + "px";
+}
+
+function updateStudentMonthlyPlanCardPreviewOnly() {
+  const h = getActiveHalaqa();
+  const st = h?.students?.find(x => x.id === _mpCardStudentId);
+  const host = document.getElementById("mpCardPreviewScaleHost");
+  if (!h || !st || !host) return;
+  host.innerHTML = buildStudentMonthlyPlanCardHtml(st, h, _mpCardMonth, _mpCardTone, _mpCardCustomMsg);
+  requestAnimationFrame(fitStudentMonthlyPlanCardPreview);
+}
+
+function renderStudentMonthlyPlanCardModal() {
+  const h = getActiveHalaqa();
+  const st = h?.students?.find(x => x.id === _mpCardStudentId);
+  const body = document.getElementById("mpCardModalBody");
+  if (!h || !st || !body) return;
+  const months = getMonthlyPlanMonthsList(h);
+  const sessions = getMonthDailySessionsForPlan(h, _mpCardMonth);
+  const x = analyzeStudentMonthlyPlan(st, h, _mpCardMonth, sessions);
+  const defaultMsg = getDefaultMonthlyPlanCardMessage(x, h, _mpCardMonth, _mpCardTone);
+  const activeMsg = _mpCardCustomMsg ? _mpCardCustomMsg : defaultMsg;
+
+  const ttlEl = document.getElementById("mpCardModalTitle");
+  if (ttlEl) ttlEl.textContent = `🎯 بطاقة الخطة — ${st.name}`;
+
+  body.innerHTML = `
+    <div class="exec-card" style="padding:10px 11px; margin-bottom:9px;">
+      <div class="exec-grid-2" style="margin-bottom:8px;">
+        <div class="field" style="margin-bottom:0;">
+          <label style="font-size:11px;">الشهر الذي عُملت فيه الخطة</label>
+          <select onchange="onMpCardMonthChange(this.value)" style="padding:6px 8px; font-size:12.5px; font-weight:800;">
+            ${months.map(m => `<option value="${escapeHtml(m)}" ${m === _mpCardMonth ? "selected" : ""}>${escapeHtml(m)} هـ</option>`).join("")}
+          </select>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label style="font-size:11px;">هدف الصفحات في هذا الشهر</label>
+          <input type="number" min="0" max="200" step="0.5" value="${x.target || ''}" placeholder="مثال: 5" style="text-align:center; font-weight:800; direction:ltr;" onchange="setMpCardGoalPages(this.value)">
+        </div>
+      </div>
+
+      <div class="exec-grid-2" style="margin-bottom:8px;">
+        <div class="field" style="margin-bottom:0;">
+          <label style="font-size:11px;">بدأ من (سورة وآية)</label>
+          <input type="text" value="${escapeHtml(x.manualFromText)}" placeholder="${escapeHtml(x.autoFromMem !== '—' ? `تلقائي: ${x.autoFromMem}` : 'مثال: النبأ - 1')}" oninput="onMpCardRangeFieldInput('fromText', this.value)">
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <label style="font-size:11px;">وصل إلى (سورة وآية)</label>
+          <input type="text" value="${escapeHtml(x.manualToText)}" placeholder="${escapeHtml(x.autoToMem !== '—' ? `تلقائي: ${x.autoToMem}` : 'مثال: عبس - 42')}" oninput="onMpCardRangeFieldInput('toText', this.value)">
+        </div>
+      </div>
+
+      <div style="font-size:11px; font-weight:800; color:var(--ink-500); margin-bottom:4px;">نبرة البطاقة والرسالة:</div>
+      <div class="mp-tone-seg-3">
+        <button type="button" class="mp-tone-btn ${_mpCardTone === 'auto' ? 'on' : ''}" onclick="setMpCardTone('auto')">⚡ تلقائي حسب الإنجاز</button>
+        <button type="button" class="mp-tone-btn ${_mpCardTone === 'exceeded' ? 'on-g' : ''}" onclick="setMpCardTone('exceeded')">🌟 رسالة تحفيز</button>
+        <button type="button" class="mp-tone-btn ${_mpCardTone === 'short' ? 'on-o' : ''}" onclick="setMpCardTone('short')">💪 رسالة شدّ همّة</button>
+      </div>
+
+      <div class="field" style="margin-bottom:0;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:3px;">
+          <label style="font-size:11px; margin:0;">نص الرسالة داخل الصورة (قابل للتعديل)</label>
+          ${_mpCardCustomMsg ? `<button type="button" class="lms-btn" style="padding:2px 7px; font-size:10.5px;" onclick="_mpCardCustomMsg=''; renderStudentMonthlyPlanCardModal();">↺ استعادة التلقائي</button>` : ''}
+        </div>
+        <textarea rows="3" style="font-size:12px; line-height:1.55; padding:7px 9px;" oninput="_mpCardCustomMsg=this.value; updateStudentMonthlyPlanCardPreviewOnly();">${escapeHtml(activeMsg)}</textarea>
+      </div>
+    </div>
+
+    <div class="ir-preview-scroll" style="margin-bottom:0;">
+      <div class="ir-scale-host" id="mpCardPreviewScaleHost">
+        ${buildStudentMonthlyPlanCardHtml(st, h, _mpCardMonth, _mpCardTone, _mpCardCustomMsg)}
+      </div>
+    </div>`;
+  if (typeof enhanceAllVisibleSelects === "function") enhanceAllVisibleSelects(body);
+  requestAnimationFrame(fitStudentMonthlyPlanCardPreview);
+}
+
+function setMpCardGoalPages(val) {
+  const h = getActiveHalaqa();
+  if (!h || !_mpCardStudentId || !_mpCardMonth) return;
+  const num = Math.max(0, Math.min(200, Math.round(parseArabicNum(val, 0) * 2) / 2));
+  const mg = ensureMonthlyGoalsMap(h);
+  if (!mg[_mpCardMonth]) mg[_mpCardMonth] = {};
+  const prev = getMonthlyGoalEntry(h, _mpCardMonth, _mpCardStudentId);
+  mg[_mpCardMonth][_mpCardStudentId] = {
+    ...prev,
+    targetPages: num,
+    updatedAt: new Date().toISOString()
+  };
+  const st = h.students.find(x => x.id === _mpCardStudentId);
+  if (st) st.monthlyGoalPages = num;
+  saveState();
+  _mpCardCustomMsg = "";
+  renderStudentMonthlyPlanCardModal();
+  if (document.getElementById("monthlyPlanModal")?.classList.contains("show")) renderMonthlyPlanModal();
+}
+
+async function shareStudentMonthlyPlanCardImageWA() {
+  const h = getActiveHalaqa();
+  const st = h?.students?.find(x => x.id === _mpCardStudentId);
+  if (!h || !st) return;
+  const phone = getCleanStudentPhone(st);
+  const gt = getGenderTerms(h);
+  const sessions = getMonthDailySessionsForPlan(h, _mpCardMonth);
+  const x = analyzeStudentMonthlyPlan(st, h, _mpCardMonth, sessions);
+  const kindTag = x.extraPages > 0 ? "تحفيز_خطة" : (x.remaining > 0 ? "متابعة_خطة" : "إنجاز_خطة");
+  const fname = `${kindTag}_${cleanFilePart(st.name)}_${cleanFilePart(_mpCardMonth)}`;
+  const caption = `السلام عليكم ورحمة الله وبركاته 🌿\nمرفق بطاقة متابعة الخطة الشهرية (${_mpCardMonth}) ${gt.forStudent} *${st.name}* 📸`;
+  await shareReportImageToWhatsApp("mpStudentCardCanvas", fname, caption, phone);
+}
+
+async function downloadStudentMonthlyPlanCardImage() {
+  const h = getActiveHalaqa();
+  const st = h?.students?.find(x => x.id === _mpCardStudentId);
+  if (!h || !st) return;
+  await exportHighResPNG("mpStudentCardCanvas", `خطة_${cleanFilePart(st.name)}_${cleanFilePart(_mpCardMonth)}`);
+}
+
+function sendStudentMonthlyPlanCardTextWA() {
+  if (!_mpCardStudentId) return;
+  sendStudentMonthlyPlanWA(_mpCardStudentId, _mpCardMonth, _mpCardCustomMsg);
 }
 
 function copyMonthlyPlanWA() {
@@ -35443,7 +35970,7 @@ async function exportMonthlyPlanHD(fmt = "png") {
       <tbody>
         ${items.map((x, i) => `<tr class="${x.status === 'ok' ? 'rank-gold' : ''}">
           <td>${i + 1}</td>
-          <td class="txt-right">${escapeHtml(x.st.name)}</td>
+          <td class="txt-right">${escapeHtml(x.st.name)}${(x.fromMem !== "—" || x.toMem !== "—") ? `<div style="font-size:10.5px; color:#475569; font-weight:700; margin-top:2px;">${escapeHtml(x.fromMem)} ← ${escapeHtml(x.toMem)}</div>` : ""}</td>
           <td>${formatNum(x.target)} ص</td>
           <td><b>${formatNum(x.achieved)} ص</b></td>
           <td>${x.remaining > 0 ? `${formatNum(x.remaining)} ص` : '—'}</td>
@@ -37453,7 +37980,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v189";
+const TIBYAN_APP_VERSION = "v190";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
