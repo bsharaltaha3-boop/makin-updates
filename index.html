@@ -3751,6 +3751,83 @@ table.t-mp-sched.is-compact th,table.t-mp-sched.is-compact td{padding:5px 6px;fo
 .mp-setup-card-acts{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:7px;padding-top:6px;border-top:1px dashed var(--line)}
 .mp-dual-btns{display:flex;align-items:center;gap:4px;flex-shrink:0}
 
+/* MAKIN v196: STUDENT RECYCLE BIN, FULL RESTORE & 2-MONTH TRANSFER REPORT CARD */
+.st-trash-drawer{background:var(--white);border:1.5px dashed rgba(185,34,34,0.34);border-right:4px solid #b45309;border-radius:14px;padding:10px 11px;margin-top:12px;box-shadow:var(--shadow)}
+.st-trash-drawer>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;user-select:none}
+.st-trash-drawer>summary::-webkit-details-marker{display:none}
+.st-trash-hdr-l{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.st-trash-ico{width:30px;height:30px;border-radius:9px;background:var(--orange-bg);color:var(--orange);display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.st-trash-ttl{font-size:13px;font-weight:800;color:var(--ink-900);line-height:1.25}
+.st-trash-sub{font-size:10.8px;font-weight:600;color:var(--ink-500);margin-top:1px}
+.st-trash-list{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:7px}
+.st-trash-card{background:var(--bg);border:1px solid var(--line);border-right:3.5px solid #c8a14b;border-radius:11px;padding:9px 10px}
+.st-trash-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:5px}
+.st-trash-name{font-size:13.2px;font-weight:800;color:var(--ink-900);line-height:1.25}
+.st-trash-meta{font-size:11px;color:var(--ink-500);font-weight:700;margin-top:2px;line-height:1.4}
+.st-trash-acts{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding-top:7px;border-top:1px dashed var(--line)}
+.tr-ctrl-card{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:9px 10px;margin-bottom:9px;box-shadow:0 1px 5px rgba(16,42,73,0.04)}
+.tr-banner-notice{background:var(--orange-bg);border:1px solid rgba(184,86,16,0.3);border-right:4px solid var(--orange);color:var(--orange);border-radius:10px;padding:7px 10px;margin-bottom:9px;font-size:11.8px;font-weight:800;line-height:1.5}
+.tr-banner-notice.is-done{background:var(--green-bg);border-color:rgba(22,121,76,0.3);border-right-color:var(--green);color:var(--green)}
+.tr-banner-notice.is-info{background:var(--blue-bg);border-color:rgba(21,98,154,0.28);border-right-color:var(--blue);color:var(--blue)}
+.tr-scope-2{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:8px}
+.tr-scope-btn{border:none;background:transparent;color:var(--ink-700);border-radius:7.5px;padding:6.5px 4px;font-size:11.8px;font-weight:800;cursor:pointer;text-align:center}
+.tr-scope-btn.on{background:#142a46;color:#f6dc93;box-shadow:0 2px 6px rgba(20,42,70,0.2)}
+[data-theme="dark"] .tr-scope-btn.on{background:#c8a14b;color:#0f233c}
+.tr-reason-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:8px}
+@media (max-width: 420px){.tr-reason-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tr-reason-btn{border:1.5px solid var(--line-strong);background:var(--bg);color:var(--ink-700);border-radius:9px;padding:6px 4px;font-size:11.2px;font-weight:800;cursor:pointer;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr-reason-btn.on{background:#142a46;border-color:#142a46;color:#f6dc93}
+[data-theme="dark"] .tr-reason-btn.on{background:#c8a14b;border-color:#c8a14b;color:#0f233c}
+.tr-export-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:9px}
+@media (max-width: 420px){.tr-export-grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tr-exp-btn{border:1px solid var(--line-strong);background:var(--white);color:var(--ink-900);border-radius:10px;padding:8px 5px;font-size:11.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+.tr-exp-btn.wa{background:#16794c;border-color:#16794c;color:#ffffff}
+.tr-exp-btn.png{background:#142a46;border-color:#142a46;color:#f6dc93}
+.tr-exp-btn.pdf{background:var(--brand-tint);color:var(--brand-slate)}
+.tr-exp-btn.json{background:#fdf6e3;border-color:#d4b96a;color:#7a5308}
+[data-theme="dark"] .tr-exp-btn.json{background:#2b2312;border-color:#6b5317;color:#f4d98d}
+.tr-exp-btn:active{transform:scale(0.97)}
+/* Official Matte Institutional Student Transfer & 2-Month Progress Card */
+.st-transfer-card-canvas,.st-transfer-card-canvas *{letter-spacing:0!important;font-kerning:none;box-sizing:border-box}
+.st-transfer-card-canvas{width:780px;min-width:780px;background:#ffffff;color:#10243d;font-family:'Cairo','Tajawal',Arial,sans-serif;border:2.5px solid #142a46;overflow:hidden}
+.sttc-accent{height:8px;background:#142a46;border-bottom:3px solid #c8a14b}
+.sttc-hdr{background:#f7f9fc;padding:18px 24px 15px;border-bottom:1.8px solid #cbd5e1;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.sttc-brand{display:flex;align-items:center;gap:12px}
+.sttc-logo{background:#ffffff;border:1px solid #d5e0ec;border-radius:10px;padding:6px 12px;display:inline-flex;align-items:center;justify-content:center}
+.sttc-logo img{height:44px;width:auto;max-width:140px;object-fit:contain;display:block}
+.sttc-org{font-size:13px;font-weight:800;color:#142a46;line-height:1.45}
+.sttc-org span{display:block;font-size:11.5px;font-weight:700;color:#52657a}
+.sttc-title-col{text-align:left}
+.sttc-doc-title{font-size:20px;font-weight:900;color:#10243d;line-height:1.25}
+.sttc-period-tag{display:inline-block;margin-top:5px;background:#142a46;color:#f6dc93;padding:3px 13px;border-radius:8px;font-size:12.5px;font-weight:800}
+.sttc-body{padding:18px 24px 20px}
+.sttc-hero{background:#f4f7fb;border:1.5px solid #cbd5e1;border-right:5px solid #142a46;border-radius:12px;padding:13px 16px;margin-bottom:13px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sttc-st-kicker{font-size:11.5px;font-weight:700;color:#64748b;margin-bottom:2px}
+.sttc-st-name{font-size:24px;font-weight:900;color:#10243d;line-height:1.2}
+.sttc-st-sub{font-size:12.5px;font-weight:700;color:#475569;margin-top:3px}
+.sttc-reason-pill{background:#fdf6e3;border:1.5px solid #c8a14b;color:#7a5308;padding:6px 15px;border-radius:9px;font-size:14px;font-weight:800;white-space:nowrap;flex-shrink:0}
+.sttc-pos-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:13px}
+.sttc-pos-box{background:#ffffff;border:1.3px solid #cbd5e1;border-top:3.5px solid #15629a;border-radius:10px;padding:9px 13px}
+.sttc-pos-box.gold{border-top-color:#c8a14b;background:#fdfbf6}
+.sttc-pos-box span{display:block;font-size:11.5px;font-weight:700;color:#64748b;margin-bottom:3px}
+.sttc-pos-box b{display:block;font-size:14.5px;font-weight:800;color:#10243d;line-height:1.45}
+.sttc-kpis-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:13px}
+.sttc-kpi{background:#ffffff;border:1.3px solid #cbd5e1;border-top:3.5px solid #142a46;border-radius:10px;padding:9px 6px;text-align:center}
+.sttc-kpi.g{border-top-color:#16794c;background:#f4fbf7}
+.sttc-kpi.o{border-top-color:#c8a14b;background:#fdfbf5}
+.sttc-kpi.b{border-top-color:#15629a;background:#f4f9fd}
+.sttc-kpi b{display:block;font-size:21px;font-weight:900;color:#10243d;line-height:1.15}
+.sttc-kpi span{display:block;font-size:11px;font-weight:700;color:#475569;margin-top:2px}
+table.t-transfer{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:13px;table-layout:fixed}
+table.t-transfer th,table.t-transfer td{border:1.15px solid #94a3b8;padding:6.5px 6px;text-align:center;vertical-align:middle;color:#0f243e;overflow-wrap:break-word}
+table.t-transfer th{background:#142a46;color:#ffffff!important;font-weight:800;font-size:12px}
+table.t-transfer tbody tr:nth-child(even){background:#f8fafc}
+table.t-transfer td.txt-right{text-align:right;font-weight:800}
+.sttc-note-box{background:#fdfbf4;border:1.3px solid #dcc996;border-right:4.5px solid #c8a14b;border-radius:10px;padding:10px 14px;margin-bottom:13px;font-size:13.5px;font-weight:700;color:#1e293b;line-height:1.65}
+.sttc-footer{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding-top:11px;border-top:1.8px solid #142a46;text-align:center;font-size:13px;font-weight:800;color:#142a46}
+.sttc-footer span{display:block;font-size:10.5px;font-weight:600;color:#64748b}
+#hdExportStage.is-indiv-stage .st-transfer-card-canvas{width:100%!important;min-width:0!important}
+
 </style>
 </head>
 <body>
@@ -4330,7 +4407,7 @@ table.t-mp-sched.is-compact th,table.t-mp-sched.is-compact td{padding:5px 6px;fo
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v195</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v196</span>
         </button>
       </div>
     </div>
@@ -4383,6 +4460,8 @@ table.t-mp-sched.is-compact th,table.t-mp-sched.is-compact td{padding:5px 6px;fo
           <div style="display:flex; gap:4.5px; flex-wrap:wrap; justify-content:flex-end;">
             <button class="btn btn-primary btn-sm" onclick="openAddStudentModal()">+ طالب</button>
             <button class="btn btn-soft btn-sm" onclick="openBulkAddModal()">+ لصق</button>
+            <button class="btn btn-soft btn-sm" onclick="triggerImportTransferredStudent()" title="استيراد ملف طالب منقول من حلقة أخرى">📥 نقل</button>
+            <input type="file" id="importTransferredStudentInp" accept=".json,application/json" style="display:none;" onchange="handleImportTransferredStudentFile(this)">
             <button class="btn btn-outline btn-sm" id="btnSortStudentsAlpha" onclick="toggleAutoSortStudentsAlpha()" title="ترتيب الطلاب أبجدياً وتفعيل الترتيب التلقائي لكل طالب جديد">أ-ي</button>
             <button class="btn btn-outline btn-sm" id="btnToggleReorder" onclick="toggleStudentsReorderMode()" title="ترتيب يدوي بأسهم ↑↓">⇅</button>
           </div>
@@ -4914,6 +4993,25 @@ table.t-mp-sched.is-compact th,table.t-mp-sched.is-compact td{padding:5px 6px;fo
   </div>
 </div>
 
+
+
+<!-- ===== MODAL: STUDENT REMOVAL, RECYCLE BIN & 2-MONTH TRANSFER REPORT CARD (v196) ===== -->
+<div class="modal-backdrop exec-modal-backdrop" id="studentTransferModal" style="z-index:166;" onclick="if(event.target===this) closeModal('studentTransferModal')">
+  <div class="exec-modal-box" style="max-width:600px;">
+    <div class="exec-modal-hdr">
+      <div class="es-handle"></div>
+      <div class="exec-modal-hdr-row">
+        <div style="min-width:0; flex:1;">
+          <h3 id="stTransferModalTitle">🔄 بطاقة نقل وإنجاز طالب</h3>
+          <div class="exec-modal-sub" id="stTransferModalSub">ملخص إنجاز آخر شهرين + ملف نقل جاهز للحلقة الجديدة</div>
+        </div>
+        <button type="button" class="exec-modal-close" onclick="closeModal('studentTransferModal')" aria-label="إغلاق">×</button>
+      </div>
+    </div>
+    <div class="exec-modal-body" id="stTransferModalBody"></div>
+    <div class="exec-modal-footer" id="stTransferModalFooter" style="gap:7px;"></div>
+  </div>
+</div>
 
 <!-- ===== MODAL: FOUNDER — EXTERNAL ORG BRAND LICENSE MANAGER (v98) ===== -->
 <div class="modal-backdrop exec-modal-backdrop" id="ownerBrandLicenseModal" style="z-index:160;" onclick="if(event.target===this) closeModal('ownerBrandLicenseModal')">
@@ -15898,7 +15996,7 @@ function renderStudentsListOnly() {
 
   const wrap = document.getElementById("studentsListWrap");
   if (!h.students.length) {
-    wrap.innerHTML = `<div class="card empty-state"><h3>لا يوجد طلاب بعد</h3><p>اضغط على <b>«+ طالب»</b> أو <b>«+ لصق»</b> بالأعلى لإضافة طلاب حلقتك.</p></div>`;
+    wrap.innerHTML = `<div class="card empty-state"><h3>لا يوجد طلاب بعد</h3><p>اضغط على <b>«+ طالب»</b> أو <b>«+ لصق»</b> أو <b>«📥 نقل»</b> بالأعلى لإضافة طلاب حلقتك.</p></div>${renderDeletedStudentsTrashHtml(h)}`;
     return;
   }
 
@@ -15950,6 +16048,7 @@ function renderStudentsListOnly() {
   });
 
   html += `<div id="studentsSearchEmptyMsg" class="card empty-state" style="padding:20px; display:none;"><p>لا يوجد طالب مطابق للبحث الحالي.</p></div>`;
+  html += renderDeletedStudentsTrashHtml(h);
   wrap.innerHTML = html;
   applyStudentsSearchFilterDOM();
 }
@@ -16056,6 +16155,7 @@ function openStudentProfile(studentId) {
       <button class="btn btn-primary btn-sm" onclick="openIndivReportModal('${st.id}', '${escapeHtml(monthFilter)}', 'monthly')">📋 كشف فردي</button>
       <button class="btn btn-soft btn-sm" onclick="openIndivReportModal('${st.id}', '${escapeHtml(monthFilter)}', 'compare')">📈 بطاقة المقارنة</button>
       <button class="btn btn-soft btn-sm" onclick="openCertificateModal('${st.id}', '${escapeHtml(monthFilter)}')">🏅 شهادة</button>
+      <button class="btn btn-soft btn-sm" onclick="closeModal('studentProfileModal'); openStudentTransferModal('${st.id}', 'preview');">🔄 بطاقة نقل</button>
       <button class="btn btn-soft btn-sm" onclick="shareStudentParentWA('${st.id}', '${escapeHtml(monthFilter)}', false)">📋 نسخ</button>
       <button class="btn btn-outline btn-sm" onclick="closeModal('studentProfileModal'); openEditStudentModal('${st.id}');">✏️</button>
     </div>
@@ -17959,19 +18059,710 @@ function saveBulkStudents() {
   showToast(`تمت إضافة ${lines.length} طالب بنجاح`);
 }
 
-async function deleteStudent(id) {
+// ==================== MAKIN v196: STUDENT RECYCLE BIN, RESTORE & 2-MONTH TRANSFER CARD ENGINE ====================
+let _trStudentId = "";
+let _trMode = "delete"; // "delete" | "archived" | "preview"
+let _trScope = "2m";    // "2m" | "all"
+let _trReason = "نقل لحلقة أخرى";
+let _trCustomNote = "";
+
+function ensureDeletedStudentsList(h) {
+  if (!h) return [];
+  if (!Array.isArray(h.deletedStudents)) h.deletedStudents = [];
+  return h.deletedStudents;
+}
+
+function findStudentAnywhereInHalaqa(h, studentId) {
+  if (!h || !studentId) return null;
+  const active = (h.students || []).find(x => x.id === studentId);
+  if (active) return { student: active, isDeleted: false };
+  const archived = ensureDeletedStudentsList(h).find(x => x.id === studentId);
+  if (archived) return { student: archived, isDeleted: true };
+  return null;
+}
+
+function getStudentLatestExactCheckpoint(st, h) {
+  const out = {
+    startSurahId: st.startSurahId || "",
+    startFromAyah: parseArabicNum(st.startFromAyah, 1),
+    rashidiPage: parseArabicNum(st.rashidiPage, 1),
+    revPage: parseArabicNum(st.revPage, 0),
+    placeLabel: getStudentCurrentPlaceSummary(st, h),
+    lastHwLabel: "—",
+    revCheckpointLabel: "—"
+  };
+  if (!h || !st) return out;
+  const dir = st.direction || h.defaultDir || "desc";
+
+  if (st.track === "rashidi") {
+    const dSess = (h.sessions || []).filter(s => !s.noClass && s.type === "daily").sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    for (const s of dSess) {
+      const r = s.records?.[st.id];
+      if (!r || !r.recEval || r.recEval === "إعادة" || String(r.attendance || "").includes("غياب")) continue;
+      const hwF = parseArabicNum(r.hwRashidiFrom, 0);
+      const rTo = parseArabicNum(r.rashidiTo, 0);
+      if (hwF > 0) { out.rashidiPage = hwF; out.lastHwLabel = `الرشيدي ص ${hwF}${r.hwRashidiTo && Number(r.hwRashidiTo) !== hwF ? "–" + r.hwRashidiTo : ""}`; break; }
+      if (rTo > 0) { out.rashidiPage = Math.min(85, rTo + 1); out.lastHwLabel = `بعد ص ${rTo}`; break; }
+    }
+    out.placeLabel = `القاعدة الرشيدية — واصل إلى ص ${out.rashidiPage}`;
+    return out;
+  }
+
+  const dailySess = (h.sessions || []).filter(s => !s.noClass && s.type === "daily").sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  for (const s of dailySess) {
+    const r = s.records?.[st.id];
+    if (!r) continue;
+    const isAbs = Boolean(r.attendance && String(r.attendance || "").includes("غياب"));
+    if (isAbs) continue;
+    if (r.hwSabrJuz) { out.lastHwLabel = `سبر ${formatJuzCompactLabel(r.hwSabrJuz)}`; }
+    else if (r.hwSardJuz) { out.lastHwLabel = `سرد ${formatJuzCompactLabel(r.hwSardJuz)}`; }
+    else {
+      const hwSegs = getSegments(r, "hw");
+      if (hwSegs.length) {
+        out.lastHwLabel = formatSegmentsInline(hwSegs);
+        out.startSurahId = String(hwSegs[0].surahId);
+        out.startFromAyah = parseArabicNum(hwSegs[0].from, 1);
+        break;
+      }
+    }
+    const recSegs = getSegments(r, "rec");
+    if (recSegs.length && r.recEval && r.recEval !== "إعادة") {
+      const last = recSegs[recSegs.length - 1];
+      const nxt = computeNextHomework(last.surahId, last.from, last.to, "", dir, st.pace || 0.5);
+      if (nxt?.hwSurahId) {
+        out.startSurahId = String(nxt.hwSurahId);
+        out.startFromAyah = parseArabicNum(nxt.hwFrom, 1);
+        if (out.lastHwLabel === "—") out.lastHwLabel = formatSegmentsInline([{ surahId: nxt.hwSurahId, from: nxt.hwFrom, to: nxt.hwTo }, ...(nxt.hwExtras || [])]);
+      } else {
+        out.startSurahId = String(last.surahId);
+        out.startFromAyah = parseArabicNum(last.to, 1);
+      }
+      break;
+    }
+  }
+
+  const smartRev = computeSmartMajorReviewForDate(h, todayISO(), st);
+  if (smartRev?.kind === "range" && smartRev.rng) {
+    out.revCheckpointLabel = smartRev.rng.inlineLabel || `${smartRev.rng.fromLabel} ← ${smartRev.rng.toLabel}`;
+    if (smartRev.rng.startPage) out.revPage = smartRev.rng.startPage;
+  } else if (smartRev?.kind === "sabr" && smartRev.juz) {
+    out.revCheckpointLabel = `سبر ${formatJuzCompactLabel(smartRev.juz)}`;
+  } else if (smartRev?.kind === "sard" && smartRev.info) {
+    out.revCheckpointLabel = smartRev.info.label || "سرد";
+  } else if (out.revPage) {
+    out.revCheckpointLabel = `${getSurahAtPage(out.revPage)?.n || ""} (ص ${out.revPage})`;
+  }
+  return out;
+}
+
+function computeStudentTransferReportData(st, h, scope = "2m") {
+  const allSess = (h?.sessions || [])
+    .filter(s => s && !s.noClass && isSessionHasRealActivity(s))
+    .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+
+  const monthSet = new Set();
+  allSess.forEach(s => {
+    const r = s.records?.[st.id];
+    if (!r) return;
+    const touched = Boolean(
+      (r.attendance && r.attendance !== "لم يُسمّع") ||
+      r.recEval || r.minEval || r.majEval || r.dRevEval || r.satRecEval || r.sabrJuz || r.extraSardEval
+    );
+    if (touched) {
+      const m = getSessionReportMonth(s);
+      if (m) monthSet.add(m);
+    }
+  });
+  Object.keys(h?.monthlyBaselines || {}).forEach(mk => {
+    const sb = h.monthlyBaselines[mk]?.students?.[st.id];
+    if (sb && _isMbStudentFilled(sb)) monthSet.add(mk);
+  });
+
+  const sortedMonthsDesc = Array.from(monthSet).sort((a, b) => getHijriMonthSortKey(b).localeCompare(getHijriMonthSortKey(a)));
+  const curHijriM = getExactHijriInfo(todayISO()).monthLabel;
+  if (!sortedMonthsDesc.length) sortedMonthsDesc.push(curHijriM);
+
+  const chosenMonthsDesc = scope === "all" ? sortedMonthsDesc : sortedMonthsDesc.slice(0, 2);
+  const chosenMonthsAsc = [...chosenMonthsDesc].reverse();
+
+  let totalMem = 0, totalRev = 0, totalRashidi = 0, totalPoints = 0;
+  let totalPresent = 0, totalLate = 0, totalExcused = 0, totalAbsent = 0;
+  const allSabrSet = new Set();
+  const chosenSessions = [];
+
+  const monthlyRows = chosenMonthsAsc.map(m => {
+    const mSess = allSess.filter(s => getSessionReportMonth(s) === m);
+    chosenSessions.push(...mSess);
+    const base = getStudentBaselineTotals(h, m, st.id);
+    const stats = computeStudentStatsForSessions(st, mSess, h, base);
+    totalMem += Number(stats.memPages) || 0;
+    totalRev += Number(stats.revPages) || 0;
+    totalRashidi += Number(stats.rashidiPages) || 0;
+    totalPoints += Number(stats.totalPoints) || 0;
+    totalPresent += Number(stats.presentDays) || 0;
+    totalLate += Number(stats.lateDays) || 0;
+    totalExcused += Number(stats.excusedDays) || 0;
+    totalAbsent += Number(stats.absentDays) || 0;
+    (stats.sabrList || []).forEach(x => allSabrSet.add(x));
+    return { monthLabel: m, ...stats };
+  });
+
+  const bounds = getStudentRevCycleBounds(st, h);
+  const checkpoint = getStudentLatestExactCheckpoint(st, h);
+  const focus = computeStudentFocusReport(h, st.id, "ALL", chosenSessions);
+
+  const completedJuzIds = new Set(getStudentExtraEndJuzIds(st));
+  allSess.forEach(s => {
+    const r = s.records?.[st.id];
+    if (!r) return;
+    getRecordSabrEntries(r).forEach(ent => {
+      if (isSabrEntryPassed(s, r, ent)) {
+        const jObj = getJuzByName(ent.juzName);
+        if (jObj) completedJuzIds.add(jObj.id);
+      }
+    });
+  });
+
+  const periodTitle = scope === "all"
+    ? (chosenMonthsAsc.length > 1 ? `كامل السجل (${chosenMonthsAsc.length} أشهر)` : `كامل السجل (${chosenMonthsAsc[0]})`)
+    : (chosenMonthsAsc.length === 2 ? `آخر شهرين: ${chosenMonthsAsc[0]} و${chosenMonthsAsc[1]}` : `آخر شهرين (${chosenMonthsAsc[0]})`);
+
+  return {
+    scope,
+    periodTitle,
+    months: chosenMonthsAsc,
+    monthlyRows,
+    totals: {
+      memPages: snapCleanPages(totalMem),
+      revPages: snapCleanPages(totalRev),
+      rashidiPages: Math.round(totalRashidi * 100) / 100,
+      totalPoints,
+      presentDays: totalPresent,
+      lateDays: totalLate,
+      excusedDays: totalExcused,
+      absentDays: totalAbsent,
+      totalAbsences: totalExcused + totalAbsent,
+      sabrList: Array.from(allSabrSet)
+    },
+    bounds,
+    checkpoint,
+    completedJuzIds: Array.from(completedJuzIds).sort((a, b) => a - b),
+    focus
+  };
+}
+
+function buildStudentTransferCardHtml(st, h, data, reasonTxt = "", customNote = "") {
+  const bm = getBrandMeta(h);
+  const gt = getGenderTerms(h);
+  const isRashidi = st.track === "rashidi";
+  const ptsOn = isPointsEnabled(h);
+  const todayHj = getExactHijriInfo(todayISO());
+  const dirTxt = isRashidi ? "القاعدة الرشيدية" : getStudentPathLabel(st, h);
+  const paceTxt = isRashidi
+    ? `${formatNum(st.rashidiPace || 1)} ص يومياً`
+    : `حفظ ${formatNum(st.pace || 0.5)} ص • كبرى ${formatRevPaceLabel(st.revPace || 2)}`;
+  const juzListLbl = data.completedJuzIds.length
+    ? data.completedJuzIds.map(id => {
+        const j = JUZ_PAGE_MAP[id];
+        return j ? (j.id >= 28 ? j.shortName : `ج${j.id}`) : `ج${id}`;
+      }).join("، ")
+    : "—";
+  const topFocusTags = (data.focus?.ranked || []).slice(0, 3).map(x => `${x.tag} (${x.count})`).join("، ");
+  const noteLines = [];
+  if (customNote && customNote.trim()) noteLines.push(customNote.trim());
+  if (topFocusTags) noteLines.push(`ملاحظات التجويد والتركيز: ${topFocusTags}.`);
+  else if (data.focus?.summary) noteLines.push(data.focus.summary);
+  const finalNoteTxt = noteLines.join(" — ") || "أداء منضبط ومستمر، يُوصى بمتابعة الطالب من نقطة التوقف الموضّحة أعلاه.";
+
+  const rowsHtml = data.monthlyRows.map(mr => `
+    <tr>
+      <td class="txt-right">${escapeHtml(mr.monthLabel)}</td>
+      <td>${escapeHtml(mr.fromMem)} ← ${escapeHtml(mr.toMem)}</td>
+      <td style="font-weight:800; color:#16794c;">${formatNum(isRashidi ? mr.rashidiPages : mr.memPages)} ص</td>
+      <td>${isRashidi ? "—" : `${formatNum(mr.revPages)} ص`}</td>
+      <td>${mr.presentDays} حضور / ${mr.totalAbsences} غياب</td>
+      <td>${mr.sabrList.length ? escapeHtml(mr.sabrList.join("، ")) : "—"}</td>
+    </tr>`).join("");
+
+  return `<div class="st-transfer-card-canvas" id="stTransferCardCanvas">
+    <div class="sttc-accent"></div>
+    <div class="sttc-hdr">
+      <div class="sttc-brand">
+        <div class="sttc-logo"><img src="${bm.logoSrc}" alt="الشعار"></div>
+        <div class="sttc-org">${escapeHtml(bm.org)}<span>حلقة ${escapeHtml(bm.name)} • ${escapeHtml(bm.branch)}</span></div>
+      </div>
+      <div class="sttc-title-col">
+        <div class="sttc-doc-title">بطاقة نقل وإنجاز ${gt.student}</div>
+        <div class="sttc-period-tag">${escapeHtml(data.periodTitle)}</div>
+      </div>
+    </div>
+
+    <div class="sttc-body">
+      <div class="sttc-hero">
+        <div style="min-width:0;">
+          <div class="sttc-st-kicker">اسم ${gt.student}</div>
+          <div class="sttc-st-name">${escapeHtml(st.name)}${st.age ? ` <span style="font-size:14px; font-weight:700; color:#64748b;">(${st.age} سنة)</span>` : ""}</div>
+          <div class="sttc-st-sub">${escapeHtml(dirTxt)} • ${escapeHtml(paceTxt)}${st.phone ? ` • جوال: ${escapeHtml(st.phone)}` : ""}</div>
+        </div>
+        <div class="sttc-reason-pill">${escapeHtml(reasonTxt || "نقل لحلقة أخرى")}</div>
+      </div>
+
+      <div class="sttc-pos-grid">
+        <div class="sttc-pos-box">
+          <span>📍 آخر موضع وصول بالحفظ والواجب</span>
+          <b>${escapeHtml(data.checkpoint.placeLabel)}</b>
+          ${data.checkpoint.lastHwLabel && data.checkpoint.lastHwLabel !== "—" ? `<div style="font-size:12px; color:#15629a; font-weight:700; margin-top:2px;">الواجب القادم: ${escapeHtml(data.checkpoint.lastHwLabel)}</div>` : ""}
+        </div>
+        <div class="sttc-pos-box gold">
+          <span>📘 رصيد المحفوظ وموضع المراجعة الكبرى</span>
+          <b>${isRashidi ? `القاعدة الرشيدية (ص ${data.checkpoint.rashidiPage} / 85)` : `المحفوظ الكلي: ~${formatNum(data.bounds.juzCount)} جزء${data.completedJuzIds.length ? ` • المسبور: ${escapeHtml(juzListLbl)}` : ""}`}</b>
+          ${!isRashidi && data.checkpoint.revCheckpointLabel !== "—" ? `<div style="font-size:12px; color:#7a5308; font-weight:700; margin-top:2px;">موضع الكبرى: ${escapeHtml(data.checkpoint.revCheckpointLabel)}</div>` : ""}
+        </div>
+      </div>
+
+      <div class="sttc-kpis-4">
+        <div class="sttc-kpi g"><b>${formatNum(isRashidi ? data.totals.rashidiPages : data.totals.memPages)} ص</b><span>${isRashidi ? "صفحات الرشيدي" : "إجمالي صفحات الحفظ"}</span></div>
+        <div class="sttc-kpi o"><b>${isRashidi ? (ptsOn ? data.totals.totalPoints : data.totals.lateDays) : `${formatNum(data.totals.revPages)} ص`}</b><span>${isRashidi ? (ptsOn ? "مجموع النقاط" : "مرات التأخر") : "إجمالي صفحات المراجعة"}</span></div>
+        <div class="sttc-kpi b"><b>${data.totals.presentDays} يوم</b><span>أيام الحضور (غياب: ${data.totals.totalAbsences})</span></div>
+        <div class="sttc-kpi"><b>${data.totals.sabrList.length}</b><span>الأجزاء المسبورة بالفترة</span></div>
+      </div>
+
+      <table class="t-transfer">
+        <thead>
+          <tr>
+            <th style="width:17%;">الشهر</th>
+            <th style="width:27%;">نطاق الحفظ (من ← إلى)</th>
+            <th style="width:12%;">الحفظ</th>
+            <th style="width:12%;">المراجعة</th>
+            <th style="width:16%;">الدوام</th>
+            <th style="width:16%;">الأجزاء المسبورة</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rowsHtml}
+        </tbody>
+      </table>
+
+      <div class="sttc-note-box">
+        <div style="font-size:11.5px; font-weight:800; color:#7a5308; margin-bottom:2px;">📝 توصية وملاحظة ${gt.supervisorTitle} السابق:</div>
+        ${escapeHtml(finalNoteTxt)}
+      </div>
+
+      <div class="sttc-footer">
+        <div><span>${gt.supervisorTitle} السابق</span>${escapeHtml(bm.sheikh)}</div>
+        <div><span>تاريخ الإصدار</span>${escapeHtml(todayHj.formatted)}</div>
+        <div><span>الحلقة والفرع</span>${escapeHtml(bm.name)} • ${escapeHtml(bm.branch)}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function fitStudentTransferCardPreview() {
+  const host = document.getElementById("stTransferScaleHost");
+  const card = document.getElementById("stTransferCardCanvas");
+  if (!host || !card) return;
+  const avail = Math.max(240, host.clientWidth - 2);
+  const scale = Math.min(1, avail / 780);
+  card.style.transform = `scale(${scale})`;
+  card.style.transformOrigin = "top right";
+  host.style.height = Math.ceil(card.offsetHeight * scale) + "px";
+}
+
+function updateStudentTransferPreviewOnly() {
   const h = getActiveHalaqa();
-  const target = h.students.find(x => x.id === id);
-  if (!target || !(await makinConfirm(`إزالة الطالب «${target.name}» من الحلقة نهائياً؟`, { title: "🗑️ إزالة طالب", danger: true, okText: "نعم، إزالة" }))) return;
-  h.students = h.students.filter(x => x.id !== id);
-  if (openCardId === id) openCardId = null;
+  const found = findStudentAnywhereInHalaqa(h, _trStudentId);
+  const host = document.getElementById("stTransferScaleHost");
+  if (!h || !found || !host) return;
+  const data = computeStudentTransferReportData(found.student, h, _trScope);
+  host.innerHTML = buildStudentTransferCardHtml(found.student, h, data, _trReason, _trCustomNote);
+  requestAnimationFrame(fitStudentTransferCardPreview);
+}
+
+function setStudentTransferScope(scope) {
+  _trScope = scope === "all" ? "all" : "2m";
+  renderStudentTransferModal();
+}
+
+function setStudentTransferReason(reason) {
+  _trReason = reason || "نقل لحلقة أخرى";
+  const h = getActiveHalaqa();
+  const archived = ensureDeletedStudentsList(h).find(x => x.id === _trStudentId);
+  if (archived) { archived.deletedReason = _trReason; saveStateDebounced(250); }
+  renderStudentTransferModal();
+}
+
+function onStudentTransferNoteInput(val) {
+  _trCustomNote = val;
+  const h = getActiveHalaqa();
+  const archived = ensureDeletedStudentsList(h).find(x => x.id === _trStudentId);
+  if (archived) { archived.transferNote = val; saveStateDebounced(300); }
+  updateStudentTransferPreviewOnly();
+}
+
+function renderStudentTransferModal() {
+  const h = getActiveHalaqa();
+  const found = findStudentAnywhereInHalaqa(h, _trStudentId);
+  const body = document.getElementById("stTransferModalBody");
+  const foot = document.getElementById("stTransferModalFooter");
+  const ttl = document.getElementById("stTransferModalTitle");
+  const sub = document.getElementById("stTransferModalSub");
+  if (!h || !found || !body || !foot) return;
+
+  const st = found.student;
+  const isDeleted = found.isDeleted;
+  const data = computeStudentTransferReportData(st, h, _trScope);
+  const reasons = ["نقل لحلقة أخرى", "انقطاع مؤقت", "تخرج / إتمام", "سبب آخر"];
+
+  if (ttl) ttl.textContent = _trMode === "delete" && !isDeleted
+    ? `🗑️ إزالة وبطاقة نقل: ${st.name}`
+    : `🔄 بطاقة نقل وإنجاز: ${st.name}`;
+  if (sub) sub.textContent = isDeleted
+    ? `محفوظ في سلة المحذوفات منذ ${st.deletedHijri || st.deletedAt || "اليوم"} — يمكنك استعادته بأي وقت`
+    : "ملخص إنجاز آخر شهرين جاهز كصورة HD أو PDF أو ملف نقل للحلقة الجديدة";
+
+  const bannerHtml = isDeleted
+    ? `<div class="tr-banner-notice is-done">✅ الطالب <b>${escapeHtml(st.name)}</b> محفوظ في سلة المحذوفات بكامل سجلاته السابقة — يمكنك تصدير بطاقة النقل الآن أو استعادته للحلقة في أي وقت.</div>`
+    : (_trMode === "delete"
+      ? `<div class="tr-banner-notice">⚠️ لن يُمسح سجل الطالب نهائياً — سينتقل إلى <b>سلة المحذوفات</b> ويمكنك استعادته لاحقاً، مع إمكانية حفظ أو إرسال بطاقة إنجازه لآخر شهرين الآن.</div>`
+      : `<div class="tr-banner-notice is-info">📋 معاينة بطاقة نقل وإنجاز الطالب لآخر شهرين — جاهزة للتصدير للحلقة الجديدة أو لولي الأمر.</div>`);
+
+  body.innerHTML = `
+    ${bannerHtml}
+    <div class="tr-ctrl-card">
+      <div class="tr-scope-2">
+        <button type="button" class="tr-scope-btn ${_trScope === "2m" ? "on" : ""}" onclick="setStudentTransferScope('2m')">📅 إنجاز آخر شهرين</button>
+        <button type="button" class="tr-scope-btn ${_trScope === "all" ? "on" : ""}" onclick="setStudentTransferScope('all')">📚 كامل السجل</button>
+      </div>
+      <div class="tr-reason-4">
+        ${reasons.map(rs => `<button type="button" class="tr-reason-btn ${_trReason === rs ? "on" : ""}" onclick="setStudentTransferReason('${escapeHtml(rs)}')">${escapeHtml(rs)}</button>`).join("")}
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <input type="text" id="stTransferNoteInput" value="${escapeHtml(_trCustomNote)}" placeholder="ملاحظة اختيارية للشيخ الجديد (مثلاً: حافظ متقن، يحتاج متابعة المدود)..." oninput="onStudentTransferNoteInput(this.value)">
+      </div>
+    </div>
+
+    <div class="ir-preview-scroll" id="stTransferPreviewScroll" style="margin-bottom:0;">
+      <div class="ir-scale-host" id="stTransferScaleHost">
+        ${buildStudentTransferCardHtml(st, h, data, _trReason, _trCustomNote)}
+      </div>
+    </div>
+
+    <div class="tr-export-grid-4">
+      <button type="button" class="tr-exp-btn wa" onclick="shareStudentTransferCardWA()">📲 واتساب</button>
+      <button type="button" class="tr-exp-btn png" onclick="exportStudentTransferPNG()">🖼️ صورة HD</button>
+      <button type="button" class="tr-exp-btn pdf" onclick="exportStudentTransferPDF()">📄 PDF</button>
+      <button type="button" class="tr-exp-btn json" onclick="exportStudentTransferJSON()">📦 ملف نقل</button>
+    </div>
+  `;
+
+  if (isDeleted) {
+    foot.innerHTML = `
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('studentTransferModal')">إغلاق</button>
+      <button type="button" class="btn btn-success btn-sm" style="flex:1;" onclick="restoreDeletedStudent('${st.id}')">↩️ استعادة الطالب للحلقة</button>`;
+  } else if (_trMode === "delete") {
+    foot.innerHTML = `
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('studentTransferModal')">إلغاء</button>
+      <button type="button" class="btn btn-danger btn-sm" style="flex:1; background:var(--red); color:#fff;" onclick="confirmMoveStudentToTrash()">🗑️ نقل الطالب لسلة المحذوفات</button>`;
+  } else {
+    foot.innerHTML = `
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('studentTransferModal')">إغلاق</button>
+      <button type="button" class="btn btn-danger btn-sm" style="flex:1;" onclick="confirmMoveStudentToTrash()">🗑️ نقل لسلة المحذوفات</button>`;
+  }
+
+  requestAnimationFrame(fitStudentTransferCardPreview);
+}
+
+function openStudentTransferModal(studentId, mode = "delete") {
+  const h = getActiveHalaqa();
+  const found = findStudentAnywhereInHalaqa(h, studentId);
+  if (!h || !found) return;
+  _trStudentId = studentId;
+  _trMode = found.isDeleted ? "archived" : mode;
+  _trScope = "2m";
+  _trReason = found.student.deletedReason || "نقل لحلقة أخرى";
+  _trCustomNote = found.student.transferNote || "";
+  renderStudentTransferModal();
+  openModal("studentTransferModal");
+}
+
+function deleteStudent(id) {
+  openStudentTransferModal(id, "delete");
+}
+
+function confirmMoveStudentToTrash() {
+  const h = getActiveHalaqa();
+  if (!h || !_trStudentId) return;
+  const target = (h.students || []).find(x => x.id === _trStudentId);
+  if (!target) return;
+  const data = computeStudentTransferReportData(target, h, "2m");
+  const todayHj = getExactHijriInfo(todayISO());
+  const archivedEntry = {
+    ...JSON.parse(JSON.stringify(target)),
+    deletedAt: todayISO(),
+    deletedHijri: todayHj.formatted,
+    deletedReason: _trReason || "نقل لحلقة أخرى",
+    transferNote: (_trCustomNote || "").trim(),
+    lastPlaceLabel: data.checkpoint.placeLabel,
+    last2mMemPages: data.totals.memPages,
+    last2mRevPages: data.totals.revPages
+  };
+  const trash = ensureDeletedStudentsList(h).filter(x => x.id !== target.id);
+  trash.unshift(archivedEntry);
+  h.deletedStudents = trash;
+  h.students = h.students.filter(x => x.id !== target.id);
+  if (openCardId === target.id) openCardId = null;
+  _trMode = "archived";
+
   saveState();
   renderHeader();
   renderStudentsTab();
   renderSessionView();
   renderDailyReport();
   renderMonthlyReport();
-  showToast(`تمت إزالة الطالب ${target.name} من الحلقة`);
+  renderStudentTransferModal();
+  showToast(`♻️ نُقل «${target.name}» إلى سلة المحذوفات — يمكنك تصدير بطاقة النقل أو استعادته لاحقاً`);
+}
+
+function restoreDeletedStudent(studentId) {
+  const h = getActiveHalaqa();
+  if (!h || !studentId) return;
+  const trash = ensureDeletedStudentsList(h);
+  const entry = trash.find(x => x.id === studentId);
+  if (!entry) return;
+
+  const cleanSt = JSON.parse(JSON.stringify(entry));
+  delete cleanSt.deletedAt;
+  delete cleanSt.deletedHijri;
+  delete cleanSt.deletedReason;
+  delete cleanSt.transferNote;
+  delete cleanSt.lastPlaceLabel;
+  delete cleanSt.last2mMemPages;
+  delete cleanSt.last2mRevPages;
+
+  if (!h.students.some(x => x.id === cleanSt.id)) {
+    h.students.push(cleanSt);
+  }
+  if (h.autoSortStudentsAlpha) sortHalaqaStudentsAlphabetically(h);
+  h.deletedStudents = trash.filter(x => x.id !== studentId);
+
+  const curSess = getCurrentSession();
+  if (curSess && curSess.records && !curSess.records[cleanSt.id]) {
+    curSess.records[cleanSt.id] = createEmptyRecord();
+  }
+
+  saveState();
+  closeModal("studentTransferModal");
+  renderHeader();
+  renderStudentsTab();
+  renderSessionView();
+  renderDailyReport();
+  renderMonthlyReport();
+  showToast(`↩️ تمت استعادة الطالب «${cleanSt.name}» للحلقة بكامل سجلاته السابقة ✓`);
+}
+
+async function permanentlyDeleteArchivedStudent(studentId) {
+  const h = getActiveHalaqa();
+  if (!h || !studentId) return;
+  const trash = ensureDeletedStudentsList(h);
+  const entry = trash.find(x => x.id === studentId);
+  if (!entry) return;
+  if (!(await makinConfirm(`حذف الطالب «${entry.name}» من سلة المحذوفات نهائياً؟
+لن تتمكن من استعادته بعد هذا الإجراء.`, { title: "🗑️ حذف نهائي", danger: true, okText: "نعم، حذف نهائي" }))) return;
+  h.deletedStudents = trash.filter(x => x.id !== studentId);
+  saveState();
+  renderStudentsTab();
+  showToast(`تم حذف «${entry.name}» من سلة المحذوفات نهائياً`);
+}
+
+function renderDeletedStudentsTrashHtml(h) {
+  const trash = ensureDeletedStudentsList(h);
+  if (!trash.length) return "";
+  return `
+    <details class="st-trash-drawer" id="deletedStudentsTrashDrawer">
+      <summary>
+        <div class="st-trash-hdr-l">
+          <span class="st-trash-ico" aria-hidden="true">♻️</span>
+          <div style="min-width:0; flex:1;">
+            <div class="st-trash-ttl">سلة المحذوفات والمنقولين <span class="badge b-orange" style="margin-right:4px;">${trash.length}</span></div>
+            <div class="st-trash-sub">اضغط للاستعادة الكاملة أو إصدار بطاقة نقل آخر شهرين</div>
+          </div>
+        </div>
+        <span style="font-size:12px; font-weight:800; color:var(--ink-500);">عرض ▾</span>
+      </summary>
+      <div class="st-trash-list">
+        ${trash.map(entry => `
+          <div class="st-trash-card">
+            <div class="st-trash-top">
+              <div style="min-width:0; flex:1;">
+                <div class="st-trash-name">${escapeHtml(entry.name)}</div>
+                <div class="st-trash-meta">
+                  <span>${escapeHtml(entry.deletedReason || "محذوف")}</span> • <span>${escapeHtml(entry.deletedHijri || entry.deletedAt || "")}</span>
+                  ${entry.lastPlaceLabel ? `<br>📍 ${escapeHtml(entry.lastPlaceLabel)}` : ""}
+                </div>
+              </div>
+              <span class="badge b-muted" style="font-size:10px;">محفوظ</span>
+            </div>
+            <div class="st-trash-acts">
+              <button type="button" class="btn btn-success btn-sm" style="flex:1;" onclick="restoreDeletedStudent('${entry.id}')">↩️ استعادة للحلقة</button>
+              <button type="button" class="btn btn-soft btn-sm" style="flex:1;" onclick="openStudentTransferModal('${entry.id}', 'archived')">📋 بطاقة النقل</button>
+              <button type="button" class="st-del-icon-btn" onclick="permanentlyDeleteArchivedStudent('${entry.id}')" title="حذف نهائي من السلة">✕</button>
+            </div>
+          </div>`).join("")}
+      </div>
+    </details>`;
+}
+
+function getStudentTransferFileName() {
+  const h = getActiveHalaqa();
+  const found = findStudentAnywhereInHalaqa(h, _trStudentId);
+  const st = found?.student;
+  const tag = _trScope === "all" ? "كامل_السجل" : "آخر_شهرين";
+  return `بطاقة_نقل_${cleanFilePart(st?.name || "طالب")}_${tag}`;
+}
+
+async function exportStudentTransferPNG() {
+  await exportHighResPNG("stTransferCardCanvas", getStudentTransferFileName());
+}
+
+async function exportStudentTransferPDF() {
+  await exportHighResPDF("stTransferCardCanvas", getStudentTransferFileName());
+}
+
+async function shareStudentTransferCardWA() {
+  const h = getActiveHalaqa();
+  const found = findStudentAnywhereInHalaqa(h, _trStudentId);
+  if (!h || !found) return;
+  const st = found.student;
+  const bm = getBrandMeta(h);
+  const data = computeStudentTransferReportData(st, h, _trScope);
+  const caption = `السلام عليكم ورحمة الله وبركاته 🌿
+بطاقة نقل وإنجاز الطالب *${st.name}* (${data.periodTitle}) — من حلقة *${bm.name}*
+📍 آخر موضع: ${data.checkpoint.placeLabel}
+📖 الحفظ: ${formatNum(st.track === "rashidi" ? data.totals.rashidiPages : data.totals.memPages)} ص | 🔄 المراجعة: ${formatNum(data.totals.revPages)} ص`;
+  await shareReportImageToWhatsApp("stTransferCardCanvas", getStudentTransferFileName(), caption, "");
+}
+
+async function exportStudentTransferJSON() {
+  const h = getActiveHalaqa();
+  const found = findStudentAnywhereInHalaqa(h, _trStudentId);
+  if (!h || !found) return;
+  const st = found.student;
+  const bm = getBrandMeta(h);
+  const data = computeStudentTransferReportData(st, h, _trScope);
+  const cp = data.checkpoint;
+
+  const portableStudent = {
+    name: st.name,
+    phone: st.phone || "",
+    age: st.age || "",
+    schoolGrade: st.schoolGrade || "",
+    track: st.track || "quran",
+    direction: st.direction || h.defaultDir || "desc",
+    juzOrder: st.juzOrder || getStudentJuzOrder(st, h),
+    pace: Number(st.pace) || 0.5,
+    revPace: Number(st.revPace) || 2,
+    minorLookbackWeeks: Number(st.minorLookbackWeeks) || 1,
+    majorRevMode: st.majorRevMode || "",
+    startSurahId: cp.startSurahId || st.startSurahId || "",
+    startFromAyah: cp.startFromAyah || parseArabicNum(st.startFromAyah, 1),
+    revPage: cp.revPage || parseArabicNum(st.revPage, 0) || "",
+    revStartSurahId: st.revStartSurahId || "",
+    rashidiPage: cp.rashidiPage || parseArabicNum(st.rashidiPage, 1),
+    rashidiPace: Number(st.rashidiPace) || 1,
+    extraMemJuzIds: data.completedJuzIds
+  };
+
+  const payload = {
+    app: "sorouh_makin",
+    type: "student_transfer_v1",
+    version: TIBYAN_APP_VERSION,
+    exportedAt: todayISO(),
+    exportedHijri: getExactHijriInfo(todayISO()).formatted,
+    fromHalaqa: { org: bm.org, branch: bm.branch, name: bm.name, sheikh: bm.sheikh, program: bm.program },
+    reason: _trReason,
+    teacherNote: (_trCustomNote || "").trim(),
+    student: portableStudent,
+    checkpoint: {
+      placeLabel: cp.placeLabel,
+      lastHwLabel: cp.lastHwLabel,
+      revCheckpointLabel: cp.revCheckpointLabel,
+      juzCount: data.bounds.juzCount
+    },
+    progressSummary: {
+      scope: _trScope,
+      periodTitle: data.periodTitle,
+      totals: data.totals,
+      monthlyRows: data.monthlyRows
+    }
+  };
+
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+  await downloadBlob(blob, `ملف_نقل_طالب_${cleanFilePart(st.name)}_${todayISO()}.json`);
+  showToast(`📦 تم حفظ ملف نقل الطالب «${st.name}» — يمكن لأستاذ الحلقة الجديدة استيراده مباشرةً ✓`);
+}
+
+function triggerImportTransferredStudent() {
+  const inp = document.getElementById("importTransferredStudentInp");
+  if (!inp) return;
+  inp.value = "";
+  inp.click();
+}
+
+function handleImportTransferredStudentFile(inputEl) {
+  const file = inputEl?.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result || ""));
+      if (!parsed || parsed.type !== "student_transfer_v1" || !parsed.student || !parsed.student.name) {
+        showToast("⚠️ هذا الملف ليس ملف نقل طالب صالحاً من تطبيق صروح مكين");
+        return;
+      }
+      const h = getActiveHalaqa();
+      if (!h) return;
+      const src = parsed.student;
+      const newSt = {
+        id: uid("st"),
+        name: String(src.name).trim(),
+        phone: src.phone || "",
+        age: src.age || "",
+        schoolGrade: src.schoolGrade || "",
+        track: src.track === "rashidi" ? "rashidi" : "quran",
+        direction: src.direction || h.defaultDir || "desc",
+        juzOrder: src.juzOrder || (src.direction === "asc" ? "juz_asc" : "juz_desc"),
+        schedule: "regular",
+        pace: Number(src.pace) || 0.5,
+        revPace: Number(src.revPace) || 2,
+        minorLookbackWeeks: Number(src.minorLookbackWeeks) || 1,
+        majorRevMode: src.majorRevMode || "",
+        startSurahId: src.startSurahId ? String(src.startSurahId) : "",
+        startFromAyah: parseArabicNum(src.startFromAyah, 1),
+        revPage: src.revPage || "",
+        revStartSurahId: src.revStartSurahId || "",
+        rashidiPage: parseArabicNum(src.rashidiPage, 1),
+        rashidiPace: Number(src.rashidiPace) || 1,
+        extraMemJuzIds: Array.isArray(src.extraMemJuzIds) ? src.extraMemJuzIds.map(Number).filter(x => x >= 1 && x <= 30) : [],
+        transferredFrom: parsed.fromHalaqa?.name || "",
+        transferredAt: todayISO()
+      };
+      h.students.push(newSt);
+      if (h.autoSortStudentsAlpha) sortHalaqaStudentsAlphabetically(h);
+      const curSess = getCurrentSession();
+      if (curSess && curSess.records) curSess.records[newSt.id] = createEmptyRecord();
+      saveState();
+      renderHeader();
+      renderStudentsTab();
+      renderSessionView();
+      const fromInfo = parsed.fromHalaqa?.name ? ` (من حلقة ${parsed.fromHalaqa.name})` : "";
+      const posInfo = parsed.checkpoint?.placeLabel ? ` • ${parsed.checkpoint.placeLabel}` : "";
+      showToast(`📥 تم استيراد الطالب «${newSt.name}»${fromInfo}${posInfo} ✓`);
+    } catch (e) {
+      console.error("Import transferred student failed:", e);
+      showToast("⚠️ تعذّر قراءة ملف النقل — تأكد من اختيار ملف .json صحيح");
+    }
+  };
+  reader.readAsText(file, "utf-8");
 }
 
 // ==================== SESSIONS & ARCHIVE MANAGEMENT ====================
@@ -27839,7 +28630,7 @@ async function renderReportToHDCanvas(paperId) {
   const stage = document.getElementById("hdExportStage");
   const isCert = paperId === "certPaperCanvas";
   const isMonthly = paperId === "monthlyReportPaper" || (paperId === "supInspectPaperHost" && Boolean(source.querySelector(".official-monthly-wrap")));
-  const isIndiv = paperId === "indivReportCanvas" || paperId === "supTeacherCardCanvas" || paperId === "pointsTablePaper" || paperId === "waTempDailyCard" || paperId === "mpExportPaper" || paperId === "mpStudentCardCanvas" || paperId === "parentAlertCardCanvas" || paperId === "eliteMeetingReportPaper" || paperId === "eliteSummaryReportPaper" || paperId === "eliteOrgReportPaper" || paperId === "lessonsReportPaper";
+  const isIndiv = paperId === "indivReportCanvas" || paperId === "supTeacherCardCanvas" || paperId === "pointsTablePaper" || paperId === "waTempDailyCard" || paperId === "mpExportPaper" || paperId === "mpStudentCardCanvas" || paperId === "stTransferCardCanvas" || paperId === "parentAlertCardCanvas" || paperId === "eliteMeetingReportPaper" || paperId === "eliteSummaryReportPaper" || paperId === "eliteOrgReportPaper" || paperId === "lessonsReportPaper";
   const isPoster = paperId === "supBranchPosterCanvas" || paperId === "pointsPodiumPaper";
 
   stage.classList.remove("is-cert-stage", "is-monthly-stage", "is-indiv-stage", "is-poster-stage");
@@ -30167,7 +30958,7 @@ async function exportHighResPDF(paperId, filename) {
     const imgRatio = canvas.width / Math.max(1, canvas.height);
 
     // Smart A4 Orientation: Wide Landscape for Daily, Weekly Review, Monthly & Certificates; Portrait for Individual Cards & Posters!
-    const usePortrait = paperId === "indivReportCanvas" || paperId === "supTeacherCardCanvas" || paperId === "supBranchPosterCanvas" || paperId === "pointsTablePaper" || paperId === "pointsPodiumPaper" || paperId === "mpExportPaper" || paperId === "mpStudentCardCanvas" || paperId === "parentAlertCardCanvas" || paperId === "eliteMeetingReportPaper" || paperId === "eliteSummaryReportPaper" || paperId === "eliteOrgReportPaper" || paperId === "lessonsReportPaper" || (paperId === "supBranchTablePaper" && imgRatio < 1.0);
+    const usePortrait = paperId === "indivReportCanvas" || paperId === "supTeacherCardCanvas" || paperId === "supBranchPosterCanvas" || paperId === "pointsTablePaper" || paperId === "pointsPodiumPaper" || paperId === "mpExportPaper" || paperId === "mpStudentCardCanvas" || paperId === "stTransferCardCanvas" || paperId === "parentAlertCardCanvas" || paperId === "eliteMeetingReportPaper" || paperId === "eliteSummaryReportPaper" || paperId === "eliteOrgReportPaper" || paperId === "lessonsReportPaper" || (paperId === "supBranchTablePaper" && imgRatio < 1.0);
     const { jsPDF } = window.jspdf;
     const pdf = new jsPDF({ orientation: usePortrait ? "portrait" : "landscape", unit: "mm", format: "a4", compress: true });
     const pageW = usePortrait ? 210 : 297;
@@ -39250,7 +40041,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v195";
+const TIBYAN_APP_VERSION = "v196";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
