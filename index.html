@@ -4330,7 +4330,7 @@ table.t-mp-sched.is-compact th,table.t-mp-sched.is-compact td{padding:5px 6px;fo
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v194</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v195</span>
         </button>
       </div>
     </div>
@@ -19109,29 +19109,117 @@ function syncSatAutoHwToNextDaily(h, s, st, r) {
   if (hwRes) applyHomeworkResultToDailyRecord(exRec, hwRes);
 }
 
+function hasStudentPassedOfficialSabrForJuz(h, studentId, juzId, maxDateIso = "") {
+  if (!h || !studentId || !juzId) return false;
+  return (h.sessions || []).some(sx => {
+    if (!sx || sx.noClass) return false;
+    if (maxDateIso && sx.date && sx.date > maxDateIso) return false;
+    const rx = sx.records?.[studentId];
+    if (!rx || !rx.sabrJuz || rx.sabrAtSheikh) return false;
+    if (getJuzByName(rx.sabrJuz)?.id !== Number(juzId)) return false;
+    if (sx.type === "daily") {
+      const sev = getDailySabrEval(rx);
+      return Boolean(sev && sev !== "إعادة" && sev !== "سبر عند الشيخ");
+    }
+    return Boolean(rx.majEval && rx.majEval !== "إعادة");
+  });
+}
+
+// v195: Detect if student currently has a pending Full-Juz Sard or Sabr before starting the next Juz on Review Day
+function getStudentPendingSardSabrForSat(h, s, st, r) {
+  if (!h || !s || !st || st.track === "rashidi") return null;
+  const dir = st.direction || h.defaultDir || "desc";
+  const passedExtraSardToday = jId => Boolean(
+    r && Array.isArray(r.extraSardJuzIds) && r.extraSardJuzIds.map(Number).includes(Number(jId)) && isMajorPassEval(r.extraSardEval, h)
+  );
+  const checkJuzPending = (jObj, preferKind = "sard") => {
+    if (!jObj) return null;
+    if (hasStudentPassedOfficialSabrForJuz(h, st.id, jObj.id, s.date || "")) return null;
+    if (passedExtraSardToday(jObj.id)) return { kind: "sabr", juz: jObj };
+    return { kind: preferKind, juz: jObj };
+  };
+
+  // 1) Latest authoritative daily session before Saturday
+  const prevDaily = (h.sessions || [])
+    .filter(x => x && x.type === "daily" && !x.noClass && x.date && x.date < s.date)
+    .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  for (const ps of prevDaily) {
+    const pr = ps.records?.[st.id];
+    if (!pr) continue;
+    const isAbs = Boolean(pr.attendance && String(pr.attendance || "").includes("غياب"));
+    const isNoRec = isPresentNoRecite(pr.attendance);
+    const hasEv = Boolean(pr.recEval && String(pr.recEval).trim());
+    if (!hasEv && !isAbs && !isNoRec && !pr.hwSardJuz && !pr.hwSabrJuz) continue;
+
+    if (pr.hwSabrJuz) {
+      const pend = checkJuzPending(getJuzByName(pr.hwSabrJuz), "sabr");
+      if (pend) return pend;
+    }
+    if (pr.hwSardJuz) {
+      const pend = checkJuzPending(getJuzByName(pr.hwSardJuz), "sard");
+      if (pend) return pend;
+    }
+    if (pr.recIsSabr && pr.sabrJuz && (isAbs || isNoRec || pr.recEval === "إعادة" || pr.sabrAtSheikh || pr.recEval === "سبر عند الشيخ")) {
+      const pend = checkJuzPending(getJuzByName(pr.sabrJuz), "sabr");
+      if (pend) return pend;
+    }
+    if (pr.recIsSard && pr.sardJuz && (isAbs || isNoRec || !isMajorPassEval(pr.recEval, h))) {
+      const pend = checkJuzPending(getJuzByName(pr.sardJuz), "sard");
+      if (pend) return pend;
+    }
+    const recSegs = getSegments(pr, "rec");
+    if (recSegs.length && hasEv && pr.recEval !== "إعادة" && !isAbs && !isNoRec) {
+      const compDailyJuz = detectCompletedJuz(recSegs, dir);
+      if (compDailyJuz) {
+        const pend = checkJuzPending(compDailyJuz, "sard");
+        if (pend) return pend;
+      }
+    }
+    break;
+  }
+
+  // 2) Saturday Minor Review itself ends at the end of a Juz
+  const minSegs = (!r?.minSkipped && !r?.minIsPages && !(Array.isArray(r?.minSardJuzIds) && r.minSardJuzIds.length))
+    ? getSegments(r, "min") : [];
+  if (minSegs.length) {
+    const compMinJuz = detectCompletedJuz(minSegs, dir);
+    if (compMinJuz) {
+      const pend = checkJuzPending(compMinJuz, "sard");
+      if (pend) return pend;
+    }
+  }
+  return null;
+}
+
 function computeDefaultSatRecSegments(h, s, st, r) {
   if (!h || !s || !st || st.track === "rashidi") return [];
+  // v195: Never auto-suggest the next Juz if student still has a pending Sard or Sabr!
+  if (getStudentPendingSardSabrForSat(h, s, st, r)) return [];
   const dir = st.direction || h.defaultDir || "desc";
   const pace = Number(st.pace) || 0.5;
   const minSegs = (!r?.minSkipped && !r?.minIsPages && !(Array.isArray(r?.minSardJuzIds) && r.minSardJuzIds.length))
     ? getSegments(r, "min") : [];
   if (minSegs.length) {
     const lastM = minSegs[minSegs.length - 1];
-    const nxtM = computeNextHomework(lastM.surahId, lastM.from, lastM.to, "", dir, pace);
-    if (nxtM?.hwSurahId) {
-      return [{ surahId: String(nxtM.hwSurahId), from: nxtM.hwFrom, to: nxtM.hwTo }, ...(nxtM.hwExtras || [])];
+    if (!detectCompletedJuz([lastM], dir)) {
+      const nxtM = computeNextHomework(lastM.surahId, lastM.from, lastM.to, "", dir, pace);
+      if (nxtM?.hwSurahId) {
+        return [{ surahId: String(nxtM.hwSurahId), from: nxtM.hwFrom, to: nxtM.hwTo }, ...(nxtM.hwExtras || [])];
+      }
     }
   }
   const prevDaily = (h.sessions || []).filter(x => x && x.type === "daily" && !x.noClass && x.date && x.date < s.date).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
   for (const ps of prevDaily) {
     const pr = ps.records?.[st.id];
     if (!pr) continue;
+    if (pr.hwSardJuz || pr.hwSabrJuz) return [];
     const hwSegs = getSegments(pr, "hw");
     if (hwSegs.length) return hwSegs.map(x => ({ ...x }));
     const recSegs = getSegments(pr, "rec");
     if (recSegs.length) {
       if (pr.recEval && pr.recEval !== "إعادة") {
         const l = recSegs[recSegs.length - 1];
+        if (detectCompletedJuz([l], dir)) return [];
         const nxt = computeNextHomework(l.surahId, l.from, l.to, "", dir, pace);
         if (nxt?.hwSurahId) return [{ surahId: String(nxt.hwSurahId), from: nxt.hwFrom, to: nxt.hwTo }, ...(nxt.hwExtras || [])];
       }
@@ -19202,6 +19290,13 @@ function openSatRecSetup(studentId) {
   const r = getStudentRecord(s, studentId);
   const existing = getSegments(r, "satRec");
   if (!existing.length) {
+    const pendingSS = getStudentPendingSardSabrForSat(h, s, st, r);
+    if (pendingSS) {
+      const actLbl = pendingSS.kind === "sabr" ? "سبر" : "سرد";
+      showToast(`⚠️ على ${st.name} ${actLbl} ${formatJuzCompactLabel(pendingSS.juz)} أولاً — اختر السورة يدوياً إذا أردت التجاوز`);
+      openSurahPicker(studentId, "satRec");
+      return;
+    }
     const defSegs = computeDefaultSatRecSegments(h, s, st, r);
     if (defSegs.length) {
       captureUndoSnapshot(studentId);
@@ -19278,8 +19373,13 @@ function extendSatRecTodayQuick(studentId, addPages = 0.5) {
   const segs = getSegments(r, "satRec");
   if (!segs.length) { openSurahPicker(studentId, "satRec"); return; }
   const dir = st.direction || h.defaultDir || "desc";
-  const ext = extendSegmentsByHalfPage(segs, dir, addPages);
-  if (!ext) { showToast("بلغ الطالب نهاية المصحف في هذا الاتجاه"); return; }
+  const ext = extendSegmentsByHalfPage(segs, dir, addPages, true);
+  if (!ext) {
+    showToast(_lastExtendJuzBlocked
+      ? `⚠️ أتمّ ${st.name} ${formatJuzCompactLabel(_lastExtendJuzBlocked)} — عليه سرد وسبر الجزء أولاً قبل الانتقال للجزء التالي`
+      : "بلغ الطالب نهاية المصحف في هذا الاتجاه");
+    return;
+  }
   r.satRecSurahId = ext[0].surahId; r.satRecFrom = ext[0].from; r.satRecTo = ext[0].to; r.satRecExtras = ext.slice(1);
   r.satRecPages = calcSegmentsPages(ext);
   reconcileSatRecEvalAfterRangeChange(h, s, st, r, false);
@@ -21509,7 +21609,7 @@ function stepMinHalfPageQuick(studentId, deltaPages) {
   if (!segs.length) { openSurahPicker(studentId, "min"); return; }
   const dir = st.direction || h.defaultDir || "desc";
   const nextSegs = deltaPages > 0
-    ? extendSegmentsByHalfPage(segs, dir, Math.abs(deltaPages))
+    ? extendSegmentsByHalfPage(segs, dir, Math.abs(deltaPages), false)
     : shrinkSegmentsByHalfPage(segs, Math.abs(deltaPages));
   if (!nextSegs || !nextSegs.length) return;
   r.minSurahId = nextSegs[0].surahId;
@@ -21538,8 +21638,13 @@ function extendRecTodayQuick(studentId, addPages = 0.5) {
   }
   const _recSnap = captureRecEvalStateBeforeRangeChange(h, st, r);
   const dir = st.direction || h.defaultDir || "desc";
-  const extendedRec = extendSegmentsByHalfPage(recSegs, dir, addPages);
-  if (!extendedRec) { showToast("بلغ الطالب نهاية المصحف في هذا الاتجاه"); return; }
+  const extendedRec = extendSegmentsByHalfPage(recSegs, dir, addPages, true);
+  if (!extendedRec) {
+    showToast(_lastExtendJuzBlocked
+      ? `⚠️ أتمّ ${st.name} ${formatJuzCompactLabel(_lastExtendJuzBlocked)} — عليه سرد وسبر الجزء أولاً قبل الانتقال للجزء التالي`
+      : "بلغ الطالب نهاية المصحف في هذا الاتجاه");
+    return;
+  }
   r.recSurahId = extendedRec[0].surahId;
   r.recFrom = extendedRec[0].from;
   r.recTo = extendedRec[0].to;
@@ -23258,7 +23363,10 @@ function advanceAfterEval(studentId, ev) {
   return true;
 }
 
-function extendSegmentsByHalfPage(segs, direction = "desc", addPages = 0.5) {
+let _lastExtendJuzBlocked = null;
+
+function extendSegmentsByHalfPage(segs, direction = "desc", addPages = 0.5, stopAtJuzEnd = true) {
+  _lastExtendJuzBlocked = null;
   if (!Array.isArray(segs) || !segs.length) return null;
   const out = segs.map(x => ({
     surahId: String(x.surahId),
@@ -23270,29 +23378,65 @@ function extendSegmentsByHalfPage(segs, direction = "desc", addPages = 0.5) {
   if (!sLast) return null;
 
   let remToAdd = Math.max(0.25, Number(addPages) || 0.5);
+  const originJuz = getJuzAtPage(getPageForSurahAyah(sLast.id, last.to));
 
-  if (last.to < sLast.a) {
-    const remSurahPg = calcRangePages(sLast.id, last.to + 1, sLast.a);
+  // v195: Strictly block jumping into the NEXT Juz when already at a Juz end (e.g. الملك 30 -> التحريم, النبأ 40 -> المرسلات, البقرة 141 -> 142)
+  if (stopAtJuzEnd) {
+    const doneJuz = detectCompletedJuz([last], direction);
+    if (doneJuz) {
+      _lastExtendJuzBlocked = doneJuz;
+      return null;
+    }
+    if (direction === "desc" && originJuz && sLast.id === originJuz.startSurah && last.to >= sLast.a) {
+      _lastExtendJuzBlocked = originJuz;
+      return null;
+    }
+    if (direction === "asc" && originJuz && sLast.id === originJuz.endSurah && last.to >= originJuz.endAyah) {
+      _lastExtendJuzBlocked = originJuz;
+      return null;
+    }
+  }
+
+  const isAscJuzEndSurah = stopAtJuzEnd && direction === "asc" && originJuz && sLast.id === originJuz.endSurah && last.to < originJuz.endAyah;
+  const maxAyahCap = isAscJuzEndSurah ? Math.min(sLast.a, originJuz.endAyah) : sLast.a;
+
+  if (last.to < maxAyahCap) {
+    const remSurahPg = calcRangePages(sLast.id, last.to + 1, maxAyahCap);
     if (remSurahPg <= remToAdd * 1.18) {
-      last.to = sLast.a;
+      last.to = maxAyahCap;
       remToAdd = Math.max(0, remToAdd - remSurahPg);
-      if (remToAdd >= 0.25 && !detectCompletedJuz([{ surahId: String(sLast.id), from: last.from, to: sLast.a }], direction)) {
-        const spill = computeNextHomework(sLast.id, last.from, sLast.a, "", direction, remToAdd);
+      const hitJuzEndNow = stopAtJuzEnd && (
+        Boolean(detectCompletedJuz([{ surahId: String(sLast.id), from: last.from, to: last.to }], direction)) ||
+        (direction === "desc" && originJuz && sLast.id === originJuz.startSurah && last.to >= sLast.a) ||
+        (isAscJuzEndSurah && last.to >= originJuz.endAyah)
+      );
+      if (remToAdd >= 0.25 && !hitJuzEndNow) {
+        const spill = computeNextHomework(sLast.id, last.from, last.to, "", direction, remToAdd);
         if (spill && spill.hwSurahId) {
-          out.push({ surahId: String(spill.hwSurahId), from: spill.hwFrom, to: spill.hwTo });
-          (spill.hwExtras || []).forEach(ex => out.push({ surahId: String(ex.surahId), from: ex.from, to: ex.to }));
+          const spillJuz = getJuzAtPage(getPageForSurahAyah(Number(spill.hwSurahId), spill.hwFrom || 1));
+          if (!stopAtJuzEnd || !originJuz || !spillJuz || spillJuz.id === originJuz.id) {
+            out.push({ surahId: String(spill.hwSurahId), from: spill.hwFrom, to: spill.hwTo });
+            (spill.hwExtras || []).forEach(ex => out.push({ surahId: String(ex.surahId), from: ex.from, to: ex.to }));
+          }
         }
       }
       return out;
     } else {
-      last.to = getEndAyahByExactMushafPages(sLast.id, last.to + 1, remToAdd);
+      last.to = Math.min(maxAyahCap, getEndAyahByExactMushafPages(sLast.id, last.to + 1, remToAdd));
       return out;
     }
   }
 
-  // Already at end of last surah: keep existing segments and append +0.5 page from next surah
+  // Already at end of last surah (and NOT at a Juz boundary): keep existing segments and append +0.5 page from next surah
   const nxt = computeNextHomework(sLast.id, last.from, sLast.a, "", direction, remToAdd);
   if (!nxt || !nxt.hwSurahId) return null;
+  if (stopAtJuzEnd && originJuz) {
+    const nxtJuz = getJuzAtPage(getPageForSurahAyah(Number(nxt.hwSurahId), nxt.hwFrom || 1));
+    if (nxtJuz && nxtJuz.id !== originJuz.id) {
+      _lastExtendJuzBlocked = originJuz;
+      return null;
+    }
+  }
   if (String(nxt.hwSurahId) === String(last.surahId)) {
     last.to = Math.max(last.to, parseArabicNum(nxt.hwTo, sLast.a));
   } else {
@@ -23314,9 +23458,14 @@ function quickNextAyahStep(studentId) {
 
   // If student is already evaluated and has a Next Homework set, ADD +½ page directly onto that homework!
   const hwSegs = getSegments(r, "hw");
-  if (r.recEval && !r.hwSabrJuz && hwSegs.length) {
-    const extendedHw = extendSegmentsByHalfPage(hwSegs, dir, 0.5);
-    if (!extendedHw) { showToast("بلغ الطالب نهاية المصحف في هذا الاتجاه"); return; }
+  if (r.recEval && !r.hwSabrJuz && !r.hwSardJuz && hwSegs.length) {
+    const extendedHw = extendSegmentsByHalfPage(hwSegs, dir, 0.5, true);
+    if (!extendedHw) {
+      showToast(_lastExtendJuzBlocked
+        ? `⚠️ أتمّ ${st.name} ${formatJuzCompactLabel(_lastExtendJuzBlocked)} — عليه سرد وسبر الجزء أولاً قبل الانتقال للجزء التالي`
+        : "بلغ الطالب نهاية المصحف في هذا الاتجاه");
+      return;
+    }
     r.hwSurahId = extendedHw[0].surahId;
     r.hwFrom = extendedHw[0].from;
     r.hwTo = extendedHw[0].to;
@@ -23332,8 +23481,13 @@ function quickNextAyahStep(studentId) {
   const recSegs = getSegments(r, "rec");
   if (!recSegs.length) { showToast("اختر سورة للطالب أولاً"); return; }
   const _recSnap = captureRecEvalStateBeforeRangeChange(h, st, r);
-  const extendedRec = extendSegmentsByHalfPage(recSegs, dir, 0.5);
-  if (!extendedRec) { showToast("بلغ الطالب نهاية المصحف في هذا الاتجاه"); return; }
+  const extendedRec = extendSegmentsByHalfPage(recSegs, dir, 0.5, true);
+  if (!extendedRec) {
+    showToast(_lastExtendJuzBlocked
+      ? `⚠️ أتمّ ${st.name} ${formatJuzCompactLabel(_lastExtendJuzBlocked)} — عليه سرد وسبر الجزء أولاً قبل الانتقال للجزء التالي`
+      : "بلغ الطالب نهاية المصحف في هذا الاتجاه");
+    return;
+  }
   r.recSurahId = extendedRec[0].surahId;
   r.recFrom = extendedRec[0].from;
   r.recTo = extendedRec[0].to;
@@ -39096,7 +39250,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v194";
+const TIBYAN_APP_VERSION = "v195";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
