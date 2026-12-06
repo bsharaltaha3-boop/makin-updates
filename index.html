@@ -4460,7 +4460,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v197</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v198</span>
         </button>
       </div>
     </div>
@@ -10612,6 +10612,32 @@ function savePointsPastAdjustmentsUI() {
   renderStats();
   renderProgramsModalBody();
   showToast("✓ تم حفظ نقاط الجلسات الماضية ودمجها في الدورة الحالية ⭐");
+}
+
+function onPointsPastSearchInput(val) {
+  const nextVal = String(val || "");
+  window._ptsPastSearch = nextVal;
+  _searchPollLast = nextVal;
+  const clrBtn = document.getElementById("ptsPastSearchClear");
+  if (clrBtn) clrBtn.style.display = nextVal ? "inline-flex" : "none";
+  const wrap = document.getElementById("ptsPastListWrap");
+  if (!wrap) return;
+  const cards = wrap.querySelectorAll(".pts-past-card[data-pts-name]");
+  const nq = normalizeSearchArabic(nextVal);
+  let vis = 0;
+  for (let i = 0; i < cards.length; i++) {
+    const match = !nq || matchesArabicQuery(cards[i].dataset.ptsName || "", nq);
+    cards[i].style.display = match ? "" : "none";
+    if (match) vis++;
+  }
+  const emptyEl = document.getElementById("ptsPastSearchEmpty");
+  if (emptyEl) emptyEl.style.display = vis === 0 ? "block" : "none";
+}
+
+function clearPointsPastSearch() {
+  const inp = document.getElementById("ptsPastSearchInput");
+  if (inp) { inp.value = ""; inp.focus(); }
+  onPointsPastSearchInput("");
 }
 
 async function togglePointsMode() {
@@ -29218,16 +29244,16 @@ function renderProgramsModalBody() {
       `;
     } else if (subTab === "past") {
       const searchQ = normalizeSearchArabic(window._ptsPastSearch || "");
-      const filteredSt = h.students
-        .map((st, idx) => ({ st, idx }))
-        .filter(x => !searchQ || matchesArabicQuery(normalizeSearchArabic(x.st.name), searchQ));
-
-      const pastCardsHtml = filteredSt.length
-        ? filteredSt.map(({ st, idx }) => {
+      let pastVisibleCnt = 0;
+      const pastCardsHtml = h.students.length
+        ? h.students.map((st, idx) => {
+            const normName = normalizeSearchArabic(st.name);
+            const isMatch = !searchQ || matchesArabicQuery(normName, searchQ);
+            if (isMatch) pastVisibleCnt++;
             const pv = getStudentPastPoints(h, st.id);
             const curTot = cycMap[st.id] || 0;
             const liveSessionsPts = Math.max(0, curTot - pv);
-            return `<div class="pts-past-card">
+            return `<div class="pts-past-card" data-pts-name="${escapeHtml(normName)}" style="${isMatch ? '' : 'display:none;'}">
               <div class="pts-pc-top">
                 <div class="pts-pc-name">${idx + 1}. ${escapeHtml(st.name)}</div>
                 <span class="badge ${curTot > 0 ? 'b-green' : 'b-slate'}" id="ptsPastSum_${st.id}" data-live="${liveSessionsPts}">الإجمالي: ${curTot}</span>
@@ -29240,8 +29266,8 @@ function renderProgramsModalBody() {
                 <button type="button" class="clr-btn" onclick="stepStudentPastPoints('${st.id}', 0)">تصفير</button>
               </div>
             </div>`;
-          }).join("")
-        : `<div style="text-align:center; padding:14px; font-size:12px; color:var(--ink-500);">${h.students.length ? "لا يوجد طالب مطابق للبحث" : "أضف طلاباً للحلقة أولاً"}</div>`;
+          }).join("") + `<div id="ptsPastSearchEmpty" style="text-align:center; padding:14px; font-size:12px; color:var(--ink-500); display:${pastVisibleCnt ? 'none' : 'block'};">لا يوجد طالب مطابق للبحث</div>`
+        : `<div style="text-align:center; padding:14px; font-size:12px; color:var(--ink-500);">أضف طلاباً للحلقة أولاً</div>`;
 
       subBodyHtml = `
         <div class="pts-guide-hint">
@@ -29250,10 +29276,12 @@ function renderProgramsModalBody() {
         <div class="field" style="margin-bottom:7px;">
           <input type="text" id="ptsPastNoteInput" value="${escapeHtml(pc.pastNote || '')}" placeholder="ملاحظة اختيارية (مثال: نقاط أول 4 جلسات قبل التطبيق)..." style="padding:7px 10px; font-size:12px;">
         </div>
-        ${h.students.length > 5 ? `<div class="field" style="margin-bottom:7px;">
-          <input type="text" value="${escapeHtml(window._ptsPastSearch || '')}" placeholder="🔍 بحث سريع باسم الطالب..." style="padding:7px 10px; font-size:12px;" oninput="window._ptsPastSearch=this.value; renderProgramsModalBody();">
+        ${h.students.length > 5 ? `<div class="qa-search-row" style="margin-bottom:7px;">
+          <span class="qa-search-ico" aria-hidden="true">🔍</span>
+          <input type="text" id="ptsPastSearchInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="${escapeHtml(window._ptsPastSearch || '')}" placeholder="بحث سريع باسم الطالب..." onfocus="startSearchInputWatch(this, onPointsPastSearchInput)" onblur="stopSearchInputWatch()" oninput="onPointsPastSearchInput(this.value)" oncompositionend="onPointsPastSearchInput(this.value)" onchange="onPointsPastSearchInput(this.value)">
+          <button type="button" id="ptsPastSearchClear" class="qa-search-clr" style="display:${window._ptsPastSearch ? 'inline-flex' : 'none'};" onclick="clearPointsPastSearch()" aria-label="مسح البحث">×</button>
         </div>` : ''}
-        <div class="pts-past-list" style="max-height:255px; padding:6px;">${pastCardsHtml}</div>
+        <div class="pts-past-list" id="ptsPastListWrap" style="max-height:255px; padding:6px;">${pastCardsHtml}</div>
         <button type="button" class="btn btn-primary" style="width:100%; padding:10px;" onclick="savePointsPastAdjustmentsUI()">✓ حفظ نقاط الجلسات الماضية</button>
       `;
     } else {
@@ -37152,9 +37180,39 @@ function setMonthlyPlanFilter(f) {
   syncAllMonthlyPlanViews();
 }
 
+function applyMonthlyPlanSearchFilterDOM() {
+  const nq = normalizeSearchArabic(_mpSearchVal);
+  const hosts = [document.getElementById("mpModalBody"), document.getElementById("mpInlineHost")];
+  hosts.forEach(host => {
+    if (!host) return;
+    const inp = host.querySelector(".mp-search-inp");
+    if (inp && document.activeElement !== inp && inp.value !== _mpSearchVal) inp.value = _mpSearchVal;
+    const clr = host.querySelector(".mp-search-clr");
+    if (clr) clr.style.display = _mpSearchVal ? "inline-flex" : "none";
+    const cards = host.querySelectorAll("[data-mp-name]");
+    if (!cards.length) return;
+    let vis = 0;
+    for (let i = 0; i < cards.length; i++) {
+      const match = !nq || matchesArabicQuery(cards[i].dataset.mpName || "", nq);
+      cards[i].style.display = match ? "" : "none";
+      if (match) vis++;
+    }
+    const emptyEl = host.querySelector(".mp-search-empty");
+    if (emptyEl) emptyEl.style.display = vis === 0 ? "block" : "none";
+  });
+}
+
 function onMonthlyPlanSearchInput(val) {
-  _mpSearchVal = String(val || "");
-  syncAllMonthlyPlanViews();
+  const nextVal = String(val || "");
+  _mpSearchVal = nextVal;
+  _searchPollLast = nextVal;
+  applyMonthlyPlanSearchFilterDOM();
+}
+
+function clearMonthlyPlanSearch(inpId) {
+  const inp = inpId ? document.getElementById(inpId) : null;
+  if (inp) { inp.value = ""; inp.focus(); }
+  onMonthlyPlanSearchInput("");
 }
 
 async function editStudentMonthlyGoalQuick(studentId) {
@@ -37288,7 +37346,7 @@ function renderMonthlyPlanContentInto(container, isInline = false) {
   const overallPct = sumTarget > 0 ? Math.round((sumAchCapped / sumTarget) * 100) : 0;
 
   const qNorm = normalizeSearchArabic(_mpSearchVal);
-  const matchesSearch = x => !qNorm || normalizeSearchArabic(x.st.name).includes(qNorm);
+  const matchesSearch = x => !qNorm || matchesArabicQuery(normalizeSearchArabic(x.st.name), qNorm);
 
   const inlineHeaderHtml = isInline ? `
     <div class="mp-inline-tabs">
@@ -37310,9 +37368,9 @@ function renderMonthlyPlanContentInto(container, isInline = false) {
       </button>
     </div>
     <div class="qa-search-row" style="margin-bottom:8px;">
-      <span class="qa-search-ico">🔍</span>
-      <input type="text" id="${searchInpId}" value="${escapeHtml(_mpSearchVal)}" placeholder="ابحث باسم الطالب..." oninput="onMonthlyPlanSearchInput(this.value)">
-      ${_mpSearchVal ? `<button type="button" class="qa-search-clr" onclick="onMonthlyPlanSearchInput('')">×</button>` : ''}
+      <span class="qa-search-ico" aria-hidden="true">🔍</span>
+      <input type="text" id="${searchInpId}" class="mp-search-inp" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="${escapeHtml(_mpSearchVal)}" placeholder="ابحث باسم الطالب..." onfocus="startSearchInputWatch(this, onMonthlyPlanSearchInput)" onblur="stopSearchInputWatch()" oninput="onMonthlyPlanSearchInput(this.value)" oncompositionend="onMonthlyPlanSearchInput(this.value)" onchange="onMonthlyPlanSearchInput(this.value)">
+      <button type="button" class="qa-search-clr mp-search-clr" style="display:${_mpSearchVal ? 'inline-flex' : 'none'};" onclick="clearMonthlyPlanSearch('${searchInpId}')" aria-label="مسح البحث">×</button>
     </div>`;
 
   const inlineFooterActions = isInline ? `
@@ -37323,7 +37381,7 @@ function renderMonthlyPlanContentInto(container, isInline = false) {
     </div>` : "";
 
   if (_mpActiveTab === "setup") {
-    const setupList = items.filter(matchesSearch);
+    let setupVisCount = 0;
     const bodyHtml = `
       ${inlineHeaderHtml}
       ${monthBarHtml}
@@ -37334,7 +37392,10 @@ function renderMonthlyPlanContentInto(container, isInline = false) {
         <button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="autoFillMonthlyGoalsFromPace()">⚡ توزيع تلقائي (${estSessions} أيام)</button>
         <button type="button" class="btn btn-soft btn-sm" style="width:100%;" onclick="copyPreviousMonthGoals()">📋 نسخ الشهر السابق</button>
       </div>
-      ${setupList.map((x, idx) => {
+      ${items.map((x, idx) => {
+        const normN = normalizeSearchArabic(x.st.name);
+        const isVis = matchesSearch(x);
+        if (isVis) setupVisCount++;
         const curPace = Number(x.st.track === "rashidi" ? (x.st.rashidiPace || 1) : (x.st.pace || 0.5));
         const perS = x.target > 0 ? Math.round((x.target / Math.max(1, estSessions)) * 10) / 10 : 0;
         const projStrip = x.target > 0 && x.planFromLabel !== "—"
@@ -37342,7 +37403,7 @@ function renderMonthlyPlanContentInto(container, isInline = false) {
                <span>📍 خطة ${formatNum(x.target)} ص: <b>${escapeHtml(x.planFromLabel)}</b> ← <b>${escapeHtml(x.planToLabel)}</b></span>
              </div>`
           : `<div style="font-size:11px; color:var(--ink-500); font-weight:700; margin-bottom:6px;">📍 آخر موضع: <b>${escapeHtml(x.planFromLabel)}</b></div>`;
-        return `<div class="mp-setup-card">
+        return `<div class="mp-setup-card" data-mp-name="${escapeHtml(normN)}" style="${isVis ? '' : 'display:none;'}">
           <div class="mp-setup-top">
             <span class="mp-st-name">${idx + 1}. ${escapeHtml(x.st.name)}</span>
             <div style="display:inline-flex; align-items:center; gap:4px; flex-shrink:0;">
@@ -37366,7 +37427,8 @@ function renderMonthlyPlanContentInto(container, isInline = false) {
               <button type="button" class="btn btn-soft btn-sm" style="padding:6px 9px; font-size:11.5px;" onclick="openStudentMonthlyPlanCardModal('${x.st.id}', _mpSelectedMonth, 'progress')">📊 المتابعة</button>
             </div>` : ''}
         </div>`;
-      }).join("") || `<div class="empty-state"><p>لا يوجد طلاب مطابقون للبحث.</p></div>`}
+      }).join("")}
+      <div class="empty-state mp-search-empty" style="display:${setupVisCount ? 'none' : 'block'};"><p>لا يوجد طلاب مطابقون للبحث.</p></div>
       ${withGoal.length ? `<button type="button" class="btn btn-primary" style="width:100%; margin-top:8px;" onclick="switchMonthlyPlanTab('track')">📊 عرض شاشة المتابعة (${withGoal.length} أهداف) ←</button>` : ''}
       ${inlineFooterActions}
     `;
@@ -37377,11 +37439,8 @@ function renderMonthlyPlanContentInto(container, isInline = false) {
   }
 
   // TAB: TRACKING & PROGRESS
-  const filtered = items.filter(x => {
-    if (!matchesSearch(x)) return false;
-    if (_mpFilterStatus === "all") return true;
-    return x.status === _mpFilterStatus;
-  });
+  const statusFiltered = items.filter(x => _mpFilterStatus === "all" || x.status === _mpFilterStatus);
+  let trackVisCount = 0;
 
   const bodyHtml = `
     ${inlineHeaderHtml}
@@ -37407,9 +37466,12 @@ function renderMonthlyPlanContentInto(container, isInline = false) {
         <p style="font-size:12px; margin-bottom:10px;">حدّد عدد الصفحات لكل طالب ليحسب التطبيق المسار تلقائياً ويوزّعه على أيام الدوام.</p>
         <button type="button" class="btn btn-primary btn-sm" onclick="switchMonthlyPlanTab('setup')">✏️ تحديد خطة الطلاب الآن</button>
       </div>
-    ` : filtered.map(x => {
+    ` : statusFiltered.map(x => {
+      const normN = normalizeSearchArabic(x.st.name);
+      const isVis = matchesSearch(x);
+      if (isVis) trackVisCount++;
       if (x.status === "unset") {
-        return `<div class="mp-card">
+        return `<div class="mp-card" data-mp-name="${escapeHtml(normN)}" style="${isVis ? '' : 'display:none;'}">
           <div class="mp-card-top" style="margin-bottom:0;">
             <span class="mp-st-name">${escapeHtml(x.st.name)}</span>
             <button type="button" class="lms-btn accent" onclick="editStudentMonthlyGoalQuick('${x.st.id}')">+ تحديد خطة</button>
@@ -37426,7 +37488,7 @@ function renderMonthlyPlanContentInto(container, isInline = false) {
         x.repeatDays > 0 ? `<span class="mp-fact-pill warn">🔁 إعادات: ${x.repeatDays}</span>` : ""
       ].filter(Boolean).join("");
 
-      return `<div class="mp-card st-${x.status}">
+      return `<div class="mp-card st-${x.status}" data-mp-name="${escapeHtml(normN)}" style="${isVis ? '' : 'display:none;'}">
         <div class="mp-card-top">
           <span class="mp-st-name">${escapeHtml(x.st.name)}</span>
           <div style="display:inline-flex; align-items:center; gap:4px; flex-shrink:0;">
@@ -37462,7 +37524,7 @@ function renderMonthlyPlanContentInto(container, isInline = false) {
           </div>
         </div>
       </div>`;
-    }).join("") || `<div class="empty-state"><p>لا يوجد طلاب في هذا التصنيف.</p></div>`}
+    }).join("") + `<div class="empty-state mp-search-empty" style="display:${trackVisCount ? 'none' : 'block'};"><p>لا يوجد طلاب في هذا التصنيف.</p></div>`}
     ${inlineFooterActions}
   `;
   container.innerHTML = isInline ? `<div class="mp-inline-shell">${bodyHtml}</div>` : bodyHtml;
@@ -40201,7 +40263,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v197";
+const TIBYAN_APP_VERSION = "v198";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -44675,7 +44737,7 @@ function _renderEliteMeetingEvalView(body, footer, room, canEdit) {
   if (!m) { _elSubView = "list"; renderEliteModal(); return; }
   const st = _computeEliteMeetingStats(room, m);
   const nq = normalizeSearchArabic(_elMeetingSearch);
-  const list = room.students.filter(s => !nq || matchesArabicQuery(normalizeSearchArabic(s.name), nq));
+  let meetVisCount = 0;
 
   body.innerHTML = `
     <div class="el-form-card accent-gold" style="padding:11px 12px;">
@@ -44697,7 +44759,11 @@ function _renderEliteMeetingEvalView(body, footer, room, canEdit) {
 
     <div class="el-form-card" style="padding:9px 10px;">
       <div style="display:flex; gap:6px; align-items:center;">
-        <input type="text" value="${escapeHtml(_elMeetingSearch)}" placeholder="بحث سريع باسم الشاب..." oninput="_elMeetingSearch=this.value; renderEliteModal();" style="flex:1; min-width:0; height:36px; padding:0 10px; border:1px solid var(--line-strong); border-radius:9px; background:var(--bg); color:var(--ink-900); font-size:12.5px; font-weight:700;">
+        <div class="qa-search-row" style="flex:1; min-width:0;">
+          <span class="qa-search-ico" aria-hidden="true">🔍</span>
+          <input type="text" id="elMeetSearchInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="${escapeHtml(_elMeetingSearch)}" placeholder="بحث سريع باسم الشاب..." onfocus="startSearchInputWatch(this, onEliteMeetingSearchInput)" onblur="stopSearchInputWatch()" oninput="onEliteMeetingSearchInput(this.value)" oncompositionend="onEliteMeetingSearchInput(this.value)" onchange="onEliteMeetingSearchInput(this.value)" style="height:36px; font-size:12.5px; font-weight:700;">
+          <button type="button" id="elMeetSearchClear" class="qa-search-clr" style="display:${_elMeetingSearch ? 'inline-flex' : 'none'};" onclick="clearEliteMeetingSearch()" aria-label="مسح البحث">×</button>
+        </div>
         ${canEdit ? `<button type="button" class="el-btn el-btn-sm el-btn-green" onclick="eliteMarkAllPresent()">${_elSvg("check")} الكل حاضر</button>` : ''}
       </div>
     </div>
@@ -44707,7 +44773,10 @@ function _renderEliteMeetingEvalView(body, footer, room, canEdit) {
         <h3>لم تُضف أسماء شباب النخبة بعد</h3>
         ${canEdit ? `<button type="button" class="el-btn el-btn-sm el-btn-navy" style="margin-top:9px;" onclick="_elSubView='list'; _elRoomTab='students'; renderEliteModal();">${_elSvg("plus")} إضافة أسماء الشباب</button>` : ''}
       </div>
-    ` : list.map((stu, idx) => {
+    ` : `<div id="elMeetListWrap">` + room.students.map((stu, idx) => {
+      const normN = normalizeSearchArabic(stu.name);
+      const isVis = !nq || matchesArabicQuery(normN, nq);
+      if (isVis) meetVisCount++;
       const ptsOn = isElitePointsEnabled(room);
       const r = m.records[stu.id] || {};
       const att = r.attendance || "";
@@ -44716,7 +44785,7 @@ function _renderEliteMeetingEvalView(body, footer, room, canEdit) {
       const isAbs = att === "غياب مبرر" || att === "غياب غير مبرر";
       const cardCls = att === "حاضر" ? "att-pres" : (att === "متأخر" ? "att-late" : (att === "غياب مبرر" ? "att-exc" : (att === "غياب غير مبرر" ? "att-abs" : "")));
       return `
-        <div class="el-eval-card ${cardCls}">
+        <div class="el-eval-card ${cardCls}" data-el-name="${escapeHtml(normN)}" style="${isVis ? '' : 'display:none;'}">
           <div class="el-eval-top">
             <span class="el-eval-name">${idx + 1}. ${escapeHtml(stu.name)}</span>
             ${(ptsOn && pts > 0) ? `<span class="badge b-green">${pts} نقطة</span>` : ''}
@@ -44742,7 +44811,7 @@ function _renderEliteMeetingEvalView(body, footer, room, canEdit) {
               </div>` : ''}
           </div>
         </div>`;
-    }).join("")}
+    }).join("") + `<div id="elMeetSearchEmpty" class="empty-state" style="padding:18px 10px; display:${meetVisCount ? 'none' : 'block'};"><p>لا يوجد شاب مطابق للبحث.</p></div></div>`}
   `;
 
   footer.style.display = "flex";
@@ -44987,9 +45056,61 @@ function _computeEliteStudentSummary(room, stId, meetingsList = null) {
   return { totalMeetings, pres, late, exc, abs, totalAbs: exc + abs, pts, topInt, vgood, pct, logs };
 }
 
+function onEliteMeetingSearchInput(val) {
+  const nextVal = String(val || "");
+  _elMeetingSearch = nextVal;
+  _searchPollLast = nextVal;
+  const clr = document.getElementById("elMeetSearchClear");
+  if (clr) clr.style.display = nextVal ? "inline-flex" : "none";
+  const wrap = document.getElementById("elMeetListWrap");
+  if (!wrap) return;
+  const cards = wrap.querySelectorAll(".el-eval-card[data-el-name]");
+  const nq = normalizeSearchArabic(nextVal);
+  let vis = 0;
+  for (let i = 0; i < cards.length; i++) {
+    const match = !nq || matchesArabicQuery(cards[i].dataset.elName || "", nq);
+    cards[i].style.display = match ? "" : "none";
+    if (match) vis++;
+  }
+  const emptyEl = document.getElementById("elMeetSearchEmpty");
+  if (emptyEl) emptyEl.style.display = vis === 0 ? "block" : "none";
+}
+
+function clearEliteMeetingSearch() {
+  const inp = document.getElementById("elMeetSearchInput");
+  if (inp) { inp.value = ""; inp.focus(); }
+  onEliteMeetingSearchInput("");
+}
+
+function onEliteStudentsSearchInput(val) {
+  const nextVal = String(val || "");
+  _elStudentsSearch = nextVal;
+  _searchPollLast = nextVal;
+  const clr = document.getElementById("elStuSearchClear");
+  if (clr) clr.style.display = nextVal ? "inline-flex" : "none";
+  const wrap = document.getElementById("elStuListWrap");
+  if (!wrap) return;
+  const cards = wrap.querySelectorAll(".el-sarh-card[data-el-name]");
+  const nq = normalizeSearchArabic(nextVal);
+  let vis = 0;
+  for (let i = 0; i < cards.length; i++) {
+    const match = !nq || matchesArabicQuery(cards[i].dataset.elName || "", nq);
+    cards[i].style.display = match ? "" : "none";
+    if (match) vis++;
+  }
+  const emptyEl = document.getElementById("elStuSearchEmpty");
+  if (emptyEl) emptyEl.style.display = vis === 0 ? "block" : "none";
+}
+
+function clearEliteStudentsSearch() {
+  const inp = document.getElementById("elStuSearchInput");
+  if (inp) { inp.value = ""; inp.focus(); }
+  onEliteStudentsSearchInput("");
+}
+
 function _renderEliteStudentsTab(body, room, canEdit) {
   const nq = normalizeSearchArabic(_elStudentsSearch);
-  const list = room.students.filter(s => !nq || matchesArabicQuery(normalizeSearchArabic(s.name), nq));
+  let stuVisCount = 0;
   const activeHal = getActiveHalaqa();
   const canImportFromHal = Boolean(canEdit && activeHal && activeHal.students && activeHal.students.length);
 
@@ -45007,13 +45128,20 @@ function _renderEliteStudentsTab(body, room, canEdit) {
       </div>` : ''}
 
     <div class="el-form-card" style="padding:8px 10px;">
-      <input type="text" value="${escapeHtml(_elStudentsSearch)}" placeholder="بحث باسم الشاب..." oninput="_elStudentsSearch=this.value; renderEliteModal();" style="width:100%; height:36px; padding:0 10px; border:1px solid var(--line-strong); border-radius:9px; background:var(--bg); color:var(--ink-900); font-size:12.5px; font-weight:700;">
+      <div class="qa-search-row">
+        <span class="qa-search-ico" aria-hidden="true">🔍</span>
+        <input type="text" id="elStuSearchInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" value="${escapeHtml(_elStudentsSearch)}" placeholder="بحث باسم الشاب..." onfocus="startSearchInputWatch(this, onEliteStudentsSearchInput)" onblur="stopSearchInputWatch()" oninput="onEliteStudentsSearchInput(this.value)" oncompositionend="onEliteStudentsSearchInput(this.value)" onchange="onEliteStudentsSearchInput(this.value)" style="height:36px; font-size:12.5px; font-weight:700;">
+        <button type="button" id="elStuSearchClear" class="qa-search-clr" style="display:${_elStudentsSearch ? 'inline-flex' : 'none'};" onclick="clearEliteStudentsSearch()" aria-label="مسح البحث">×</button>
+      </div>
     </div>
 
-    ${list.length ? list.map((stu, idx) => {
+    ${room.students.length ? `<div id="elStuListWrap">` + room.students.map((stu, idx) => {
+      const normN = normalizeSearchArabic(stu.name);
+      const isVis = !nq || matchesArabicQuery(normN, nq);
+      if (isVis) stuVisCount++;
       const s = _computeEliteStudentSummary(room, stu.id);
       return `
-        <div class="el-sarh-card" style="cursor:default; border-right-color:${s.pct >= 75 ? 'var(--green)' : '#142a46'};">
+        <div class="el-sarh-card" data-el-name="${escapeHtml(normN)}" style="cursor:default; border-right-color:${s.pct >= 75 ? 'var(--green)' : '#142a46'};${isVis ? '' : ' display:none;'}">
           <span class="el-stu-avatar">${idx + 1}</span>
           <div class="el-sarh-info" style="cursor:pointer;" onclick="_elActiveStudentId='${stu.id}'; _elSubView='student'; renderEliteModal();">
             <div class="el-sarh-name">${escapeHtml(stu.name)}</div>
@@ -45024,7 +45152,7 @@ function _renderEliteStudentsTab(body, room, canEdit) {
             ${canEdit ? `<button type="button" class="el-btn el-btn-icon el-btn-danger" style="width:30px; height:30px;" onclick="eliteDeleteStudent('${stu.id}')" title="حذف">${_elSvg("trash")}</button>` : ''}
           </div>
         </div>`;
-    }).join("") : `<div class="empty-state" style="padding:22px 10px;"><h3>لا يوجد شباب مسجّلون بعد</h3></div>`}
+    }).join("") + `<div id="elStuSearchEmpty" class="empty-state" style="padding:18px 10px; display:${stuVisCount ? 'none' : 'block'};"><p>لا يوجد شاب مطابق للبحث.</p></div></div>` : `<div class="empty-state" style="padding:22px 10px;"><h3>لا يوجد شباب مسجّلون بعد</h3></div>`}
   `;
 }
 
