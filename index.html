@@ -3881,6 +3881,31 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
 .st-util-btn{padding:0 6px;font-size:11px}
 }
 
+/* MAKIN v199: TATHBIT (CONSOLIDATION) MODE — CLEAN INSTITUTIONAL STYLING */
+.stm-tathbit-card{background:var(--bg);border:1.5px solid var(--line);border-right:4px solid #b8912e;border-radius:12px;padding:9px 10px;margin:9px 0 10px;transition:background 0.16s ease,border-color 0.16s ease}
+.stm-tathbit-card.is-on{background:#fdfaf2;border-color:rgba(184,134,11,0.42);border-right-color:#b8912e}
+[data-theme="dark"] .stm-tathbit-card.is-on{background:#231e12;border-color:rgba(212,169,72,0.42)}
+.stm-tathbit-top{width:100%;border:none;background:transparent;padding:0;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;text-align:right;color:var(--ink-900)}
+.stm-tathbit-ttl{font-size:12.6px;font-weight:800;color:var(--ink-900);display:flex;align-items:center;gap:6px;line-height:1.3}
+.stm-tathbit-ttl .mk-ico{width:15px;height:15px;color:#b8912e;flex-shrink:0}
+.stm-tathbit-sub{font-size:10.8px;font-weight:600;color:var(--ink-500);margin-top:2px;line-height:1.4}
+.stm-tathbit-body{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line-strong)}
+.stm-tathbit-row{display:flex;align-items:center;gap:6px;margin-bottom:7px}
+.stm-tathbit-row select{flex:1;min-width:0;height:36px;padding:0 9px;border:1.5px solid var(--line-strong);border-radius:9px;background:var(--white);color:var(--ink-900);font-size:12.5px;font-weight:800}
+.stm-tathbit-hint{font-size:11px;font-weight:700;color:#7a5308;background:#f8ecc9;border-radius:8px;padding:6px 8px;line-height:1.5}
+[data-theme="dark"] .stm-tathbit-hint{color:#f4d98d;background:rgba(212,169,72,0.16)}
+.mem-hint-tag.tathbit{background:#fef7e0;color:#8a5e10;border:1px solid #e6c66b}
+[data-theme="dark"] .mem-hint-tag.tathbit{background:#2b2412;color:#f4d274;border-color:#6b5317}
+.es-card.es-sec-rec.is-tathbit{background:#fdfaf2!important;border-color:rgba(184,134,11,0.34)!important;border-right-color:#b8912e!important}
+.es-card.es-sec-rec.is-tathbit .es-sec-pill{background:#f8ecc9!important;color:#7a5308!important;border-color:rgba(184,134,11,0.35)!important}
+.es-card.es-sec-rec.is-tathbit .es-rec-box{border-color:rgba(184,134,11,0.28)!important;border-right-color:#b8912e!important}
+.es-card.es-sec-rec.is-tathbit .es-rec-pg-badge{background:#b8912e!important;border-color:#b8912e!important;color:#ffffff!important}
+[data-theme="dark"] .es-card.es-sec-rec.is-tathbit{background:#221e13!important;border-color:rgba(212,169,72,0.36)!important;border-right-color:#d4a948!important}
+[data-theme="dark"] .es-card.es-sec-rec.is-tathbit .es-sec-pill{background:rgba(212,169,72,0.2)!important;color:#f4d98d!important;border-color:rgba(212,169,72,0.38)!important}
+[data-theme="dark"] .es-card.es-sec-rec.is-tathbit .es-rec-box{background:#2b2516!important;border-color:rgba(212,169,72,0.3)!important;border-right-color:#d4a948!important}
+.rep-tathbit-badge{display:inline-block;background:#fef7e0;color:#7a5308;border:1px solid #d4a948;border-right:3px solid #b8912e;border-radius:5px;padding:1px 6px;font-size:10.5px;font-weight:800;line-height:1.25;margin-left:4px;margin-bottom:2px;vertical-align:middle;white-space:nowrap}
+#hdExportStage .rep-tathbit-badge{font-size:11.2px!important;padding:1.5px 7px!important;border-width:1px!important;border-right-width:3.5px!important;line-height:1.24!important}
+
 </style>
 </head>
 <body>
@@ -4460,7 +4485,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v198</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v199</span>
         </button>
       </div>
     </div>
@@ -5234,6 +5259,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     <input type="hidden" id="stMinorWeeksInput" value="1">
     <input type="hidden" id="stTrackInput" value="quran">
     <input type="hidden" id="stExtraMemJuzInput" value="">
+    <input type="hidden" id="stTathbitModeInput" value="0">
 
     <div class="stm-tabs-bar" style="margin:8px 12px 0; flex-shrink:0; grid-template-columns:repeat(5, minmax(0, 1fr));">
       <button type="button" class="stm-tab-btn on" id="stmTabBtn_info" onclick="setStudentModalTab('info')"><span class="stb-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-users"/></svg></span><span class="stb-lbl">البيانات</span></button>
@@ -5338,6 +5364,25 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
               <button type="button" class="stm-choice-btn" id="stmPace_3" onclick="setStModalChoice('pace',3)">3 ص</button>
               <button type="button" class="stm-choice-btn" id="stmPace_4" onclick="setStModalChoice('pace',4)">4 ص</button>
               <button type="button" class="stm-choice-btn" id="stmPace_5" onclick="setStModalChoice('pace',5)">5 ص</button>
+            </div>
+          </div>
+
+          <div class="stm-tathbit-card" id="stmTathbitCard">
+            <button type="button" class="stm-tathbit-top" onclick="toggleStModalTathbitMode()">
+              <div style="min-width:0; flex:1;">
+                <div class="stm-tathbit-ttl"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg><span>وضع التثبيت (إعادة تثبيت جزء)</span></div>
+                <div class="stm-tathbit-sub" id="stmTathbitSub">فعّله إذا تعثّر الطالب بسبر جزء وتريد إعادته مراجعةً لا حفظاً</div>
+              </div>
+              <span class="m-switch" id="stmTathbitSwitch" aria-hidden="true"></span>
+            </button>
+            <div class="stm-tathbit-body" id="stmTathbitBody" style="display:none;">
+              <div class="stm-tathbit-row">
+                <select id="stTathbitJuzSelect" onchange="onStModalTathbitJuzChange()"></select>
+                <button type="button" class="btn btn-soft btn-sm" style="height:36px; flex-shrink:0;" onclick="applyStModalTathbitStartSurah()">ابدأ من أول الجزء</button>
+              </div>
+              <div class="stm-tathbit-hint">
+                ✓ تُزال صفحات هذا الجزء في الشهر الحالي من «الحفظ» وتُحسب تلقائياً <b>مراجعة</b> بنقاط المراجعة، ويُزال الجزء من المحفوظ حتى ينجح الطالب بسبره.
+              </div>
             </div>
           </div>
 
@@ -7830,6 +7875,246 @@ function buildConciseRecNote(ev, opts = {}) {
 }
 
 
+// ==================== MAKIN v199: TATHBIT (CONSOLIDATION) MODE ENGINE ====================
+function isStudentInTathbitMode(st) {
+  return Boolean(st && st.track !== "rashidi" && st.tathbitMode && Number(st.tathbitJuzId) >= 1 && Number(st.tathbitJuzId) <= 30);
+}
+
+function getTathbitJuzCompactLabel(juzId) {
+  const id = Number(juzId || 0);
+  const j = JUZ_PAGE_MAP[id];
+  if (!j) return "";
+  return j.id >= 28 ? j.shortName : `الجزء ${j.id}`;
+}
+
+function areSegmentsInJuz(segs, juzId) {
+  const j = JUZ_PAGE_MAP[Number(juzId || 0)];
+  if (!j || !Array.isArray(segs) || !segs.length) return false;
+  const jStart = getMushafPos(j.startSurah, j.startAyah || 1, false);
+  const jEnd = getMushafPos(j.endSurah, j.endAyah || (SURAH_MAP[j.endSurah]?.a || 1), true);
+  let totalRaw = 0, overlapRaw = 0;
+  for (let i = 0; i < segs.length; i++) {
+    const sg = segs[i];
+    const sObj = SURAH_MAP[Number(sg?.surahId)];
+    if (!sObj) continue;
+    const fA = Math.max(1, Math.min(sObj.a, parseArabicNum(sg.from, 1)));
+    const tA = Math.max(fA, Math.min(sObj.a, parseArabicNum(sg.to, sObj.a)));
+    const p1 = getMushafPos(sObj.id, fA, false);
+    const p2 = getMushafPos(sObj.id, tA, true);
+    const len = Math.max(0.05, p2 - p1);
+    totalRaw += len;
+    const ov = Math.max(0, Math.min(p2, jEnd) - Math.max(p1, jStart));
+    overlapRaw += ov;
+  }
+  return totalRaw > 0 && (overlapRaw / totalRaw) >= 0.55;
+}
+
+function isRecordRecTathbit(s, st, r, kind = "rec") {
+  if (!s || !st || !r || st.track === "rashidi") return false;
+  if (kind === "rec" && (r.recIsSabr || r.recIsSard)) return false;
+  const flagKey = kind === "satRec" ? "satRecIsTathbit" : "recIsTathbit";
+  if (r[flagKey] === true) return true;
+  if (r[flagKey] === false) return false;
+  if (!isStudentInTathbitMode(st)) return false;
+  const tMonth = st.tathbitMonth || getExactHijriInfo(todayISO()).monthLabel;
+  const sMonth = getSessionReportMonth(s);
+  const inScope = (sMonth === tMonth) || Boolean(st.tathbitSinceDate && s.date && s.date >= st.tathbitSinceDate);
+  if (!inScope) return false;
+  const segs = getSegments(r, kind);
+  if (!segs.length) return true;
+  return areSegmentsInJuz(segs, st.tathbitJuzId);
+}
+
+function getRecordTathbitJuzId(s, st, r, kind = "rec") {
+  if (!isRecordRecTathbit(s, st, r, kind)) return 0;
+  const stored = Number(kind === "satRec" ? r?.satRecTathbitJuzId : r?.recTathbitJuzId) || 0;
+  if (stored >= 1 && stored <= 30) return stored;
+  if (isStudentInTathbitMode(st)) return Number(st.tathbitJuzId) || 0;
+  const segs = getSegments(r, kind);
+  if (segs.length && SURAH_MAP[Number(segs[0].surahId)]) {
+    return getJuzAtPage(getPageForSurahAyah(Number(segs[0].surahId), parseArabicNum(segs[0].from, 1)))?.id || 0;
+  }
+  return 0;
+}
+
+function buildTathbitNoteBadge(s, st, r, kind = "rec", isHtml = true) {
+  if (!isRecordRecTathbit(s, st, r, kind)) return { hasBadge: false, html: "", plain: "" };
+  const jId = getRecordTathbitJuzId(s, st, r, kind);
+  const jLbl = getTathbitJuzCompactLabel(jId);
+  const plain = jLbl ? `تثبيت ${jLbl}` : "تثبيت";
+  const htmlStr = isHtml ? `<span class="rep-tathbit-badge">${escapeHtml(plain)}</span>` : plain;
+  return { hasBadge: true, html: htmlStr, plain };
+}
+
+function getRecordPassedRecRawPages(s, st, r, kind = "rec") {
+  if (!s || !st || !r || st.track === "rashidi") return 0;
+  const isAbs = String(r.attendance || "").includes("غياب") || r.attendance === "لم يُسمّع" || isPresentNoRecite(r.attendance);
+  if (isAbs) return 0;
+  if (kind === "satRec") {
+    if (!r.satRecEval || r.satRecEval === "إعادة") return 0;
+    if (Array.isArray(r.satRecPageEvals) && r.satRecPageEvals.length >= 2 && r.satRecPageEvals.some(p => isPerPageItemGraded(p) && p.eval === "إعادة")) {
+      let passedRaw = 0;
+      r.satRecPageEvals.filter(p => isPerPageItemGraded(p) && p.eval && p.eval !== "إعادة").forEach(p => {
+        passedRaw += calcRawRangePages(p.surahId, p.from, p.to);
+        if (Array.isArray(p.extraSegs)) p.extraSegs.forEach(es => { passedRaw += calcRawRangePages(es.surahId, es.from, es.to); });
+      });
+      return passedRaw;
+    }
+    const sSegs = getSegments(r, "satRec");
+    return sSegs.length ? calcRawSegmentsPages(sSegs) : parseArabicNum(r.satRecPages, 0);
+  }
+  if (!r.recEval || r.recEval === "إعادة" || r.recIsSabr || r.recIsSard) return 0;
+  if (Array.isArray(r.recPageEvals) && r.recPageEvals.length >= 2 && r.recPageEvals.some(p => isPerPageItemGraded(p) && p.eval === "إعادة")) {
+    let passedRaw = 0;
+    r.recPageEvals.filter(p => isPerPageItemGraded(p) && p.eval && p.eval !== "إعادة").forEach(p => {
+      passedRaw += calcRawRangePages(p.surahId, p.from, p.to);
+      if (Array.isArray(p.extraSegs)) p.extraSegs.forEach(es => { passedRaw += calcRawRangePages(es.surahId, es.from, es.to); });
+    });
+    return passedRaw;
+  }
+  const rSegs = getSegments(r, "rec");
+  if (rSegs.length) return calcRawSegmentsPages(rSegs);
+  return parseArabicNum(r.recPages, 0);
+}
+
+function getRecordPassedRecSegmentsRaw(s, st, r, kind = "rec") {
+  if (!s || !st || !r || st.track === "rashidi") return [];
+  const isAbs = String(r.attendance || "").includes("غياب") || r.attendance === "لم يُسمّع" || isPresentNoRecite(r.attendance);
+  if (isAbs) return [];
+  if (kind === "satRec") {
+    if (!r.satRecEval || r.satRecEval === "إعادة") return [];
+    if (Array.isArray(r.satRecPageEvals) && r.satRecPageEvals.length >= 2 && r.satRecPageEvals.some(p => isPerPageItemGraded(p) && p.eval === "إعادة")) {
+      const out = [];
+      r.satRecPageEvals.filter(p => isPerPageItemGraded(p) && p.eval && p.eval !== "إعادة").forEach(p => {
+        if (p.surahId && SURAH_MAP[Number(p.surahId)]) {
+          const sObj = SURAH_MAP[Number(p.surahId)];
+          out.push({ surahId: String(sObj.id), from: Math.max(1, parseArabicNum(p.from, 1)), to: Math.min(sObj.a, parseArabicNum(p.to, sObj.a)) });
+        }
+        if (Array.isArray(p.extraSegs)) {
+          p.extraSegs.forEach(es => {
+            if (es && es.surahId && SURAH_MAP[Number(es.surahId)]) {
+              const sObj = SURAH_MAP[Number(es.surahId)];
+              out.push({ surahId: String(sObj.id), from: Math.max(1, parseArabicNum(es.from, 1)), to: Math.min(sObj.a, parseArabicNum(es.to, sObj.a)) });
+            }
+          });
+        }
+      });
+      return out;
+    }
+    return getSegments(r, "satRec");
+  }
+  if (!r.recEval || r.recEval === "إعادة" || r.recIsSabr || r.recIsSard) return [];
+  if (Array.isArray(r.recPageEvals) && r.recPageEvals.length >= 2 && r.recPageEvals.some(p => isPerPageItemGraded(p) && p.eval === "إعادة")) {
+    const out = [];
+    r.recPageEvals.filter(p => isPerPageItemGraded(p) && p.eval && p.eval !== "إعادة").forEach(p => {
+      if (p.surahId && SURAH_MAP[Number(p.surahId)]) {
+        const sObj = SURAH_MAP[Number(p.surahId)];
+        out.push({ surahId: String(sObj.id), from: Math.max(1, parseArabicNum(p.from, 1)), to: Math.min(sObj.a, parseArabicNum(p.to, sObj.a)) });
+      }
+      if (Array.isArray(p.extraSegs)) {
+        p.extraSegs.forEach(es => {
+          if (es && es.surahId && SURAH_MAP[Number(es.surahId)]) {
+            const sObj = SURAH_MAP[Number(es.surahId)];
+            out.push({ surahId: String(sObj.id), from: Math.max(1, parseArabicNum(es.from, 1)), to: Math.min(sObj.a, parseArabicNum(es.to, sObj.a)) });
+          }
+        });
+      }
+    });
+    return out;
+  }
+  return getSegments(r, "rec");
+}
+
+function getJuzStartPointForDir(juzId, dir = "desc") {
+  const j = JUZ_PAGE_MAP[Number(juzId || 30)];
+  if (!j) return null;
+  if (dir === "asc") {
+    return { surahId: String(j.startSurah), ayah: Math.max(1, Number(j.startAyah) || 1) };
+  }
+  return { surahId: String(j.endSurah), ayah: 1 };
+}
+
+function populateStModalTathbitJuzSelect(selectedJuzId = 30) {
+  const sel = document.getElementById("stTathbitJuzSelect");
+  if (!sel) return;
+  let opts = "";
+  for (let id = 30; id >= 1; id--) {
+    const j = JUZ_PAGE_MAP[id];
+    if (!j) continue;
+    const lbl = id >= 28 ? `الجزء ${id} (${j.shortName})` : `الجزء ${id} (${SURAH_MAP[j.startSurah]?.n || j.name})`;
+    opts += `<option value="${id}" ${Number(selectedJuzId) === id ? "selected" : ""}>${escapeHtml(lbl)}</option>`;
+  }
+  sel.innerHTML = opts;
+}
+
+function syncStModalTathbitUI() {
+  const isOn = document.getElementById("stTathbitModeInput")?.value === "1";
+  document.getElementById("stmTathbitCard")?.classList.toggle("is-on", isOn);
+  document.getElementById("stmTathbitSwitch")?.classList.toggle("on", isOn);
+  const body = document.getElementById("stmTathbitBody");
+  if (body) body.style.display = isOn ? "block" : "none";
+  const sub = document.getElementById("stmTathbitSub");
+  const jId = Number(document.getElementById("stTathbitJuzSelect")?.value || 30);
+  if (sub) {
+    sub.textContent = isOn
+      ? `مفعّل حالياً لـ ${getTathbitJuzCompactLabel(jId) || ('الجزء ' + jId)} — يُحسب مراجعة وبنقاط المراجعة`
+      : "فعّله إذا تعثّر الطالب بسبر جزء وتريد إعادته مراجعةً لا حفظاً";
+  }
+}
+
+function applyStModalTathbitStartSurah(silent = false) {
+  const jId = Number(document.getElementById("stTathbitJuzSelect")?.value || 30);
+  const dir = document.getElementById("stDirectionInput")?.value || "desc";
+  const pt = getJuzStartPointForDir(jId, dir);
+  if (!pt) return;
+  const sel = document.getElementById("stStartSurahInput");
+  const ayahInp = document.getElementById("stStartAyahInput");
+  if (sel) {
+    sel.innerHTML = surahOptionsHtml(pt.surahId, "-- اختر السورة التي يبدأ بها --", dir);
+    sel.value = pt.surahId;
+    if (typeof syncAutoSelectTriggerLabel === "function") { try { syncAutoSelectTriggerLabel(sel); } catch {} }
+  }
+  if (ayahInp) ayahInp.value = String(pt.ayah);
+  updateStudentModalPreview();
+  if (!silent) showToast(`✓ تم ضبط البداية من أول ${getTathbitJuzCompactLabel(jId) || ('الجزء ' + jId)} (${SURAH_MAP[Number(pt.surahId)]?.n || ''})`);
+}
+
+function toggleStModalTathbitMode() {
+  const hid = document.getElementById("stTathbitModeInput");
+  if (!hid) return;
+  const nextOn = hid.value !== "1";
+  hid.value = nextOn ? "1" : "0";
+  if (nextOn) {
+    const sel = document.getElementById("stTathbitJuzSelect");
+    const jId = Number(sel?.value || 30);
+    const curSid = Number(document.getElementById("stStartSurahInput")?.value || 0);
+    const curJuz = curSid && SURAH_MAP[curSid] ? getJuzAtPage(SURAH_MAP[curSid].p)?.id : 0;
+    if (curJuz !== jId) applyStModalTathbitStartSurah(true);
+  }
+  syncStModalTathbitUI();
+  updateStudentModalPreview();
+}
+
+function onStModalTathbitJuzChange() {
+  syncStModalTathbitUI();
+  if (document.getElementById("stTathbitModeInput")?.value === "1") {
+    applyStModalTathbitStartSurah(true);
+  }
+}
+
+function inferDefaultTathbitJuzForStudent(st, h) {
+  if (st?.tathbitJuzId >= 1 && st.tathbitJuzId <= 30) return Number(st.tathbitJuzId);
+  const pend = getStudentPendingJuzIds(st);
+  if (pend.length) return pend[pend.length - 1];
+  const curS = getCurrentSession();
+  const curR = curS?.records?.[st?.id];
+  if (curR?.sabrJuz) { const jo = getJuzByName(curR.sabrJuz); if (jo) return jo.id; }
+  if (curR?.hwSabrJuz) { const jo = getJuzByName(curR.hwSabrJuz); if (jo) return jo.id; }
+  const sid = Number(curR?.recSurahId || st?.startSurahId || 0);
+  if (sid && SURAH_MAP[sid]) return getJuzAtPage(SURAH_MAP[sid].p)?.id || 30;
+  return (st?.direction || h?.defaultDir || "desc") === "asc" ? 1 : 30;
+}
+
 function computeRecordPoints(s, r, st) {
   if (!s || !r) return 0;
   if (s.pointsZeroed) return 0;
@@ -7867,12 +8152,16 @@ function computeRecordPoints(s, r, st) {
       }
     } else {
       if (r.recEval) {
-        const ppPts = computePerPageMemPoints(r);
-        if (ppPts !== null) {
-          total += ppPts;
+        if (isRecordRecTathbit(s, st, r, "rec")) {
+          total += REV_POINTS[r.recEval] || 0;
         } else {
-          const pg = Number(r.recPages) || calcRecordRecPages(r) || Number(st?.pace || 0.5);
-          total += calcMemPointsForEval(r.recEval, pg);
+          const ppPts = computePerPageMemPoints(r);
+          if (ppPts !== null) {
+            total += ppPts;
+          } else {
+            const pg = Number(r.recPages) || calcRecordRecPages(r) || Number(st?.pace || 0.5);
+            total += calcMemPointsForEval(r.recEval, pg);
+          }
         }
       }
       // STRICT RULE (v180): Sabr of a Juz NEVER awards points (0 points)
@@ -7890,12 +8179,16 @@ function computeRecordPoints(s, r, st) {
     // STRICT RULE (v180): Sabr of a Juz NEVER awards points on Saturday either
     if (hasMaj && !r.sabrJuz) total += SAT_MAJ_POINTS[r.majEval] || 0;
     if (r.satRecEval && getSegments(r, "satRec").length) {
-      const sPpPts = computePerPageMemPoints(r, "satRecPageEvals");
-      if (sPpPts !== null) {
-        total += sPpPts;
+      if (isRecordRecTathbit(s, st, r, "satRec")) {
+        total += REV_POINTS[r.satRecEval] || 0;
       } else {
-        const sPg = Number(r.satRecPages) || calcSegmentsPages(getSegments(r, "satRec")) || Number(st?.pace || 0.5);
-        total += calcMemPointsForEval(r.satRecEval, sPg);
+        const sPpPts = computePerPageMemPoints(r, "satRecPageEvals");
+        if (sPpPts !== null) {
+          total += sPpPts;
+        } else {
+          const sPg = Number(r.satRecPages) || calcSegmentsPages(getSegments(r, "satRec")) || Number(st?.pace || 0.5);
+          total += calcMemPointsForEval(r.satRecEval, sPg);
+        }
       }
     }
     if (Array.isArray(r.extraSardJuzIds) && r.extraSardJuzIds.length && r.extraSardEval) {
@@ -8733,8 +9026,9 @@ function recomputeAutoDailyHomework(st, r, h) {
   // Step 1 (v181): Just finished the final surah of a Juz -> IMMEDIATELY mark Juz as memorized + keep auto Sard -> Sabr -> Next Juz!
   const completedJuz = detectCompletedJuz(segs, dir);
   if (completedJuz) {
+    const _inTathbitForThis = isStudentInTathbitMode(st) && Number(st.tathbitJuzId) === completedJuz.id;
     const _curMemIds = getStudentExtraEndJuzIds(st);
-    if (!_curMemIds.includes(completedJuz.id)) {
+    if (!_inTathbitForThis && !_curMemIds.includes(completedJuz.id)) {
       st.extraMemJuzIds = [..._curMemIds, completedJuz.id].sort((a, b) => a - b);
     }
     if (sabrPassed && sabrObj.id === completedJuz.id) {
@@ -8894,85 +9188,26 @@ function calcDailyReviewPages(r, h = null) {
 // ===== v142 SINGLE SOURCE OF TRUTH FOR MEMORIZATION & REVIEW PAGES ACROSS ALL REPORTS & STATS =====
 function getRecordExactMemPagesRaw(s, st, r) {
   if (!s || !st || !r || st.track === "rashidi") return 0;
-  const isAbs = String(r.attendance || "").includes("غياب") || r.attendance === "لم يُسمّع" || isPresentNoRecite(r.attendance);
-  if (isAbs) return 0;
   if (s.type === "saturday") {
-    if (!r.satRecEval || r.satRecEval === "إعادة") return 0;
-    if (Array.isArray(r.satRecPageEvals) && r.satRecPageEvals.length >= 2 && r.satRecPageEvals.some(p => isPerPageItemGraded(p) && p.eval === "إعادة")) {
-      let passedRaw = 0;
-      r.satRecPageEvals.filter(p => isPerPageItemGraded(p) && p.eval && p.eval !== "إعادة").forEach(p => {
-        passedRaw += calcRawRangePages(p.surahId, p.from, p.to);
-        if (Array.isArray(p.extraSegs)) p.extraSegs.forEach(es => { passedRaw += calcRawRangePages(es.surahId, es.from, es.to); });
-      });
-      return passedRaw;
-    }
-    const sSegs = getSegments(r, "satRec");
-    return sSegs.length ? calcRawSegmentsPages(sSegs) : parseArabicNum(r.satRecPages, 0);
+    if (isRecordRecTathbit(s, st, r, "satRec")) return 0;
+    return getRecordPassedRecRawPages(s, st, r, "satRec");
   }
   if (s.type !== "daily") return 0;
-  if (!r.recEval || r.recEval === "إعادة" || r.recIsSabr || r.recIsSard) return 0;
-  if (Array.isArray(r.recPageEvals) && r.recPageEvals.length >= 2 && r.recPageEvals.some(p => isPerPageItemGraded(p) && p.eval === "إعادة")) {
-    let passedRaw = 0;
-    r.recPageEvals.filter(p => isPerPageItemGraded(p) && p.eval && p.eval !== "إعادة").forEach(p => {
-      passedRaw += calcRawRangePages(p.surahId, p.from, p.to);
-      if (Array.isArray(p.extraSegs)) p.extraSegs.forEach(es => { passedRaw += calcRawRangePages(es.surahId, es.from, es.to); });
-    });
-    return passedRaw;
-  }
-  const rSegs = getSegments(r, "rec");
-  if (rSegs.length) return calcRawSegmentsPages(rSegs);
-  return parseArabicNum(r.recPages, 0);
+  if (isRecordRecTathbit(s, st, r, "rec")) return 0;
+  return getRecordPassedRecRawPages(s, st, r, "rec");
 }
 
 
 // ===== v153 TRACK-AWARE EXACT MUSHAF SPAN ENGINE (FROM -> TO WITH CROSS-JUZ PROTECTION) =====
 function getPassedMemSegmentsForRecord(s, st, r) {
   if (!s || !st || !r || st.track === "rashidi") return [];
-  const isAbs = String(r.attendance || "").includes("غياب") || r.attendance === "لم يُسمّع" || isPresentNoRecite(r.attendance);
-  if (isAbs) return [];
   if (s.type === "saturday") {
-    if (!r.satRecEval || r.satRecEval === "إعادة") return [];
-    if (Array.isArray(r.satRecPageEvals) && r.satRecPageEvals.length >= 2 && r.satRecPageEvals.some(p => isPerPageItemGraded(p) && p.eval === "إعادة")) {
-      const out = [];
-      r.satRecPageEvals.filter(p => isPerPageItemGraded(p) && p.eval && p.eval !== "إعادة").forEach(p => {
-        if (p.surahId && SURAH_MAP[Number(p.surahId)]) {
-          const sObj = SURAH_MAP[Number(p.surahId)];
-          out.push({ surahId: String(sObj.id), from: Math.max(1, parseArabicNum(p.from, 1)), to: Math.min(sObj.a, parseArabicNum(p.to, sObj.a)) });
-        }
-        if (Array.isArray(p.extraSegs)) {
-          p.extraSegs.forEach(es => {
-            if (es && es.surahId && SURAH_MAP[Number(es.surahId)]) {
-              const sObj = SURAH_MAP[Number(es.surahId)];
-              out.push({ surahId: String(sObj.id), from: Math.max(1, parseArabicNum(es.from, 1)), to: Math.min(sObj.a, parseArabicNum(es.to, sObj.a)) });
-            }
-          });
-        }
-      });
-      return out;
-    }
-    return getSegments(r, "satRec");
+    if (isRecordRecTathbit(s, st, r, "satRec")) return [];
+    return getRecordPassedRecSegmentsRaw(s, st, r, "satRec");
   }
   if (s.type !== "daily") return [];
-  if (!r.recEval || r.recEval === "إعادة" || r.recIsSabr || r.recIsSard) return [];
-  if (Array.isArray(r.recPageEvals) && r.recPageEvals.length >= 2 && r.recPageEvals.some(p => isPerPageItemGraded(p) && p.eval === "إعادة")) {
-    const out = [];
-    r.recPageEvals.filter(p => isPerPageItemGraded(p) && p.eval && p.eval !== "إعادة").forEach(p => {
-      if (p.surahId && SURAH_MAP[Number(p.surahId)]) {
-        const sObj = SURAH_MAP[Number(p.surahId)];
-        out.push({ surahId: String(sObj.id), from: Math.max(1, parseArabicNum(p.from, 1)), to: Math.min(sObj.a, parseArabicNum(p.to, sObj.a)) });
-      }
-      if (Array.isArray(p.extraSegs)) {
-        p.extraSegs.forEach(es => {
-          if (es && es.surahId && SURAH_MAP[Number(es.surahId)]) {
-            const sObj = SURAH_MAP[Number(es.surahId)];
-            out.push({ surahId: String(sObj.id), from: Math.max(1, parseArabicNum(es.from, 1)), to: Math.min(sObj.a, parseArabicNum(es.to, sObj.a)) });
-          }
-        });
-      }
-    });
-    return out;
-  }
-  return getSegments(r, "rec");
+  if (isRecordRecTathbit(s, st, r, "rec")) return [];
+  return getRecordPassedRecSegmentsRaw(s, st, r, "rec");
 }
 
 function getHalaqaMemPagesCalcMode(h) {
@@ -9088,7 +9323,11 @@ function getRecordExactRevPagesRaw(s, st, r, h) {
   if (!s || !st || !r || st.track === "rashidi") return 0;
   if (isReviewAttendanceBlocked(r)) return 0;
   if (s.type === "daily") {
-    return calcDailyReviewPagesRaw(r, h);
+    let dTot = calcDailyReviewPagesRaw(r, h);
+    if (isRecordRecTathbit(s, st, r, "rec")) {
+      dTot += getRecordPassedRecRawPages(s, st, r, "rec");
+    }
+    return dTot;
   }
   // Saturday / Review session (v188: Firebase-safe Sard extraction + unified majorGoodAsRepeat rule)
   let total = 0;
@@ -9128,6 +9367,9 @@ function getRecordExactRevPagesRaw(s, st, r, h) {
   const exSardIds = extractSardJuzIds(r.extraSardJuzIds);
   if (exSardIds.length && isMajorPassEval(r.extraSardEval, h)) {
     total += formatSardJuzInfo(exSardIds).totalPages;
+  }
+  if (isRecordRecTathbit(s, st, r, "satRec")) {
+    total += getRecordPassedRecRawPages(s, st, r, "satRec");
   }
   return total;
 }
@@ -9633,10 +9875,12 @@ function getStudentMemorizedSegments(st, h, forMajorReview = false) {
   };
 
   // 1) All explicitly checked memorized Juz's + auto-inferred prior Juz from startSurahId & path + any passed daily Sabr Juz's
+  const tathbitExclJuzId = isStudentInTathbitMode(st) ? Number(st.tathbitJuzId) : 0;
   const savedJuzSet = new Set(getStudentExtraEndJuzIds(st));
   if (!isSeniorsMajor && st?.track !== "rashidi" && st?.startSurahId && typeof inferPriorJuzIdsForStart === "function") {
     inferPriorJuzIdsForStart(st.startSurahId, st.startFromAyah || 1, dir, juzOrder).forEach(jid => savedJuzSet.add(jid));
   }
+  if (tathbitExclJuzId) savedJuzSet.delete(tathbitExclJuzId);
   const dailyRecs = [];
   sessions.forEach(s => {
     if (s.noClass || (s.type !== "daily" && s.type !== "saturday")) return;
@@ -9644,23 +9888,25 @@ function getStudentMemorizedSegments(st, h, forMajorReview = false) {
     if (!r || String(r.attendance || "").includes("غياب")) return;
     if (s.type === "daily" && !r.sabrIsReview) {
       getRecordSabrEntries(r).forEach(ent => {
-        if (isSabrEntryPassed(s, r, ent) && ent.juzObj) savedJuzSet.add(ent.juzObj.id);
+        if (isSabrEntryPassed(s, r, ent) && ent.juzObj && ent.juzObj.id !== tathbitExclJuzId) savedJuzSet.add(ent.juzObj.id);
       });
     }
     const memSegsForBounds = s.type === "saturday"
-      ? ((r.satRecEval && r.satRecEval !== "إعادة") ? getSegments(r, "satRec") : [])
-      : ((r.recEval && r.recEval !== "إعادة" && !r.recIsSabr && !r.recIsSard) ? getSegments(r, "rec") : []);
+      ? ((r.satRecEval && r.satRecEval !== "إعادة" && !isRecordRecTathbit(s, st, r, "satRec")) ? getSegments(r, "satRec") : [])
+      : ((r.recEval && r.recEval !== "إعادة" && !r.recIsSabr && !r.recIsSard && !isRecordRecTathbit(s, st, r, "rec")) ? getSegments(r, "rec") : []);
     if (memSegsForBounds.length) {
       memSegsForBounds.forEach(seg => {
         const info = SURAH_MAP[Number(seg.surahId)];
         if (!info) return;
         const fA = Math.max(1, Math.min(info.a, parseArabicNum(seg.from, 1)));
         const tA = Math.max(fA, Math.min(info.a, parseArabicNum(seg.to, info.a)));
+        const _drJuz = getJuzAtPage(getPageForSurahAyah(info.id, fA)).id;
+        if (tathbitExclJuzId && _drJuz === tathbitExclJuzId) return;
         dailyRecs.push({
           surahId: info.id, from: fA, to: tA,
           posStart: getMushafPos(info.id, fA, false),
           posEnd: getMushafPos(info.id, tA, true),
-          juzId: getJuzAtPage(getPageForSurahAyah(info.id, fA)).id
+          juzId: _drJuz
         });
       });
     }
@@ -9773,10 +10019,50 @@ function getStudentMemorizedSegments(st, h, forMajorReview = false) {
   }
   // v142 STRICT RULE: NEVER invent a fake full Juz when a student has 0 memorized recitations yet!
 
+  // v199: Subtract the Juz currently in Tathbit Mode so it is cleanly excluded from Memorized Balance & Major Review!
+  let finalRawIntervals = rawIntervals;
+  if (tathbitExclJuzId && JUZ_PAGE_MAP[tathbitExclJuzId]) {
+    const tj = JUZ_PAGE_MAP[tathbitExclJuzId];
+    const exStart = getMushafPos(tj.startSurah, tj.startAyah || 1, false);
+    const exEnd = getMushafPos(tj.endSurah, tj.endAyah || (SURAH_MAP[tj.endSurah]?.a || 1), true);
+    const clipped = [];
+    rawIntervals.forEach(iv => {
+      if (iv.posEnd <= exStart + 0.02 || iv.posStart >= exEnd - 0.02) {
+        clipped.push(iv);
+      } else {
+        if (iv.posStart < exStart - 0.05) {
+          const [pS, pA] = prevSurahAyahPair(tj.startSurah, tj.startAyah || 1);
+          if (pS && SURAH_MAP[pS] && getMushafPos(pS, pA, true) > iv.posStart) {
+            clipped.push({
+              startSurahId: iv.startSurahId, startAyah: iv.startAyah,
+              startSurahMaxAyah: iv.startSurahMaxAyah || 0,
+              endSurahId: pS, endAyah: pA,
+              posStart: iv.posStart, posEnd: getMushafPos(pS, pA, true)
+            });
+          }
+        }
+        if (iv.posEnd > exEnd + 0.05) {
+          const endSObj = SURAH_MAP[tj.endSurah];
+          const [nS, nA] = (endSObj && (tj.endAyah || endSObj.a) < endSObj.a)
+            ? [tj.endSurah, (tj.endAyah || 1) + 1]
+            : [tj.endSurah + 1, 1];
+          if (nS <= 114 && SURAH_MAP[nS] && getMushafPos(nS, nA, false) < iv.posEnd) {
+            clipped.push({
+              startSurahId: nS, startAyah: nA,
+              endSurahId: iv.endSurahId, endAyah: iv.endAyah,
+              posStart: getMushafPos(nS, nA, false), posEnd: iv.posEnd
+            });
+          }
+        }
+      }
+    });
+    finalRawIntervals = clipped;
+  }
+
   // 3) Sort & Merge overlapping or contiguous intervals cleanly!
-  rawIntervals.sort((a, b) => a.posStart - b.posStart);
+  finalRawIntervals.sort((a, b) => a.posStart - b.posStart);
   const merged = [];
-  rawIntervals.forEach(iv => {
+  finalRawIntervals.forEach(iv => {
     if (!merged.length) { merged.push({ ...iv }); return; }
     const last = merged[merged.length - 1];
     if (iv.posStart <= last.posEnd + 0.18) {
@@ -12944,6 +13230,9 @@ function applyPerPageAutoEval(studentId, kind, overrideOverallEv = null, trigger
       const completedJuz = recomputeAutoDailyHomework(st, r, h);
       r.notes = applyTajweedToNote(buildConciseRecNote(overallEv, { completedJuz }), r);
     }
+    const _ppTathbit = isRecordRecTathbit(s, st, r, "rec");
+    r.recIsTathbit = _ppTathbit;
+    if (_ppTathbit) r.recTathbitJuzId = getRecordTathbitJuzId(s, st, r, "rec");
     if (triggerAdvance) removeStudentFromQueue(s, studentId);
   } else if (kind === "min") {
     r.minErrors = totalErrs; r.minAlerts = totalAlrts; r.minEval = overallEv;
@@ -16152,6 +16441,7 @@ function renderStudentsListOnly() {
           <div style="min-width:0; flex:1;">
             <div class="st-mgmt-name-row">
               <span class="st-mgmt-name-txt">${escapeHtml(st.name)}${st.age ? ` <span style="font-size:11px; color:var(--ink-500); font-weight:600;">(${st.age} سنة)</span>` : ''}</span>
+              ${isStudentInTathbitMode(st) ? `<span class="mem-hint-tag tathbit">تثبيت ${escapeHtml(getTathbitJuzCompactLabel(st.tathbitJuzId))}</span>` : ''}
               ${st.phone ? `<span class="st-phone-dot" title="رقم ولي الأمر محفوظ">${mkIcon("message")}</span>` : ''}
             </div>
             <div class="st-mgmt-place" style="color:${st.track==='rashidi'?'#6d28d9':'var(--green)'};">
@@ -17856,6 +18146,9 @@ function openAddStudentModal() {
   if (document.getElementById("stRevModeSelect")) document.getElementById("stRevModeSelect").value = "inherit";
   document.getElementById("stMemJuzInput").value = "";
   document.getElementById("stExtraMemJuzInput").value = "";
+  if (document.getElementById("stTathbitModeInput")) document.getElementById("stTathbitModeInput").value = "0";
+  populateStModalTathbitJuzSelect(dir === "asc" ? 1 : 30);
+  syncStModalTathbitUI();
   document.getElementById("stPhoneInput").value = "";
   document.getElementById("stStartSurahInput").innerHTML = surahOptionsHtml("", "-- اختر السورة التي يبدأ بها --", dir);
   populateRevSurahPicker("");
@@ -17921,6 +18214,9 @@ function openEditStudentModal(id, initialTab = "info", planMonth = "") {
   if (document.getElementById("stRevSurahIdInput")) document.getElementById("stRevSurahIdInput").value = revSid ? String(revSid) : "";
   document.getElementById("stMemJuzInput").value = st.memorizedJuz || "";
   document.getElementById("stExtraMemJuzInput").value = getStudentExtraEndJuzIds(st).join(",");
+  if (document.getElementById("stTathbitModeInput")) document.getElementById("stTathbitModeInput").value = isStudentInTathbitMode(st) ? "1" : "0";
+  populateStModalTathbitJuzSelect(inferDefaultTathbitJuzForStudent(st, h));
+  syncStModalTathbitUI();
   document.getElementById("stPhoneInput").value = st.phone || "";
   document.getElementById("stStartSurahInput").innerHTML = surahOptionsHtml(suggestedSid, "-- اختر السورة التي يبدأ بها --", dir);
   populateRevSurahPicker(revPg, revSid);
@@ -17987,6 +18283,8 @@ function saveStudentModal() {
     const revMode = document.getElementById("stRevModeSelect")?.value || "inherit";
     const memorizedJuz = document.getElementById("stMemJuzInput")?.value ? parseArabicNum(document.getElementById("stMemJuzInput").value, 0) : "";
     const extraMemJuzIds = (typeof parseExtraMemJuzStr === "function") ? parseExtraMemJuzStr(document.getElementById("stExtraMemJuzInput")?.value) : [];
+    const tathbitMode = track !== "rashidi" && document.getElementById("stTathbitModeInput")?.value === "1";
+    const tathbitJuzId = tathbitMode ? Math.max(1, Math.min(30, Number(document.getElementById("stTathbitJuzSelect")?.value) || 30)) : 0;
     const phone = toAsciiDigits(document.getElementById("stPhoneInput")?.value || "").replace(/[^0-9+]/g, "");
     const age = document.getElementById("stAgeInput")?.value ? Math.max(4, Math.min(80, Math.round(parseArabicNum(document.getElementById("stAgeInput").value, 0)))) : "";
     const schoolGrade = (document.getElementById("stGradeInput")?.value || "").trim();
@@ -17995,14 +18293,21 @@ function saveStudentModal() {
     const applyNow = Boolean(document.getElementById("stApplyToSessionCheck")?.checked);
 
     let savedSt = null;
+    const _curActiveS = getCurrentSession();
+    const _curHijriM = getSessionReportMonth(_curActiveS) || getExactHijriInfo(todayISO()).monthLabel;
     if (id) {
       savedSt = h.students.find(x => x.id === id);
       if (savedSt) {
-        Object.assign(savedSt, { name, age, schoolGrade, parentName, bioNotes, track, rashidiPage, rashidiPace, direction, juzOrder, schedule, pace, revPace, minorLookbackWeeks, startSurahId, startFromAyah, revPage, revStartSurahId, revMode, memorizedJuz, extraMemJuzIds, phone });
+        const wasTathbitSame = Boolean(savedSt.tathbitMode && Number(savedSt.tathbitJuzId) === tathbitJuzId);
+        const tathbitMonth = tathbitMode ? (wasTathbitSame && savedSt.tathbitMonth ? savedSt.tathbitMonth : _curHijriM) : "";
+        const tathbitSinceDate = tathbitMode ? (wasTathbitSame && savedSt.tathbitSinceDate ? savedSt.tathbitSinceDate : (_curActiveS?.date || todayISO())) : "";
+        Object.assign(savedSt, { name, age, schoolGrade, parentName, bioNotes, track, rashidiPage, rashidiPace, direction, juzOrder, schedule, pace, revPace, minorLookbackWeeks, startSurahId, startFromAyah, revPage, revStartSurahId, revMode, memorizedJuz, extraMemJuzIds, phone, tathbitMode, tathbitJuzId, tathbitMonth, tathbitSinceDate });
       }
     }
     if (!savedSt) {
-      savedSt = { id: uid("st"), name, age, schoolGrade, parentName, bioNotes, track, rashidiPage, rashidiPace, direction, juzOrder, schedule, pace, revPace, minorLookbackWeeks, startSurahId, startFromAyah, revPage, revStartSurahId, revMode, memorizedJuz, extraMemJuzIds, phone };
+      const tathbitMonth = tathbitMode ? _curHijriM : "";
+      const tathbitSinceDate = tathbitMode ? (_curActiveS?.date || todayISO()) : "";
+      savedSt = { id: uid("st"), name, age, schoolGrade, parentName, bioNotes, track, rashidiPage, rashidiPace, direction, juzOrder, schedule, pace, revPace, minorLookbackWeeks, startSurahId, startFromAyah, revPage, revStartSurahId, revMode, memorizedJuz, extraMemJuzIds, phone, tathbitMode, tathbitJuzId, tathbitMonth, tathbitSinceDate };
       h.students.push(savedSt);
     }
     if (h.autoSortStudentsAlpha) sortHalaqaStudentsAlphabetically(h);
@@ -18088,6 +18393,35 @@ function saveStudentModal() {
       }
     }
 
+    // v199: When Tathbit Mode is active -> remove that Juz from memorized list AND convert its current-month sessions from Hifz to Review + Review Points!
+    if (isStudentInTathbitMode(savedSt)) {
+      const tjId = Number(savedSt.tathbitJuzId);
+      if (Array.isArray(savedSt.extraMemJuzIds)) {
+        savedSt.extraMemJuzIds = savedSt.extraMemJuzIds.filter(jid => Number(jid) !== tjId);
+      }
+      const targetMonth = savedSt.tathbitMonth || _curHijriM;
+      (h.sessions || []).forEach(sx => {
+        if (!sx || sx.noClass || getSessionReportMonth(sx) !== targetMonth) return;
+        const rx = sx.records?.[savedSt.id];
+        if (!rx) return;
+        if (sx.type === "daily" && !rx.recIsSabr && !rx.recIsSard) {
+          const rSegs = getSegments(rx, "rec");
+          if (rSegs.length && areSegmentsInJuz(rSegs, tjId)) {
+            rx.recIsTathbit = true;
+            rx.recTathbitJuzId = tjId;
+            if (rx.recEval) rx.points = computeRecordPoints(sx, rx, savedSt);
+          }
+        } else if (sx.type === "saturday") {
+          const sSegs = getSegments(rx, "satRec");
+          if (sSegs.length && areSegmentsInJuz(sSegs, tjId)) {
+            rx.satRecIsTathbit = true;
+            rx.satRecTathbitJuzId = tjId;
+            if (rx.satRecEval) rx.points = computeRecordPoints(sx, rx, savedSt);
+          }
+        }
+      });
+    }
+
     // v190: Save Student Monthly Plan (Month, Goal, From/To & Note) directly from Student Modal
     const planMonthLbl = (document.getElementById("stPlanMonthSelect")?.value || _stPlanActiveMonth || "").trim();
     if (planMonthLbl && savedSt) {
@@ -18134,6 +18468,13 @@ function saveStudentModal() {
           r.recExtras = [];
           r.recPages = calcRangePages(r.recSurahId, r.recFrom, r.recTo);
           r.manualRec = true;
+          if (isStudentInTathbitMode(savedSt) && areSegmentsInJuz(getSegments(r, "rec"), savedSt.tathbitJuzId)) {
+            r.recIsTathbit = true;
+            r.recTathbitJuzId = Number(savedSt.tathbitJuzId);
+          } else {
+            r.recIsTathbit = false;
+            r.recTathbitJuzId = 0;
+          }
         }
         if (!r.dRevEval && !r.manualDRev) {
           const dPlan = computeSmartMajorReviewForDate(h, curS.date, savedSt, getSessionReportMonth(curS));
@@ -20332,6 +20673,9 @@ function setSatRecEval(studentId, ev, errCount = null) {
   r.satRecEval = ev;
   const segs = getSegments(r, "satRec");
   if (segs.length) r.satRecPages = calcSegmentsPages(segs);
+  const _satTathbit = isRecordRecTathbit(s, st, r, "satRec");
+  r.satRecIsTathbit = _satTathbit;
+  if (_satTathbit) r.satRecTathbitJuzId = getRecordTathbitJuzId(s, st, r, "satRec");
   r.points = computeRecordPoints(s, r, st);
   syncSatAutoHwToNextDaily(h, s, st, r);
   if (isStudentFullyDone(s, st, r)) removeStudentFromQueue(s, studentId);
@@ -21665,6 +22009,10 @@ function buildSingleStudentCardHtml(h, s, item, _prePrevCandidates, _preRelevant
 
   const attn = getStudentAttentionAlert(h, s, st.id, _preRelevantAttn);
   let memTag = isRashidi ? `<span class="attn-tag rashidi">رشيدي</span>` : "";
+  if (!isRashidi && (isRecordRecTathbit(s, st, r, "rec") || isStudentInTathbitMode(st))) {
+    const _tbLbl = getTathbitJuzCompactLabel(getRecordTathbitJuzId(s, st, r, "rec") || st.tathbitJuzId);
+    memTag += `<span class="mem-hint-tag tathbit">تثبيت${_tbLbl ? ' ' + escapeHtml(_tbLbl) : ''}</span>`;
+  }
   if (attn) {
     memTag += `<span class="attn-tag ${attn.type === 'absent' ? 'abs' : 'rep'}">${attn.shortBadge}</span>`;
   } else if (hint.hadHwSabr || r.hwSabrJuz || r.sabrJuz) {
@@ -23070,9 +23418,11 @@ function renderCardBody(s, st, r, idx) {
             </div>`}
         </div>${_extraSardCardHtml}`;
 
+    const _esIsTathbit = isRecordRecTathbit(s, st, r, "rec");
+    const _esTathbitLbl = _esIsTathbit ? getTathbitJuzCompactLabel(getRecordTathbitJuzId(s, st, r, "rec")) : "";
     bodyCore = `
-      <div class="es-card es-sec-rec">
-        <div class="es-sec-pill">📖 التسميع الجديد</div>
+      <div class="es-card es-sec-rec${_esIsTathbit ? ' is-tathbit' : ''}">
+        <div class="es-sec-pill">${_esIsTathbit ? `🔄 تسميع تثبيت${_esTathbitLbl ? ' (' + escapeHtml(_esTathbitLbl) + ')' : ''} • يُحسب مراجعة` : '📖 التسميع الجديد'}</div>
         ${_recHeaderBlock}
         ${r.sabrJuz ? renderSabrScoreBox(st.id, r, false) : ''}
         ${!_isPureRecSabr ? renderErrorCounterBar(st.id, "rec", r.recErrors, r.recAlerts) : ''}
@@ -24259,10 +24609,12 @@ function setRecEval(studentId, ev, errCount = null) {
     return;
   }
 
-  // Case 2: Regular Memorization Recitation
+  // Case 2: Regular Memorization or Tathbit Recitation
+  const _recTathbitNow = isRecordRecTathbit(s, st, r, "rec");
+  r.recIsTathbit = _recTathbitNow;
+  if (_recTathbitNow) r.recTathbitJuzId = getRecordTathbitJuzId(s, st, r, "rec");
   if (segs.length) {
     completedJuz = recomputeAutoDailyHomework(st, r, h);
-
   }
 
   r.points = computeRecordPoints(s, r, st);
@@ -26429,7 +26781,15 @@ function renderDailyReport() {
           const withSardLen = fullNotePlainLen + extraSardNoteInfo.plain.length + 4;
           if (withSardLen > maxDailyNoteLen) maxDailyNoteLen = withSardLen;
         }
+        const tathbitNoteInfo = (!isRashidiRow && !isAbs && !isNoRec && !_recSabrObj && !_recSardObj)
+          ? buildTathbitNoteBadge(s, st, r, "rec", true)
+          : { hasBadge: false, html: "", plain: "" };
+        if (tathbitNoteInfo.hasBadge) {
+          const withTbLen = fullNotePlainLen + tathbitNoteInfo.plain.length + 4;
+          if (withTbLen > maxDailyNoteLen) maxDailyNoteLen = withTbLen;
+        }
         const notePartsHtml = [];
+        if (tathbitNoteInfo.hasBadge) notePartsHtml.push(tathbitNoteInfo.html);
         if (extraSardNoteInfo.hasBadge) notePartsHtml.push(extraSardNoteInfo.html);
         if (sabrNoteInfo.hasBadge) notePartsHtml.push(sabrNoteInfo.html);
         if (pendingJuzBadge.hasBadge) notePartsHtml.push(pendingJuzBadge.html);
@@ -26988,6 +27348,7 @@ function computeMonthlyData(monthFilter) {
 
     let firstMem = base.fromMem || null;
     let lastMem = base.toMem || null;
+    let firstTathbit = null, lastTathbit = null, tathbitJuzSeen = 0;
     let memPages = st.track === "rashidi" ? 0 : base.memPages;
     let revPages = base.revPages;
     let rashidiPages = st.track === "rashidi" ? (base.rashidiPages || base.memPages || 0) : (base.rashidiPages || 0);
@@ -27036,6 +27397,15 @@ function computeMonthlyData(monthFilter) {
           const t2Val = Math.max(1, parseArabicNum(lastS.to, sObj2?.a || 1));
           if (!firstMem && n1) firstMem = `${n1} - ${f1Val}`;
           if (n2) lastMem = `${n2} - ${t2Val}`;
+        } else if (isRecordRecTathbit(s, st, r, "rec")) {
+          const tbSegs = getRecordPassedRecSegmentsRaw(s, st, r, "rec");
+          if (tbSegs.length) {
+            const fS = tbSegs[0], lS = tbSegs[tbSegs.length - 1];
+            const o1 = SURAH_MAP[Number(fS.surahId)], o2 = SURAH_MAP[Number(lS.surahId)] || o1;
+            if (!firstTathbit && o1) firstTathbit = `${o1.n} - ${Math.max(1, parseArabicNum(fS.from, 1))}`;
+            if (o2) lastTathbit = `${o2.n} - ${Math.max(1, parseArabicNum(lS.to, o2.a))}`;
+            if (!tathbitJuzSeen) tathbitJuzSeen = getRecordTathbitJuzId(s, st, r, "rec");
+          }
         }
         revPages += getRecordExactRevPagesRaw(s, st, r, h);
       } else {
@@ -27059,13 +27429,16 @@ function computeMonthlyData(monthFilter) {
       memPages += computeStudentPeriodMemPagesRaw(st, stSessions, h);
     }
     const noteKey = `${monthFilter}__${st.id}`;
+    const _tbAutoNote = (firstTathbit && !firstMem)
+      ? `تثبيت ${getTathbitJuzCompactLabel(tathbitJuzSeen || st.tathbitJuzId) || 'جزء'}`
+      : "";
     return {
-      student: st, fromMem: firstMem || "—", toMem: lastMem || "—",
+      student: st, fromMem: firstMem || (firstTathbit ? `تثبيت: ${firstTathbit}` : "—"), toMem: lastMem || lastTathbit || "—",
       memPages: snapCleanPages(memPages), revPages: snapCleanPages(revPages), rashidiPages: Math.round(rashidiPages * 100) / 100,
       sabrList, sabrCount: sabrList.length, totalPoints,
       presentDays, lateDays, excusedDays, absentDays, totalAbsences: excusedDays + absentDays,
       autoTajweedNote: (!isPointsCycle && st.track !== "rashidi") ? computeStudentMonthlyTopTajweedText(h, st.id, monthFilter) : "",
-      customNote: replaceLegacyJuzOrdinalsInText(h.monthlyNotes?.[noteKey] ?? base.note ?? ""), noteKey
+      customNote: replaceLegacyJuzOrdinalsInText(h.monthlyNotes?.[noteKey] ?? (base.note || _tbAutoNote) ?? ""), noteKey
     };
   });
 
@@ -39312,6 +39685,12 @@ function clearStudentPendingJuz(st, juzId) {
   if (cur.includes(id)) {
     st.pendingIncompleteJuzIds = cur.filter(x => x !== id);
   }
+  if (isStudentInTathbitMode(st) && Number(st.tathbitJuzId) === id) {
+    st.tathbitMode = false;
+    st.tathbitJuzId = 0;
+    st.tathbitMonth = "";
+    st.tathbitSinceDate = "";
+  }
 }
 
 function formatPendingJuzLabel(juzId) {
@@ -40263,7 +40642,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v198";
+const TIBYAN_APP_VERSION = "v199";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
