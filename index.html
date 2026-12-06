@@ -3906,6 +3906,29 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
 .rep-tathbit-badge{display:inline-block;background:#fef7e0;color:#7a5308;border:1px solid #d4a948;border-right:3px solid #b8912e;border-radius:5px;padding:1px 6px;font-size:10.5px;font-weight:800;line-height:1.25;margin-left:4px;margin-bottom:2px;vertical-align:middle;white-space:nowrap}
 #hdExportStage .rep-tathbit-badge{font-size:11.2px!important;padding:1.5px 7px!important;border-width:1px!important;border-right-width:3.5px!important;line-height:1.24!important}
 
+/* MAKIN v200: SABR KIND TOGGLE (NEW VS REVIEW) + DEDICATED TAJWEED ALERT CARD */
+.sabr-kind-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--white);border:1px solid var(--line-strong);border-radius:10px;padding:3px;margin-bottom:8px}
+.sabr-kind-btn{border:none;background:transparent;color:var(--ink-700);border-radius:7.5px;padding:6px 4px;font-size:11.2px;font-weight:800;cursor:pointer;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:all 0.13s ease}
+.sabr-kind-btn.on-new{background:#16794c;color:#ffffff;box-shadow:0 2px 6px rgba(22,121,76,0.22)}
+.sabr-kind-btn.on-rev{background:#b8912e;color:#ffffff;box-shadow:0 2px 6px rgba(184,145,46,0.24)}
+.pa-type-tabs-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:3.5px;margin-bottom:9px}
+.pa-type-tabs-4 .pa-type-tab{font-size:11px;padding:7px 2px}
+.pa-type-tab.on-tj{background:#5b21b6;color:#ffffff}
+.pac-alert-strip.is-tajweed{border-color:#5b21b6!important;background:#f5f3ff!important}
+.pac-alert-strip.is-tajweed .pac-badge{background:#5b21b6!important;color:#ffffff!important}
+.pac-tj-list{background:#ffffff;border:1.5px solid #cbd5e1;border-radius:12px;padding:13px 16px;margin-bottom:14px}
+.pac-tj-list-ttl{font-size:14.5px;font-weight:900;color:#142a46;margin-bottom:10px}
+.pac-tj-row{display:grid;grid-template-columns:180px 1fr auto;align-items:center;gap:12px;margin-bottom:8px}
+.pac-tj-row:last-child{margin-bottom:0}
+.pac-tj-tag{font-size:15px;font-weight:800;color:#102a49}
+.pac-tj-bar-bg{height:10px;border-radius:99px;background:#e2e8f0;overflow:hidden}
+.pac-tj-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#5b21b6 0%,#7c3aed 100%)}
+.pac-tj-cnt{font-size:14px;font-weight:800;color:#5b21b6;white-space:nowrap}
+.pa-tj-scope-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 9px;margin-bottom:8px}
+.pa-tj-scope-seg{display:inline-flex;background:var(--white);border:1px solid var(--line-strong);border-radius:8px;padding:2px;gap:2px}
+.pa-tj-scope-seg button{border:none;background:transparent;color:var(--ink-700);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:800;cursor:pointer}
+.pa-tj-scope-seg button.on{background:#5b21b6;color:#ffffff}
+
 </style>
 </head>
 <body>
@@ -4485,7 +4508,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v199</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v200</span>
         </button>
       </div>
     </div>
@@ -7887,6 +7910,14 @@ function getTathbitJuzCompactLabel(juzId) {
   return j.id >= 28 ? j.shortName : `الجزء ${j.id}`;
 }
 
+function getTathbitFullNoteLabel(juzId) {
+  const id = Number(juzId || 0);
+  const j = JUZ_PAGE_MAP[id];
+  if (!j) return "إعادة للتثبيت";
+  const part = j.id >= 28 ? `جزء ${j.shortName}` : `الجزء ${j.id}`;
+  return `إعادة ${part} للتثبيت`;
+}
+
 function areSegmentsInJuz(segs, juzId) {
   const j = JUZ_PAGE_MAP[Number(juzId || 0)];
   if (!j || !Array.isArray(segs) || !segs.length) return false;
@@ -7940,8 +7971,7 @@ function getRecordTathbitJuzId(s, st, r, kind = "rec") {
 function buildTathbitNoteBadge(s, st, r, kind = "rec", isHtml = true) {
   if (!isRecordRecTathbit(s, st, r, kind)) return { hasBadge: false, html: "", plain: "" };
   const jId = getRecordTathbitJuzId(s, st, r, kind);
-  const jLbl = getTathbitJuzCompactLabel(jId);
-  const plain = jLbl ? `تثبيت ${jLbl}` : "تثبيت";
+  const plain = getTathbitFullNoteLabel(jId);
   const htmlStr = isHtml ? `<span class="rep-tathbit-badge">${escapeHtml(plain)}</span>` : plain;
   return { hasBadge: true, html: htmlStr, plain };
 }
@@ -9886,7 +9916,7 @@ function getStudentMemorizedSegments(st, h, forMajorReview = false) {
     if (s.noClass || (s.type !== "daily" && s.type !== "saturday")) return;
     const r = s.records?.[st?.id];
     if (!r || String(r.attendance || "").includes("غياب")) return;
-    if (s.type === "daily" && !r.sabrIsReview) {
+    if (!r.sabrIsReview) {
       getRecordSabrEntries(r).forEach(ent => {
         if (isSabrEntryPassed(s, r, ent) && ent.juzObj && ent.juzObj.id !== tathbitExclJuzId) savedJuzSet.add(ent.juzObj.id);
       });
@@ -11302,12 +11332,31 @@ function toggleSabrAtSheikh(studentId) {
   }
 }
 
+function setSabrKind(studentId, isReview) {
+  const h = getActiveHalaqa(), s = getCurrentSession();
+  const st = h?.students?.find(x => x.id === studentId);
+  if (!h || !s || !st) return;
+  const r = getStudentRecord(s, studentId);
+  if (!r || !r.sabrJuz) return;
+  r.sabrIsReview = Boolean(isReview);
+  saveState();
+  renderSessionPreservingScroll();
+  showToast(r.sabrIsReview
+    ? "🔄 تم تحديد السبر كـ «سبر مراجعة» (لا يُضاف للتقرير الشهري)"
+    : "📖 تم تحديد السبر كـ «سبر جديد» (يُضاف للتقرير الشهري ✓)");
+}
+
 function renderSabrScoreBox(studentId, r, isSat = false) {
   const entries = getRecordSabrEntries(r);
   if (!entries.length) return "";
   const s = getCurrentSession();
   const isMulti = entries.length > 1;
-  return entries.map(entry => {
+  const isRevSabr = Boolean(r.sabrIsReview);
+  const kindToggleHtml = `<div class="sabr-kind-seg" role="group" aria-label="نوع السبر">
+    <button type="button" class="sabr-kind-btn ${!isRevSabr ? 'on-new' : ''}" onclick="setSabrKind('${studentId}', false)">📖 جديد (يُضاف للشهري)</button>
+    <button type="button" class="sabr-kind-btn ${isRevSabr ? 'on-rev' : ''}" onclick="setSabrKind('${studentId}', true)">🔄 مراجعة (لا يُضاف للشهري)</button>
+  </div>`;
+  return kindToggleHtml + entries.map(entry => {
     const hasScore = entry.score !== "" && entry.score !== null && entry.score !== undefined && !isNaN(Number(entry.score));
     const curScore = hasScore ? Math.round(Number(entry.score)) : "";
     const curEval = getEffectiveEntrySabrEval(s, r, entry);
@@ -11372,7 +11421,7 @@ function isSabrEvaluatedAndPassed(s, r) {
 // 1) Review Sabr (Saturday / review session OR marked as review) NEVER enters Monthly Report!
 // 2) Must be EVALUATED AND PASSED (never unevaluated, never إعادة, never absent)!
 function isPassedNewMemSabrForMonthly(s, r) {
-  if (!s || s.type !== "daily" || r?.sabrIsReview) return false;
+  if (!s || s.noClass || r?.sabrIsReview) return false;
   return isSabrEvaluatedAndPassed(s, r);
 }
 
@@ -11384,7 +11433,7 @@ function getStudentSabrRecords(st, h) {
   sorted.forEach(s => {
     const r = s.records?.[st.id];
     if (!r) return;
-    const isReviewSabr = s.type === "saturday" || Boolean(r.sabrIsReview);
+    const isReviewSabr = Boolean(r.sabrIsReview);
     getRecordSabrEntries(r).forEach(ent => {
       if (!isSabrEntryPassed(s, r, ent)) return;
       const key = ent.juzName + (isReviewSabr ? "_rev" : "_mem");
@@ -16610,9 +16659,10 @@ function openStudentProfile(studentId) {
         </div>
         ${barsHtml}
         <div class="st-focus-summary ${focus.status === 'ok' ? 'is-ok' : ''}">${escapeHtml(focus.summary)}</div>
-        ${focus.ranked.length ? `<div style="display:flex; justify-content:flex-end; margin-top:6px;">
-          <button type="button" class="btn btn-soft btn-sm" style="padding:3px 9px; font-size:11px;" onclick="copyStudentFocusSummaryWA('${st.id}','${escapeHtml(monthFilter)}')">📋 نسخ التوصية للواتساب</button>
-        </div>` : ""}
+        <div style="display:flex; justify-content:flex-end; gap:6px; flex-wrap:wrap; margin-top:7px;">
+          <button type="button" class="btn btn-primary btn-sm" style="padding:4px 10px; font-size:11px;" onclick="closeModal('studentProfileModal'); openParentAlertsModal('${st.id}','tajweed')">🖼️ بطاقة تنبيه التجويد</button>
+          ${focus.ranked.length ? `<button type="button" class="btn btn-soft btn-sm" style="padding:4px 10px; font-size:11px;" onclick="copyStudentFocusSummaryWA('${st.id}','${escapeHtml(monthFilter)}')">📋 نسخ التوصية</button>` : ""}
+        </div>
       </div>`;
     })()}
     <div id="studentProfileChartHost"></div>
@@ -16794,7 +16844,10 @@ function renderStudentWaHub() {
       <button type="button" class="btn btn-soft btn-sm" style="width:100%;" onclick="closeModal('studentWaHubModal'); openStudentMonthlyPlanCardModal('${st.id}');">🎯 بطاقة الخطة الشهرية</button>
       <button type="button" class="btn btn-soft btn-sm" style="width:100%;" onclick="closeModal('studentWaHubModal'); openCertificateModal('${st.id}');">🏅 شهادة تكريم / حفظ</button>
     </div>
-    <button type="button" class="btn btn-outline btn-sm" style="width:100%; margin-bottom:10px;" onclick="closeModal('studentWaHubModal'); openParentAlertsModal('${st.id}', 'dismissal');">📩 بطاقة فصل لبق للأهل</button>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:10px;">
+      <button type="button" class="btn btn-outline btn-sm" style="width:100%;" onclick="closeModal('studentWaHubModal'); openParentAlertsModal('${st.id}', 'tajweed');">🎙️ بطاقة تنبيه التجويد</button>
+      <button type="button" class="btn btn-outline btn-sm" style="width:100%;" onclick="closeModal('studentWaHubModal'); openParentAlertsModal('${st.id}', 'dismissal');">📩 بطاقة فصل لبق</button>
+    </div>
 
     <div class="field" style="margin-bottom:0;">
       <label>✉️ رسالة سريعة مخصّصة لرقم الطالب:</label>
@@ -23912,6 +23965,7 @@ function onSabrJuzChange(studentId, juzName) {
     r.sabrScore = "";
     r.sabrEval = "";
     r.sabrAtSheikh = false;
+    r.sabrIsReview = false;
     if (s.type === "daily") {
       r.recIsSabr = false;
       if (!_hadIndepRev && (String(r.dRevEval || "").includes("سبر") || r.dRevEval === "بانتظار التقييم")) {
@@ -23940,6 +23994,7 @@ function onSabrJuzChange(studentId, juzName) {
   if (!juz) return;
   const s1 = SURAH_MAP[juz.startSurah], s2 = SURAH_MAP[juz.endSurah];
   r.sabrJuz = juz.name;
+  if (typeof r.sabrIsReview !== "boolean") r.sabrIsReview = false;
   r.sabrEntries = [{ juzName: juz.name, score: r.sabrScore ?? "", eval: r.sabrEval || "" }];
 
   if (s.type === "daily") {
@@ -23966,7 +24021,7 @@ function onSabrJuzChange(studentId, juzName) {
     if (r.majEval) applyNextMajorReview(st, r, isMajorPassEval(r.majEval));
     r.points = computeRecordPoints(s, r, st);
     saveState(); renderSessionPreservingScroll();
-    showToast(`🎓 تم تجهيز سبر المراجعة (${juz.name}) — أدخل الدرجة أو التقييم لاعتماده`, { undo: true });
+    showToast(`🎓 تم تجهيز سبر ${juz.name} — يُضاف للشهري تلقائياً (يمكنك تحويله لمراجعة من خانة السبر)`, { undo: true });
   }
 }
 
@@ -27371,7 +27426,7 @@ function computeMonthlyData(monthFilter) {
       else if (r.attendance === "غياب مبرر") excusedDays++;
       else if (r.attendance === "غياب غير مبرر") absentDays++;
       totalPoints += Number(r.points) || 0;
-      if (s.type === "daily" && !r.sabrIsReview) {
+      if (!r.sabrIsReview) {
         getRecordSabrEntries(r).forEach(ent => {
           if (!isSabrEntryPassed(s, r, ent)) return;
           const cleanSabrJuz = formatJuzClean(ent.juzName);
@@ -27430,7 +27485,7 @@ function computeMonthlyData(monthFilter) {
     }
     const noteKey = `${monthFilter}__${st.id}`;
     const _tbAutoNote = (firstTathbit && !firstMem)
-      ? `تثبيت ${getTathbitJuzCompactLabel(tathbitJuzSeen || st.tathbitJuzId) || 'جزء'}`
+      ? getTathbitFullNoteLabel(tathbitJuzSeen || st.tathbitJuzId)
       : "";
     return {
       student: st, fromMem: firstMem || (firstTathbit ? `تثبيت: ${firstTathbit}` : "—"), toMem: lastMem || lastTathbit || "—",
@@ -28581,7 +28636,6 @@ function renderMonthlyReport() {
       <td style="font-weight:700;">${formatNum(row.revPages)}</td>
       <td>${escapeHtml(row.sabrList.join("، ") || "—")}</td>
       <td class="txt-right">
-        ${row.autoTajweedNote ? `<div class="monthly-tj-locked">🎙️ ${escapeHtml(row.autoTajweedNote)}</div>` : ""}
         <input type="text" class="no-print" value="${escapeHtml(row.customNote)}" placeholder="أضف ملاحظة..." style="width:100%; border:1px solid #d4cfba; border-radius:4px; padding:2px 5px; font-size:12px;" oninput="updateMonthlyNote('${row.noteKey}', this.value)">
         <span class="only-print-txt" style="display:none;">${escapeHtml(row.customNote)}</span>
       </td>
@@ -29931,7 +29985,7 @@ function computeStudentStatsForSessions(st, sessions, h, extraBase = null) {
     else if (r.attendance === "غياب مبرر") excusedDays++;
     else if (r.attendance === "غياب غير مبرر") absentDays++;
     totalPoints += Number(r.points) || 0;
-    if (s.type === "daily" && !r.sabrIsReview) {
+    if (!r.sabrIsReview) {
       getRecordSabrEntries(r).forEach(ent => {
         if (!isSabrEntryPassed(s, r, ent)) return;
         const cleanSabrJuz = formatJuzClean(ent.juzName);
@@ -32087,9 +32141,9 @@ async function exportMonthlyExcelStyled() {
     rows.forEach((r, idx) => {
       const rowNum = dataStart + idx;
       const row = ws.getRow(rowNum);
-      row.height = estimateRowHeight([r.autoTajweedNote, r.customNote].filter(Boolean).join(" — "), 24, 34);
+      row.height = estimateRowHeight(r.customNote || "", 24, 34);
       const pgVal = r.student.track === "rashidi" ? `${formatNum(r.rashidiPages)} (رشيدي)` : r.memPages;
-      const combinedMonthNote = [r.autoTajweedNote || "", r.customNote || ""].filter(Boolean).join(" — ");
+      const combinedMonthNote = r.customNote || "";
       const vals = [idx + 1, r.student.name, r.fromMem, r.toMem, pgVal, r.revPages, r.sabrList.join("، ") || "—", combinedMonthNote];
       const bg = idx % 2 === 1 ? "FFE7E4D9" : "FFFFFFFF";
       vals.forEach((v, ci) => {
@@ -33350,7 +33404,7 @@ function _preserveStudentContinuityForColdSessions(h, coldSessions) {
     const savedSet = new Set(getStudentExtraEndJuzIds(st));
     let savedChanged = false;
     sorted.forEach(s => {
-      if (s.noClass || s.type !== "daily") return;
+      if (s.noClass) return;
       const r = s.records?.[st.id];
       if (!r || r.sabrIsReview || r.sabrAtSheikh) return;
       getRecordSabrEntries(r).forEach(ent => {
@@ -40187,13 +40241,13 @@ function openParentAlertsModal(studentId = "", alertType = "") {
   const flagged = getFlaggedParentAlertsList(h, s);
   markParentAlertsSeen(h, flagged);
   if (typeof updateDrawerQuickStates === "function") updateDrawerQuickStates();
-  const validType = (alertType === "repeat" || alertType === "absent" || alertType === "dismissal") ? alertType : "";
+  const validType = (alertType === "repeat" || alertType === "absent" || alertType === "dismissal" || alertType === "tajweed") ? alertType : "";
   if (studentId && h.students.some(x => x.id === studentId)) {
     _paStudentId = studentId;
     _paAlertType = validType || (flagged.find(x => x.student.id === studentId)?.type || "absent");
-  } else if (validType === "dismissal") {
+  } else if (validType === "dismissal" || validType === "tajweed") {
     _paStudentId = h.students[0].id;
-    _paAlertType = "dismissal";
+    _paAlertType = validType;
   } else if (flagged.length) {
     _paStudentId = flagged[0].student.id;
     _paAlertType = validType || flagged[0].type;
@@ -40281,6 +40335,56 @@ function buildParentAlertCardHtml(st, h, s, alertType, customNote = "") {
     </div>`;
   }
 
+  if (alertType === "tajweed") {
+    const scopeKey = window._paTajweedScope === "all" ? "ALL" : (getSessionReportMonth(s) || getExactHijriInfo(todayISO()).monthLabel);
+    const focus = computeStudentFocusReport(h, st.id, scopeKey);
+    const periodLbl = scopeKey === "ALL" ? "المتابعة الشاملة" : `شهر ${scopeKey} هـ`;
+    const parentGreeting = st.parentName
+      ? `وليّ الأمر الفاضل / ${escapeHtml(st.parentName)} حفظكم الله،`
+      : `وليّ الأمر الفاضل حفظكم الله،`;
+    const tjRowsHtml = focus.ranked.length
+      ? `<div class="pac-tj-list">
+          <div class="pac-tj-list-ttl">🎙️ أبرز ملاحظات التجويد والأداء (${escapeHtml(periodLbl)}):</div>
+          ${focus.ranked.slice(0, 6).map(x => `
+            <div class="pac-tj-row">
+              <span class="pac-tj-tag">• ${escapeHtml(x.tag)}</span>
+              <div class="pac-tj-bar-bg"><div class="pac-tj-bar-fill" style="width:${Math.max(16, x.pct)}%;"></div></div>
+              <span class="pac-tj-cnt">${x.count === 1 ? "مرة واحدة" : (x.count === 2 ? "مرتان" : `${x.count} مرات`)}</span>
+            </div>`).join("")}
+        </div>`
+      : `<div class="pac-tj-list" style="text-align:center; color:#16794c; font-size:15.5px; font-weight:800;">
+          ✅ لم تُسجّل ملاحظات تجويد سلبية خلال ${escapeHtml(periodLbl)} — أداء منضبط ومتميّز بحمد الله.
+        </div>`;
+    const guidanceTxt = `${parentGreeting}<br>حرصاً على إتقان تلاوة ${gt.boyGirl} «<b>${escapeHtml(st.name)}</b>» وضبط أحكام التجويد، نشارككم خلاصة الملاحظات التجويدية المسجّلة في الحلقة للتركيز عليها أثناء المراجعة المنزلية:<br><b>💡 التوصية:</b> ${escapeHtml(focus.summary)}`;
+
+    return `<div class="pa-card-canvas" id="parentAlertCardCanvas">
+      <div class="pac-hdr">
+        <div class="pac-hdr-org">${escapeHtml(bm.org)}<br>${escapeHtml(bm.branch)}</div>
+        <div class="pac-hdr-mid">
+          <h2>بطاقة متابعة وتنبيه التجويد</h2>
+          <p>حلقة ${escapeHtml(bm.name)} • ${escapeHtml(periodLbl)}</p>
+        </div>
+        <div class="ccp-logo-box"><img src="${bm.logoSrc}" alt="الشعار"></div>
+      </div>
+      <div class="pac-body">
+        <div class="pac-alert-strip is-tajweed">
+          <div>
+            <div class="pac-st-sub">اسم ${gt.student}</div>
+            <div class="pac-st-name">${escapeHtml(st.name)}</div>
+          </div>
+          <span class="pac-badge">🎙️ ملاحظات التجويد</span>
+        </div>
+        ${tjRowsHtml}
+        <div class="pac-msg-box">${guidanceTxt}</div>
+        ${customNote && customNote.trim() ? `<div class="pac-note-box">💬 <b>ملاحظة ${gt.supervisorTitle}:</b> ${escapeHtml(customNote.trim())}</div>` : ""}
+        <div class="pac-footer">
+          <span>${gt.supervisorTitle}: ${escapeHtml(bm.sheikh)}</span>
+          <span>${escapeHtml(todayH)} • مع أطيب التحيات 🌿</span>
+        </div>
+      </div>
+    </div>`;
+  }
+
   const sk = getStudentConsecutiveStreaks(h, s, st.id);
   const isAbs = alertType !== "repeat";
   const thr = Math.max(2, Number(h.parentAlertThreshold) || 3);
@@ -40350,7 +40454,8 @@ function renderParentAlertsModal() {
 
   const thr = Math.max(2, Number(h.parentAlertThreshold) || 3);
   const isDismiss = _paAlertType === "dismissal";
-  const flaggedHtml = (!isDismiss && flagged.length)
+  const isTajweed = _paAlertType === "tajweed";
+  const flaggedHtml = (!isDismiss && !isTajweed && flagged.length)
     ? `<div class="exec-card">
         <div class="exec-card-ttl"><span>🚨 طلاب بلغوا ${thr} غيابات أو ${thr} إعادات متتالية (${flagged.length})</span></div>
         <div class="pa-flagged-list">
@@ -40366,7 +40471,7 @@ function renderParentAlertsModal() {
           }).join("")}
         </div>
       </div>`
-    : (!isDismiss ? `<div class="exec-card" style="background:var(--green-bg); border-color:rgba(22,121,76,0.28); color:var(--green); font-size:12px; font-weight:800; text-align:center; padding:8px 10px;">
+    : ((!isDismiss && !isTajweed) ? `<div class="exec-card" style="background:var(--green-bg); border-color:rgba(22,121,76,0.28); color:var(--green); font-size:12px; font-weight:800; text-align:center; padding:8px 10px;">
         ✅ لا يوجد حالياً طلاب بلغوا ${thr} غيابات أو إعادات متتالية — يمكنك إصدار أي بطاقة يدوياً أدناه.
       </div>` : "");
 
@@ -40392,13 +40497,22 @@ function renderParentAlertsModal() {
 
   const shareBtn = document.getElementById("paShareWaBtn");
   if (shareBtn) {
-    shareBtn.textContent = isDismiss ? "📲 إرسال بطاقة الفصل للأهل" : "📲 إرسال صورة التنبيه للأهل";
+    shareBtn.textContent = isDismiss ? "📲 إرسال بطاقة الفصل للأهل" : (isTajweed ? "📲 إرسال بطاقة التجويد" : "📲 إرسال صورة التنبيه للأهل");
   }
+  const tajweedScopeHtml = isTajweed ? `
+    <div class="pa-tj-scope-row">
+      <span style="font-size:11.5px; font-weight:800; color:var(--ink-700);">نطاق ملاحظات التجويد:</span>
+      <div class="pa-tj-scope-seg">
+        <button type="button" class="${window._paTajweedScope !== 'all' ? 'on' : ''}" onclick="window._paTajweedScope='month'; renderParentAlertsModal();">هذا الشهر</button>
+        <button type="button" class="${window._paTajweedScope === 'all' ? 'on' : ''}" onclick="window._paTajweedScope='all'; renderParentAlertsModal();">الكل</button>
+      </div>
+    </div>` : "";
 
   body.innerHTML = `
-    <div class="pa-type-tabs-3">
-      <button type="button" class="pa-type-tab ${_paAlertType === 'absent' ? 'on-abs' : ''}" onclick="selectParentAlertTarget(_paStudentId, 'absent')">🚨 غياب متكرر</button>
-      <button type="button" class="pa-type-tab ${_paAlertType === 'repeat' ? 'on-rep' : ''}" onclick="selectParentAlertTarget(_paStudentId, 'repeat')">⚠️ إعادة متكررة</button>
+    <div class="pa-type-tabs-4">
+      <button type="button" class="pa-type-tab ${_paAlertType === 'absent' ? 'on-abs' : ''}" onclick="selectParentAlertTarget(_paStudentId, 'absent')">🚨 غياب</button>
+      <button type="button" class="pa-type-tab ${_paAlertType === 'repeat' ? 'on-rep' : ''}" onclick="selectParentAlertTarget(_paStudentId, 'repeat')">⚠️ إعادة</button>
+      <button type="button" class="pa-type-tab ${_paAlertType === 'tajweed' ? 'on-tj' : ''}" onclick="selectParentAlertTarget(_paStudentId, 'tajweed')">🎙️ تجويد</button>
       <button type="button" class="pa-type-tab ${_paAlertType === 'dismissal' ? 'on-dis' : ''}" onclick="selectParentAlertTarget(_paStudentId, 'dismissal')">📩 فصل لبق</button>
     </div>
     ${flaggedHtml}
@@ -40408,6 +40522,7 @@ function renderParentAlertsModal() {
         <select onchange="selectParentAlertTarget(this.value, _paAlertType)">${stOpts}</select>
       </div>
       ${dismissControlsHtml}
+      ${tajweedScopeHtml}
       <div class="field" style="margin-bottom:8px;">
         <label>${noteLabel}</label>
         <input type="text" id="paCustomNoteInp" value="${escapeHtml(_paCustomNote)}" placeholder="${notePlaceholder}" oninput="_paCustomNote=this.value; updateParentAlertPreviewOnly();">
@@ -40464,11 +40579,13 @@ async function shareParentAlertImageWA() {
   const gt = getGenderTerms(h);
   const kindLbl = _paAlertType === "dismissal"
     ? (_paDismissKind === "temp" ? "إيقاف_مؤقت" : "إشعار_اعتذار_وفصل")
-    : (_paAlertType === "absent" ? "تنبيه_غياب" : "تنبيه_إعادة");
+    : (_paAlertType === "tajweed" ? "بطاقة_تجويد" : (_paAlertType === "absent" ? "تنبيه_غياب" : "تنبيه_إعادة"));
   const fname = `${kindLbl}_${cleanFilePart(st.name)}_${todayISO()}`;
   const caption = _paAlertType === "dismissal"
     ? `السلام عليكم ورحمة الله وبركاته 🌿\nوليّ الأمر الكريم، مرفق إشعار إداري رسمي بخصوص ${gt.student} *${st.name}* مع خالص التقدير والاحترام.`
-    : `السلام عليكم ورحمة الله وبركاته 🌿\nمرفق إشعار متابعة وتنبيه بخصوص ${gt.student} *${st.name}* — نرجو الاطلاع والتعاون معنا مشكورين.`;
+    : (_paAlertType === "tajweed"
+      ? `السلام عليكم ورحمة الله وبركاته 🌿\nمرفق بطاقة متابعة وتنبيه التجويد لـ${gt.student} *${st.name}* للتركيز عليها أثناء المراجعة المنزلية.`
+      : `السلام عليكم ورحمة الله وبركاته 🌿\nمرفق إشعار متابعة وتنبيه بخصوص ${gt.student} *${st.name}* — نرجو الاطلاع والتعاون معنا مشكورين.`);
   await shareReportImageToWhatsApp("parentAlertCardCanvas", fname, caption, phone);
 }
 
@@ -40478,7 +40595,7 @@ async function downloadParentAlertImage() {
   if (!st) return;
   const kindLbl = _paAlertType === "dismissal"
     ? (_paDismissKind === "temp" ? "إيقاف_مؤقت" : "إشعار_اعتذار_وفصل")
-    : (_paAlertType === "absent" ? "تنبيه_غياب" : "تنبيه_إعادة");
+    : (_paAlertType === "tajweed" ? "بطاقة_تجويد" : (_paAlertType === "absent" ? "تنبيه_غياب" : "تنبيه_إعادة"));
   await exportHighResPNG("parentAlertCardCanvas", `${kindLbl}_${cleanFilePart(st.name)}_${todayISO()}`);
 }
 
@@ -40486,6 +40603,34 @@ function sendParentAlertTextWA() {
   const h = getActiveHalaqa(), s = getCurrentSession();
   const st = h?.students?.find(x => x.id === _paStudentId);
   if (!st || !h) return;
+  if (_paAlertType === "tajweed") {
+    const scopeKey = window._paTajweedScope === "all" ? "ALL" : (getSessionReportMonth(s) || getExactHijriInfo(todayISO()).monthLabel);
+    const prevScope = _profileFocusScope;
+    _profileFocusScope = window._paTajweedScope === "all" ? "all" : "month";
+    const bm = getBrandMeta(h), gt = getGenderTerms(h);
+    const f = computeStudentFocusReport(h, st.id, scopeKey);
+    const periodLbl = scopeKey === "ALL" ? "المتابعة الشاملة" : `شهر ${scopeKey} هـ`;
+    let txt = `السلام عليكم ورحمة الله وبركاته 🌿\n*🎙️ بطاقة متابعة وتنبيه التجويد — ${st.name}*\n🕌 حلقة ${bm.name} | 📅 ${periodLbl}\n━━━━━━━━━━━━━\n`;
+    if (f.ranked.length) {
+      txt += `*أبرز نقاط التجويد للتركيز:*\n`;
+      f.ranked.slice(0, 6).forEach((x, i) => {
+        txt += `${i + 1}. *${x.tag}* (${x.count === 1 ? "مرة واحدة" : (x.count === 2 ? "مرتان" : x.count + " مرات")})\n`;
+      });
+    }
+    txt += `\n💡 *التوصية:* ${f.summary}\n`;
+    if (_paCustomNote && _paCustomNote.trim()) txt += `💬 *ملاحظة:* ${_paCustomNote.trim()}\n`;
+    txt += `━━━━━━━━━━━━━\n${gt.supervisorTitle}: ${bm.sheikh} — ${bm.org}`;
+    _profileFocusScope = prevScope;
+    const cleanPhone = toAsciiDigits(st.phone || "").replace(/[^0-9]/g, "");
+    if (cleanPhone.length >= 8) {
+      window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(txt)}`, "_blank");
+      showToast("جاري فتح تنبيه التجويد عبر واتساب 📲");
+    } else {
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt);
+      showToast("تم نسخ تنبيه التجويد للواتساب 💬");
+    }
+    return;
+  }
   if (_paAlertType === "dismissal") {
     const gt = getGenderTerms(h), bm = getBrandMeta(h);
     const isTemp = _paDismissKind === "temp";
@@ -40642,7 +40787,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v199";
+const TIBYAN_APP_VERSION = "v200";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
