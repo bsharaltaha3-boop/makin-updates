@@ -4508,7 +4508,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v201</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v202</span>
         </button>
       </div>
     </div>
@@ -10998,10 +10998,7 @@ function clearRecordSabrFields(r) {
 
 function isSabrRecordActive(s, r) {
   if (!r || !r.sabrJuz || !String(r.sabrJuz).trim()) return false;
-  if (s?.type === "saturday") {
-    if (r.majSkipped || r.majIsPages || r.majSardLabel) return false;
-    if (Array.isArray(r.majSardJuzIds) && r.majSardJuzIds.length) return false;
-  }
+  if (s?.type === "saturday" && r.majSkipped) return false;
   return true;
 }
 
@@ -11712,12 +11709,17 @@ function loadState(uidOverride = null, opts = {}) {
                 const pg = calcRecordMinPages(r);
                 if (pg > 0) { r.minPages = pg; repaired = true; }
               }
-              // v201: Scrub any leftover ghost sabrEntries (where sabrJuz was cleared or Saturday switched to Sard/Pages)
+              // v202: Scrub ONLY true ghost sabrEntries (when sabrJuz is empty), and clean stale majIsPages/majSard flags left under a real Saturday Sabr!
               if (!r.sabrJuz && Array.isArray(r.sabrEntries) && r.sabrEntries.length) {
                 r.sabrEntries = []; r.sabrScore = ""; r.sabrEval = ""; repaired = true;
               }
-              if (s.type === "saturday" && r.sabrJuz && (r.majSkipped || r.majIsPages || r.majSardLabel || (Array.isArray(r.majSardJuzIds) && r.majSardJuzIds.length))) {
-                clearRecordSabrFields(r); repaired = true;
+              if (s.type === "saturday" && r.sabrJuz && !r.majSkipped) {
+                if (r.majIsPages || r.majSardLabel || (Array.isArray(r.majSardJuzIds) && r.majSardJuzIds.length)) {
+                  r.majIsPages = false;
+                  r.majSardLabel = "";
+                  r.majSardJuzIds = [];
+                  repaired = true;
+                }
               }
               // v109: Automatically normalize legacy Arabic ordinal Juz names (e.g. "الجزء الخامس والعشرون" -> "الجزء 25")
               if (r.sabrJuz) { const c = formatJuzClean(r.sabrJuz); if (c && c !== r.sabrJuz) { r.sabrJuz = c; repaired = true; } }
@@ -24088,8 +24090,12 @@ function onSabrJuzChange(studentId, juzName) {
     saveState(); renderSessionPreservingScroll();
     showToast(`🎓 تم تجهيز سبر ${juz.name} — أدخل الدرجة لاعتماده (سيظهر بلون مميّز في التنبيهات)`, { undo: true });
   } else {
-    // Saturday Major Review Sabr (سبر مراجعة — does NOT enter Monthly "أجزاء مسبورة"!)
+    // Saturday Major Review Sabr (counts in Monthly unless user marks sabrIsReview = true)
     if (!r.preSabrMajStartPage && r.majStartPage) r.preSabrMajStartPage = r.majStartPage;
+    r.majSkipped = false;
+    r.majIsPages = false;
+    r.majSardJuzIds = [];
+    r.majSardLabel = "";
     r.majExtras = [];
     r.majStartSurahId = String(juz.startSurah); r.majStartAyah = juz.startAyah || 1;
     r.majEndSurahId = String(juz.endSurah); r.majEndAyah = juz.endAyah || s2?.a || 1;
@@ -27040,11 +27046,13 @@ function renderDailyReport() {
 
         const majCols = (isRashidiRow || r.majSkipped)
           ? { from: "", to: "", lines: 1 }
-          : (r.majIsPages
-            ? { from: escapeHtml(formatPagesReviewDisplay(r.majFrom, r.majTo, r.majStartPage, r.majEndPage, r.majStartSurahId, r.majEndSurahId)), to: "", lines: 1 }
-            : (r.majSardLabel
-              ? { from: escapeHtml(r.majFrom || ""), to: escapeHtml(r.majTo || ""), lines: 1 }
-              : formatReviewPairColumns(getSegments(r, "maj"), r.majFrom, r.majTo, true)));
+          : (r.sabrJuz
+            ? formatReviewPairColumns(getSegments(r, "maj"), r.majFrom, r.majTo, true)
+            : (r.majIsPages
+              ? { from: escapeHtml(formatPagesReviewDisplay(r.majFrom, r.majTo, r.majStartPage, r.majEndPage, r.majStartSurahId, r.majEndSurahId)), to: "", lines: 1 }
+              : (r.majSardLabel
+                ? { from: escapeHtml(r.majFrom || ""), to: escapeHtml(r.majTo || ""), lines: 1 }
+                : formatReviewPairColumns(getSegments(r, "maj"), r.majFrom, r.majTo, true))));
         const majHtml = formatUnifiedReviewCell(majCols, true);
         const mjL = stripHtmlSimple(majHtml).length;
         if (mjL > maxMajLen) maxMajLen = mjL;
@@ -40867,7 +40875,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v201";
+const TIBYAN_APP_VERSION = "v202";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
