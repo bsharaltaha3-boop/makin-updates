@@ -4508,7 +4508,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
           <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v200</span>
+          <span class="badge b-blue" id="drawerAppVerBadge">v201</span>
         </button>
       </div>
     </div>
@@ -10986,8 +10986,28 @@ async function togglePointsMode() {
 
 
 // ==================== MAKIN v130: MULTI-JUZ SABR ENGINE (2+ JUZ WITH INDIVIDUAL SCORES) ====================
+function clearRecordSabrFields(r) {
+  if (!r) return;
+  r.sabrJuz = "";
+  r.sabrScore = "";
+  r.sabrEval = "";
+  r.sabrEntries = [];
+  r.sabrAtSheikh = false;
+  r.sabrIsReview = false;
+}
+
+function isSabrRecordActive(s, r) {
+  if (!r || !r.sabrJuz || !String(r.sabrJuz).trim()) return false;
+  if (s?.type === "saturday") {
+    if (r.majSkipped || r.majIsPages || r.majSardLabel) return false;
+    if (Array.isArray(r.majSardJuzIds) && r.majSardJuzIds.length) return false;
+  }
+  return true;
+}
+
 function getRecordSabrEntries(r) {
-  if (!r) return [];
+  // v201 STRICT GUARD: If r.sabrJuz is empty/cleared, NEVER return stale leftover r.sabrEntries!
+  if (!r || !r.sabrJuz || !String(r.sabrJuz).trim()) return [];
   const rawArr = Array.isArray(r.sabrEntries)
     ? r.sabrEntries
     : (r.sabrEntries && typeof r.sabrEntries === "object" ? Object.values(r.sabrEntries) : []);
@@ -11019,13 +11039,17 @@ function getRecordSabrEntries(r) {
 
 function syncRecordSabrLegacyFields(r) {
   if (!r) return;
+  const rawArr = Array.isArray(r.sabrEntries)
+    ? r.sabrEntries.filter(e => e && e.juzName)
+    : [];
+  if (!rawArr.length) {
+    clearRecordSabrFields(r);
+    return;
+  }
+  r.sabrJuz = rawArr[0].juzName;
   const entries = getRecordSabrEntries(r);
   if (!entries.length) {
-    r.sabrEntries = [];
-    r.sabrEntries = [];
-    r.sabrJuz = "";
-    r.sabrScore = "";
-    r.sabrEval = "";
+    clearRecordSabrFields(r);
     return;
   }
   r.sabrEntries = entries.map(e => ({ juzName: e.juzName, score: e.score, eval: e.eval }));
@@ -11035,20 +11059,22 @@ function syncRecordSabrLegacyFields(r) {
 }
 
 function getEffectiveEntrySabrEval(s, r, entry) {
-  if (!entry) return "";
+  if (!entry || !isSabrRecordActive(s, r)) return "";
   if (entry.score !== "" && entry.score !== null && entry.score !== undefined && !isNaN(Number(entry.score))) {
     return evalFromSabrScore(entry.score);
   }
   if (entry.eval) return entry.eval;
   if (s?.type === "saturday") return r?.majEval || "";
   if (r?.recIsSabr) return r?.recEval || "";
-  return r?.recEval || "";
+  // v201: Do NOT inherit normal recitation grade for an ungraded extra Sabr!
+  return r?.sabrEval || "";
 }
 
 function isSabrEntryPassed(s, r, entry) {
   if (!s || !r || !entry || !entry.juzName) return false;
+  if (!isSabrRecordActive(s, r)) return false;
   if (r.sabrAtSheikh) return false;
-  if (r.attendance && (String(r.attendance || "").includes("غياب") || r.attendance === "لم يُسمّع")) return false;
+  if (r.attendance && (String(r.attendance || "").includes("غياب") || r.attendance === "لم يُسمّع" || isPresentNoRecite(r.attendance))) return false;
   const ev = getEffectiveEntrySabrEval(s, r, entry);
   return Boolean(ev && ev !== "إعادة" && ev !== "سبر عند الشيخ");
 }
@@ -11685,6 +11711,13 @@ function loadState(uidOverride = null, opts = {}) {
               if (s.type === "saturday" && (r.minSurahId || r.minSurah || r.minText) && !(Number(r.minPages) > 0)) {
                 const pg = calcRecordMinPages(r);
                 if (pg > 0) { r.minPages = pg; repaired = true; }
+              }
+              // v201: Scrub any leftover ghost sabrEntries (where sabrJuz was cleared or Saturday switched to Sard/Pages)
+              if (!r.sabrJuz && Array.isArray(r.sabrEntries) && r.sabrEntries.length) {
+                r.sabrEntries = []; r.sabrScore = ""; r.sabrEval = ""; repaired = true;
+              }
+              if (s.type === "saturday" && r.sabrJuz && (r.majSkipped || r.majIsPages || r.majSardLabel || (Array.isArray(r.majSardJuzIds) && r.majSardJuzIds.length))) {
+                clearRecordSabrFields(r); repaired = true;
               }
               // v109: Automatically normalize legacy Arabic ordinal Juz names (e.g. "الجزء الخامس والعشرون" -> "الجزء 25")
               if (r.sabrJuz) { const c = formatJuzClean(r.sabrJuz); if (c && c !== r.sabrJuz) { r.sabrJuz = c; repaired = true; } }
@@ -15509,7 +15542,7 @@ function applySurahPicker(quickEval = null) {
       r.minText = formatPagesReviewDisplay(fromCol, toCol, p1, p2, s1?.id, s2?.id);
       r.minPages = pCount; r.manualMin = true;
     } else if (k === "maj") {
-      r.majSkipped = false; r.sabrJuz = ""; r.sabrScore = ""; r.sabrEval = "";
+      r.majSkipped = false; clearRecordSabrFields(r);
       r.majExtras = []; r.majSardJuzIds = []; r.majSardLabel = "";
       r.majIsPages = true;
       r.majStartPage = p1; r.majEndPage = p2;
@@ -15580,7 +15613,7 @@ function applySurahPicker(quickEval = null) {
       r.minSurah = "سرد"; r.minFrom = info.ids.length === 1 ? "جزء" : `${info.ids.length} أجزاء`; r.minTo = info.shortNames;
       r.minText = info.label; r.minPages = info.totalPages; r.manualMin = true;
     } else if (k === "maj") {
-      r.majSkipped = false; r.sabrJuz = ""; r.sabrScore = ""; r.sabrEval = "";
+      r.majSkipped = false; clearRecordSabrFields(r);
       r.majExtras = []; r.majIsPages = false;
       r.majSardJuzIds = [...info.ids]; r.majSardLabel = info.label;
       r.majStartPage = firstJ.startPage; r.majEndPage = lastJ.endPage;
@@ -15683,7 +15716,7 @@ function applySurahPicker(quickEval = null) {
     r.manualMin = true;
     syncMinorSummaryStrings(r);
   } else if (k === "maj") {
-    r.majSkipped = false; r.sabrJuz = ""; r.majIsPages = false; r.majSardJuzIds = []; r.majSardLabel = "";
+    r.majSkipped = false; clearRecordSabrFields(r); r.majIsPages = false; r.majSardJuzIds = []; r.majSardLabel = "";
     r.majExtras = validSegs.map(x => ({ surahId: String(x.surahId), from: x.from, to: x.to }));
     r.manualMaj = true;
     syncMajorSurahsToRecord(r);
@@ -16547,6 +16580,52 @@ function moveStudentOrder(idx, delta) {
 // ==================== STUDENT INDIVIDUAL PROFILE & PARENT WHATSAPP REPORT ====================
 let _activeProfileStudentId = null;
 
+function toggleProfileSabrKind(studentId, sessionId) {
+  const h = getActiveHalaqa();
+  const s = h?.sessions?.find(x => x && x.id === sessionId);
+  const r = s?.records?.[studentId];
+  if (!h || !s || !r || !r.sabrJuz) return;
+  r.sabrIsReview = !Boolean(r.sabrIsReview);
+  saveState();
+  if (document.getElementById("view-reports")?.classList.contains("active")) renderMonthlyReport();
+  if (document.getElementById("view-stats")?.classList.contains("active")) renderStats();
+  openStudentProfile(studentId);
+  showToast(r.sabrIsReview ? "🔄 تم تحويله إلى «سبر مراجعة» (أُزيل من التقرير الشهري ✓)" : "📖 تم تحويله إلى «سبر جديد» (أُضيف للتقرير الشهري ✓)");
+}
+
+async function deleteProfileSabrEntry(studentId, sessionId, juzName) {
+  const h = getActiveHalaqa();
+  const s = h?.sessions?.find(x => x && x.id === sessionId);
+  const r = s?.records?.[studentId];
+  const st = h?.students?.find(x => x.id === studentId);
+  if (!h || !s || !r) return;
+  if (!(await makinConfirm(`إزالة سبر «${formatJuzClean(juzName)}» من جلسة ${s.dayName || ''} (${s.hijriDate || s.date})؟`, { title: "حذف سبر خاطئ", danger: true, okText: "نعم، إزالة" }))) return;
+  const entries = getRecordSabrEntries(r).filter(e => e.juzName !== juzName && formatJuzClean(e.juzName) !== formatJuzClean(juzName));
+  if (!entries.length) {
+    clearRecordSabrFields(r);
+    if (s.type === "daily" && r.recIsSabr) r.recIsSabr = false;
+  } else {
+    r.sabrEntries = entries.map(e => ({ juzName: e.juzName, score: e.score, eval: e.eval }));
+    syncRecordSabrLegacyFields(r);
+  }
+  const jObj = getJuzByName(juzName);
+  if (jObj && st && Array.isArray(st.extraMemJuzIds)) {
+    const stillHasElsewhere = (h.sessions || []).some(sx => sx && !sx.noClass && sx.records?.[studentId] && !sx.records[studentId].sabrIsReview && getRecordSabrEntries(sx.records[studentId]).some(e => e.juzObj?.id === jObj.id && isSabrEntryPassed(sx, sx.records[studentId], e)));
+    if (!stillHasElsewhere) {
+      const autoPrior = st.startSurahId ? inferPriorJuzIdsForStart(st.startSurahId, st.startFromAyah || 1, st.direction || h.defaultDir || "desc", getStudentJuzOrder(st, h)) : [];
+      if (!autoPrior.includes(jObj.id)) {
+        st.extraMemJuzIds = st.extraMemJuzIds.filter(id => Number(id) !== jObj.id);
+      }
+    }
+  }
+  saveState();
+  renderSessionView();
+  renderMonthlyReport();
+  renderStats();
+  openStudentProfile(studentId);
+  showToast(`✓ تم حذف سبر ${formatJuzClean(juzName)} وتحديث التقرير الشهري`);
+}
+
 function openStudentProfile(studentId) {
   const h = getActiveHalaqa();
   if (!h) return;
@@ -16589,16 +16668,21 @@ function openStudentProfile(studentId) {
 
   const sabrCertsHtml = sabrRecords.length ? `
     <div class="panel-block" style="margin-bottom:10px; border-right:3px solid var(--green);">
-      <div class="panel-label" style="margin-bottom:5px; color:var(--green);">🎓 شهادات حفظ الأجزاء المسبورة (${sabrRecords.length})</div>
-      ${sabrRecords.map(sr => `
-        <div class="profile-log-item" style="padding:6px 4px;">
-          <div>
+      <div class="panel-label" style="margin-bottom:5px; color:var(--green);">🎓 سجل الأجزاء المسبورة (${sabrRecords.length})</div>
+      ${sabrRecords.map(sr => {
+        const escJ = escapeHtml(sr.juzName).replace(/'/g, "&#39;");
+        return `<div class="profile-log-item" style="padding:6px 4px; gap:6px;">
+          <div style="min-width:0; flex:1;">
             <b>${escapeHtml(sr.juzName)}</b>
-            <div style="font-size:11px; color:var(--ink-500);">${sr.isReviewSabr ? "سبر مراجعة" : "سبر حفظ"} • ${escapeHtml(sr.evalGrade)}${sr.score !== "" ? ` • ${sr.score}%` : ""} • ${escapeHtml(sr.hijriDate)}</div>
+            <div style="font-size:11px; color:var(--ink-500);">${sr.isReviewSabr ? "🔄 سبر مراجعة (لا يُضاف للشهري)" : "📖 سبر جديد (يُضاف للشهري)"} • ${escapeHtml(sr.evalGrade)}${sr.score !== "" ? ` • ${sr.score}%` : ""} • ${escapeHtml(sr.hijriDate)}</div>
           </div>
-          <button type="button" class="btn btn-success btn-sm" style="padding:4px 9px; font-size:11.5px;" onclick="openSabrHifzCertificate('${st.id}', '${escapeHtml(sr.juzName)}', '${sr.score}', '${escapeHtml(sr.evalGrade)}', '${escapeHtml(sr.hijriDate)}')">🎓 شهادة حفظ</button>
-        </div>
-      `).join("")}
+          <div style="display:flex; align-items:center; gap:4px; flex-shrink:0;">
+            <button type="button" class="btn ${sr.isReviewSabr ? 'btn-warn' : 'btn-soft'} btn-sm" style="padding:4px 7px; font-size:10.8px;" onclick="toggleProfileSabrKind('${st.id}','${sr.sessionId}')" title="تبديل بين سبر جديد وسبر مراجعة">${sr.isReviewSabr ? '🔄 مراجعة' : '📖 جديد'}</button>
+            <button type="button" class="btn btn-success btn-sm" style="padding:4px 7px; font-size:11px;" onclick="openSabrHifzCertificate('${st.id}', '${escJ}', '${sr.score}', '${escapeHtml(sr.evalGrade)}', '${escapeHtml(sr.hijriDate)}')" title="إصدار شهادة">🎓</button>
+            <button type="button" class="btn btn-danger btn-sm" style="padding:4px 7px; font-size:11px;" onclick="deleteProfileSabrEntry('${st.id}','${sr.sessionId}','${escJ}')" title="حذف هذا السبر">✕</button>
+          </div>
+        </div>`;
+      }).join("")}
     </div>` : "";
 
   const dirTxt = st.direction === "asc" ? "من البقرة إلى الناس" : "من الناس إلى البقرة";
@@ -18506,7 +18590,7 @@ function saveStudentModal() {
         r.rashidiTo = Math.min(85, effRashidiPage + Math.max(0, Math.ceil(rashidiPace) - 1));
         r.rashidiPages = rashidiPace;
         r.dRevSurahId = ""; r.dRevFrom = ""; r.dRevTo = ""; r.dRevEval = ""; r.dRevPages = 0; r.dRevExtras = [];
-        r.sabrJuz = ""; r.recIsSabr = false; r.minText = ""; r.minEval = ""; r.majFrom = ""; r.majTo = ""; r.majEval = "";
+        clearRecordSabrFields(r); r.recIsSabr = false; r.minText = ""; r.minEval = ""; r.majFrom = ""; r.majTo = ""; r.majEval = "";
       } else if (curS.type === "daily" && !r.recEval && !(r.attendance && String(r.attendance || "").includes("غياب"))) {
         if (effStartSid && SURAH_MAP[Number(effStartSid)]) {
           const s0 = SURAH_MAP[Number(effStartSid)];
@@ -21274,7 +21358,7 @@ function applyAbsenceCarryOver(s, st, r, status) {
   r.dRevFrom = ""; r.dRevTo = ""; r.dRevEval = ""; r.dRevPages = 0;
 
   if (st?.track === "rashidi") {
-    r.sabrJuz = ""; r.recIsSabr = false;
+    clearRecordSabrFields(r); r.recIsSabr = false;
     const rf = parseArabicNum(r.rashidiFrom, st.rashidiPage || 1);
     const rt = parseArabicNum(r.rashidiTo, rf);
     r.rashidiFrom = rf;
@@ -21293,7 +21377,7 @@ function applyAbsenceCarryOver(s, st, r, status) {
       r.hwSabrJuz = _prevSabr;
       r.hwSurahId = ""; r.hwEndSurahId = ""; r.hwFrom = ""; r.hwTo = ""; r.hwExtras = [];
     } else {
-      r.sabrJuz = ""; r.recIsSabr = false;
+      clearRecordSabrFields(r); r.recIsSabr = false;
       r.hwSabrJuz = "";
       const rs = getSegments(r, "rec");
       if (rs.length) {
@@ -21305,9 +21389,9 @@ function applyAbsenceCarryOver(s, st, r, status) {
     r.recIsSabr = false;
     if (_prevSabr) r.sabrJuz = _prevSabr;
     if (st) applyNextMajorReview(st, r, false);
-    if (status !== "حضر ولم يُسمّع" && _prevSabr) r.sabrJuz = "";
+    if (status !== "حضر ولم يُسمّع" && _prevSabr) clearRecordSabrFields(r);
   } else {
-    r.sabrJuz = ""; r.recIsSabr = false;
+    clearRecordSabrFields(r); r.recIsSabr = false;
   }
 
   if (status === "حضر ولم يُسمّع") {
@@ -23961,11 +24045,7 @@ function onSabrJuzChange(studentId, juzName) {
 
   if (!juzName) {
     const _hadIndepRev = hasIndependentDailyReview(r);
-    r.sabrJuz = "";
-    r.sabrScore = "";
-    r.sabrEval = "";
-    r.sabrAtSheikh = false;
-    r.sabrIsReview = false;
+    clearRecordSabrFields(r);
     if (s.type === "daily") {
       r.recIsSabr = false;
       if (!_hadIndepRev && (String(r.dRevEval || "").includes("سبر") || r.dRevEval === "بانتظار التقييم")) {
@@ -25002,7 +25082,7 @@ function clearSatMaj(studentId) {
   r.majSkipped = true;
   r.majEval = ""; r.majErrors = 0; r.majAlerts = 0; r.majPageEvals = null; r.majOverallOverride = "";
   r.majExtras = []; r.majIsPages = false; r.majSardJuzIds = []; r.majSardLabel = "";
-  r.sabrJuz = ""; r.sabrScore = ""; r.sabrEval = "";
+  clearRecordSabrFields(r);
   r.majStartSurahId = ""; r.majStartAyah = ""; r.majEndSurahId = ""; r.majEndAyah = "";
   r.majStartPage = ""; r.majEndPage = ""; r.majFrom = ""; r.majTo = ""; r.majPages = 0;
   r.manualMaj = false;
@@ -25103,7 +25183,7 @@ function quickToggleSardJuz(studentId, juzId, targetKind = "auto") {
   const info = formatSardJuzInfo(nextIds);
   const firstJ = JUZ_PAGE_MAP[info.ids[0]], lastJ = JUZ_PAGE_MAP[info.ids[info.ids.length - 1]];
   if (isSat) {
-    r.majSkipped = false; r.sabrJuz = ""; r.sabrScore = ""; r.sabrEval = "";
+    r.majSkipped = false; clearRecordSabrFields(r);
     r.majExtras = []; r.majIsPages = false;
     r.majSardJuzIds = [...info.ids]; r.majSardLabel = info.label;
     r.majStartPage = firstJ.startPage; r.majEndPage = lastJ.endPage;
@@ -25926,7 +26006,7 @@ function applySmartMajorPlanToSatRecord(rec, plan) {
   if (plan.kind === "sard" && plan.info?.ids?.length) {
     const info = plan.info;
     const firstJ = JUZ_PAGE_MAP[info.ids[0]], lastJ = JUZ_PAGE_MAP[info.ids[info.ids.length - 1]];
-    rec.sabrJuz = ""; rec.majIsPages = false;
+    clearRecordSabrFields(rec); rec.majIsPages = false;
     rec.majSardJuzIds = [...info.ids]; rec.majSardLabel = info.label;
     rec.majStartPage = firstJ.startPage; rec.majEndPage = lastJ.endPage;
     rec.majStartSurahId = String(firstJ.startSurah); rec.majStartAyah = firstJ.startAyah;
@@ -25936,7 +26016,7 @@ function applySmartMajorPlanToSatRecord(rec, plan) {
   }
   if (plan.kind === "pages") {
     const s1Info = getPageStartInfo(plan.startPage), s2Info = getPageEndInfo(plan.endPage);
-    rec.sabrJuz = ""; rec.majSardJuzIds = []; rec.majSardLabel = "";
+    clearRecordSabrFields(rec); rec.majSardJuzIds = []; rec.majSardLabel = "";
     rec.majIsPages = true;
     rec.majStartPage = plan.startPage; rec.majEndPage = plan.endPage;
     rec.majStartSurahId = plan.startSurahId || String(s1Info.surah.id); rec.majStartAyah = s1Info.ayah || 1;
@@ -25946,7 +26026,7 @@ function applySmartMajorPlanToSatRecord(rec, plan) {
   }
   if (plan.kind === "range" && plan.rng) {
     const rng = plan.rng;
-    rec.sabrJuz = ""; rec.majIsPages = false; rec.majSardJuzIds = []; rec.majSardLabel = "";
+    clearRecordSabrFields(rec); rec.majIsPages = false; rec.majSardJuzIds = []; rec.majSardLabel = "";
     rec.majStartSurahId = rng.startSurahId; rec.majStartAyah = rng.startAyah;
     rec.majEndSurahId = rng.endSurahId; rec.majEndAyah = rng.endAyah;
     rec.majStartPage = rng.startPage; rec.majEndPage = rng.endPage;
@@ -26037,7 +26117,7 @@ function syncSatManualHwToNextDaily(h, s, st, r) {
     }
     const segs = getSegments(r, "hw");
     if (segs.length) {
-      exRec.recIsSabr = false; exRec.sabrJuz = ""; exRec.recIsSard = false; exRec.sardJuz = "";
+      exRec.recIsSabr = false; clearRecordSabrFields(exRec); exRec.recIsSard = false; exRec.sardJuz = "";
       exRec.recSurahId = segs[0].surahId; exRec.recFrom = segs[0].from; exRec.recTo = segs[0].to;
       exRec.recEndSurahId = ""; exRec.twoSurahs = false;
       exRec.recExtras = segs.slice(1).map(x => ({ ...x }));
@@ -40787,7 +40867,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v200";
+const TIBYAN_APP_VERSION = "v201";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
