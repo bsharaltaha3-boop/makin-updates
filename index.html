@@ -3929,6 +3929,127 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
 .pa-tj-scope-seg button{border:none;background:transparent;color:var(--ink-700);padding:4px 10px;border-radius:6px;font-size:11px;font-weight:800;cursor:pointer}
 .pa-tj-scope-seg button.on{background:#5b21b6;color:#ffffff}
 
+/* MAKIN v203: MODERN DRAWER + ORGANIZED 3-TAB HALAQA SETTINGS + CALM BENTO STATS UI */
+/* 1. Modern App Drawer (#rightDrawer) */
+.right-drawer.modern-drawer{width:302px;max-width:86vw;border-radius:24px 0 0 24px;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.modern-drawer .drawer-hero{background:linear-gradient(155deg,#0f2340 0%,#1b3a63 100%);padding:16px 15px 14px;border-bottom:1px solid rgba(255,255,255,0.1);flex-shrink:0}
+.dr-hero-top-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.dr-close-v203{border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);color:#ffffff;width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.dr-close-v203:active{transform:scale(0.93);background:rgba(255,255,255,0.2)}
+.dr-hero-acc-pill{margin-top:10px;width:100%;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.09);color:#ffffff;border-radius:11px;padding:7px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;text-align:right;transition:background 0.14s ease}
+.dr-hero-acc-pill:active{background:rgba(255,255,255,0.18)}
+.dr-hero-acc-l{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#eef4fb;min-width:0}
+.dr-hero-acc-l .mk-ico{width:14.5px;height:14.5px;color:#93c5fd;flex-shrink:0}
+.modern-drawer .drawer-scroll-body{flex:1;overflow-y:auto;padding:11px 12px 12px;-webkit-overflow-scrolling:touch}
+.dr-quick-dock-v203{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.dr-qtile-v203{border:1px solid var(--line);background:var(--white);color:var(--ink-900);border-radius:13px;padding:9px 3px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:0 1px 3px rgba(15,35,64,0.04);transition:transform 0.1s ease,border-color 0.14s ease}
+.dr-qtile-v203:active{transform:scale(0.95);border-color:#1d4ed8}
+.dr-qtile-ico{width:32px;height:32px;border-radius:10px;background:#eef4fb;color:#143666;display:inline-flex;align-items:center;justify-content:center}
+[data-theme="dark"] .dr-qtile-ico{background:#1b2e47;color:#93c5fd}
+.dr-qtile-ico .mk-ico{width:16.5px;height:16.5px}
+.dr-qtile-lbl{font-size:10.5px;font-weight:800;color:var(--ink-700);white-space:nowrap}
+.dr-sec-label-v203{font-size:10.8px;font-weight:800;color:var(--ink-500);padding:2px 6px 6px;letter-spacing:0}
+.dr-group-v203{background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:11px;box-shadow:0 1px 4px rgba(15,35,64,0.035)}
+.dr-group-v203 .drawer-item{padding:10px 11px;border-bottom:1px solid var(--line);border-radius:0;font-size:12.8px;font-weight:700}
+.dr-group-v203 .drawer-item:last-child{border-bottom:none}
+.dr-item-txt{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.25}
+.dr-item-txt b{font-size:12.8px;font-weight:800;color:var(--ink-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dr-item-txt small{font-size:10.3px;font-weight:600;color:var(--ink-500);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1.5px}
+.dr-ico-v203{width:32px;height:32px;border-radius:9px;background:#eef4fb;color:#143666;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.dr-ico-v203.teal{background:var(--green-bg);color:var(--green)}
+.dr-ico-v203.indigo{background:#eef2ff;color:#3730a3}
+.dr-ico-v203.danger{background:var(--red-bg);color:var(--red)}
+[data-theme="dark"] .dr-ico-v203{background:#1b2e47;color:#93c5fd}
+[data-theme="dark"] .dr-ico-v203.teal{background:#12362a;color:#34d399}
+[data-theme="dark"] .dr-ico-v203.indigo{background:#23214a;color:#a5b4fc}
+[data-theme="dark"] .dr-ico-v203.danger{background:#3d181a;color:#f87171}
+.dr-ico-v203 .mk-ico{width:16px;height:16px}
+.dr-footer-v203{flex-shrink:0;background:var(--white);border-top:1px solid var(--line);padding:9px 11px calc(env(safe-area-inset-bottom,4px) + 9px);display:flex;flex-direction:column;gap:7px}
+.dr-pref-row-2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dr-pref-pill{border:1px solid var(--line);background:var(--bg);color:var(--ink-900);border-radius:10px;padding:7px 8px;display:flex;align-items:center;justify-content:space-between;gap:5px;cursor:pointer}
+.dr-pref-pill-l{display:inline-flex;align-items:center;gap:5px;font-size:11.2px;font-weight:800;color:var(--ink-700);white-space:nowrap}
+.dr-pref-pill-l .mk-ico{width:14px;height:14px;color:#143666}
+[data-theme="dark"] .dr-pref-pill-l .mk-ico{color:#93c5fd}
+.dr-pref-pill .m-switch{width:34px;height:19px}
+.dr-pref-pill .m-switch::after{width:15px;height:15px}
+.dr-pref-pill .m-switch.on::after{transform:translateX(-15px)}
+.dr-ver-btn{width:100%;border:1px dashed var(--line-strong);background:transparent;color:var(--ink-700);border-radius:10px;padding:6.5px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-size:11.5px;font-weight:800}
+.dr-ver-btn:active{background:var(--brand-tint)}
+
+/* 2. Halaqa Settings 3-Tab Executive Studio (#halaqaRulesModal) */
+#halaqaRulesModal .exec-modal-hdr{background:linear-gradient(155deg,#0f2340 0%,#1a3a63 100%);border-bottom:2px solid #2b548a}
+#halaqaRulesModal .hr-tabs-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;background:var(--white);padding:8px 11px;border-bottom:1px solid var(--line);flex-shrink:0}
+#halaqaRulesModal .hr-tab-btn{border:1px solid transparent;background:var(--bg);color:var(--ink-700);border-radius:10px;padding:8px 4px;font-size:11.8px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;transition:all 0.14s ease}
+#halaqaRulesModal .hr-tab-btn .mk-ico{width:14px;height:14px}
+#halaqaRulesModal .hr-tab-btn.on{background:#142a46;color:#ffffff;box-shadow:0 2px 8px rgba(20,42,70,0.2)}
+[data-theme="dark"] #halaqaRulesModal .hr-tab-btn.on{background:#2563eb;color:#ffffff}
+.hr-sec-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:9px;box-shadow:0 1px 4px rgba(15,35,64,0.035)}
+.hr-sec-card:last-child{margin-bottom:0}
+.hr-sec-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.hr-sec-ttl{display:inline-flex;align-items:center;gap:7px;font-size:12.8px;font-weight:800;color:var(--ink-900)}
+.hr-sec-ico{width:26px;height:26px;border-radius:8px;background:#eef4fb;color:#143666;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+[data-theme="dark"] .hr-sec-ico{background:#1b2e47;color:#93c5fd}
+.hr-sec-ico .mk-ico{width:14px;height:14px}
+.hr-grouped-toggles{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--bg)}
+.hr-grouped-toggles .hs-toggle-row{border:none;border-bottom:1px solid var(--line);border-radius:0;margin-bottom:0;background:transparent;padding:9px 10px}
+.hr-grouped-toggles .hs-toggle-row:last-child{border-bottom:none}
+.hr-sub-lbl{font-size:11.2px;font-weight:800;color:var(--ink-500);margin:9px 0 6px}
+.hr-sub-lbl:first-child{margin-top:0}
+#halaqaRulesModal .hs-choice-card{border-radius:11px;padding:8px 9px}
+#halaqaRulesModal .hs-choice-card.on{background:#142a46;border-color:#142a46;box-shadow:0 3px 9px rgba(20,42,70,0.18)}
+#halaqaRulesModal .hs-choice-card.on b{color:#ffffff}
+#halaqaRulesModal .hs-choice-card.on span{color:#cbdcf0}
+[data-theme="dark"] #halaqaRulesModal .hs-choice-card.on{background:#1e40af;border-color:#3b82f6}
+#settingsModal .exec-modal-tabs.cols-2{grid-template-columns:1fr 1fr!important}
+.hr-link-banner{width:100%;border:1px dashed var(--line-strong);background:var(--bg);color:var(--ink-900);border-radius:12px;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;text-align:right;margin-top:9px}
+.hr-link-banner:active{background:var(--brand-tint)}
+
+/* 3. Clean & Balanced Stats Dashboard (#view-stats) */
+.stats-toolbar-v203{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:9px 10px;margin-bottom:9px;box-shadow:0 1px 5px rgba(15,35,64,0.04)}
+.stats-tb-row{display:flex;align-items:center;gap:7px}
+.stats-tb-row .exec-picker-trigger{flex:1;padding:6px 9px!important;border-radius:10px!important;background:var(--bg);border-color:var(--line)}
+.stats-tb-row .ept-ico{width:28px!important;height:28px!important;background:#142a46!important;color:#ffffff!important;border-radius:8px!important}
+.stats-tb-exp-btn{border:1px solid var(--line-strong);background:var(--bg);color:#142a46;height:42px;padding:0 11px;border-radius:10px;font-size:11.8px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0}
+[data-theme="dark"] .stats-tb-exp-btn{color:#93c5fd}
+.stats-tb-exp-btn.on{background:#142a46;border-color:#142a46;color:#ffffff}
+.stats-tb-exp-btn .mk-ico{width:15px;height:15px}
+.stats-exp-collapse{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.stats-subtabs-4{background:var(--white);border:1px solid var(--line);border-radius:13px;padding:4px;margin-bottom:10px;box-shadow:0 1px 4px rgba(15,35,64,0.04)}
+.stats-subtabs-4 .stats-subtab-btn{border-radius:9px;padding:8px 2px;font-size:11.5px}
+.stats-subtabs-4 .stats-subtab-btn.on{background:#142a46;color:#ffffff;box-shadow:0 2px 7px rgba(20,42,70,0.2)}
+[data-theme="dark"] .stats-subtabs-4 .stats-subtab-btn.on{background:#2563eb;color:#ffffff}
+/* Balanced Bento KPI Grid (2 Hero + 3 Compact = 0 Empty Holes!) */
+.stats-bento-v203{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.sb-hero-2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.sb-hero-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:11px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 1px 4px rgba(15,35,64,0.035)}
+.sb-hero-ico{width:38px;height:38px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-hero-ico.mem{background:#e7f6ee;color:#16794c}
+.sb-hero-ico.rev{background:#e6f2fb;color:#15629a}
+[data-theme="dark"] .sb-hero-ico.mem{background:#12362a;color:#34d399}
+[data-theme="dark"] .sb-hero-ico.rev{background:#152d48;color:#60a5fa}
+.sb-hero-ico .mk-ico{width:19px;height:19px}
+.sb-hero-txt{min-width:0;flex:1}
+.sb-hero-val{font-size:21px;font-weight:900;color:var(--ink-900);line-height:1.1}
+.sb-hero-lbl{font-size:11px;font-weight:700;color:var(--ink-500);margin-top:2px;white-space:nowrap}
+.sb-mini-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.sb-mini-row.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sb-mini-card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:9px 6px;text-align:center;box-shadow:0 1px 3px rgba(15,35,64,0.03)}
+.sb-mini-val{font-size:16.5px;font-weight:800;color:var(--ink-900);line-height:1.15}
+.sb-mini-lbl{font-size:10.5px;font-weight:700;color:var(--ink-500);margin-top:2px;white-space:nowrap}
+/* Calm 1-line Monthly Plan Strip inside Overview */
+.stats-plan-strip-v203{width:100%;background:var(--white);border:1px solid var(--line);border-right:4px solid #15629a;border-radius:13px;padding:9px 11px;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;gap:9px;cursor:pointer;text-align:right;box-shadow:0 1px 4px rgba(15,35,64,0.035);transition:background 0.14s ease}
+.stats-plan-strip-v203:active{background:var(--brand-tint)}
+.sps-ico{width:32px;height:32px;border-radius:9px;background:#e6f2fb;color:#15629a;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+[data-theme="dark"] .sps-ico{background:#152d48;color:#60a5fa}
+.sps-ico .mk-ico{width:16px;height:16px}
+.sps-txt{min-width:0;flex:1}
+.sps-txt b{display:block;font-size:12.6px;font-weight:800;color:var(--ink-900);line-height:1.25}
+.sps-txt span{display:block;font-size:11px;font-weight:600;color:var(--ink-500);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sps-go{font-size:11px;font-weight:800;color:#15629a;background:#e6f2fb;padding:4px 9px;border-radius:8px;white-space:nowrap;flex-shrink:0}
+[data-theme="dark"] .sps-go{background:#152d48;color:#93c5fd}
+.stats-cycle-slim{border-radius:13px;padding:9px 11px;border-right-color:#142a46;box-shadow:0 1px 4px rgba(15,35,64,0.035)}
+.stats-compact-alert{border-radius:13px;padding:9px 11px;box-shadow:0 1px 4px rgba(15,35,64,0.035)}
+
 </style>
 </head>
 <body>
@@ -4418,99 +4539,119 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
   <div id="rightDrawerBackdrop" class="drawer-backdrop no-print" onclick="closeRightDrawer()"></div>
   <aside id="rightDrawer" class="right-drawer modern-drawer no-print">
     <div class="drawer-hero">
-      <button type="button" class="drawer-close-btn" onclick="closeRightDrawer()" aria-label="إغلاق">×</button>
-      <div class="drawer-hero-top">
-        <div class="brand-logo-pill" style="display:inline-flex; height:34px; padding:4px 10px;"><img id="drawerLogoImg" alt="صروح مكين" style="height:22px;"></div>
+      <div class="dr-hero-top-row">
+        <div class="brand-logo-pill" style="display:inline-flex; height:32px; padding:4px 10px;"><img id="drawerLogoImg" alt="صروح مكين" style="height:20px;"></div>
+        <button type="button" class="dr-close-v203" onclick="closeRightDrawer()" aria-label="إغلاق"><svg class="mk-ico" aria-hidden="true"><use href="#ico-x"/></svg></button>
       </div>
       <div class="drawer-hero-title" id="drawerHalaqaName">حلقة ...</div>
       <div class="drawer-hero-sub" id="drawerSheikhInfo">...</div>
+      <button type="button" class="dr-hero-acc-pill" onclick="closeRightDrawer(); openTeacherAccountModal();">
+        <span class="dr-hero-acc-l"><svg class="mk-ico" aria-hidden="true"><use href="#ico-lock"/></svg><span>حسابي والربط بالصرح</span></span>
+        <span class="badge b-slate" id="drawerAccountStatusBadge" style="font-size:10px;">محلي</span>
+      </button>
     </div>
 
     <div class="drawer-scroll-body">
-      <div class="drawer-quick-4">
-        <button type="button" class="drawer-qtile" onclick="drawerNav('stats')">
-          <span class="dqt-ico gold"><svg class="mk-ico" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
-          <span class="dqt-lbl" id="drawerStatsLbl">الإحصائيات</span>
+      <div class="dr-quick-dock-v203">
+        <button type="button" class="dr-qtile-v203" onclick="drawerNav('stats')">
+          <span class="dr-qtile-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-bar-chart"/></svg></span>
+          <span class="dr-qtile-lbl" id="drawerStatsLbl">الإحصائيات</span>
         </button>
-        <button type="button" class="drawer-qtile" onclick="closeRightDrawer(); openQuickIndivReport();">
-          <span class="dqt-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-clipboard"/></svg></span>
-          <span class="dqt-lbl">كشف فردي</span>
+        <button type="button" class="dr-qtile-v203" onclick="closeRightDrawer(); openQuickIndivReport();">
+          <span class="dr-qtile-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-clipboard"/></svg></span>
+          <span class="dr-qtile-lbl">كشف فردي</span>
         </button>
-        <button type="button" class="drawer-qtile" onclick="closeRightDrawer(); openQuickCertificatePicker();">
-          <span class="dqt-ico gold"><svg class="mk-ico" aria-hidden="true"><use href="#ico-award"/></svg></span>
-          <span class="dqt-lbl">شهادة</span>
+        <button type="button" class="dr-qtile-v203" onclick="closeRightDrawer(); openQuickCertificatePicker();">
+          <span class="dr-qtile-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-award"/></svg></span>
+          <span class="dr-qtile-lbl">شهادة</span>
         </button>
-        <button type="button" class="drawer-qtile" onclick="closeRightDrawer(); openSettingsModal();">
-          <span class="dqt-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-settings"/></svg></span>
-          <span class="dqt-lbl">الإعدادات</span>
-        </button>
-      </div>
-
-      <div class="drawer-group-lbl">نظام الحلقة</div>
-      <div class="drawer-card-group">
-        <button type="button" class="drawer-item" onclick="closeRightDrawer(); openHalaqaSettingsModal();">
-          <span class="drawer-item-l"><span class="drawer-ico-box gold"><svg class="mk-ico" aria-hidden="true"><use href="#ico-sliders"/></svg></span><span>إعدادات الحلقة</span></span>
-          <span class="badge b-blue" id="drawerHalaqaRulesBadge" style="font-size:10px;">تخصيص</span>
-        </button>
-        <button type="button" class="drawer-item" onclick="closeRightDrawer(); openEliteHubModal();">
-          <span class="drawer-item-l"><span class="drawer-ico-box gold"><svg class="mk-ico" aria-hidden="true"><use href="#ico-crown"/></svg></span><span>شباب النخبة</span></span>
-          <span class="badge b-blue" id="drawerEliteBadge" style="font-size:10px;">النخبة</span>
+        <button type="button" class="dr-qtile-v203" onclick="closeRightDrawer(); openQuickCompareCard();">
+          <span class="dr-qtile-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-trending"/></svg></span>
+          <span class="dr-qtile-lbl">مقارنة</span>
         </button>
       </div>
 
-      <div class="drawer-group-lbl">الحساب والتواصل</div>
-      <div class="drawer-card-group">
-        <button type="button" class="drawer-item" onclick="closeRightDrawer(); openTeacherAccountModal();">
-          <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-lock"/></svg></span><span>حسابي والربط</span></span>
-          <span class="badge b-slate" id="drawerAccountStatusBadge" style="font-size:10.5px;">محلي</span>
+      <div class="dr-sec-label-v203">إدارة الحلقة والبرامج</div>
+      <div class="dr-group-v203">
+        <button type="button" class="drawer-item" onclick="closeRightDrawer(); openHalaqaSettingsModal('eval');">
+          <span class="drawer-item-l">
+            <span class="dr-ico-v203"><svg class="mk-ico" aria-hidden="true"><use href="#ico-sliders"/></svg></span>
+            <span class="dr-item-txt"><b>إعدادات الحلقة</b><small>التقييم، الدوام، المراجعة، الجلسة</small></span>
+          </span>
+          <span class="badge b-blue" id="drawerHalaqaRulesBadge" style="font-size:10px;">الصغار</span>
         </button>
-        <button type="button" class="drawer-item" onclick="closeRightDrawer(); openTeacherMessagesModal();">
-          <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-mail"/></svg></span><span>رسائل المشرف</span></span>
-          <span class="badge b-red" id="drawerSupMsgBadge" style="font-size:10.5px; display:none;"></span>
-        </button>
-        <button type="button" class="drawer-item" onclick="closeRightDrawer(); openQuickCompareCard();">
-          <span class="drawer-item-l"><span class="drawer-ico-box gold"><svg class="mk-ico" aria-hidden="true"><use href="#ico-trending"/></svg></span><span>بطاقة المقارنة (أسبوعي / شهري)</span></span>
+        <button type="button" class="drawer-item" onclick="closeRightDrawer(); openSettingsModal();">
+          <span class="drawer-item-l">
+            <span class="dr-ico-v203"><svg class="mk-ico" aria-hidden="true"><use href="#ico-settings"/></svg></span>
+            <span class="dr-item-txt"><b>بيانات الحلقة والمزامنة</b><small>الهوية، الحلقات، النسخ الاحتياطي</small></span>
+          </span>
           <span class="drawer-chev">‹</span>
         </button>
-        <button type="button" class="drawer-item" onclick="closeRightDrawer(); openClassDayWaModal();">
-          <span class="drawer-item-l"><span class="drawer-ico-box gold"><svg class="mk-ico" aria-hidden="true"><use href="#ico-message"/></svg></span><span>تذكير الطلاب (واتساب)</span></span>
-          <span class="drawer-chev">‹</span>
-        </button>
-        <button type="button" class="drawer-item" onclick="closeRightDrawer(); openParentAlertsModal();">
-          <span class="drawer-item-l"><span class="drawer-ico-box danger"><svg class="mk-ico" aria-hidden="true"><use href="#ico-alert"/></svg></span><span>إشعارات وتنبيهات الأهل</span></span>
-          <span class="badge b-red" id="drawerParentAlertsBadge" style="font-size:10.5px; display:none;"></span>
-        </button>
-      </div>
-
-      <div class="drawer-group-lbl">البرامج المصاحبة</div>
-      <div class="drawer-card-group">
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); openProgramsModal('points');">
-          <span class="drawer-item-l"><span class="drawer-ico-box gold"><svg class="mk-ico" aria-hidden="true"><use href="#ico-star"/></svg></span><span>برنامج النقاط والتحفيز</span></span>
+          <span class="drawer-item-l">
+            <span class="dr-ico-v203 teal"><svg class="mk-ico" aria-hidden="true"><use href="#ico-star"/></svg></span>
+            <span class="dr-item-txt"><b>برنامج النقاط والتحفيز</b><small>الدورة الحالية وقواعد النقاط</small></span>
+          </span>
           <span class="badge b-green" id="drawerPointsBadge" style="font-size:10px;">مفعّل</span>
         </button>
-
+        <button type="button" class="drawer-item" onclick="closeRightDrawer(); openEliteHubModal();">
+          <span class="drawer-item-l">
+            <span class="dr-ico-v203 indigo"><svg class="mk-ico" aria-hidden="true"><use href="#ico-crown"/></svg></span>
+            <span class="dr-item-txt"><b>شباب النخبة</b><small>اللقاءات والأنشطة والتقارير</small></span>
+          </span>
+          <span class="badge b-blue" id="drawerEliteBadge" style="font-size:10px;">النخبة</span>
+        </button>
         <div id="drawerSupCustomProgsWrap"></div>
       </div>
 
-      <div class="drawer-group-lbl">التفضيلات والمظهر</div>
-      <div class="drawer-card-group">
+      <div class="dr-sec-label-v203">التواصل والمتابعة</div>
+      <div class="dr-group-v203">
+        <button type="button" class="drawer-item" onclick="closeRightDrawer(); openTeacherMessagesModal();">
+          <span class="drawer-item-l">
+            <span class="dr-ico-v203"><svg class="mk-ico" aria-hidden="true"><use href="#ico-mail"/></svg></span>
+            <span class="dr-item-txt"><b>رسائل المشرف</b><small>توجيهات وتنبيهات الصرح</small></span>
+          </span>
+          <span class="badge b-red" id="drawerSupMsgBadge" style="font-size:10px; display:none;"></span>
+        </button>
+        <button type="button" class="drawer-item" onclick="closeRightDrawer(); openClassDayWaModal();">
+          <span class="drawer-item-l">
+            <span class="dr-ico-v203 teal"><svg class="mk-ico" aria-hidden="true"><use href="#ico-message"/></svg></span>
+            <span class="dr-item-txt"><b>تذكير الطلاب (واتساب)</b><small>رسالة التذكير بموعد الحلقة</small></span>
+          </span>
+          <span class="drawer-chev">‹</span>
+        </button>
+        <button type="button" class="drawer-item" onclick="closeRightDrawer(); openParentAlertsModal();">
+          <span class="drawer-item-l">
+            <span class="dr-ico-v203 danger"><svg class="mk-ico" aria-hidden="true"><use href="#ico-alert"/></svg></span>
+            <span class="dr-item-txt"><b>بطاقات التنبيه والتجويد</b><small>غياب، إعادة، تجويد، فصل لبق</small></span>
+          </span>
+          <span class="badge b-red" id="drawerParentAlertsBadge" style="font-size:10px; display:none;"></span>
+        </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); openNotifCenterModal();">
-          <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-bell"/></svg></span><span>مركز الإشعارات والمنبّه</span></span>
-          <span class="badge b-slate" id="drawerNotifBadge">مفعّلة ✓</span>
-        </button>
-        <button type="button" class="drawer-item" onclick="toggleTapSoundPref(); updateDrawerQuickStates();">
-          <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-volume"/></svg></span><span>صوت النقرة الخفيفة</span></span>
-          <span class="m-switch on" id="drawerTapSoundSwitch" aria-hidden="true"></span>
-        </button>
-        <button type="button" class="drawer-item" onclick="toggleTheme(); updateDrawerQuickStates();">
-          <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-moon"/></svg></span><span>الوضع الليلي</span></span>
-          <span class="m-switch" id="drawerThemeSwitch" aria-hidden="true"></span>
-        </button>
-        <button type="button" class="drawer-item" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
-          <span class="drawer-item-l"><span class="drawer-ico-box"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span>فحص التحديثات</span></span>
-          <span class="badge b-blue" id="drawerAppVerBadge">v202</span>
+          <span class="drawer-item-l">
+            <span class="dr-ico-v203"><svg class="mk-ico" aria-hidden="true"><use href="#ico-bell"/></svg></span>
+            <span class="dr-item-txt"><b>الإشعارات والمنبّه</b><small>تذكير الدوام وسجل التنبيهات</small></span>
+          </span>
+          <span class="badge b-slate" id="drawerNotifBadge" style="font-size:10px;">مفعّلة ✓</span>
         </button>
       </div>
+    </div>
+
+    <div class="dr-footer-v203">
+      <div class="dr-pref-row-2">
+        <button type="button" class="dr-pref-pill" onclick="toggleTheme(); updateDrawerQuickStates();">
+          <span class="dr-pref-pill-l"><svg class="mk-ico" aria-hidden="true"><use href="#ico-moon"/></svg><span>ليلي</span></span>
+          <span class="m-switch" id="drawerThemeSwitch" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="dr-pref-pill" onclick="toggleTapSoundPref(); updateDrawerQuickStates();">
+          <span class="dr-pref-pill-l"><svg class="mk-ico" aria-hidden="true"><use href="#ico-volume"/></svg><span>الصوت</span></span>
+          <span class="m-switch on" id="drawerTapSoundSwitch" aria-hidden="true"></span>
+        </button>
+      </div>
+      <button type="button" class="dr-ver-btn" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
+        <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-refresh"/></svg><span>فحص تحديثات التطبيق</span></span>
+        <span class="badge b-blue" id="drawerAppVerBadge">v203</span>
+      </button>
     </div>
   </aside>
 
@@ -4772,29 +4913,28 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       </div>
     </section>
 
-    <!-- TAB 5: STATS (v182 CALM ORGANIZED DASHBOARD) -->
+    <!-- TAB 5: STATS (v203 CALM BENTO DASHBOARD) -->
     <section id="view-stats" class="view">
-      <div class="card stats-top-card-v182 no-print">
-        <div style="display:flex; align-items:center; gap:8px;">
+      <div class="stats-toolbar-v203 no-print">
+        <div class="stats-tb-row">
           <select id="statsMonthFilter" onchange="renderStats()" style="display:none;"></select>
           <button type="button" id="statsMonthTrigger" class="exec-picker-trigger" onclick="openExecPicker('statsPeriod')">
-            <span class="ept-left"><span class="ept-ico gold"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-star"/></svg></span><span class="ept-txt"><span class="ept-main">اختر الفترة...</span><span class="ept-sub">فترة الإحصائيات</span></span></span>
+            <span class="ept-left"><span class="ept-ico"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-calendar"/></svg></span><span class="ept-txt"><span class="ept-main">اختر الفترة...</span><span class="ept-sub">فترة الإحصائيات</span></span></span>
             <span class="ept-right"><span class="ept-chev">▾</span></span>
           </button>
+          <button type="button" class="stats-tb-exp-btn" id="statsExpToggleBtn" onclick="toggleStatsExportPanel()">
+            <svg class="mk-ico" aria-hidden="true"><use href="#ico-award"/></svg><span>تصدير</span>
+          </button>
         </div>
-        <details class="stats-export-drawer" id="statsExportDrawer">
-          <summary>
-            <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" style="color:#c8a14b;" aria-hidden="true"><use href="#ico-award"/></svg> تصدير لوحات الأوائل والنتائج (HD / PDF)</span>
-            <span style="font-size:11px; color:var(--blue);">عرض ▾</span>
-          </summary>
-          <div class="stats-cat-dock-5" id="btnCopyPointsLeaderboard" style="margin-top:2px;">
+        <div class="stats-exp-collapse" id="statsExportPanel" style="display:none;">
+          <div class="stats-cat-dock-5" id="btnCopyPointsLeaderboard" style="margin-top:0;">
             <button type="button" class="stats-cat-btn cat-all" onclick="openStatsExportModal('all','podium')"><span class="sc-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-crown"/></svg></span><span class="sc-lbl">الشامل</span></button>
             <button type="button" class="stats-cat-btn cat-points" id="statsQuickPtsBtn" onclick="openStatsExportModal('points','podium')"><span class="sc-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-star"/></svg></span><span class="sc-lbl">النقاط</span></button>
             <button type="button" class="stats-cat-btn cat-mem" onclick="openStatsExportModal('mem','podium')"><span class="sc-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-book-open"/></svg></span><span class="sc-lbl">الحفظ</span></button>
             <button type="button" class="stats-cat-btn cat-rev" onclick="openStatsExportModal('rev','podium')"><span class="sc-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg></span><span class="sc-lbl">المراجعة</span></button>
             <button type="button" class="stats-cat-btn cat-att" onclick="openStatsExportModal('att','podium')"><span class="sc-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-check-circle"/></svg></span><span class="sc-lbl">الحضور</span></button>
           </div>
-        </details>
+        </div>
       </div>
       <div class="stats-subtabs-4 no-print">
         <button type="button" class="stats-subtab-btn on" id="statsTabBtn_overview" onclick="setStatsSubtab('overview')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-bar-chart"/></svg><span>ملخص</span></button>
@@ -5855,23 +5995,28 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
 
 
 
-<!-- ===== MODAL: HALAQA SETTINGS & RULES STUDIO (v134) ===== -->
+<!-- ===== MODAL: HALAQA SETTINGS & RULES STUDIO (v203 3-TAB EXECUTIVE) ===== -->
 <div class="modal-backdrop exec-modal-backdrop" id="halaqaRulesModal" style="z-index:150;" onclick="if(event.target===this) closeModal('halaqaRulesModal')">
   <div class="exec-modal-box" style="max-width:560px;">
     <div class="exec-modal-hdr">
-      <div class="es-handle"></div>
+      <div class="es-handle" style="margin:0 auto 7px;"></div>
       <div class="exec-modal-hdr-row">
         <div style="min-width:0; flex:1;">
-          <h3>🎛️ إعدادات الحلقة</h3>
-          <div class="exec-modal-sub">تحكّم كامل بنظام النقاط، التقييم، المراجعة الكبرى، السرد والسبر</div>
+          <h3>إعدادات الحلقة</h3>
+          <div class="exec-modal-sub">التقييم والدوام • الحفظ والمراجعة • الجلسة والنظام</div>
         </div>
-        <button type="button" class="exec-modal-close" onclick="closeModal('halaqaRulesModal')" aria-label="إغلاق">×</button>
+        <button type="button" class="el-hdr-icon-btn" onclick="closeModal('halaqaRulesModal')" aria-label="إغلاق"><svg class="mk-ico" aria-hidden="true"><use href="#ico-x"/></svg></button>
       </div>
+    </div>
+    <div class="hr-tabs-3">
+      <button type="button" class="hr-tab-btn on" id="hrTabBtn_eval" onclick="switchHalaqaRulesTab('eval')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-sliders"/></svg><span>التقييم والدوام</span></button>
+      <button type="button" class="hr-tab-btn" id="hrTabBtn_rev" onclick="switchHalaqaRulesTab('rev')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-book-open"/></svg><span>الحفظ والمراجعة</span></button>
+      <button type="button" class="hr-tab-btn" id="hrTabBtn_sess" onclick="switchHalaqaRulesTab('sess')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-settings"/></svg><span>الجلسة والنظام</span></button>
     </div>
     <div class="exec-modal-body" id="halaqaRulesModalBody"></div>
     <div class="exec-modal-footer">
-      <span style="font-size:11.5px; font-weight:700; color:var(--green);">✓ تُحفظ جميع الإعدادات فوراً</span>
-      <button type="button" class="btn btn-primary btn-sm" style="padding:8px 20px;" onclick="closeModal('halaqaRulesModal')">تم ✓</button>
+      <span style="font-size:11.5px; font-weight:700; color:var(--green);">✓ تُحفظ التعديلات تلقائياً</span>
+      <button type="button" class="el-btn el-btn-navy el-btn-sm" style="min-width:96px;" onclick="closeModal('halaqaRulesModal')">تم ✓</button>
     </div>
   </div>
 </div>
@@ -5918,16 +6063,15 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       <div class="es-handle" style="margin:0 auto 7px;"></div>
       <div class="exec-modal-hdr-row">
         <div style="min-width:0; flex:1;">
-          <h3>الإعدادات والمزامنة</h3>
-          <div class="exec-modal-sub">هوية الحلقة • التقييم والدوام • السحابة والنسخ</div>
+          <h3>بيانات الحلقة والمزامنة</h3>
+          <div class="exec-modal-sub">هوية الحلقة والتقويم • السحابة والنسخ الاحتياطي</div>
         </div>
         <button type="button" class="el-hdr-icon-btn" onclick="closeModal('settingsModal')" aria-label="إغلاق"><svg class="mk-ico" aria-hidden="true"><use href="#ico-x"/></svg></button>
       </div>
     </div>
 
-    <div class="exec-modal-tabs">
-      <button type="button" class="exec-tab-btn on" id="setTabBtn_halaqa" onclick="switchSettingsTab('halaqa')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-building"/></svg><span>الحلقة</span></button>
-      <button type="button" class="exec-tab-btn" id="setTabBtn_system" onclick="switchSettingsTab('system')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-sliders"/></svg><span>التقييم والدوام</span></button>
+    <div class="exec-modal-tabs cols-2">
+      <button type="button" class="exec-tab-btn on" id="setTabBtn_halaqa" onclick="switchSettingsTab('halaqa')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-building"/></svg><span>بيانات الحلقة</span></button>
       <button type="button" class="exec-tab-btn" id="setTabBtn_cloud" onclick="switchSettingsTab('cloud')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-cloud"/></svg><span>السحابة والنسخ</span></button>
     </div>
 
@@ -5967,139 +6111,18 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
             </select>
           </div>
         </div>
-      </div>
 
-      <!-- SETTINGS TAB 2: CLASS DAYS & GRADING RULES (v185 DECLUTTERED) -->
-      <div class="set-pane" id="setPane_system">
-        <div class="exec-card" style="padding:10px; margin-bottom:8px;">
-          <div class="exec-card-ttl" style="margin-bottom:6px;">
-            <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" style="color:#c8a14b;" aria-hidden="true"><use href="#ico-calendar"/></svg>أيام الدوام المعتمدة</span>
-            <button type="button" class="el-btn el-btn-navy el-btn-xs" onclick="closeModal('settingsModal'); openClassDaysModal();"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-edit"/></svg><span>تعديل</span></button>
-          </div>
-          <div id="setClassDaysSummary" style="font-size:12px; color:var(--ink-700); line-height:1.55; margin-bottom:0;"></div>
-        </div>
-
-        <div class="exec-card" style="padding:10px;">
-          <div class="exec-card-ttl" style="margin-bottom:8px;">
-            <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" style="color:#c8a14b;" aria-hidden="true"><use href="#ico-sliders"/></svg>معيار التقييم التلقائي</span>
-            <span class="gr-active-pill" id="setGradeActiveSummary">تلقائي</span>
-          </div>
-
-          <div class="grade-preset-grid" id="setGradePresets" style="margin-bottom:8px;">
-            <button type="button" class="grade-preset-btn gp-card-v185 gp-strict" data-gp="strict" onclick="applyGradingPresetInSettings('strict')">
-              <b>متشدد</b>
-              <span>ممتاز: 0 • إعادة: خطأ وتنبيه</span>
-            </button>
-            <button type="button" class="grade-preset-btn gp-card-v185 gp-moderate" data-gp="moderate" onclick="applyGradingPresetInSettings('moderate')">
-              <b>معتدل</b>
-              <span>ممتاز: 0 خطأ • إعادة: خطآن</span>
-            </button>
-            <button type="button" class="grade-preset-btn gp-card-v185 gp-balanced" data-gp="balanced" onclick="applyGradingPresetInSettings('balanced')">
-              <b>متوازن</b>
-              <span>إعادة: 4 أخطاء أو 10 تنبيه</span>
-            </button>
-            <button type="button" class="grade-preset-btn gp-card-v185 gp-flexible" data-gp="flexible" onclick="applyGradingPresetInSettings('flexible')">
-              <b>أخطاء فقط</b>
-              <span>التنبيه لا يُحسب • إعادة: 4+</span>
-            </button>
-          </div>
-
-          <div id="setGradeRepeatRuleBar" class="gr-repeat-auto-bar" style="border-radius:9px; border:1px solid rgba(185,34,34,0.2); margin-bottom:8px;"></div>
-
-          <details class="gr-custom-drawer">
-            <summary>
-              <span>تخصيص الحدود وتجربة المعيار</span>
-              <span style="font-size:10.8px; color:var(--blue);">فتح ▾</span>
-            </summary>
-
-            <label class="gr-toggle-row" for="setGradeUseAlerts" style="background:var(--white); margin-bottom:8px;">
-              <div>
-                <b>احتساب التنبيهات ضمن التقييم</b>
-                <small>يسمح بتحديد حد أقصى للتنبيهات لكل تقدير</small>
-              </div>
-              <input type="checkbox" id="setGradeUseAlerts" onchange="onGradeUseAlertsToggle()" style="width:17px; height:17px; accent-color:var(--green); flex-shrink:0;">
-            </label>
-
-            <div class="gr-matrix-wrap" style="margin-bottom:8px;">
-              <div class="gr-matrix-hdr">
-                <span>التقدير</span>
-                <span>أقصى أخطاء</span>
-                <span id="setGradeAlertsColHdr">أقصى تنبيهات</span>
-              </div>
-
-              <div class="gr-matrix-row">
-                <span class="gr-grade-tag ex"><span class="gr-dot ex"></span>ممتاز</span>
-                <div class="gr-stepper">
-                  <button type="button" onclick="stepGradeRuleInput('setGradeExE',-1)">−</button>
-                  <input type="number" id="setGradeExE" min="0" max="50" value="1" oninput="updateGradingRulesPreview()">
-                  <button type="button" onclick="stepGradeRuleInput('setGradeExE',1)">+</button>
-                </div>
-                <div class="gr-stepper" id="setGradeExAWrap">
-                  <button type="button" onclick="stepGradeRuleInput('setGradeExA',-1)">−</button>
-                  <input type="number" id="setGradeExA" min="0" max="99" value="5" oninput="updateGradingRulesPreview()">
-                  <button type="button" onclick="stepGradeRuleInput('setGradeExA',1)">+</button>
-                </div>
-              </div>
-
-              <div class="gr-matrix-row">
-                <span class="gr-grade-tag vg"><span class="gr-dot vg"></span>جيد جداً</span>
-                <div class="gr-stepper">
-                  <button type="button" onclick="stepGradeRuleInput('setGradeVgE',-1)">−</button>
-                  <input type="number" id="setGradeVgE" min="0" max="50" value="2" oninput="updateGradingRulesPreview()">
-                  <button type="button" onclick="stepGradeRuleInput('setGradeVgE',1)">+</button>
-                </div>
-                <div class="gr-stepper" id="setGradeVgAWrap">
-                  <button type="button" onclick="stepGradeRuleInput('setGradeVgA',-1)">−</button>
-                  <input type="number" id="setGradeVgA" min="0" max="99" value="7" oninput="updateGradingRulesPreview()">
-                  <button type="button" onclick="stepGradeRuleInput('setGradeVgA',1)">+</button>
-                </div>
-              </div>
-
-              <div class="gr-matrix-row">
-                <span class="gr-grade-tag gd"><span class="gr-dot gd"></span>جيد</span>
-                <div class="gr-stepper">
-                  <button type="button" onclick="stepGradeRuleInput('setGradeGdE',-1)">−</button>
-                  <input type="number" id="setGradeGdE" min="0" max="50" value="3" oninput="updateGradingRulesPreview()">
-                  <button type="button" onclick="stepGradeRuleInput('setGradeGdE',1)">+</button>
-                </div>
-                <div class="gr-stepper" id="setGradeGdAWrap">
-                  <button type="button" onclick="stepGradeRuleInput('setGradeGdA',-1)">−</button>
-                  <input type="number" id="setGradeGdA" min="0" max="99" value="9" oninput="updateGradingRulesPreview()">
-                  <button type="button" onclick="stepGradeRuleInput('setGradeGdA',1)">+</button>
-                </div>
-              </div>
+        <button type="button" class="hr-link-banner" onclick="closeModal('settingsModal'); openHalaqaSettingsModal('eval');">
+          <div style="display:flex; align-items:center; gap:9px; min-width:0;">
+            <span class="hr-sec-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-sliders"/></svg></span>
+            <div style="min-width:0;">
+              <div style="font-size:12.6px; font-weight:800; color:var(--ink-900);">التقييم والدوام ونظام الحلقة</div>
+              <div style="font-size:10.8px; font-weight:600; color:var(--ink-500);">انتقلت إلى «إعدادات الحلقة» لسهولة الوصول</div>
             </div>
-
-            <div class="gr-tester-box" style="background:var(--white);">
-              <div class="gr-tester-top">
-                <span>تجربة المعيار قبل الحفظ</span>
-                <span id="setGradeTestResult" class="badge b-green">النتيجة: ممتاز</span>
-              </div>
-              <div class="gr-tester-grid">
-                <div class="gr-tester-cell">
-                  <label>عدد الأخطاء</label>
-                  <div class="gr-stepper">
-                    <button type="button" onclick="stepGradeTester('e',-1)">−</button>
-                    <input type="number" id="setGradeTestE" min="0" max="50" value="1" oninput="updateGradeTesterResult()">
-                    <button type="button" onclick="stepGradeTester('e',1)">+</button>
-                  </div>
-                </div>
-                <div class="gr-tester-cell">
-                  <label>عدد التنبيهات</label>
-                  <div class="gr-stepper">
-                    <button type="button" onclick="stepGradeTester('a',-1)">−</button>
-                    <input type="number" id="setGradeTestA" min="0" max="99" value="5" oninput="updateGradeTesterResult()">
-                    <button type="button" onclick="stepGradeTester('a',1)">+</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </details>
-        </div>
-
-
+          </div>
+          <span class="badge b-blue">فتح ‹</span>
+        </button>
       </div>
-
       <!-- SETTINGS TAB 3: CLOUD SYNC, MULTI-HALAQA & BACKUP -->
       <div class="set-pane" id="setPane_cloud">
         <div class="exec-card">
@@ -8701,6 +8724,7 @@ function saveClassDaysModal() {
     renderSessionView();
   }
   renderMonthlyReport();
+  if (document.getElementById("halaqaRulesModal")?.classList.contains("show")) renderHalaqaSettingsModal();
   if (typeof syncNativeClassDayAlarm === "function") syncNativeClassDayAlarm();
   showToast(`تم اعتماد أيام الدوام (${h.classDays.map(d => ARABIC_DAYS[d]).join("، ")}) وتحديث منبّه الساعة ${formatReminderTimeArabic()} ✓`);
 }
@@ -12481,14 +12505,15 @@ function loadGradingRulesIntoSettings(h) {
   onGradeUseAlertsToggle();
 }
 
-function onGradeUseAlertsToggle() {
+function onGradeUseAlertsToggle(shouldCommit = false) {
   const on = Boolean(document.getElementById("setGradeUseAlerts")?.checked);
   ["setGradeExAWrap", "setGradeVgAWrap", "setGradeGdAWrap"].forEach(id => {
     document.getElementById(id)?.classList.toggle("is-off", !on);
   });
   const hdr = document.getElementById("setGradeAlertsColHdr");
   if (hdr) hdr.textContent = on ? "أقصى تنبيهات" : "التنبيهات (مُعطّلة)";
-  updateGradingRulesPreview();
+  if (shouldCommit) commitGradingRulesLive();
+  else updateGradingRulesPreview();
 }
 
 function stepGradeRuleInput(id, delta) {
@@ -12497,7 +12522,7 @@ function stepGradeRuleInput(id, delta) {
   const max = Number(inp.max) || 50;
   const cur = Math.round(parseArabicNum(inp.value, 0));
   inp.value = String(Math.max(0, Math.min(max, cur + delta)));
-  updateGradingRulesPreview();
+  commitGradingRulesLive();
 }
 
 function applyGradingPresetInSettings(key) {
@@ -12509,7 +12534,8 @@ function applyGradingPresetInSettings(key) {
   setV("setGradeExE", p.exE); setV("setGradeExA", p.exA);
   setV("setGradeVgE", p.vgE); setV("setGradeVgA", p.vgA);
   setV("setGradeGdE", p.gdE); setV("setGradeGdA", p.gdA);
-  onGradeUseAlertsToggle();
+  onGradeUseAlertsToggle(true);
+  showToast("✓ تم اعتماد معيار التقييم وحفظه تلقائياً");
 }
 
 function readGradingRulesFromSettings() {
@@ -12543,6 +12569,16 @@ function updateGradingRulesPreview() {
       : `<b>إعادة تلقائياً:</b> عند <b>${maxPassE + 1} أخطاء</b> فأكثر (التنبيهات لا تؤثر على التقييم).`;
   }
   updateGradeTesterResult();
+}
+
+function commitGradingRulesLive(notifyMsg = "") {
+  updateGradingRulesPreview();
+  const h = getActiveHalaqa();
+  if (!h || !document.getElementById("setGradeExE")) return;
+  h.gradingRules = readGradingRulesFromSettings();
+  saveState();
+  if (document.getElementById("studentEvalSheet")?.classList.contains("show")) syncStudentEvalSheet();
+  if (notifyMsg) showToast(notifyMsg);
 }
 
 function stepGradeTester(which, delta) {
@@ -29171,6 +29207,15 @@ function renderStudentProfileChart() {
     </div>`;
 }
 
+function toggleStatsExportPanel() {
+  const panel = document.getElementById("statsExportPanel");
+  const btn = document.getElementById("statsExpToggleBtn");
+  if (!panel) return;
+  const show = panel.style.display === "none";
+  panel.style.display = show ? "block" : "none";
+  if (btn) btn.classList.toggle("on", show);
+}
+
 function renderStats() {
   const h = getActiveHalaqa();
   const ptsOn = isPointsEnabled(h);
@@ -29250,14 +29295,30 @@ function renderStats() {
 
   el.innerHTML = `
     <div id="statsPane_overview" style="display:${curSub === 'overview' ? 'block' : 'none'};">
-      ${renderMonthlyPlanStatsBanner(h, filterVal)}
-      <div class="stats-kpi-5 ${ptsOn ? 'has-pts' : ''}">
-        <div class="kpi-box"><div class="kpi-val">${totals.sessionsCount}</div><div class="kpi-lbl">الجلسات</div></div>
-        <div class="kpi-box"><div class="kpi-val">${formatNum(totals.memPages)}</div><div class="kpi-lbl">الحفظ (ص)</div></div>
-        <div class="kpi-box"><div class="kpi-val">${formatNum(totals.revPages)}</div><div class="kpi-lbl">المراجعة (ص)</div></div>
-        <div class="kpi-box"><div class="kpi-val">${totals.sabrCount}</div><div class="kpi-lbl">السبر</div></div>
-        ${ptsOn ? `<div class="kpi-box"><div class="kpi-val">${totals.totalPoints}</div><div class="kpi-lbl">النقاط</div></div>` : ''}
+      <div class="stats-bento-v203">
+        <div class="sb-hero-2">
+          <div class="sb-hero-card">
+            <span class="sb-hero-ico mem">${mkIcon("book-open")}</span>
+            <div class="sb-hero-txt">
+              <div class="sb-hero-val">${formatNum(totals.memPages)}</div>
+              <div class="sb-hero-lbl">صفحات الحفظ</div>
+            </div>
+          </div>
+          <div class="sb-hero-card">
+            <span class="sb-hero-ico rev">${mkIcon("refresh")}</span>
+            <div class="sb-hero-txt">
+              <div class="sb-hero-val">${formatNum(totals.revPages)}</div>
+              <div class="sb-hero-lbl">صفحات المراجعة</div>
+            </div>
+          </div>
+        </div>
+        <div class="sb-mini-row ${ptsOn ? '' : 'cols-2'}">
+          <div class="sb-mini-card"><div class="sb-mini-val">${totals.sessionsCount}</div><div class="sb-mini-lbl">الجلسات</div></div>
+          <div class="sb-mini-card"><div class="sb-mini-val">${totals.sabrCount}</div><div class="sb-mini-lbl">الأجزاء المسبورة</div></div>
+          ${ptsOn ? `<div class="sb-mini-card"><div class="sb-mini-val">${totals.totalPoints}</div><div class="sb-mini-lbl">مجموع النقاط</div></div>` : ''}
+        </div>
       </div>
+      ${renderMonthlyPlanStatsBanner(h, filterVal)}
       ${cycleBannerHtml}
       ${repeatAbsAlert}
       <div id="statsChartsHost"></div>
@@ -33119,11 +33180,17 @@ function copyText(text, msg) {
 
 // ==================== SETTINGS & CLOUD SYNC ====================
 function switchSettingsTab(tabKey) {
-  ["halaqa", "system", "cloud"].forEach(k => {
-    document.getElementById("setTabBtn_" + k)?.classList.toggle("on", k === tabKey);
-    document.getElementById("setPane_" + k)?.classList.toggle("active", k === tabKey);
+  if (tabKey === "system") {
+    closeModal("settingsModal");
+    openHalaqaSettingsModal("eval");
+    return;
+  }
+  const activeKey = tabKey === "cloud" ? "cloud" : "halaqa";
+  ["halaqa", "cloud"].forEach(k => {
+    document.getElementById("setTabBtn_" + k)?.classList.toggle("on", k === activeKey);
+    document.getElementById("setPane_" + k)?.classList.toggle("active", k === activeKey);
   });
-  if (tabKey === "cloud" && typeof renderTechHardeningCard === "function") {
+  if (activeKey === "cloud" && typeof renderTechHardeningCard === "function") {
     renderTechHardeningCard();
   }
 }
@@ -33296,7 +33363,7 @@ function saveHalaqaSettings() {
   }
   h.monthDays = Number(document.getElementById("setMonthDays").value) || 12;
   h.defaultRevPace = Number(document.getElementById("setDefaultRevPace").value) || 2;
-  h.gradingRules = readGradingRulesFromSettings();
+  if (document.getElementById("setGradeExE")) h.gradingRules = readGradingRulesFromSettings();
   const seqCb = document.getElementById("setSeqDayLock"); if (seqCb) h.sequentialDayLock = seqCb.checked;
   h.fbUrl = document.getElementById("setFbUrl").value.trim().replace(/\/+$/, "");
   h.roomCode = document.getElementById("setRoomCode").value.trim();
@@ -37626,21 +37693,14 @@ function renderMonthlyPlanStatsBanner(h, filterVal) {
   const cleanSub = withGoal.length
     ? `${escapeHtml(m)} • مخطط لـ ${withGoal.length}/${h.students.length} طلاب • أتمّوا ${okCnt} • منتظم ${onTrackCnt} • متأخر ${missCnt}`
     : `حدّد لكل طالب مقدار حفظه للشهر ليحسب البرنامج البداية والنهاية ويوزّعه على أيام الدوام`;
-  return `<div class="stats-mp-hero-v193">
-    <div class="smph-top">
-      <div class="smph-l">
-        <span class="smph-ico">${mkIcon("target")}</span>
-        <div class="smph-txt">
-          <b>🎯 خطة الحفظ الشهرية للطلاب</b>
-          <span>${cleanSub}</span>
-        </div>
-      </div>
-    </div>
-    <div class="smph-btns">
-      <button type="button" class="smph-btn-main" onclick="setStatsSubtab('plan','${escapeHtml(m)}','setup')">📅 إعداد خطة وجدول الشهر</button>
-      <button type="button" class="smph-btn-sec" onclick="setStatsSubtab('plan','${escapeHtml(m)}','track')">📊 متابعة الإنجاز (${withGoal.length})</button>
-    </div>
-  </div>`;
+  return `<button type="button" class="stats-plan-strip-v203" onclick="setStatsSubtab('plan','${escapeHtml(m)}','${withGoal.length ? 'track' : 'setup'}')">
+    <span class="sps-ico">${mkIcon("target")}</span>
+    <span class="sps-txt">
+      <b>خطة الحفظ الشهرية</b>
+      <span>${cleanSub}</span>
+    </span>
+    <span class="sps-go">${withGoal.length ? `المتابعة (${withGoal.length})` : 'إعداد الخطة'} ‹</span>
+  </button>`;
 }
 
 function syncAllMonthlyPlanViews() {
@@ -39905,7 +39965,23 @@ function openPendingJuzSabrNow(studentId, juzId) {
   showToast(`🎓 فُتح سبر ${formatPendingJuzLabel(j.id)} — أدخل العلامة أو التقييم لإتمامه وإزالة التنبيه`);
 }
 
-function openHalaqaSettingsModal() {
+let _halaqaRulesTab = "eval"; // "eval" | "rev" | "sess"
+
+function switchHalaqaRulesTab(tabKey) {
+  _halaqaRulesTab = (tabKey === "rev" || tabKey === "sess") ? tabKey : "eval";
+  ["eval", "rev", "sess"].forEach(k => {
+    document.getElementById("hrTabBtn_" + k)?.classList.toggle("on", k === _halaqaRulesTab);
+  });
+  renderHalaqaSettingsModal();
+}
+
+function openHalaqaSettingsModal(initialTab = "") {
+  if (initialTab === "eval" || initialTab === "rev" || initialTab === "sess") {
+    _halaqaRulesTab = initialTab;
+  }
+  ["eval", "rev", "sess"].forEach(k => {
+    document.getElementById("hrTabBtn_" + k)?.classList.toggle("on", k === _halaqaRulesTab);
+  });
   renderHalaqaSettingsModal();
   openModal("halaqaRulesModal");
 }
@@ -39992,6 +40068,11 @@ function renderHalaqaSettingsModal() {
   const body = document.getElementById("halaqaRulesModalBody");
   if (!h || !body) return;
 
+  const tab = _halaqaRulesTab || "eval";
+  ["eval", "rev", "sess"].forEach(k => {
+    document.getElementById("hrTabBtn_" + k)?.classList.toggle("on", k === tab);
+  });
+
   const ptsOn = isPointsEnabled(h);
   const memCalcMode = getHalaqaMemPagesCalcMode(h);
   const ovMode = getHalaqaOverallEvalMode(h);
@@ -40004,182 +40085,330 @@ function renderHalaqaSettingsModal() {
   const alertThr = Number(h.parentAlertThreshold) || 3;
   const seqLock = h.sequentialDayLock !== false;
 
+  if (tab === "eval") {
+    body.innerHTML = `
+      <div class="hr-sec-card">
+        <div class="hr-sec-hdr">
+          <span class="hr-sec-ttl"><span class="hr-sec-ico">${mkIcon("calendar")}</span><span>أيام الدوام المعتمدة</span></span>
+          <button type="button" class="el-btn el-btn-navy el-btn-xs" onclick="openClassDaysModal();">${mkIcon("edit")}<span>تعديل</span></button>
+        </div>
+        <div id="setClassDaysSummary" style="font-size:12px; color:var(--ink-700); line-height:1.6;">${getClassDaysSummaryHtml(h)}</div>
+      </div>
+
+      <div class="hr-sec-card">
+        <div class="hr-sec-hdr">
+          <span class="hr-sec-ttl"><span class="hr-sec-ico">${mkIcon("sliders")}</span><span>معيار التقييم التلقائي</span></span>
+          <span class="gr-active-pill" id="setGradeActiveSummary">تلقائي</span>
+        </div>
+
+        <div class="grade-preset-grid" id="setGradePresets" style="margin-bottom:8px;">
+          <button type="button" class="grade-preset-btn gp-card-v185 gp-strict" data-gp="strict" onclick="applyGradingPresetInSettings('strict')">
+            <b>متشدد</b>
+            <span>ممتاز: 0 • إعادة: خطأ وتنبيه</span>
+          </button>
+          <button type="button" class="grade-preset-btn gp-card-v185 gp-moderate" data-gp="moderate" onclick="applyGradingPresetInSettings('moderate')">
+            <b>معتدل</b>
+            <span>ممتاز: 0 خطأ • إعادة: خطآن</span>
+          </button>
+          <button type="button" class="grade-preset-btn gp-card-v185 gp-balanced" data-gp="balanced" onclick="applyGradingPresetInSettings('balanced')">
+            <b>متوازن</b>
+            <span>إعادة: 4 أخطاء أو 10 تنبيه</span>
+          </button>
+          <button type="button" class="grade-preset-btn gp-card-v185 gp-flexible" data-gp="flexible" onclick="applyGradingPresetInSettings('flexible')">
+            <b>أخطاء فقط</b>
+            <span>التنبيه لا يُحسب • إعادة: 4+</span>
+          </button>
+        </div>
+
+        <div id="setGradeRepeatRuleBar" class="gr-repeat-auto-bar" style="border-radius:9px; border:1px solid rgba(185,34,34,0.2); margin-bottom:8px;"></div>
+
+        <details class="gr-custom-drawer">
+          <summary>
+            <span>تخصيص الحدود وتجربة المعيار</span>
+            <span style="font-size:10.8px; color:var(--blue);">فتح ▾</span>
+          </summary>
+
+          <label class="gr-toggle-row" for="setGradeUseAlerts" style="background:var(--white); margin-bottom:8px;">
+            <div>
+              <b>احتساب التنبيهات ضمن التقييم</b>
+              <small>يسمح بتحديد حد أقصى للتنبيهات لكل تقدير</small>
+            </div>
+            <input type="checkbox" id="setGradeUseAlerts" onchange="onGradeUseAlertsToggle(true)" style="width:17px; height:17px; accent-color:var(--green); flex-shrink:0;">
+          </label>
+
+          <div class="gr-matrix-wrap" style="margin-bottom:8px;">
+            <div class="gr-matrix-hdr">
+              <span>التقدير</span>
+              <span>أقصى أخطاء</span>
+              <span id="setGradeAlertsColHdr">أقصى تنبيهات</span>
+            </div>
+
+            <div class="gr-matrix-row">
+              <span class="gr-grade-tag ex"><span class="gr-dot ex"></span>ممتاز</span>
+              <div class="gr-stepper">
+                <button type="button" onclick="stepGradeRuleInput('setGradeExE',-1)">−</button>
+                <input type="number" id="setGradeExE" min="0" max="50" value="1" oninput="commitGradingRulesLive()">
+                <button type="button" onclick="stepGradeRuleInput('setGradeExE',1)">+</button>
+              </div>
+              <div class="gr-stepper" id="setGradeExAWrap">
+                <button type="button" onclick="stepGradeRuleInput('setGradeExA',-1)">−</button>
+                <input type="number" id="setGradeExA" min="0" max="99" value="5" oninput="commitGradingRulesLive()">
+                <button type="button" onclick="stepGradeRuleInput('setGradeExA',1)">+</button>
+              </div>
+            </div>
+
+            <div class="gr-matrix-row">
+              <span class="gr-grade-tag vg"><span class="gr-dot vg"></span>جيد جداً</span>
+              <div class="gr-stepper">
+                <button type="button" onclick="stepGradeRuleInput('setGradeVgE',-1)">−</button>
+                <input type="number" id="setGradeVgE" min="0" max="50" value="2" oninput="commitGradingRulesLive()">
+                <button type="button" onclick="stepGradeRuleInput('setGradeVgE',1)">+</button>
+              </div>
+              <div class="gr-stepper" id="setGradeVgAWrap">
+                <button type="button" onclick="stepGradeRuleInput('setGradeVgA',-1)">−</button>
+                <input type="number" id="setGradeVgA" min="0" max="99" value="7" oninput="commitGradingRulesLive()">
+                <button type="button" onclick="stepGradeRuleInput('setGradeVgA',1)">+</button>
+              </div>
+            </div>
+
+            <div class="gr-matrix-row">
+              <span class="gr-grade-tag gd"><span class="gr-dot gd"></span>جيد</span>
+              <div class="gr-stepper">
+                <button type="button" onclick="stepGradeRuleInput('setGradeGdE',-1)">−</button>
+                <input type="number" id="setGradeGdE" min="0" max="50" value="3" oninput="commitGradingRulesLive()">
+                <button type="button" onclick="stepGradeRuleInput('setGradeGdE',1)">+</button>
+              </div>
+              <div class="gr-stepper" id="setGradeGdAWrap">
+                <button type="button" onclick="stepGradeRuleInput('setGradeGdA',-1)">−</button>
+                <input type="number" id="setGradeGdA" min="0" max="99" value="9" oninput="commitGradingRulesLive()">
+                <button type="button" onclick="stepGradeRuleInput('setGradeGdA',1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="gr-tester-box" style="background:var(--white);">
+            <div class="gr-tester-top">
+              <span>تجربة المعيار قبل الاعتماد</span>
+              <span id="setGradeTestResult" class="badge b-green">النتيجة: ممتاز</span>
+            </div>
+            <div class="gr-tester-grid">
+              <div class="gr-tester-cell">
+                <label>عدد الأخطاء</label>
+                <div class="gr-stepper">
+                  <button type="button" onclick="stepGradeTester('e',-1)">−</button>
+                  <input type="number" id="setGradeTestE" min="0" max="50" value="1" oninput="updateGradeTesterResult()">
+                  <button type="button" onclick="stepGradeTester('e',1)">+</button>
+                </div>
+              </div>
+              <div class="gr-tester-cell">
+                <label>عدد التنبيهات</label>
+                <div class="gr-stepper">
+                  <button type="button" onclick="stepGradeTester('a',-1)">−</button>
+                  <input type="number" id="setGradeTestA" min="0" max="99" value="5" oninput="updateGradeTesterResult()">
+                  <button type="button" onclick="stepGradeTester('a',1)">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="hr-sec-card">
+        <div class="hr-sec-hdr">
+          <span class="hr-sec-ttl"><span class="hr-sec-ico">${mkIcon("file-text")}</span><span>تقييم الصفحات</span></span>
+        </div>
+        <div class="hs-choice-2">
+          <button type="button" class="hs-choice-card ${ovMode === 'auto_only' ? 'on' : ''}" onclick="updateHalaqaRuleSetting('overallEvalMode', 'auto_only')">
+            <b>تلقائي بالكامل</b>
+            <span>يحسب التقييم الإجمالي تلقائياً ويعرضه مباشرة</span>
+          </button>
+          <button type="button" class="hs-choice-card ${ovMode === 'auto_editable' ? 'on' : ''}" onclick="updateHalaqaRuleSetting('overallEvalMode', 'auto_editable')">
+            <b>تلقائي قابل للتعديل</b>
+            <span>يحسب الإجمالي مع إمكانية تعديله يدوياً وقتما شئت</span>
+          </button>
+        </div>
+        <div class="hr-grouped-toggles">
+          <button type="button" class="hs-toggle-row" onclick="updateHalaqaRuleSetting('perPageAutoEnabled', ${!ppAuto})">
+            <div class="hs-toggle-txt">
+              <b>فتح وضع «صفحة بصفحة» تلقائياً</b>
+              <small>${ppAuto ? "مفعّل عند تسميع صفحتين فأكثر" : "موقّف — تقييم موحّد مباشر بدون تقسيم"}</small>
+            </div>
+            <span class="m-switch ${ppAuto ? 'on' : ''}" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>`;
+    loadGradingRulesIntoSettings(h);
+    return;
+  }
+
+  if (tab === "rev") {
+    body.innerHTML = `
+      <div class="hr-sec-card">
+        <div class="hr-sec-hdr">
+          <span class="hr-sec-ttl"><span class="hr-sec-ico">${mkIcon("refresh")}</span><span>نظام المراجعة الكبرى</span></span>
+          <span class="badge b-blue">${majSys === "seniors" ? "نظام الكبار" : "نظام الصغار"}</span>
+        </div>
+        <div class="hs-choice-2">
+          <button type="button" class="hs-choice-card ${majSys === 'juniors' ? 'on' : ''}" onclick="updateHalaqaRuleSetting('majorRevSystem', 'juniors')">
+            <b>نظام الصغار</b>
+            <span>الكبرى تشمل كل ما حفظه الطالب حتى الجزء الجاري حفظه</span>
+          </button>
+          <button type="button" class="hs-choice-card ${majSys === 'seniors' ? 'on' : ''}" onclick="updateHalaqaRuleSetting('majorRevSystem', 'seniors')">
+            <b>نظام الكبار</b>
+            <span>الكبرى للأجزاء المسبورة فقط بعد إتمام سردها وسبرها</span>
+          </button>
+        </div>
+
+        <div class="hr-sub-lbl">اتجاه ومسار المراجعة الكبرى</div>
+        <div class="hs-rev-mode-grid">
+          ${MAJOR_REV_MODE_LIST.map(m => `
+            <button type="button" class="hs-choice-card ${majRevMode === m.key ? 'on' : ''}" onclick="updateHalaqaRuleSetting('majorRevMode', '${m.key}')">
+              <b>${escapeHtml(m.shortLabel)}</b>
+              <span>${escapeHtml(m.desc)}</span>
+            </button>
+          `).join("")}
+        </div>
+
+        <div class="hr-sub-lbl">حكم تقدير «جيد» في المراجعة الكبرى</div>
+        <div class="hs-choice-2" style="margin-bottom:0;">
+          <button type="button" class="hs-choice-card ${goodAsRep ? 'on' : ''}" onclick="updateHalaqaRuleSetting('majorGoodAsRepeat', true)">
+            <b>مثل الإعادة</b>
+            <span>يثبّت نفس المقطع للجلسة القادمة ولا ينتقل</span>
+          </button>
+          <button type="button" class="hs-choice-card ${!goodAsRep ? 'on' : ''}" onclick="updateHalaqaRuleSetting('majorGoodAsRepeat', false)">
+            <b>ناجح وينتقل</b>
+            <span>ينقله للمقطع التالي وتُحتسب صفحاته</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hr-sec-card">
+        <div class="hr-sec-hdr">
+          <span class="hr-sec-ttl"><span class="hr-sec-ico">${mkIcon("award")}</span><span>تعثّر السرد أو السبر</span></span>
+        </div>
+        <div class="hs-choice-2" style="margin-bottom:${autoAdvJuz ? '8px' : '0'};">
+          <button type="button" class="hs-choice-card ${!autoAdvJuz ? 'on' : ''}" onclick="updateHalaqaRuleSetting('sardSabrAutoAdvance', false)">
+            <b>البقاء في الجزء</b>
+            <span>يبقى في سرد/سبر نفس الجزء حتى ينجح فيه</span>
+          </button>
+          <button type="button" class="hs-choice-card ${autoAdvJuz ? 'on' : ''}" onclick="updateHalaqaRuleSetting('sardSabrAutoAdvance', true)">
+            <b>انتقال مع تنبيه</b>
+            <span>ينتقل للجزء التالي مع بقاء تنبيه دائم حتى يُسبره</span>
+          </button>
+        </div>
+        ${autoAdvJuz ? `
+          <div style="background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:8px 9px;">
+            <div style="font-size:11.2px; font-weight:800; color:var(--ink-700);">الانتقال للحفظ الجديد بعد كم إعادة؟</div>
+            <div class="hs-pill-row-3">
+              ${[3, 4, 5].map(n => `<button type="button" class="hs-pill-btn ${maxFails === n ? 'on' : ''}" onclick="updateHalaqaRuleSetting('sardSabrMaxFails', ${n})">${n} إعادات</button>`).join("")}
+            </div>
+          </div>` : ""}
+      </div>
+
+      <div class="hr-sec-card">
+        <div class="hr-sec-hdr">
+          <span class="hr-sec-ttl"><span class="hr-sec-ico">${mkIcon("book-open")}</span><span>حساب صفحات الحفظ</span></span>
+        </div>
+        <div class="hs-choice-2" style="margin-bottom:0;">
+          <button type="button" class="hs-choice-card ${memCalcMode === 'span' ? 'on' : ''}" onclick="updateHalaqaRuleSetting('memPagesCalcMode', 'span')">
+            <b>المسافة الفعلية (من ← إلى)</b>
+            <span>يحسب الصفحات الحقيقية بالمصحف مع عزل القفزات</span>
+          </button>
+          <button type="button" class="hs-choice-card ${memCalcMode === 'sessions' ? 'on' : ''}" onclick="updateHalaqaRuleSetting('memPagesCalcMode', 'sessions')">
+            <b>جمع الجلسات المسجّلة</b>
+            <span>يجمع صفحات كل جلسة ناجحة على حدة</span>
+          </button>
+        </div>
+      </div>`;
+    return;
+  }
+
+  // TAB 3: SESSION & SYSTEM ("sess")
   const _todayM = getExactHijriInfo(todayISO()).monthLabel;
   const _mbRng = getMonthEffectiveBaselineRange(h, _todayM);
   const _mbStatusSub = _mbRng.toDate
-    ? `شهر ${_todayM} هـ • مُدخَل لـ ${_mbRng.filledCount} طالب • مغطّى بـ ✓ حتى ${getExactHijriInfo(_mbRng.toDate).day} ${HIJRI_MONTHS[getExactHijriInfo(_mbRng.toDate).month] || ""}`
-    : `أدخل المحفوظ والمراجعة والنقاط والغياب من بداية الشهر إلى اليوم الذي تحدده، وتُوضع إشارة ✓ على أيامه تلقائياً`;
+    ? `شهر ${_todayM} هـ • مُدخَل لـ ${_mbRng.filledCount} طالب حتى ${getExactHijriInfo(_mbRng.toDate).day} ${HIJRI_MONTHS[getExactHijriInfo(_mbRng.toDate).month] || ""}`
+    : `أدخل المحفوظ والمراجعة والنقاط من بداية الشهر للطلاب الجدد في التطبيق`;
 
   body.innerHTML = `
-
-    <div class="exec-card" style="border-right:4px solid #c8a14b;">
-      <div class="exec-card-ttl">
-        <span>📝 رصيد سابق للشهر</span>
-        ${_mbRng.filledCount > 0 ? `<span class="badge b-green">${_mbRng.filledCount} طالب ✓</span>` : `<span class="badge b-blue">من بداية الشهر</span>`}
+    <div class="hr-sec-card">
+      <div class="hr-sec-hdr">
+        <span class="hr-sec-ttl"><span class="hr-sec-ico">${mkIcon("clipboard")}</span><span>الرصيد السابق للشهر</span></span>
+        ${_mbRng.filledCount > 0 ? `<span class="badge b-green">${_mbRng.filledCount} طالب ✓</span>` : `<span class="badge b-slate">اختياري</span>`}
       </div>
-      <div style="font-size:11.5px; color:var(--ink-700); font-weight:700; line-height:1.5; margin-bottom:9px;">
+      <div style="font-size:11.5px; color:var(--ink-500); font-weight:600; line-height:1.5; margin-bottom:9px;">
         ${escapeHtml(_mbStatusSub)}
       </div>
-      <button type="button" class="btn btn-primary btn-sm" style="width:100%; padding:9px 12px;" onclick="closeModal('halaqaRulesModal'); openMonthlyBaselineModal('${escapeHtml(_todayM)}');">
-        📝 إدخال / تعديل الرصيد السابق لطلاب الحلقة
+      <button type="button" class="el-btn el-btn-navy el-btn-sm" style="width:100%;" onclick="closeModal('halaqaRulesModal'); openMonthlyBaselineModal('${escapeHtml(_todayM)}');">
+        ${mkIcon("edit")}<span>إدخال / تعديل الرصيد السابق للحلقة</span>
       </button>
     </div>
 
-    <div class="exec-card">
-      <div class="exec-card-ttl"><span>⭐ النقاط والتحفيز</span></div>
-      <button type="button" class="hs-toggle-row" onclick="updateHalaqaRuleSetting('pointsEnabled', ${!ptsOn})">
-        <div class="hs-toggle-txt">
-          <b>تفعيل نظام النقاط في الحلقة</b>
-          <small>${ptsOn ? "مفعّل — تظهر النقاط في البطاقات والتقارير ولوحة الشرف" : "موقّف — تُخفى أعمدة النقاط من الجلسات والتقارير"}</small>
-        </div>
-        <span class="m-switch ${ptsOn ? 'on' : ''}" aria-hidden="true"></span>
-      </button>
-    </div>
-
-    <div class="exec-card">
-      <div class="exec-card-ttl"><span>📖 حساب صفحات الحفظ (التقارير والإحصائيات)</span></div>
-      <div class="hs-choice-2" style="margin-bottom:0;">
-        <button type="button" class="hs-choice-card ${memCalcMode === 'span' ? 'on' : ''}" onclick="updateHalaqaRuleSetting('memPagesCalcMode', 'span')">
-          <b>🎯 المسافة الفعلية (من ← إلى)</b>
-          <span>يحسب الصفحات الحقيقية بالمصحف من أول آية لآخر آية وصل إليها الطالب (ويعزل القفزات الكبيرة تلقائياً)</span>
-        </button>
-        <button type="button" class="hs-choice-card ${memCalcMode === 'sessions' ? 'on' : ''}" onclick="updateHalaqaRuleSetting('memPagesCalcMode', 'sessions')">
-          <b>📋 جمع الجلسات المسجّلة فقط</b>
-          <span>يجمع صفحات كل جلسة ناجحة سُجّلت في التطبيق على حدة دون احتساب الفجوات بين الجلسات</span>
-        </button>
+    <div class="hr-sec-card">
+      <div class="hr-sec-hdr">
+        <span class="hr-sec-ttl"><span class="hr-sec-ico">${mkIcon("star")}</span><span>النقاط وتنبيهات الأهل</span></span>
       </div>
-    </div>
-
-    <div class="exec-card">
-      <div class="exec-card-ttl"><span>📊 التقييم الإجمالي للصفحات</span></div>
-      <div class="hs-choice-2">
-        <button type="button" class="hs-choice-card ${ovMode === 'auto_only' ? 'on' : ''}" onclick="updateHalaqaRuleSetting('overallEvalMode', 'auto_only')">
-          <b>⚡ تلقائي بالكامل</b>
-          <span>يُخفي زر «وضع إجمالي»؛ يُقيّم الصفحات ويعرض التقييم الإجمالي المحسوب مباشرة</span>
-        </button>
-        <button type="button" class="hs-choice-card ${ovMode === 'auto_editable' ? 'on' : ''}" onclick="updateHalaqaRuleSetting('overallEvalMode', 'auto_editable')">
-          <b>✏️ تلقائي مع تعديل يدوي</b>
-          <span>يحسب الإجمالي تلقائياً مع إظهار أزرار تتيح لك تعديل الإجمالي يدوياً وقتما شئت</span>
-        </button>
-      </div>
-      <button type="button" class="hs-toggle-row" onclick="updateHalaqaRuleSetting('perPageAutoEnabled', ${!ppAuto})">
-        <div class="hs-toggle-txt">
-          <b>📄 فتح وضع «صفحة بصفحة» تلقائياً</b>
-          <small>${ppAuto ? "مفعّل عند تسميع صفحتين فأكثر" : "موقّف — تقييم موحّد مباشر بدون تقسيم الصفحات"}</small>
-        </div>
-        <span class="m-switch ${ppAuto ? 'on' : ''}" aria-hidden="true"></span>
-      </button>
-    </div>
-
-    <div class="exec-card">
-      <div class="exec-card-ttl"><span>📘 نظام المراجعة الكبرى في الحلقة</span></div>
-      <div class="hs-choice-2">
-        <button type="button" class="hs-choice-card ${majSys === 'juniors' ? 'on' : ''}" onclick="updateHalaqaRuleSetting('majorRevSystem', 'juniors')">
-          <b>🧒 نظام الصغار</b>
-          <span>الكبرى تشمل كل ما حفظه الطالب حتى الآن (حتى الجزء الجاري حفظه ثم يعود للبداية)</span>
-        </button>
-        <button type="button" class="hs-choice-card ${majSys === 'seniors' ? 'on' : ''}" onclick="updateHalaqaRuleSetting('majorRevSystem', 'seniors')">
-          <b>🎓 نظام الكبار</b>
-          <span>الكبرى للأجزاء المسبورة فقط؛ لا يدخل الجزء الجديد إلا بعد إتمام سرده وسبره بنجاح</span>
-        </button>
-      </div>
-
-      <div style="font-size:11.8px; font-weight:800; color:var(--ink-700); margin:9px 0 6px;">🧭 اتجاه ومسار المراجعة الكبرى في الحلقة (كل الخيارات):</div>
-      <div class="hs-rev-mode-grid">
-        ${MAJOR_REV_MODE_LIST.map(m => `
-          <button type="button" class="hs-choice-card ${majRevMode === m.key ? 'on' : ''}" onclick="updateHalaqaRuleSetting('majorRevMode', '${m.key}')">
-            <b>${escapeHtml(m.shortLabel)}</b>
-            <span>${escapeHtml(m.desc)}</span>
-          </button>
-        `).join("")}
-      </div>
-      <div style="font-size:10.5px; color:var(--ink-500); font-weight:700; margin-bottom:9px; line-height:1.45;">
-        💡 يُطبّق هذا المسار تلقائياً على جميع طلاب الحلقة، ويمكنك تخصيص مسار مختلف لأي طالب بعينه من <b>تعديل الطالب ← المراجعة</b>.
-      </div>
-
-      <div style="font-size:11.8px; font-weight:800; color:var(--ink-700); margin:8px 0 6px;">⚖️ حكم تقييم «جيد» في المراجعة الكبرى:</div>
-      <div class="hs-choice-2" style="margin-bottom:0;">
-        <button type="button" class="hs-choice-card ${goodAsRep ? 'on' : ''}" onclick="updateHalaqaRuleSetting('majorGoodAsRepeat', true)">
-          <b>🔁 مثل الإعادة</b>
-          <span>تقييم «جيد» في الكبرى يثبّت نفس المقطع للجلسة القادمة ولا ينتقل</span>
-        </button>
-        <button type="button" class="hs-choice-card ${!goodAsRep ? 'on' : ''}" onclick="updateHalaqaRuleSetting('majorGoodAsRepeat', false)">
-          <b>✅ ناجح وينتقل</b>
-          <span>تقييم «جيد» في الكبرى ينقله للمقطع التالي وتُحتسب صفحاته</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="exec-card">
-      <div class="exec-card-ttl"><span>🔄 تعثّر الطالب في سرد أو سبر الجزء</span></div>
-      <div class="hs-choice-2">
-        <button type="button" class="hs-choice-card ${!autoAdvJuz ? 'on' : ''}" onclick="updateHalaqaRuleSetting('sardSabrAutoAdvance', false)">
-          <b>🔒 البقاء في الجزء</b>
-          <span>يبقى الطالب في سرد/سبر نفس الجزء حتى ينجح فيه ويخرج منه</span>
-        </button>
-        <button type="button" class="hs-choice-card ${autoAdvJuz ? 'on' : ''}" onclick="updateHalaqaRuleSetting('sardSabrAutoAdvance', true)">
-          <b>➡️ انتقال للحفظ الجديد</b>
-          <span>بعد تكرار الإعادة ينتقل للجزء التالي مع إبقاء تنبيه دائم بالملاحظات حتى يُسبره</span>
-        </button>
-      </div>
-      ${autoAdvJuz ? `
-        <div style="background:var(--brand-tint); border:1px solid var(--line); border-radius:10px; padding:8px 9px;">
-          <div style="font-size:11.5px; font-weight:800; color:var(--brand-slate);">الانتقال للحفظ الجديد بعد كم إعادة في السرد/السبر؟</div>
-          <div class="hs-pill-row-3">
-            ${[3, 4, 5].map(n => `<button type="button" class="hs-pill-btn ${maxFails === n ? 'on' : ''}" onclick="updateHalaqaRuleSetting('sardSabrMaxFails', ${n})">${n} إعادات</button>`).join("")}
+      <div class="hr-grouped-toggles" style="margin-bottom:9px;">
+        <button type="button" class="hs-toggle-row" onclick="updateHalaqaRuleSetting('pointsEnabled', ${!ptsOn})">
+          <div class="hs-toggle-txt">
+            <b>تفعيل نظام النقاط في الحلقة</b>
+            <small>${ptsOn ? "مفعّل في البطاقات والتقارير ولوحة الأوائل" : "موقّف — تُخفى أعمدة النقاط من الجلسات والتقارير"}</small>
           </div>
-          <div style="font-size:10.8px; color:var(--ink-500); font-weight:700; margin-top:6px; line-height:1.45;">
-            📌 سيبقى تنبيه <b>«لم يُتمّ الجزء السابق: اسم الجزء (رقمه)»</b> ظاهراً في الملاحظات تلقائياً في كل جلسة وتقرير حتى يعطيه الشيخ تقييم وعلامة السبر بنجاح.
+          <span class="m-switch ${ptsOn ? 'on' : ''}" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="hr-sub-lbl">إظهار تنبيه الأهل بعد تكرار الغياب أو الإعادة</div>
+      <div class="hs-pill-row-3">
+        ${[2, 3, 4].map(n => `<button type="button" class="hs-pill-btn ${alertThr === n ? 'on' : ''}" onclick="updateHalaqaRuleSetting('parentAlertThreshold', ${n})">${n} جلسات</button>`).join("")}
+      </div>
+    </div>
+
+    <div class="hr-sec-card">
+      <div class="hr-sec-hdr">
+        <span class="hr-sec-ttl"><span class="hr-sec-ico">${mkIcon("settings")}</span><span>تنظيم الجلسة والطلاب</span></span>
+      </div>
+      <div class="hr-grouped-toggles">
+        <button type="button" class="hs-toggle-row" onclick="updateHalaqaRuleSetting('sequentialDayLock', ${!seqLock})">
+          <div class="hs-toggle-txt">
+            <b>قفل الأيام القادمة بالتسلسل</b>
+            <small>يفتح يوماً قادماً واحداً فقط حتى تُنهي الجلسة الحالية</small>
           </div>
-        </div>` : ""}
-    </div>
-
-    <div class="exec-card">
-      <div class="exec-card-ttl"><span>🚨 تنبيهات الأهل وتنظيم الجلسة</span></div>
-      <div style="font-size:11.8px; font-weight:800; color:var(--ink-700); margin-bottom:4px;">إظهار تنبيه الأهل الفوري بعد تكرار الغياب أو الإعادة:</div>
-      <div class="hs-pill-row-3" style="margin-bottom:9px;">
-        ${[2, 3, 4].map(n => `<button type="button" class="hs-pill-btn ${alertThr === n ? 'on' : ''}" onclick="updateHalaqaRuleSetting('parentAlertThreshold', ${n})">${n} جلسات متتالية</button>`).join("")}
+          <span class="m-switch ${seqLock ? 'on' : ''}" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="hs-toggle-row" onclick="toggleHandsFreeFlow(); renderHalaqaSettingsModal();">
+          <div class="hs-toggle-txt">
+            <b>الانتقال التلقائي للطالب التالي</b>
+            <small>ينتقل تلقائياً للطالب التالي بعد إتمام التقييم</small>
+          </div>
+          <span class="m-switch ${handsFreeFlow ? 'on' : ''}" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="hs-toggle-row" onclick="toggleAutoSinkDone(); renderHalaqaSettingsModal();">
+          <div class="hs-toggle-txt">
+            <b>إنزال المُنجَزين للأسفل</b>
+            <small>يُبقي الطلاب المنتظرين في أعلى القائمة تلقائياً</small>
+          </div>
+          <span class="m-switch ${autoSinkDone ? 'on' : ''}" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="hs-toggle-row" onclick="updateHalaqaRuleSetting('autoSortStudentsAlpha', ${!Boolean(h.autoSortStudentsAlpha)})">
+          <div class="hs-toggle-txt">
+            <b>ترتيب أسماء الطلاب أبجدياً (أ-ي)</b>
+            <small>${h.autoSortStudentsAlpha ? "مفعّل — يرتّب الأسماء تلقائياً عند الإضافة أو التعديل" : "موقّف — يحافظ على الترتيب اليدوي"}</small>
+          </div>
+          <span class="m-switch ${h.autoSortStudentsAlpha ? 'on' : ''}" aria-hidden="true"></span>
+        </button>
       </div>
-      <button type="button" class="hs-toggle-row" onclick="updateHalaqaRuleSetting('sequentialDayLock', ${!seqLock})">
-        <div class="hs-toggle-txt">
-          <b>🔒 قفل الأيام القادمة بالتسلسل</b>
-          <small>يفتح يوماً قادماً واحداً فقط حتى تُنهي جلسته أو تسجّله عطلة</small>
+      <button type="button" class="hr-link-banner" onclick="closeModal('halaqaRulesModal'); openSettingsModal();">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="hr-sec-ico">${mkIcon("building")}</span>
+          <div>
+            <div style="font-size:12.4px; font-weight:800; color:var(--ink-900);">بيانات الحلقة والمزامنة السحابية</div>
+            <div style="font-size:10.5px; font-weight:600; color:var(--ink-500);">تعديل اسم الحلقة، الصرح، الهجري، والنسخ الاحتياطي</div>
+          </div>
         </div>
-        <span class="m-switch ${seqLock ? 'on' : ''}" aria-hidden="true"></span>
+        <span class="badge b-slate">فتح ‹</span>
       </button>
-      <button type="button" class="hs-toggle-row" onclick="toggleHandsFreeFlow(); renderHalaqaSettingsModal();">
-        <div class="hs-toggle-txt">
-          <b>⚡ الانتقال التلقائي للطالب التالي</b>
-          <small>ينتقل تلقائياً للطالب التالي بعد إتمام التقييم</small>
-        </div>
-        <span class="m-switch ${handsFreeFlow ? 'on' : ''}" aria-hidden="true"></span>
-      </button>
-      <button type="button" class="hs-toggle-row" onclick="toggleAutoSinkDone(); renderHalaqaSettingsModal();">
-        <div class="hs-toggle-txt">
-          <b>⬇️ إنزال المُنجَزين للأسفل</b>
-          <small>يُبقي الطلاب المنتظرين في أعلى القائمة تلقائياً</small>
-        </div>
-        <span class="m-switch ${autoSinkDone ? 'on' : ''}" aria-hidden="true"></span>
-      </button>
-      <button type="button" class="hs-toggle-row" onclick="updateHalaqaRuleSetting('autoSortStudentsAlpha', ${!Boolean(h.autoSortStudentsAlpha)})">
-        <div class="hs-toggle-txt">
-          <b>🔤 ترتيب أسماء الطلاب أبجدياً تلقائياً (أ-ي)</b>
-          <small>${h.autoSortStudentsAlpha ? "مفعّل — يرتّب الأسماء تلقائياً عند إضافة أو تعديل أي طالب" : "موقّف — يحافظ على الترتيب اليدوي للطلاب"}</small>
-        </div>
-        <span class="m-switch ${h.autoSortStudentsAlpha ? 'on' : ''}" aria-hidden="true"></span>
-      </button>
-    </div>
-
-    <div class="exec-card">
-      <div class="exec-card-ttl"><span>🔗 اختصارات متقدمة للحلقة</span></div>
-      <div class="hs-quick-links-3">
-        <button type="button" class="hs-qlink-btn" onclick="closeModal('halaqaRulesModal'); openClassDaysModal();"><span>🗓️</span><span>أيام الدوام</span></button>
-        <button type="button" class="hs-qlink-btn" onclick="closeModal('halaqaRulesModal'); openSettingsModal(); switchSettingsTab('system');"><span>🎯</span><span>معيار الأخطاء</span></button>
-        <button type="button" class="hs-qlink-btn" onclick="closeModal('halaqaRulesModal'); openSettingsModal(); switchSettingsTab('halaqa');"><span>🏛️</span><span>بيانات الحلقة</span></button>
-      </div>
     </div>`;
 }
-
 // ==================== MAKIN v133: TRIPLE ABSENCE / TRIPLE REPEAT PARENT ALERT STUDIO ====================
 let _paStudentId = "";
 let _paAlertType = "absent"; // "absent" | "repeat" | "dismissal"
@@ -40875,7 +41104,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v202";
+const TIBYAN_APP_VERSION = "v203";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
