@@ -4206,6 +4206,70 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
 .stm-plan-preset-btn.is-rev.on{background:#1d4ed8;border-color:#1d4ed8;color:#ffffff}
 [data-theme="dark"] .stm-plan-preset-btn.is-rev.on{background:#3b82f6;border-color:#3b82f6;color:#ffffff}
 
+/* MAKIN v209: ZERO-CLUTTER STATS DASHBOARD, CLEAN RANKS TABS & POLISHED COMPARISON CARDS */
+.stats-subtabs-4{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;background:var(--white);border:1px solid var(--line);border-radius:14px!important;padding:4px!important;margin-bottom:10px!important;box-shadow:0 1px 4px rgba(15,35,64,0.04)}
+.stats-subtabs-4 .stats-subtab-btn{flex-direction:column!important;gap:3px!important;padding:7px 2px 6px!important;border-radius:10px!important;font-size:11px!important;line-height:1.2!important}
+.stats-subtabs-4 .stats-subtab-btn .mk-ico{width:16px!important;height:16px!important}
+.stats-tb-row .exec-picker-trigger{min-height:44px}
+.stats-tb-row .ept-main{font-size:13px!important}
+.stats-tb-row .ept-sub{font-size:10.8px!important}
+.stats-tb-exp-btn{height:44px!important;padding:0 11px!important;border-radius:11px!important}
+/* Clean Ranks Category Bar + Focused Single Leaderboard */
+.ranks-cat-bar-v209{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--white);border:1px solid var(--line);border-radius:13px;padding:4px;margin-bottom:9px;box-shadow:0 1px 4px rgba(15,35,64,0.035)}
+.ranks-cat-bar-v209.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rcb-btn{border:none;background:transparent;color:var(--ink-700);border-radius:9px;padding:7px 2px;font-size:11.2px;font-weight:800;cursor:pointer;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:all 0.14s ease}
+.rcb-btn.on{background:#142a46;color:#ffffff;box-shadow:0 2px 6px rgba(20,42,70,0.2)}
+[data-theme="dark"] .rcb-btn.on{background:#2563eb;color:#ffffff}
+.rank-single-card-v209{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:11px 12px;box-shadow:0 1px 6px rgba(15,35,64,0.04)}
+.rank-single-hdr-v209{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:9px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.rank-single-ttl{display:inline-flex;align-items:center;gap:7px;font-size:13.8px;font-weight:800;color:var(--ink-900);min-width:0}
+.rank-single-ico{width:28px;height:28px;border-radius:8px;background:#eef4fb;color:#142a46;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+[data-theme="dark"] .rank-single-ico{background:#1b2e47;color:#93c5fd}
+.rank-single-ico .mk-ico{width:15px;height:15px}
+.rank-single-acts{display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
+.rank-clean-list{list-style:none;margin:0;padding:0}
+.rank-clean-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 4px;border-bottom:1px solid var(--line)}
+.rank-clean-row:last-child{border-bottom:none;padding-bottom:2px}
+.rank-clean-l{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.rank-clean-num{width:26px;height:26px;border-radius:8px;background:var(--bg);border:1px solid var(--line);color:var(--brand-slate);font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.rank-clean-row.top1 .rank-clean-num{background:#142a46;border-color:#142a46;color:#f6dc93}
+.rank-clean-row.top2 .rank-clean-num{background:#475569;border-color:#475569;color:#ffffff}
+.rank-clean-row.top3 .rank-clean-num{background:#b45309;border-color:#b45309;color:#ffffff}
+.rank-clean-name{font-size:13.2px;font-weight:800;color:var(--ink-900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-clean-r{display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
+.rank-cert-btn{border:1px solid var(--line-strong);background:var(--bg);color:var(--brand-slate);width:28px;height:26px;border-radius:7px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.rank-cert-btn .mk-ico{width:13.5px;height:13.5px}
+.rank-cert-btn:active{background:var(--brand-tint)}
+/* Clean Comparison Studio v209 (No Raw Emojis, Clean 2-Row Student Cards, 3-Col Metrics) */
+.cmp-studio-card.v209{border-top:none!important;border:1px solid var(--line)!important;border-radius:15px!important;padding:11px!important;box-shadow:0 1px 6px rgba(15,35,64,0.04)!important}
+.cmp-hdr-v209{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.cmp-hdr-ttl{display:inline-flex;align-items:center;gap:7px;font-size:13.8px;font-weight:800;color:var(--ink-900)}
+.cmp-hdr-ttl .mk-ico{width:16px;height:16px;color:#15629a}
+.cmp-mode-seg-v209{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:3.5px;margin-bottom:8px}
+.cmp-mode-btn{border:none;background:transparent;color:var(--ink-700);border-radius:8px;padding:7.5px 6px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:all 0.14s ease}
+.cmp-mode-btn .mk-ico{width:14px;height:14px}
+.cmp-mode-btn.on{background:#142a46;color:#ffffff;box-shadow:0 2px 6px rgba(20,42,70,0.2)}
+[data-theme="dark"] .cmp-mode-btn.on{background:#2563eb;color:#ffffff}
+.cmp-stu-card-v209{background:var(--white);border:1px solid var(--line);border-right:4px solid var(--line-strong);border-radius:12px;padding:9px 10px;margin-bottom:7px;box-shadow:0 1px 4px rgba(15,35,64,0.03)}
+.cmp-stu-card-v209:last-child{margin-bottom:0}
+.cmp-stu-card-v209.up{border-right-color:var(--green)}
+.cmp-stu-card-v209.down{border-right-color:var(--red)}
+.cmp-stu-card-v209.flat{border-right-color:#64748b}
+.cmp-stu-top-v209{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:7px}
+.cmp-stu-top-v209 .cmp-stu-name{font-size:13.2px;font-weight:800;color:var(--ink-900);min-width:0;flex:1}
+.cmp-stu-acts-v209{display:inline-flex;align-items:center;gap:5px;flex-shrink:0}
+.cmp-card-open-btn{border:1px solid var(--line-strong);background:var(--bg);color:var(--brand-slate);border-radius:8px;padding:4px 9px;font-size:11px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.cmp-card-open-btn .mk-ico{width:12.5px;height:12.5px}
+.cmp-card-open-btn:active{background:var(--brand-tint)}
+.cmp-metrics-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.cmp-metrics-grid-3.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cmp-m-pill{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 4px;text-align:center}
+.cmp-m-pill span{display:block;font-size:10px;font-weight:700;color:var(--ink-500);line-height:1.2}
+.cmp-m-pill b{display:block;font-size:11.6px;font-weight:800;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Optional inline comparison toggle in #indivReportModal */
+.ir-cmp-opt-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 2px 1px;margin-top:7px;border-top:1px dashed var(--line);font-size:11.5px;font-weight:700;color:var(--ink-700);cursor:pointer}
+.ir-cmp-opt-row input{width:15px;height:15px;accent-color:#142a46;flex-shrink:0}
+
 </style>
 </head>
 <body>
@@ -4709,9 +4773,13 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
 
     <div class="drawer-scroll-body">
       <div class="dr-quick-dock-v203">
-        <button type="button" class="dr-qtile-v203" onclick="drawerNav('stats')">
+        <button type="button" class="dr-qtile-v203" onclick="drawerNav('stats'); setStatsSubtab('overview');">
           <span class="dr-qtile-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-bar-chart"/></svg></span>
           <span class="dr-qtile-lbl" id="drawerStatsLbl">الإحصائيات</span>
+        </button>
+        <button type="button" class="dr-qtile-v203" onclick="drawerNav('stats'); setStatsSubtab('plan');">
+          <span class="dr-qtile-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-target"/></svg></span>
+          <span class="dr-qtile-lbl">خطة الشهر</span>
         </button>
         <button type="button" class="dr-qtile-v203" onclick="closeRightDrawer(); openQuickIndivReport();">
           <span class="dr-qtile-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-clipboard"/></svg></span>
@@ -4720,10 +4788,6 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
         <button type="button" class="dr-qtile-v203" onclick="closeRightDrawer(); openQuickCertificatePicker();">
           <span class="dr-qtile-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-award"/></svg></span>
           <span class="dr-qtile-lbl">شهادة</span>
-        </button>
-        <button type="button" class="dr-qtile-v203" onclick="closeRightDrawer(); openQuickCompareCard();">
-          <span class="dr-qtile-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-trending"/></svg></span>
-          <span class="dr-qtile-lbl">مقارنة</span>
         </button>
       </div>
 
@@ -4824,7 +4888,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       </div>
       <button type="button" class="dr-ver-btn" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
         <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-refresh"/></svg><span>فحص تحديثات التطبيق</span></span>
-        <span class="badge b-blue" id="drawerAppVerBadge">v208</span>
+        <span class="badge b-blue" id="drawerAppVerBadge">v209</span>
       </button>
     </div>
   </aside>
@@ -5111,8 +5175,8 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
         </div>
       </div>
       <div class="stats-subtabs-4 no-print">
-        <button type="button" class="stats-subtab-btn on" id="statsTabBtn_overview" onclick="setStatsSubtab('overview')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-bar-chart"/></svg><span>ملخص</span></button>
-        <button type="button" class="stats-subtab-btn" id="statsTabBtn_plan" onclick="setStatsSubtab('plan')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-target"/></svg><span>خطة الطلاب</span></button>
+        <button type="button" class="stats-subtab-btn on" id="statsTabBtn_overview" onclick="setStatsSubtab('overview')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-bar-chart"/></svg><span>الملخص</span></button>
+        <button type="button" class="stats-subtab-btn" id="statsTabBtn_plan" onclick="setStatsSubtab('plan')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-target"/></svg><span>الخطة</span></button>
         <button type="button" class="stats-subtab-btn" id="statsTabBtn_ranks" onclick="setStatsSubtab('ranks')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-trophy"/></svg><span>المتصدرون</span></button>
         <button type="button" class="stats-subtab-btn" id="statsTabBtn_compare" onclick="setStatsSubtab('compare')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-trending"/></svg><span>المقارنة</span></button>
       </div>
@@ -6204,7 +6268,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     </div>
     <div class="exec-modal-body" id="quickGuideSupportBody"></div>
     <div class="exec-modal-footer">
-      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v208</span>
+      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v209</span>
       <button type="button" class="el-btn el-btn-navy el-btn-sm" style="min-width:90px;" onclick="closeModal('quickGuideSupportModal')">إغلاق</button>
     </div>
   </div>
@@ -6521,6 +6585,10 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
             <button type="button" class="ir-qnote-btn" onclick="setIndivQuickNote('نأمل الحرص على الانتظام في الحضور وعدم الغياب لتعويض ما فات من الحفظ.')">حثّ على الحضور</button>
           </div>
         </details>
+        <label class="ir-cmp-opt-row" id="irIncludeCmpRow">
+          <span>تضمين مربع المقارنة مع الفترة السابقة داخل الكشف</span>
+          <input type="checkbox" id="irIncludeCmpToggle" onchange="toggleIrIncludeCmp(this.checked)">
+        </label>
       </div>
 
       <div class="ir-preview-scroll" id="irPreviewScroll">
@@ -29526,23 +29594,6 @@ function renderStats() {
   const el = document.getElementById("statsContent");
   if (!rows.length) { el.innerHTML = `<div class="card empty-state"><h3>لا توجد بيانات بعد</h3></div>`; return; }
 
-  const card = (title, items, fn, empty = "لا توجد بيانات", certPreset = "", exportCat = "") => {
-    const expBtns = exportCat ? `
-      <div style="display:flex; gap:4px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-soft btn-sm" style="padding:4px 8px; font-size:11px;" onclick="openStatsExportModal('${exportCat}','table')">📋 للكل</button>
-        <button type="button" class="btn btn-primary btn-sm" style="padding:4px 8px; font-size:11px;" onclick="openStatsExportModal('${exportCat}','podium')">🏆 الأوائل</button>
-      </div>` : "";
-    if (!items.length) return `<div class="card"><div class="card-title"><span>${title}</span>${expBtns}</div><p style="color:var(--ink-500); font-size:13px;">${empty}</p></div>`;
-    return `<div class="card"><div class="card-title"><span>${title} (${items.length})</span>${expBtns}</div><ul class="rank-list pts-rank-scroll">${items.map((r, i) => `
-      <li class="rank-item ${i===0?'top1':(i===1?'top2':(i===2?'top3':''))}">
-        <div style="display:flex; align-items:center; min-width:0; flex:1;"><span class="rank-pos">${exportCat && i < 3 ? ["🥇","🥈","🥉"][i] : (i + 1)}</span><b style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(r.student.name)}</b></div>
-        <div style="display:inline-flex; align-items:center; gap:5px; flex-shrink:0;">
-          ${certPreset && i < 3 ? `<button type="button" class="pill pill-sm" style="padding:2px 6px;" onclick="openCertificateModal('${r.student.id}','${escapeHtml(filterVal)}','${certPreset}',${i+1})" title="إصدار شهادة تكريم">🏅</button>` : ''}
-          <span class="badge ${i===0 && exportCat ? 'b-green' : 'b-slate'}">${fn(r)}</span>
-        </div>
-      </li>`).join("")}</ul></div>`;
-  };
-
   const repeatAbsList = rows.filter(r => r.totalAbsences >= 3).sort((a, b) => b.totalAbsences - a.totalAbsences);
   const repeatAbsAlert = repeatAbsList.length ? `
     <details class="stats-compact-alert">
@@ -29565,22 +29616,102 @@ function renderStats() {
     </details>` : "";
 
   const cycSt = getPointsCycleStatus(h);
-  const cycleBannerHtml = (ptsOn && (filterVal === "POINTS_CYCLE" || cycSt.expired)) ? `
-    <div class="stats-cycle-slim ${cycSt.expired ? 'expired' : ''}">
+  // v209: Show cycle banner in overview ONLY when expired (active cycle status is already in the top period selector!)
+  const cycleBannerHtml = (ptsOn && cycSt.expired) ? `
+    <div class="stats-cycle-slim expired">
       <div style="min-width:0; flex:1;">
         <div style="font-size:12.4px; font-weight:800; color:var(--ink-900);">${escapeHtml(cycSt.pc.cycleName || 'دورة النقاط الحالية')}</div>
-        <div style="font-size:10.8px; color:var(--ink-500); font-weight:700; margin-top:1px;">
-          ${cycSt.expired
-            ? `انتهت بتاريخ ${cycSt.endDate} — جاهزة لدورة جديدة`
-            : (cycSt.hasDuration ? `متبقٍ ${Math.max(0, cycSt.daysLeft)} يوماً (حتى ${cycSt.endDate})` : `مدة مفتوحة${cycSt.startDate ? ' • من ' + cycSt.startDate : ''}`)}
-          ${cycSt.totalPastPoints > 0 ? ` • +${cycSt.totalPastPoints} سابقة` : ''}
-        </div>
+        <div style="font-size:10.8px; color:var(--ink-700); font-weight:700; margin-top:1px;">انتهت بتاريخ ${cycSt.endDate} — جاهزة لبدء دورة جديدة</div>
       </div>
       <div style="display:flex; gap:5px; flex-shrink:0;">
         <button type="button" class="btn btn-soft btn-sm" style="padding:5px 9px; font-size:11.2px;" onclick="openProgramsModal('points')">الإدارة</button>
-        ${cycSt.expired ? `<button type="button" class="btn btn-primary btn-sm" style="padding:5px 9px; font-size:11.2px;" onclick="resetPointsCycleFromZero(true)">تصفير</button>` : ''}
+        <button type="button" class="btn btn-primary btn-sm" style="padding:5px 9px; font-size:11.2px;" onclick="resetPointsCycleFromZero(true)">تصفير</button>
       </div>
     </div>` : "";
+
+  let activeRankCat = window._statsRankCat || (ptsOn ? "points" : "mem");
+  if (!ptsOn && activeRankCat === "points") activeRankCat = "mem";
+  window._statsRankCat = activeRankCat;
+
+  const buildRankCardV209 = (cat) => {
+    const rankCats = {
+      points: {
+        title: "ترتيب النقاط", ico: "star", exportCat: "points", certPreset: "top",
+        items: [...rows].filter(x => x.totalPoints > 0).sort((a, b) => (b.totalPoints - a.totalPoints) || ((b.memPages + b.revPages) - (a.memPages + a.revPages))),
+        fmt: r => `${r.totalPoints} نقطة`, empty: "لا يوجد طلاب حاصلون على نقاط في هذه الفترة بعد"
+      },
+      mem: {
+        title: "الأكثر حفظاً", ico: "book-open", exportCat: "mem", certPreset: "excellence",
+        items: [...rows].filter(x => (x.memPages + x.rashidiPages) > 0).sort((a, b) => (b.memPages + b.rashidiPages) - (a.memPages + a.rashidiPages)),
+        fmt: r => r.student.track === "rashidi" ? `${formatNum(r.rashidiPages)} ص رشيدي` : `${formatNum(r.memPages)} ص`, empty: "لا توجد صفحات حفظ مسجّلة في هذه الفترة"
+      },
+      rev: {
+        title: "الأكثر مراجعة", ico: "refresh", exportCat: "rev", certPreset: "excellence",
+        items: [...rows].filter(x => x.revPages > 0).sort((a, b) => b.revPages - a.revPages),
+        fmt: r => `${formatNum(r.revPages)} ص`, empty: "لا توجد صفحات مراجعة مسجّلة في هذه الفترة"
+      },
+      att: {
+        title: "الأكثر التزاماً وحضوراً", ico: "check-circle", exportCat: "att", certPreset: "attendance",
+        items: [...rows].filter(x => x.presentDays > 0).sort((a, b) => (b.presentDays - a.presentDays) || (a.lateDays - b.lateDays) || (a.totalAbsences - b.totalAbsences)),
+        fmt: r => `${r.presentDays} جلسة`, empty: "لا توجد بيانات حضور في هذه الفترة"
+      }
+    };
+    if (cat === "abs") {
+      const absItems = [...rows].filter(x => x.totalAbsences > 0).sort((a, b) => b.totalAbsences - a.totalAbsences);
+      const lateItems = [...rows].filter(x => x.lateDays > 0).sort((a, b) => b.lateDays - a.lateDays);
+      return `
+        <div class="rank-single-card-v209" style="margin-bottom:9px;">
+          <div class="rank-single-hdr-v209">
+            <span class="rank-single-ttl"><span class="rank-single-ico" style="background:var(--red-bg); color:var(--red);">${mkIcon("alert")}</span><span>الأكثر غياباً (${absItems.length})</span></span>
+            ${absItems.length ? `<button type="button" class="btn btn-soft btn-sm" style="padding:4px 9px; font-size:11px;" onclick="copyRepeatedAbsenceWA()">واتساب</button>` : ''}
+          </div>
+          ${absItems.length
+            ? `<ul class="rank-clean-list">${absItems.map((r, i) => `
+                <li class="rank-clean-row" onclick="openStudentProfile('${r.student.id}')" style="cursor:pointer;">
+                  <div class="rank-clean-l"><span class="rank-clean-num">${i + 1}</span><span class="rank-clean-name">${escapeHtml(r.student.name)}</span></div>
+                  <span class="badge b-red">${r.totalAbsences} غياب${r.excusedDays ? ` (${r.excusedDays} مبرر)` : ''}</span>
+                </li>`).join("")}</ul>`
+            : `<p style="color:var(--green); font-size:12.5px; font-weight:700; text-align:center; padding:12px 0;">لا توجد غيابات في هذه الفترة ✓</p>`}
+        </div>
+        <div class="rank-single-card-v209">
+          <div class="rank-single-hdr-v209">
+            <span class="rank-single-ttl"><span class="rank-single-ico" style="background:var(--orange-bg); color:var(--orange);">${mkIcon("clock")}</span><span>الأكثر تأخراً (${lateItems.length})</span></span>
+          </div>
+          ${lateItems.length
+            ? `<ul class="rank-clean-list">${lateItems.map((r, i) => `
+                <li class="rank-clean-row" onclick="openStudentProfile('${r.student.id}')" style="cursor:pointer;">
+                  <div class="rank-clean-l"><span class="rank-clean-num">${i + 1}</span><span class="rank-clean-name">${escapeHtml(r.student.name)}</span></div>
+                  <span class="badge b-orange">${r.lateDays} مرة</span>
+                </li>`).join("")}</ul>`
+            : `<p style="color:var(--green); font-size:12.5px; font-weight:700; text-align:center; padding:12px 0;">لا توجد حالات تأخر في هذه الفترة ✓</p>`}
+        </div>`;
+    }
+    const cfg = rankCats[cat] || rankCats.mem;
+    const podiumCall = cfg.exportCat === "points" ? "openPointsReportModal('podium')" : `openStatsExportModal('${cfg.exportCat}','podium')`;
+    const tableCall = cfg.exportCat === "points" ? "openPointsReportModal('table')" : `openStatsExportModal('${cfg.exportCat}','table')`;
+    return `<div class="rank-single-card-v209">
+      <div class="rank-single-hdr-v209">
+        <span class="rank-single-ttl"><span class="rank-single-ico">${mkIcon(cfg.ico)}</span><span>${cfg.title} (${cfg.items.length})</span></span>
+        <div class="rank-single-acts">
+          <button type="button" class="btn btn-soft btn-sm" style="padding:4px 8px; font-size:11px;" onclick="${tableCall}">جدول</button>
+          <button type="button" class="btn btn-primary btn-sm" style="padding:4px 9px; font-size:11px;" onclick="${podiumCall}">الأوائل</button>
+        </div>
+      </div>
+      ${cfg.items.length
+        ? `<ul class="rank-clean-list">${cfg.items.map((r, i) => `
+            <li class="rank-clean-row ${i===0?'top1':(i===1?'top2':(i===2?'top3':''))}">
+              <div class="rank-clean-l" onclick="openStudentProfile('${r.student.id}')" style="cursor:pointer;">
+                <span class="rank-clean-num">${i + 1}</span>
+                <span class="rank-clean-name">${escapeHtml(r.student.name)}</span>
+              </div>
+              <div class="rank-clean-r">
+                ${i < 3 ? `<button type="button" class="rank-cert-btn" onclick="openCertificateModal('${r.student.id}','${escapeHtml(filterVal)}','${cfg.certPreset}',${i+1})" title="إصدار شهادة تكريم">${mkIcon("award")}</button>` : ''}
+                <span class="badge ${i===0?'b-green':'b-slate'}">${cfg.fmt(r)}</span>
+              </div>
+            </li>`).join("")}</ul>`
+        : `<p style="color:var(--ink-500); font-size:12.5px; font-weight:700; text-align:center; padding:16px 0;">${cfg.empty}</p>`}
+    </div>`;
+  };
 
   const curSub = window._statsSubtab || "overview";
   ["overview", "plan", "ranks", "compare"].forEach(k => {
@@ -29612,7 +29743,6 @@ function renderStats() {
           ${ptsOn ? `<div class="sb-mini-card"><div class="sb-mini-val">${totals.totalPoints}</div><div class="sb-mini-lbl">مجموع النقاط</div></div>` : ''}
         </div>
       </div>
-      ${renderMonthlyPlanStatsBanner(h, filterVal)}
       ${cycleBannerHtml}
       ${repeatAbsAlert}
       <div id="statsChartsHost"></div>
@@ -29624,42 +29754,25 @@ function renderStats() {
       <div id="statsProgressCmpHost"></div>
     </div>
     <div id="statsPane_ranks" style="display:${curSub === 'ranks' ? 'block' : 'none'};">
-      <div class="stats-grid">
-      ${ptsOn ? (() => {
-        const earned = [...rows].filter(x => x.totalPoints > 0).sort((a, b) => (b.totalPoints - a.totalPoints) || ((b.memPages + b.revPages) - (a.memPages + a.revPages)));
-        const listHtml = earned.length
-          ? `<ul class="rank-list pts-rank-scroll">${earned.map((r, i) => `
-              <li class="rank-item ${i===0?'top1':(i===1?'top2':(i===2?'top3':''))}">
-                <div style="display:flex; align-items:center; min-width:0; flex:1;"><span class="rank-pos">${i < 3 ? ["🥇","🥈","🥉"][i] : (i + 1)}</span><b style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(r.student.name)}</b></div>
-                <div style="display:inline-flex; align-items:center; gap:5px; flex-shrink:0;">
-                  ${i < 3 ? `<button type="button" class="pill pill-sm" style="padding:2px 6px;" onclick="openCertificateModal('${r.student.id}','${escapeHtml(filterVal)}','top',${i+1})" title="إصدار شهادة تكريم">🏅</button>` : ''}
-                  <span class="badge ${i===0?'b-green':'b-slate'}">${r.totalPoints} نقطة</span>
-                </div>
-              </li>`).join("")}</ul>`
-          : `<p style="color:var(--ink-500); font-size:13px;">لا يوجد طلاب حاصلون على نقاط في هذه الفترة بعد</p>`;
-        return `<div class="card" style="grid-column:1/-1;">
-          <div class="card-title">
-            <span>🏆 جميع الطلاب الحاصلين على نقاط (${earned.length} من ${rows.length})</span>
-            <div style="display:flex; gap:5px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-primary btn-sm" onclick="openPointsReportModal('table')">📸 طباعة / صورة للكل</button>
-              <button type="button" class="btn btn-soft btn-sm" onclick="openPointsReportModal('podium')">🏆 لوحة الأوائل</button>
-            </div>
-          </div>
-          ${listHtml}
-        </div>`;
-      })() : ''}
-      ${card("📖 الأكثر حفظاً", [...rows].filter(x=>(x.memPages+x.rashidiPages)>0).sort((a,b)=>(b.memPages+b.rashidiPages)-(a.memPages+a.rashidiPages)), r=>r.student.track==="rashidi"?`${formatNum(r.rashidiPages)} ص رشيدي`:`${formatNum(r.memPages)} صفحة`, "لا توجد بيانات", "excellence", "mem")}
-      ${card("🔄 الأكثر مراجعة", [...rows].filter(x=>x.revPages>0).sort((a,b)=>b.revPages-a.revPages), r=>`${formatNum(r.revPages)} صفحة`, "لا توجد بيانات", "excellence", "rev")}
-      ${card("✅ الأكثر حضوراً", [...rows].filter(x=>x.presentDays>0).sort((a,b)=>(b.presentDays-a.presentDays)||(a.lateDays-b.lateDays)||(a.totalAbsences-b.totalAbsences)), r=>`${r.presentDays} جلسة`, "لا توجد بيانات", "attendance", "att")}
-      ${card("⚠️ الأكثر غياباً", [...rows].filter(x=>x.totalAbsences>0).sort((a,b)=>b.totalAbsences-a.totalAbsences), r=>`${r.totalAbsences} (${r.excusedDays} مبرر)`, "لا توجد غيابات 🎉")}
-      ${card("⏰ الأكثر تأخراً", [...rows].filter(x=>x.lateDays>0).sort((a,b)=>b.lateDays-a.lateDays), r=>`${r.lateDays} مرة`, "لا توجد حالات تأخر 🎉")}
+      <div class="ranks-cat-bar-v209 ${ptsOn ? '' : 'cols-4'}">
+        ${ptsOn ? `<button type="button" class="rcb-btn ${activeRankCat==='points'?'on':''}" onclick="setStatsRankCat('points')">النقاط</button>` : ''}
+        <button type="button" class="rcb-btn ${activeRankCat==='mem'?'on':''}" onclick="setStatsRankCat('mem')">الحفظ</button>
+        <button type="button" class="rcb-btn ${activeRankCat==='rev'?'on':''}" onclick="setStatsRankCat('rev')">المراجعة</button>
+        <button type="button" class="rcb-btn ${activeRankCat==='att'?'on':''}" onclick="setStatsRankCat('att')">الحضور</button>
+        <button type="button" class="rcb-btn ${activeRankCat==='abs'?'on':''}" onclick="setStatsRankCat('abs')">الغياب</button>
       </div>
+      ${buildRankCardV209(activeRankCat)}
     </div>
   `;
   _statsChartActiveIdx = -1;
   renderStatsChartsCard();
   renderStatsComparisonCard();
   if (typeof renderStatsMonthlyPlanInline === "function") renderStatsMonthlyPlanInline(filterVal);
+}
+
+function setStatsRankCat(cat) {
+  window._statsRankCat = cat || "mem";
+  renderStats();
 }
 
 function setStatsSubtab(tab, preferMonth = "", preferInnerTab = "") {
@@ -30517,6 +30630,7 @@ function computeStudentProgressComparison(st, h, mode, currentRef, selectedWeekD
 
   const cur = computeStudentStatsForSessions(st, curSess, h, curBase);
   const prev = computeStudentStatsForSessions(st, prevSess, h, prevBase);
+  const curHasData = curSess.length > 0 || (curBase && (curBase.memPages > 0 || curBase.revPages > 0 || curBase.points > 0));
   const prevHasData = prevSess.length > 0 || (prevBase && (prevBase.memPages > 0 || prevBase.revPages > 0 || prevBase.points > 0));
 
   const isRashidi = st.track === "rashidi";
@@ -30531,9 +30645,13 @@ function computeStudentProgressComparison(st, h, mode, currentRef, selectedWeekD
   let verdictLabel = "➖ مستوى ثابت";
   let verdictMsg = "مستوى مستقر ومنتظم مقارنة بالفترة السابقة، نطمح لمزيد من التقدّم بإذن الله.";
 
-  if (!prevHasData) {
+  if (!curHasData) {
     verdict = "new";
-    verdictLabel = "🆕 لا توجد فترة سابقة";
+    verdictLabel = "بداية الفترة";
+    verdictMsg = "لم تُسجّل جلسات لهذه الفترة بعد؛ ستظهر المقارنة تلقائياً فور بدء التسجيل.";
+  } else if (!prevHasData) {
+    verdict = "new";
+    verdictLabel = "لا توجد فترة سابقة";
     verdictMsg = "تُعرض مقارنة التقدّم والتراجع تلقائياً بمجرد توفر سجل للفترة السابقة.";
   } else {
     let score = 0;
@@ -30569,9 +30687,9 @@ function computeStudentProgressComparison(st, h, mode, currentRef, selectedWeekD
 
 function formatCmpDeltaBadge(val, unit = "") {
   const n = Math.round((Number(val) || 0) * 100) / 100;
-  if (n > 0) return { cls: "up", txt: `↑ +${formatNum(n)}${unit ? " " + unit : ""}` };
-  if (n < 0) return { cls: "down", txt: `↓ ${formatNum(n)}${unit ? " " + unit : ""}` };
-  return { cls: "flat", txt: "➖ ثابت" };
+  if (n > 0) return { cls: "up", txt: `+${formatNum(n)}${unit ? " " + unit : ""}` };
+  if (n < 0) return { cls: "down", txt: `${formatNum(n)}${unit ? " " + unit : ""}` };
+  return { cls: "flat", txt: "ثابت" };
 }
 
 function renderIndivComparisonHtml(cmp, ptsOn) {
@@ -30670,7 +30788,7 @@ function renderStatsComparisonCard() {
     optsHtml = weeks.map(wk => {
       const info = getWeekDisplayRange(wk);
       const tag = wk === curWk ? " (الحالي)" : "";
-      return `<option value="${wk}" ${wk === activeRef ? "selected" : ""}>أسبوع ${escapeHtml(info.label)}${tag}</option>`;
+      return `<option value="${wk}" ${wk === activeRef ? "selected" : ""}>${escapeHtml(info.label)}${tag}</option>`;
     }).join("");
   } else {
     const mSet = new Set([getExactHijriInfo(todayISO()).monthLabel]);
@@ -30695,53 +30813,56 @@ function renderStatsComparisonCard() {
   cmpRows.sort((a, b) => (orderRank(a.cmp.verdict) - orderRank(b.cmp.verdict)) || (b.cmp.dMem - a.cmp.dMem));
   const filteredRows = (_statsCmpFilter === "all") ? cmpRows : cmpRows.filter(x => x.cmp.verdict === _statsCmpFilter);
 
-  const listHtml = !hasPrevAny
-    ? `<div style="text-align:center; padding:14px 8px; color:var(--ink-500); font-size:12.5px; font-weight:700;">لا توجد جلسات مسجّلة في الفترة السابقة للمقارنة بعد — ستظهر المقارنة تلقائياً فور تسجيل فترتين متتاليتين.</div>`
+  const hasCurAny = cmpRows.some(x => x.cmp.verdict !== "new");
+  const listHtml = (!hasPrevAny || !hasCurAny)
+    ? `<div style="text-align:center; padding:16px 10px; color:var(--ink-500); font-size:12.5px; font-weight:700;">${!hasCurAny ? "لم تُسجّل جلسات لهذه الفترة بعد — اختر فترة سابقة أو ابدأ التسجيل لتظهر المقارنة." : "لا توجد جلسات مسجّلة في الفترة السابقة للمقارنة بعد."}</div>`
     : (!filteredRows.length
-      ? `<div style="text-align:center; padding:12px 8px; color:var(--ink-500); font-size:12px; font-weight:700;">لا يوجد طلاب في هذا التصنيف حالياً.</div>`
-      : `<div class="pts-rank-scroll" style="max-height:310px;">${filteredRows.map(({ st, cmp }) => {
+      ? `<div style="text-align:center; padding:14px 8px; color:var(--ink-500); font-size:12px; font-weight:700;">لا يوجد طلاب في هذا التصنيف حالياً.</div>`
+      : `<div>${filteredRows.map(({ st, cmp }) => {
           const mD = formatCmpDeltaBadge(cmp.dMem, "ص");
           const rD = formatCmpDeltaBadge(cmp.dRev, "ص");
-          const pD = formatCmpDeltaBadge(cmp.dPres, "حضور");
+          const pD = formatCmpDeltaBadge(cmp.dPres, "يوم");
           const bCls = cmp.verdict === "up" ? "b-green" : (cmp.verdict === "down" ? "b-red" : "b-slate");
+          const vTxt = cmp.verdict === "up" ? "تقدّم" : (cmp.verdict === "down" ? "تراجع" : "ثابت");
           const openCall = _statsCmpMode === "weekly"
             ? `openIndivReportModal('${st.id}','','compare','${activeRef}','weekly')`
             : `openIndivReportModal('${st.id}','${escapeHtml(activeRef)}','compare','','monthly')`;
-          return `<div class="cmp-stu-row ${cmp.verdict}">
-            <div class="cmp-stu-info">
+          return `<div class="cmp-stu-card-v209 ${cmp.verdict}">
+            <div class="cmp-stu-top-v209">
               <div class="cmp-stu-name">${escapeHtml(st.name)}</div>
-              <div class="cmp-stu-deltas">
-                <span>${cmp.isRashidi ? "رشيدي" : "حفظ"}: <b class="cc-delta ${mD.cls}">${mD.txt}</b></span>
-                ${!cmp.isRashidi ? `<span>مراجعة: <b class="cc-delta ${rD.cls}">${rD.txt}</b></span>` : ""}
-                <span><b class="cc-delta ${pD.cls}">${pD.txt}</b></span>
+              <div class="cmp-stu-acts-v209">
+                <span class="badge ${bCls}">${vTxt}</span>
+                <button type="button" class="cmp-card-open-btn" onclick="${openCall}">${mkIcon("trending")}<span>البطاقة</span></button>
               </div>
             </div>
-            <div style="display:inline-flex; align-items:center; gap:5px; flex-shrink:0;">
-              <span class="badge ${bCls}">${cmp.verdict === "up" ? "📈 تقدّم" : (cmp.verdict === "down" ? "📉 تراجع" : "➖ ثابت")}</span>
-              <button type="button" class="btn btn-soft btn-sm" style="padding:4px 8px; font-size:11px;" onclick="${openCall}">📈 البطاقة</button>
+            <div class="cmp-metrics-grid-3 ${cmp.isRashidi ? 'cols-2' : ''}">
+              <div class="cmp-m-pill"><span>${cmp.isRashidi ? "الرشيدي" : "الحفظ"}</span><b class="cc-delta ${mD.cls}">${mD.txt}</b></div>
+              ${!cmp.isRashidi ? `<div class="cmp-m-pill"><span>المراجعة</span><b class="cc-delta ${rD.cls}">${rD.txt}</b></div>` : ""}
+              <div class="cmp-m-pill"><span>الحضور</span><b class="cc-delta ${pD.cls}">${pD.txt}</b></div>
             </div>
           </div>`;
         }).join("")}</div>`);
 
-  host.innerHTML = `<div class="cmp-studio-card">
-    <div class="card-title" style="margin-bottom:8px;">
-      <span>📈 مقارنة التقدّم والتراجع</span>
-      ${_statsCmpFilter !== "all" ? `<button type="button" class="pp-mode-link" onclick="setStatsCmpFilter('all')">عرض الكل (${cmpRows.length})</button>` : `<span class="badge b-slate" style="font-size:10.5px;">مع الفترة السابقة</span>`}
+  host.innerHTML = `<div class="cmp-studio-card v209">
+    <div class="cmp-hdr-v209">
+      <span class="cmp-hdr-ttl">${mkIcon("trending")}<span>مقارنة الأداء مع الفترة السابقة</span></span>
+      ${_statsCmpFilter !== "all" ? `<button type="button" class="pp-mode-link" onclick="setStatsCmpFilter('all')">عرض الكل (${cmpRows.length})</button>` : ''}
     </div>
-    <div class="sp-mode-tabs" style="margin-bottom:8px;">
-      <button type="button" class="sp-mode-tab ${_statsCmpMode === "weekly" ? "on" : ""}" onclick="setStatsCmpMode('weekly')">📆 مقارنة أسبوعية</button>
-      <button type="button" class="sp-mode-tab ${_statsCmpMode === "monthly" ? "on" : ""}" onclick="setStatsCmpMode('monthly')">📅 مقارنة شهرية</button>
+    <div class="cmp-mode-seg-v209">
+      <button type="button" class="cmp-mode-btn ${_statsCmpMode === "weekly" ? "on" : ""}" onclick="setStatsCmpMode('weekly')">${mkIcon("clock")}<span>مقارنة أسبوعية</span></button>
+      <button type="button" class="cmp-mode-btn ${_statsCmpMode === "monthly" ? "on" : ""}" onclick="setStatsCmpMode('monthly')">${mkIcon("calendar")}<span>مقارنة شهرية</span></button>
     </div>
-    <div class="field" style="margin-bottom:6px;">
+    <div class="field" style="margin-bottom:8px;">
       <select onchange="setStatsCmpPeriod(this.value)" style="padding:8px 10px; font-weight:800; font-size:12.5px; background:var(--bg);">${optsHtml}</select>
     </div>
-    ${hasPrevAny ? `<div class="cmp-summary-3">
-      <button type="button" class="cmp-sum-pill up ${_statsCmpFilter === "up" ? "is-filter-on" : ""}" onclick="setStatsCmpFilter('up')"><b>${upCnt}</b><span>📈 متقدمون</span></button>
-      <button type="button" class="cmp-sum-pill flat ${_statsCmpFilter === "flat" ? "is-filter-on" : ""}" onclick="setStatsCmpFilter('flat')"><b>${flatCnt}</b><span>➖ ثابتون</span></button>
-      <button type="button" class="cmp-sum-pill down ${_statsCmpFilter === "down" ? "is-filter-on" : ""}" onclick="setStatsCmpFilter('down')"><b>${downCnt}</b><span>📉 تراجع</span></button>
+    ${(hasPrevAny && hasCurAny) ? `<div class="cmp-summary-3">
+      <button type="button" class="cmp-sum-pill up ${_statsCmpFilter === "up" ? "is-filter-on" : ""}" onclick="setStatsCmpFilter('up')"><b>${upCnt}</b><span>متقدمون</span></button>
+      <button type="button" class="cmp-sum-pill flat ${_statsCmpFilter === "flat" ? "is-filter-on" : ""}" onclick="setStatsCmpFilter('flat')"><b>${flatCnt}</b><span>ثابتون</span></button>
+      <button type="button" class="cmp-sum-pill down ${_statsCmpFilter === "down" ? "is-filter-on" : ""}" onclick="setStatsCmpFilter('down')"><b>${downCnt}</b><span>تراجع</span></button>
     </div>` : ""}
     ${listHtml}
   </div>`;
+  if (typeof enhanceAllVisibleSelects === "function") enhanceAllVisibleSelects(host);
 }
 
 // ==================== INDIVIDUAL FOLLOW-UP REPORT CARD (WEEKLY WITH DAY PICKER + MONTHLY + COMPARISON) ====================
@@ -30759,6 +30880,12 @@ function openQuickCompareCard() {
 
 let _irPeriodMode = "monthly"; // "monthly" | "weekly" | "compare"
 let _irCmpBasis = "weekly"; // "weekly" | "monthly" (when _irPeriodMode === "compare")
+let _irIncludeInlineCmp = false;
+
+function toggleIrIncludeCmp(checked) {
+  _irIncludeInlineCmp = Boolean(checked);
+  renderIndivReportPaper();
+}
 let _irWeekKey = ""; // Saturday ISO date representing week start (Sat..Fri)
 let _irSelectedWeekDates = new Set(); // Exact ISO dates chosen by teacher for weekly report!
 
@@ -31151,6 +31278,8 @@ function renderIndivReportPaper() {
 
   const ptsOn = isPointsEnabled(h);
   if (_irPeriodMode === "compare") {
+    const cmpOptRow = document.getElementById("irIncludeCmpRow");
+    if (cmpOptRow) cmpOptRow.style.display = "none";
     wrap.innerHTML = renderStandaloneCompareCardPaper(st, h, bm, ptsOn);
     requestAnimationFrame(fitIndivReportPreview);
     return;
@@ -31187,13 +31316,15 @@ function renderIndivReportPaper() {
       .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
   }
 
-  const cmpObj = computeStudentProgressComparison(
+  const cmpOptRow = document.getElementById("irIncludeCmpRow");
+  if (cmpOptRow) cmpOptRow.style.display = "flex";
+  const cmpObj = _irIncludeInlineCmp ? computeStudentProgressComparison(
     st, h,
     isWeekly ? "weekly" : "monthly",
     isWeekly ? wkInfo.satIso : monthVal,
     isWeekly ? _irSelectedWeekDates : null
-  );
-  const cmpHtml = renderIndivComparisonHtml(cmpObj, ptsOn);
+  ) : null;
+  const cmpHtml = (_irIncludeInlineCmp && cmpObj && cmpObj.verdict !== "new") ? renderIndivComparisonHtml(cmpObj, ptsOn) : "";
 
   const completedJuzSet = new Set(getStudentCompletedJuzIds(st, h));
   getStudentSabrRecords(st, h).filter(sr => !sr.isReviewSabr).forEach(sr => completedJuzSet.add(sr.juzId));
@@ -39714,15 +39845,18 @@ function syncExecPickerTriggers() {
     if (val === "POINTS_CYCLE") {
       const cycSt = getPointsCycleStatus(h);
       const mHint = getActivePointsCycleMonthsLabel(h);
-      const cycSub = `${mHint ? mHint + ' • ' : ''}${totDaysLbl}${hasBaseTag}`;
+      const remTxt = cycSt.expired
+        ? "انتهت الدورة"
+        : (cycSt.hasDuration ? `متبقٍ ${Math.max(0, cycSt.daysLeft)} يوماً` : "");
+      const cycSub = [mHint, totDaysLbl, remTxt].filter(Boolean).join(" • ");
       stBtn.innerHTML = `<span class="ept-left">
         <span class="ept-ico">${mkIcon("star", "sm")}</span>
         <span class="ept-txt">
-          <span class="ept-main">${escapeHtml(cycSt.pc.cycleName || 'دورة النقاط الحالية')}</span>
+          <span class="ept-main">${escapeHtml(cycSt.pc.cycleName || 'الدورة الحالية')}</span>
           <span class="ept-sub">${escapeHtml(cycSub)}</span>
         </span>
       </span>
-      <span class="ept-right"><span class="ept-pill">تغيير الشهر</span><span class="ept-chev">▾</span></span>`;
+      <span class="ept-right"><span class="ept-chev">▾</span></span>`;
     } else if (val === "ALL") {
       stBtn.innerHTML = `<span class="ept-left">
         <span class="ept-ico slate">${mkIcon("bar-chart", "sm")}</span>
@@ -39731,7 +39865,7 @@ function syncExecPickerTriggers() {
           <span class="ept-sub">${escapeHtml(totDaysLbl + hasBaseTag)}</span>
         </span>
       </span>
-      <span class="ept-right"><span class="ept-pill">شامل</span><span class="ept-chev">▾</span></span>`;
+      <span class="ept-right"><span class="ept-chev">▾</span></span>`;
     } else {
       stBtn.innerHTML = `<span class="ept-left">
         <span class="ept-ico green">${mkIcon("calendar", "sm")}</span>
@@ -39740,7 +39874,7 @@ function syncExecPickerTriggers() {
           <span class="ept-sub">${escapeHtml(totDaysLbl + hasBaseTag)}</span>
         </span>
       </span>
-      <span class="ept-right"><span class="ept-pill ok">شهري</span><span class="ept-chev">▾</span></span>`;
+      <span class="ept-right"><span class="ept-chev">▾</span></span>`;
     }
   }
 }
@@ -41856,7 +41990,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v208";
+const TIBYAN_APP_VERSION = "v209";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
