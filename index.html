@@ -4824,7 +4824,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       </div>
       <button type="button" class="dr-ver-btn" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
         <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-refresh"/></svg><span>فحص تحديثات التطبيق</span></span>
-        <span class="badge b-blue" id="drawerAppVerBadge">v207</span>
+        <span class="badge b-blue" id="drawerAppVerBadge">v208</span>
       </button>
     </div>
   </aside>
@@ -6204,7 +6204,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     </div>
     <div class="exec-modal-body" id="quickGuideSupportBody"></div>
     <div class="exec-modal-footer">
-      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v207</span>
+      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v208</span>
       <button type="button" class="el-btn el-btn-navy el-btn-sm" style="min-width:90px;" onclick="closeModal('quickGuideSupportModal')">إغلاق</button>
     </div>
   </div>
@@ -37441,21 +37441,112 @@ function getStudentPlanFallbackStartLabel(st) {
   return "—";
 }
 
-function getNextPlanSurahId(curSurahId, dir = "desc") {
-  const id = Number(curSurahId);
-  if (!id || !SURAH_MAP[id]) return null;
-  if (dir === "asc") return id < 114 ? id + 1 : null;
-  return id > 2 ? id - 1 : (id === 2 ? 1 : null);
+function getJuzForPlanSurahAyah(surahId, ayahNum = 1) {
+  const sid = Number(surahId);
+  const s = SURAH_MAP[sid];
+  if (!s) return null;
+  const a = Math.max(1, Math.min(s.a, parseArabicNum(ayahNum, 1)));
+  for (let i = 0; i < JUZ_PAGES.length; i++) {
+    const j = JUZ_PAGES[i];
+    const afterStart = sid > j.startSurah || (sid === j.startSurah && a >= (j.startAyah || 1));
+    const beforeEnd = sid < j.endSurah || (sid === j.endSurah && a <= (j.endAyah || (SURAH_MAP[j.endSurah]?.a || 999)));
+    if (afterStart && beforeEnd) return j;
+  }
+  return getJuzAtPage(s.p);
 }
 
-function stepOneAyahInPlanDir(surahId, ayahNum, dir = "desc") {
+function getNextPlanCursorAfterJuz(curJuzId, dir = "desc", juzOrder = null, skipJuzIds = []) {
+  const effOrder = juzOrder || (dir === "asc" ? "juz_asc" : "juz_desc");
+  const step = effOrder === "juz_desc" ? -1 : 1;
+  const doneSet = new Set([...(skipJuzIds || []).map(Number), Number(curJuzId)]);
+  let nextJuzId = Number(curJuzId) + step;
+  while (nextJuzId >= 1 && nextJuzId <= 30 && doneSet.has(nextJuzId)) {
+    nextJuzId += step;
+  }
+  const nextJuz = JUZ_PAGE_MAP[nextJuzId];
+  if (!nextJuz) return null;
+  if (dir === "asc") {
+    return { surahId: nextJuz.startSurah, ayah: Math.max(1, Number(nextJuz.startAyah) || 1) };
+  }
+  const endS = SURAH_MAP[nextJuz.endSurah];
+  if (!endS) return null;
+  const startA = (nextJuz.startSurah === nextJuz.endSurah) ? Math.max(1, Number(nextJuz.startAyah) || 1) : 1;
+  return { surahId: endS.id, ayah: startA };
+}
+
+function getPlanSegEndAyahLimit(surahId, curFrom, dir = "desc", juzOrder = null, skipJuzIds = []) {
+  const s = SURAH_MAP[Number(surahId)];
+  if (!s) return 1;
+  const effOrder = juzOrder || (dir === "asc" ? "juz_asc" : "juz_desc");
+  const curJuz = getJuzForPlanSurahAyah(s.id, curFrom);
+  if (dir === "asc" && curJuz && s.id === curJuz.endSurah) {
+    const jEndA = Math.min(s.a, Number(curJuz.endAyah) || s.a);
+    const doneSet = new Set((skipJuzIds || []).map(Number));
+    const isMixedAscDesc = effOrder === "juz_desc";
+    const nextAscJuzDone = effOrder === "juz_asc" && curJuz.id < 30 && doneSet.has(curJuz.id + 1);
+    if ((isMixedAscDesc || nextAscJuzDone) && curFrom <= jEndA) {
+      return jEndA;
+    }
+  }
+  return s.a;
+}
+
+function getNextPlanCursorAfterSegment(surahId, endAyah, dir = "desc", juzOrder = null, skipJuzIds = []) {
+  const s = SURAH_MAP[Number(surahId)];
+  if (!s) return null;
+  const effOrder = juzOrder || (dir === "asc" ? "juz_asc" : "juz_desc");
+  const doneSet = new Set((skipJuzIds || []).map(Number));
+  const curJuz = getJuzForPlanSurahAyah(s.id, endAyah);
+
+  if (dir === "asc") {
+    if (curJuz) {
+      const jEndA = Math.min(s.a, Number(curJuz.endAyah) || s.a);
+      const reachedJuzEnd = (s.id === curJuz.endSurah && endAyah >= jEndA);
+      if (reachedJuzEnd) {
+        if (effOrder === "juz_desc" || (curJuz.id < 30 && doneSet.has(curJuz.id + 1))) {
+          return getNextPlanCursorAfterJuz(curJuz.id, dir, effOrder, skipJuzIds);
+        }
+      }
+    }
+    if (endAyah < s.a) return { surahId: s.id, ayah: endAyah + 1 };
+    if (s.id < 114) {
+      const nxtSid = s.id + 1;
+      const nxtJuz = getJuzForPlanSurahAyah(nxtSid, 1);
+      if (nxtJuz && curJuz && nxtJuz.id !== curJuz.id && (effOrder === "juz_desc" || doneSet.has(nxtJuz.id))) {
+        return getNextPlanCursorAfterJuz(curJuz.id, dir, effOrder, skipJuzIds);
+      }
+      return { surahId: nxtSid, ayah: 1 };
+    }
+    return null;
+  }
+
+  // dir === "desc"
+  if (endAyah < s.a) return { surahId: s.id, ayah: endAyah + 1 };
+  if (curJuz && effOrder === "juz_asc" && s.id === curJuz.startSurah) {
+    return getNextPlanCursorAfterJuz(curJuz.id, dir, effOrder, skipJuzIds);
+  }
+  const nxtSid = s.id > 2 ? s.id - 1 : (s.id === 2 ? 1 : null);
+  if (!nxtSid || !SURAH_MAP[nxtSid]) return null;
+  const nxtJuz = getJuzForPlanSurahAyah(nxtSid, 1);
+  if (nxtJuz && curJuz && nxtJuz.id !== curJuz.id && doneSet.has(nxtJuz.id)) {
+    return getNextPlanCursorAfterJuz(curJuz.id, dir, effOrder, skipJuzIds);
+  }
+  return { surahId: nxtSid, ayah: 1 };
+}
+
+function getNextPlanSurahId(curSurahId, dir = "desc", juzOrder = null, skipJuzIds = []) {
+  const s = SURAH_MAP[Number(curSurahId)];
+  if (!s) return null;
+  const nxt = getNextPlanCursorAfterSegment(s.id, s.a, dir, juzOrder, skipJuzIds);
+  return nxt ? nxt.surahId : null;
+}
+
+function stepOneAyahInPlanDir(surahId, ayahNum, dir = "desc", juzOrder = null, skipJuzIds = []) {
   const s = SURAH_MAP[Number(surahId)];
   if (!s) return null;
   const a = Math.max(1, Math.min(s.a, parseArabicNum(ayahNum, s.a)));
-  if (a < s.a) return { surahId: s.id, ayah: a + 1 };
-  const nxtId = getNextPlanSurahId(s.id, dir);
-  if (!nxtId || !SURAH_MAP[nxtId]) return { surahId: s.id, ayah: s.a };
-  return { surahId: nxtId, ayah: 1 };
+  const nxt = getNextPlanCursorAfterSegment(s.id, a, dir, juzOrder, skipJuzIds);
+  return nxt || { surahId: s.id, ayah: s.a };
 }
 
 // v193: Auto-detect where the student last reached before `monthLabel` (or manual planStart override)
@@ -37463,6 +37554,8 @@ function getStudentPlanStartCursor(st, h, monthLabel, gEntry = null) {
   if (!st || !h) return null;
   const g = gEntry || getMonthlyGoalEntry(h, monthLabel, st.id);
   const dir = st.direction || h.defaultDir || "desc";
+  const juzOrder = getStudentJuzOrder(st, h);
+  const savedJuzIds = getStudentExtraEndJuzIds(st);
   const bounds = _findHijriMonthIsoBounds(monthLabel);
   const monthFirstIso = bounds.firstIso || "";
 
@@ -37523,7 +37616,7 @@ function getStudentPlanStartCursor(st, h, monthLabel, gEntry = null) {
   for (const s of priorSessions) {
     const endPt = extractPassedEnd(s, s.records?.[st.id]);
     if (endPt) {
-      const nxt = stepOneAyahInPlanDir(endPt.surahId, endPt.ayah, dir);
+      const nxt = stepOneAyahInPlanDir(endPt.surahId, endPt.ayah, dir, juzOrder, savedJuzIds);
       if (nxt && SURAH_MAP[nxt.surahId]) {
         const sn = SURAH_MAP[nxt.surahId];
         return { track: "quran", surahId: sn.id, ayah: nxt.ayah, label: `${sn.n} - ${nxt.ayah}`, surahName: sn.n, isManual: false };
@@ -37552,7 +37645,7 @@ function getStudentPlanStartCursor(st, h, monthLabel, gEntry = null) {
   for (let i = baseEntries.length - 1; i >= 0; i--) {
     const sb = baseEntries[i][1]?.students?.[st.id];
     if (sb && sb.toSurahId && SURAH_MAP[Number(sb.toSurahId)]) {
-      const nxt = stepOneAyahInPlanDir(Number(sb.toSurahId), parseArabicNum(sb.toAyah, SURAH_MAP[Number(sb.toSurahId)].a), dir);
+      const nxt = stepOneAyahInPlanDir(Number(sb.toSurahId), parseArabicNum(sb.toAyah, SURAH_MAP[Number(sb.toSurahId)].a), dir, juzOrder, savedJuzIds);
       if (nxt && SURAH_MAP[nxt.surahId]) {
         const sn = SURAH_MAP[nxt.surahId];
         return { track: "quran", surahId: sn.id, ayah: nxt.ayah, label: `${sn.n} - ${nxt.ayah}`, surahName: sn.n, isManual: false };
@@ -37568,11 +37661,12 @@ function getStudentPlanStartCursor(st, h, monthLabel, gEntry = null) {
 }
 
 // v193: Exact Mushaf multi-page walker (e.g. 10 pages from التغابن -> الحشر in desc, or البقرة -> ... in asc)
-function advancePlanSpanByPages(startSurahId, startAyah, totalPages, direction = "desc") {
+function advancePlanSpanByPages(startSurahId, startAyah, totalPages, direction = "desc", juzOrder = null, skipJuzIds = []) {
   const s0 = SURAH_MAP[Number(startSurahId)];
   const budget = Math.max(0.25, Math.min(250, Number(totalPages) || 0));
   if (!s0 || budget <= 0) return null;
 
+  const effOrder = juzOrder || (direction === "asc" ? "juz_asc" : "juz_desc");
   const segs = [];
   let remPages = budget;
   let curSid = s0.id;
@@ -37582,22 +37676,26 @@ function advancePlanSpanByPages(startSurahId, startAyah, totalPages, direction =
   while (curSid && SURAH_MAP[curSid] && remPages > 0.08 && guard < 120) {
     guard++;
     const s = SURAH_MAP[curSid];
-    const remSurahPages = calcRawRangePages(s.id, curFrom, s.a);
-    if (remSurahPages <= remPages + 0.08) {
-      segs.push({ surahId: s.id, from: curFrom, to: s.a, pages: Math.round(remSurahPages * 100) / 100 });
-      remPages -= remSurahPages;
-      curSid = getNextPlanSurahId(curSid, direction);
-      curFrom = 1;
+    const segLimit = getPlanSegEndAyahLimit(s.id, curFrom, direction, effOrder, skipJuzIds);
+    const remSegPages = calcRawRangePages(s.id, curFrom, segLimit);
+    if (remSegPages <= remPages + 0.08) {
+      segs.push({ surahId: s.id, from: curFrom, to: segLimit, pages: Math.round(remSegPages * 100) / 100 });
+      remPages -= remSegPages;
+      const nxtCur = getNextPlanCursorAfterSegment(s.id, segLimit, direction, effOrder, skipJuzIds);
+      curSid = nxtCur ? nxtCur.surahId : null;
+      curFrom = nxtCur ? nxtCur.ayah : 1;
       if (remPages <= 0.12) break;
     } else {
-      const nextTo = getEndAyahByExactMushafPages(s.id, curFrom, remPages);
+      const rawNextTo = getEndAyahByExactMushafPages(s.id, curFrom, remPages);
+      const nextTo = Math.max(curFrom, Math.min(segLimit, rawNextTo));
       const actualP = calcRawRangePages(s.id, curFrom, nextTo);
       segs.push({ surahId: s.id, from: curFrom, to: nextTo, pages: Math.round(actualP * 100) / 100 });
-      if (nextTo < s.a) {
+      if (nextTo < segLimit) {
         curFrom = nextTo + 1;
       } else {
-        curSid = getNextPlanSurahId(curSid, direction);
-        curFrom = 1;
+        const nxtCur = getNextPlanCursorAfterSegment(s.id, nextTo, direction, effOrder, skipJuzIds);
+        curSid = nxtCur ? nxtCur.surahId : null;
+        curFrom = nxtCur ? nxtCur.ayah : 1;
       }
       break;
     }
@@ -37740,7 +37838,10 @@ function computeStudentMonthlyPlanProjection(st, h, monthLabel, targetPagesOverr
     };
   }
 
-  const totalSpan = target > 0 ? advancePlanSpanByPages(startCur.surahId, startCur.ayah, target, dir) : null;
+  const juzOrder = getStudentJuzOrder(st, h);
+  const startJuz = getJuzForPlanSurahAyah(startCur.surahId, startCur.ayah);
+  const savedJuzIds = getStudentExtraEndJuzIds(st).filter(id => !startJuz || id !== startJuz.id);
+  const totalSpan = target > 0 ? advancePlanSpanByPages(startCur.surahId, startCur.ayah, target, dir, juzOrder, savedJuzIds) : null;
   const perDayList = target > 0 ? distributePagesCleanlyAcrossDays(target, classDays.length) : [];
   const schedule = [];
   let cursor = { surahId: startCur.surahId, ayah: startCur.ayah };
@@ -37748,7 +37849,7 @@ function computeStudentMonthlyPlanProjection(st, h, monthLabel, targetPagesOverr
     classDays.forEach((d, idx) => {
       const pg = perDayList[idx] || 0;
       if (pg <= 0 || !cursor) return;
-      const daySpan = advancePlanSpanByPages(cursor.surahId, cursor.ayah, pg, dir);
+      const daySpan = advancePlanSpanByPages(cursor.surahId, cursor.ayah, pg, dir, juzOrder, savedJuzIds);
       if (!daySpan) return;
       schedule.push({
         index: schedule.length + 1,
@@ -41755,7 +41856,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v207";
+const TIBYAN_APP_VERSION = "v208";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
