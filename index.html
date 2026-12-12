@@ -595,7 +595,17 @@ table.t-daily td.td-nowrap{white-space:nowrap}
 .rep-paper-shell{background:#ffffff;border:1px solid var(--line);border-radius:13px;padding:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;box-shadow:var(--shadow)}
 .rep-paper-shell .report-paper{border:none;border-radius:0;padding:0;box-shadow:none;overflow:visible}
 .rep-paper-shell.fit-mobile{overflow-x:hidden;padding:8px}
-.rep-paper-shell.fit-mobile .report-paper{transform-origin:top right}
+.rep-paper-shell.fit-mobile .report-paper{transform-origin:top right;position:relative;margin:0;will-change:auto}
+.daily-note-inp{width:100%;border:1px solid #cbd5e1;border-radius:5px;padding:2.5px 6px;font-size:11.5px;font-weight:600;background:#ffffff;color:#0f172a;margin-top:2px;box-sizing:border-box}
+.daily-note-inp:focus{outline:none;border-color:#142a46;box-shadow:0 0 0 2px rgba(20,42,70,0.12)}
+.daily-note-inp::placeholder{color:#94a3b8;font-weight:500}
+.tj-sub-panel{background:var(--bg);border:1px solid rgba(20,42,70,0.25);border-right:3.5px solid #c8a14b;border-radius:9px;padding:7px 8px;margin-top:6px;animation:obStepIn 0.14s ease}
+[data-theme="dark"] .tj-sub-panel{border-color:rgba(200,161,75,0.4)}
+.tj-sub-hdr{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10.8px;font-weight:800;color:var(--brand-slate);margin-bottom:5px}
+.tj-sub-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4.5px}
+.tj-sub-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tj-parent-cnt{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:rgba(255,255,255,0.22);font-size:9.8px;font-weight:900;margin-right:3px}
+@media print{.only-print-txt{display:inline!important}}
 .page-head-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:9px;box-shadow:var(--shadow)}
 .phc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
 .phc-title{font-size:15px;font-weight:800;color:var(--brand-slate);display:flex;align-items:center;gap:6px}
@@ -4888,7 +4898,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       </div>
       <button type="button" class="dr-ver-btn" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
         <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-refresh"/></svg><span>فحص تحديثات التطبيق</span></span>
-        <span class="badge b-blue" id="drawerAppVerBadge">v212</span>
+        <span class="badge b-blue" id="drawerAppVerBadge">v213</span>
       </button>
     </div>
   </aside>
@@ -6268,7 +6278,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     </div>
     <div class="exec-modal-body" id="quickGuideSupportBody"></div>
     <div class="exec-modal-footer">
-      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v212</span>
+      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v213</span>
       <button type="button" class="el-btn el-btn-navy el-btn-sm" style="min-width:90px;" onclick="closeModal('quickGuideSupportModal')">إغلاق</button>
     </div>
   </div>
@@ -7881,7 +7891,17 @@ function formatPointsBreakdownText(s, r, st) {
 // ==================== v85: CONCISE NOTES, TAJWEED TAGS & PRESENT-NO-RECITE ENGINE ====================
 const TAJWEED_TAGS_CORE = ["المدود", "الغنن", "القلقلة", "التشكيل", "المخارج", "الوقف", "السرعة", "النسيان"];
 const TAJWEED_TAGS_RULES = ["أحكام النون", "أحكام الميم", "الأحرف اللثوية", "اللام الشمسية والقمرية"];
-const TAJWEED_TAGS = [...TAJWEED_TAGS_CORE, ...TAJWEED_TAGS_RULES];
+const TAJWEED_SUB_RULES = {
+  "أحكام النون": ["إظهار", "إدغام", "إقلاب", "إخفاء"],
+  "أحكام الميم": ["إخفاء شفوي", "إدغام مثلين", "إظهار شفوي"]
+};
+const TAJWEED_TAGS = [
+  ...TAJWEED_TAGS_CORE,
+  ...TAJWEED_TAGS_RULES,
+  ...TAJWEED_SUB_RULES["أحكام النون"],
+  ...TAJWEED_SUB_RULES["أحكام الميم"]
+];
+let _evalTajweedSubGroup = "";
 const LEGACY_TAJWEED_MAP = {
   "مدود": "المدود",
   "غنن": "الغنن",
@@ -8059,11 +8079,41 @@ function clearStudentSessionTajweed(studentId) {
   patchSingleStudentCard(studentId);
 }
 
+function toggleTajweedSubGroup(groupName) {
+  _evalTajweedSubGroup = (_evalTajweedSubGroup === groupName) ? "" : groupName;
+  if (openCardId && document.getElementById("studentEvalSheet")?.classList.contains("show")) {
+    syncStudentEvalSheet();
+  }
+}
+
 function renderTajweedTagsBar(studentId, r) {
   const active = getNormalizedTajweedTags(r);
   const pillsHtml = active.length
     ? active.map(t => `<button type="button" class="tj-sel-pill" onclick="toggleTajweedTag('${studentId}','${t}')" title="اضغط للإزالة">${t} <span>×</span></button>`).join("")
     : `<span class="tj-placeholder">لا توجد ملاحظات تجويد</span>`;
+
+  const subOpts = _evalTajweedSubGroup ? (TAJWEED_SUB_RULES[_evalTajweedSubGroup] || []) : [];
+  const subPanelHtml = (_evalTajweedSubGroup && subOpts.length) ? `
+    <div class="tj-sub-panel">
+      <div class="tj-sub-hdr">
+        <span>🎯 تفصيل ${_evalTajweedSubGroup}:</span>
+        <button type="button" class="tj-opt-btn ${active.includes(_evalTajweedSubGroup) ? 'on' : ''}" style="padding:2.5px 8px; font-size:10.2px;" onclick="toggleTajweedTag('${studentId}','${_evalTajweedSubGroup}')">${active.includes(_evalTajweedSubGroup) ? '✓ ' : ''}عام</button>
+      </div>
+      <div class="tj-sub-grid ${subOpts.length === 3 ? 'cols-3' : ''}">
+        ${subOpts.map(stTag => `<button type="button" class="tj-opt-btn ${active.includes(stTag) ? 'on' : ''}" onclick="toggleTajweedTag('${studentId}','${stTag}')">${active.includes(stTag) ? '✓ ' : ''}${stTag}</button>`).join("")}
+      </div>
+    </div>` : "";
+
+  const rulesBtnsHtml = TAJWEED_TAGS_RULES.map(t => {
+    const subs = TAJWEED_SUB_RULES[t];
+    if (subs) {
+      const subCnt = subs.filter(x => active.includes(x)).length;
+      const isGrpActive = active.includes(t) || subCnt > 0;
+      const isGrpOpen = _evalTajweedSubGroup === t;
+      return `<button type="button" class="tj-opt-btn ${isGrpActive ? 'on' : ''}" onclick="toggleTajweedSubGroup('${t}')">${isGrpActive ? '✓ ' : ''}${t}${subCnt > 0 ? `<span class="tj-parent-cnt">${subCnt}</span>` : ''} ${isGrpOpen ? '▴' : '▾'}</button>`;
+    }
+    return `<button type="button" class="tj-opt-btn ${active.includes(t) ? 'on' : ''}" onclick="toggleTajweedTag('${studentId}','${t}')">${active.includes(t) ? '✓ ' : ''}${t}</button>`;
+  }).join("");
 
   const drawerHtml = _evalTajweedOpen ? `
     <div class="tj-drawer-panel">
@@ -8076,8 +8126,9 @@ function renderTajweedTagsBar(studentId, r) {
       </div>
       <div class="tj-group-lbl" style="margin-top:4px;"><span>📖 الأحكام والصفات</span></div>
       <div class="tj-grid-2">
-        ${TAJWEED_TAGS_RULES.map(t => `<button type="button" class="tj-opt-btn ${active.includes(t) ? 'on' : ''}" onclick="toggleTajweedTag('${studentId}','${t}')">${active.includes(t) ? '✓ ' : ''}${t}</button>`).join("")}
+        ${rulesBtnsHtml}
       </div>
+      ${subPanelHtml}
     </div>` : "";
 
   return `<div class="tj-compact-wrap">
@@ -8111,8 +8162,8 @@ function computeStudentFocusReport(h, studentId, monthFilter = "ALL", explicitSe
     const hasEval = Boolean(r.recEval || r.minEval || r.majEval);
     if (hasEval) evalSessions++;
     if (r.recEval === "إعادة" || r.minEval === "إعادة" || r.majEval === "إعادة") repeatCount++;
-    totalErrs += (Number(r.recErrors) || 0) + (Number(r.minErrors) || 0) + (Number(r.majErrors) || 0);
-    totalAlerts += (Number(r.recAlerts) || 0) + (Number(r.minAlerts) || 0) + (Number(r.majAlerts) || 0);
+    totalErrs += (Number(r.recErrors) || 0) + (Number(r.dRevErrors) || 0) + (Number(r.minErrors) || 0) + (Number(r.majErrors) || 0) + (Number(r.satRecErrors) || 0);
+    totalAlerts += (Number(r.recAlerts) || 0) + (Number(r.dRevAlerts) || 0) + (Number(r.minAlerts) || 0) + (Number(r.majAlerts) || 0) + (Number(r.satRecAlerts) || 0);
 
     getNormalizedTajweedTags(r).forEach(tag => {
       tagCounts[tag] = (tagCounts[tag] || 0) + 1;
@@ -12673,8 +12724,8 @@ function applyAutoEvalSilentFromCounters(studentId, kind) {
   const st = h.students.find(x => x.id === studentId);
   if (!st) return;
   const r = getStudentRecord(s, studentId);
-  const eKey = kind === "min" ? "minErrors" : (kind === "maj" ? "majErrors" : (kind === "satRec" ? "satRecErrors" : "recErrors"));
-  const aKey = kind === "min" ? "minAlerts" : (kind === "maj" ? "majAlerts" : (kind === "satRec" ? "satRecAlerts" : "recAlerts"));
+  const eKey = kind === "min" ? "minErrors" : (kind === "maj" ? "majErrors" : (kind === "satRec" ? "satRecErrors" : (kind === "dRev" ? "dRevErrors" : "recErrors")));
+  const aKey = kind === "min" ? "minAlerts" : (kind === "maj" ? "majAlerts" : (kind === "satRec" ? "satRecAlerts" : (kind === "dRev" ? "dRevAlerts" : "recAlerts")));
   const errs = Math.max(0, Number(r[eKey]) || 0);
   const alrts = Math.max(0, Number(r[aKey]) || 0);
   const ev = evalFromErrorCount(errs, alrts, h);
@@ -12683,7 +12734,14 @@ function applyAutoEvalSilentFromCounters(studentId, kind) {
   ensureRecordBonuses(r);
   const errTag = errs > 0 ? ` (${errorCountArabicText(errs)})` : "";
 
-  if (kind === "min") {
+  if (kind === "dRev") {
+    r.dRevEval = ev;
+    if (ev !== "تثبيت حفظ" && ev !== "تثبيت" && !(Number(r.dRevPages) > 0)) {
+      const pg = calcDailyReviewAssignedPages(r);
+      if (pg > 0) r.dRevPages = pg;
+    }
+    syncUpcomingSaturdayMajorForStudent(h, s, studentId);
+  } else if (kind === "min") {
     r.minEval = ev;
   if (Array.isArray(r.minPageEvals)) r.minPageEvals = null;
     if (!(Number(r.minPages) > 0)) r.minPages = calcRecordMinPages(r);
@@ -12749,7 +12807,7 @@ function stepErrorCounter(studentId, kind, delta) {
   const s = getCurrentSession();
   if (!s) return;
   const r = getStudentRecord(s, studentId);
-  const eKey = kind === "min" ? "minErrors" : (kind === "maj" ? "majErrors" : (kind === "satRec" ? "satRecErrors" : "recErrors"));
+  const eKey = kind === "min" ? "minErrors" : (kind === "maj" ? "majErrors" : (kind === "satRec" ? "satRecErrors" : (kind === "dRev" ? "dRevErrors" : "recErrors")));
   const nextVal = Math.max(0, (Number(r[eKey]) || 0) + delta);
   if (nextVal === (Number(r[eKey]) || 0)) return;
   r[eKey] = nextVal;
@@ -12760,14 +12818,15 @@ function applyErrorEval(studentId, kind) {
   const s = getCurrentSession();
   if (!s) return;
   const r = getStudentRecord(s, studentId);
-  const eKey = kind === "min" ? "minErrors" : (kind === "maj" ? "majErrors" : (kind === "satRec" ? "satRecErrors" : "recErrors"));
-  const aKey = kind === "min" ? "minAlerts" : (kind === "maj" ? "majAlerts" : (kind === "satRec" ? "satRecAlerts" : "recAlerts"));
+  const eKey = kind === "min" ? "minErrors" : (kind === "maj" ? "majErrors" : (kind === "satRec" ? "satRecErrors" : (kind === "dRev" ? "dRevErrors" : "recErrors")));
+  const aKey = kind === "min" ? "minAlerts" : (kind === "maj" ? "majAlerts" : (kind === "satRec" ? "satRecAlerts" : (kind === "dRev" ? "dRevAlerts" : "recAlerts")));
   const n = Math.max(0, Number(r[eKey]) || 0);
   const a = Math.max(0, Number(r[aKey]) || 0);
   const ev = evalFromErrorCount(n, a);
   if (kind === "min") setSatMinEval(studentId, ev, n);
   else if (kind === "maj") setSatMajEval(studentId, ev, n);
   else if (kind === "satRec") setSatRecEval(studentId, ev, n);
+  else if (kind === "dRev") setDailyRevEval(studentId, ev, n);
   else {
     const stObj = getActiveHalaqa()?.students?.find(x => x.id === studentId);
     if (stObj?.track === "rashidi") setRashidiEval(studentId, ev, n);
@@ -12779,7 +12838,7 @@ function stepAlertCounter(studentId, kind, delta) {
   const h = getActiveHalaqa(), s = getCurrentSession();
   if (!s) return;
   const r = getStudentRecord(s, studentId);
-  const aKey = kind === "min" ? "minAlerts" : (kind === "maj" ? "majAlerts" : (kind === "satRec" ? "satRecAlerts" : "recAlerts"));
+  const aKey = kind === "min" ? "minAlerts" : (kind === "maj" ? "majAlerts" : (kind === "satRec" ? "satRecAlerts" : (kind === "dRev" ? "dRevAlerts" : "recAlerts")));
   const nextVal = Math.max(0, (Number(r[aKey]) || 0) + delta);
   if (nextVal === (Number(r[aKey]) || 0)) return;
   r[aKey] = nextVal;
@@ -13776,7 +13835,7 @@ function renderErrorCounterBar(studentId, kind, errs, alerts = 0) {
       const graded = isPgGraded(p);
       return `<button type="button" class="pp-tab-btn ${graded ? evCls(p.eval) : ""} ${idx === activeIdx ? "active" : ""}" onclick="selectPerPageTab('${studentId}','${kind}',${idx})">
         <span class="pp-t-num">ص ${p.mushafPage}</span>
-        <span class="pp-t-ev">${graded ? `${p.eval === "إعادة" ? "🔁 إعادة" : evShort(p.eval)}${p.errors > 0 ? ` (${p.errors})` : ""}` : "بانتظار"}</span>
+        <span class="pp-t-ev">${graded ? `${p.eval === "إعادة" ? "🔁 إعادة" : evShort(p.eval)}` : "بانتظار"}</span>
       </button>`;
     }).join("");
 
@@ -22074,8 +22133,8 @@ function applyAbsenceCarryOver(s, st, r, status) {
   const _prevSabr = r.sabrJuz || "";
   const _wasRecSabr = Boolean(r.recIsSabr && _prevSabr);
   r.recEval = ""; r.minEval = ""; r.majEval = ""; r.satRecEval = ""; r.extraSardEval = "";
-  r.recErrors = 0; r.minErrors = 0; r.majErrors = 0; r.satRecErrors = 0;
-  r.recAlerts = 0; r.minAlerts = 0; r.majAlerts = 0; r.satRecAlerts = 0;
+  r.recErrors = 0; r.dRevErrors = 0; r.minErrors = 0; r.majErrors = 0; r.satRecErrors = 0;
+  r.recAlerts = 0; r.dRevAlerts = 0; r.minAlerts = 0; r.majAlerts = 0; r.satRecAlerts = 0;
   r.recPageEvals = null; r.minPageEvals = null; r.majPageEvals = null; r.satRecPageEvals = null;
   r.recOverallOverride = ""; r.minOverallOverride = ""; r.majOverallOverride = ""; r.satRecOverallOverride = "";
   r.rabt = false;
@@ -24336,13 +24395,8 @@ function renderCardBody(s, st, r, idx) {
               ${hasRevClearable ? `<button type="button" class="lms-btn" style="padding:3px 7px; font-size:11px; color:var(--red);" onclick="clearDailyRev('${st.id}')" title="مسح مراجعة اليوم">✕</button>` : ''}
             </div>
           </div>
-          <div class="es-eval-4" style="margin-bottom:7px;">
-            ${["ممتاز", "جيد جداً", "جيد", "إعادة"].map(ev => {
-              const cls = ev === "ممتاز" ? "on-green" : (ev === "إعادة" ? "on-red" : "on-blue");
-              const isOn = r.dRevEval === ev;
-              return `<button type="button" class="es-eval-btn ${isOn ? cls : ''}" style="padding:6.5px 2px; font-size:11.8px;" onclick="setDailyRevEval('${st.id}','${ev}')">${ev}</button>`;
-            }).join("")}
-          </div>
+          ${renderErrorCounterBar(st.id, "dRev", r.dRevErrors, r.dRevAlerts)}
+          <div class="es-eval-4" id="esEvalRow_dRev" style="margin-bottom:7px;">${makeSmartEvalBtns(r.dRevEval, "setDailyRevEval", r.dRevErrors, r.dRevAlerts)}</div>
           <button type="button" class="es-rabt-toggle-card ${r.rabt ? 'on' : ''}" onclick="updateRecField('${st.id}','rabt',${!r.rabt},true)">
             <span>🔗 الربط مع المحفوظ السابق</span>
             <span class="m-switch ${r.rabt ? 'on' : ''}" aria-hidden="true"></span>
@@ -25777,11 +25831,12 @@ function onDailyRevTextChange(studentId, field, val) {
   saveState(); renderSessionPreservingScroll();
 }
 
-function setDailyRevEval(studentId, ev) {
+function setDailyRevEval(studentId, ev, errCount = null) {
   const h = getActiveHalaqa(), s = getCurrentSession(), st = h.students.find(x => x.id === studentId), r = getStudentRecord(s, studentId);
-  const isSame = r.dRevEval === ev || (ev === "تثبيت" && r.dRevEval === "تثبيت حفظ");
+  const isSame = errCount === null && (r.dRevEval === ev || (ev === "تثبيت" && r.dRevEval === "تثبيت حفظ"));
   if (isSame) {
     r.dRevEval = "";
+    r.dRevErrors = 0; r.dRevAlerts = 0;
     r.points = computeRecordPoints(s, r, st);
     syncUpcomingSaturdayMajorForStudent(h, s, studentId);
     saveState(); renderSessionPreservingScroll();
@@ -25809,6 +25864,7 @@ function clearDailyRev(studentId) {
   r.dRevIsPages = false; r.dRevPageFrom = ""; r.dRevPageTo = ""; r.dRevSardJuzIds = []; r.dRevSardLabel = "";
   r.dRevSabrJuz = ""; r.dRevAuto = false; r.manualDRev = false;
   r.dRevFrom = ""; r.dRevTo = ""; r.dRevEval = ""; r.dRevPages = 0;
+  r.dRevErrors = 0; r.dRevAlerts = 0;
   if (st) r.points = computeRecordPoints(s, r, st);
   syncUpcomingSaturdayMajorForStudent(h, s, studentId);
   openCardId = studentId; openAdvCardId = studentId;
@@ -27671,8 +27727,9 @@ function renderDailyReport() {
         if (pendingJuzBadge.hasBadge) notePartsHtml.push(pendingJuzBadge.html);
         if (repPgBadge.hasBadge) notePartsHtml.push(repPgBadge.html);
         if (tjBadge.html) notePartsHtml.push(tjBadge.html);
-        if (cleanFreeRest) notePartsHtml.push(`<span>${escapeHtml(cleanFreeRest)}</span>`);
-        const noteCellHtml = notePartsHtml.join(" ");
+        const dailyBadgesHtml = notePartsHtml.join(" ");
+        const noteCellHtml = `${dailyBadgesHtml ? `${dailyBadgesHtml} ` : ""}<input type="text" class="no-print daily-note-inp" value="${escapeHtml(cleanFreeRest)}" placeholder="أضف ملاحظة..." oninput="updateDailyReportNote('${s.id}','${st.id}', this.value, this)"><span class="only-print-txt" style="display:none;">${escapeHtml(cleanFreeRest)}</span>`;
+        if (maxDailyNoteLen < 14) maxDailyNoteLen = 14;
         const ptsDisp = getDailyReportPointsDisplay(s, r, st, isAbs, isNoRec);
 
         return { ok: true, idx, st, recHtml, recSabr: Boolean(_recSabrObj), evalSt, ptsDisp, dRevHtml, revSt, hwHtml, hwCls, hwMinHtml, hwMajHtml, hwMajCls, hwIsRashidiRev, noteCellCls, noteCellHtml };
@@ -27814,8 +27871,10 @@ function renderDailyReport() {
         const _satRawFree = stripTajweedSuffix(stripMushafPageTokens(r.notes || "")).trim();
         const satFreeNote = satRepPgBadge.hasBadge ? stripLegacyRepeatPagesNoteSuffix(_satRawFree) : _satRawFree;
         const noteTxt = [satRecNote.plain, satExtraSardNote.plain, satPendBadge.plain, satRepPgBadge.plain, satTjBadge.plain, satFreeNote].filter(Boolean).join(" — ");
-        const noteHtml = [satRecNote.html, satExtraSardNote.html, satPendBadge.html, satRepPgBadge.html, satTjBadge.html, satFreeNote ? `<span>${escapeHtml(satFreeNote)}</span>` : ""].filter(Boolean).join(" ");
+        const satBadgesHtml = [satRecNote.html, satExtraSardNote.html, satPendBadge.html, satRepPgBadge.html, satTjBadge.html].filter(Boolean).join(" ");
+        const noteHtml = `${satBadgesHtml ? `${satBadgesHtml} ` : ""}<input type="text" class="no-print daily-note-inp" value="${escapeHtml(satFreeNote)}" placeholder="أضف ملاحظة..." oninput="updateDailyReportNote('${s.id}','${st.id}', this.value, this)"><span class="only-print-txt" style="display:none;">${escapeHtml(satFreeNote)}</span>`;
         if (noteTxt.length > maxSatNoteLen) maxSatNoteLen = noteTxt.length;
+        if (maxSatNoteLen < 14) maxSatNoteLen = 14;
         const ptsDisp = getDailyReportPointsDisplay(s, r, st, isAbs, isNoRec);
 
         return { ok: true, idx, st, minHtml, minSt, majHtml, majSt, ptsDisp, hwHtml, hwIsSabr, noteTxt, noteHtml };
@@ -27898,12 +27957,28 @@ function renderDailyReport() {
   </div>`;
   requestAnimationFrame(() => applyReportPreviewFit("daily"));
 }
+function updateDailyReportNote(sessionId, studentId, val, inpEl = null) {
+  const h = getActiveHalaqa();
+  if (!h) return;
+  const s = (h.sessions || []).find(x => x.id === sessionId) || getCurrentSession();
+  if (!s) return;
+  const r = getStudentRecord(s, studentId);
+  const cleanFree = stripTajweedSuffix(val || "");
+  r.notes = applyTajweedToNote(cleanFree, r);
+  if (inpEl && inpEl.nextElementSibling && inpEl.nextElementSibling.classList.contains("only-print-txt")) {
+    inpEl.nextElementSibling.textContent = cleanFree;
+  }
+  saveStateDebounced(260);
+}
+
+const _repFitRetryTimers = {};
+
 function toggleReportPreviewFit(which) {
   reportFitMode[which] = !reportFitMode[which];
   applyReportPreviewFit(which);
 }
 
-function applyReportPreviewFit(which) {
+function applyReportPreviewFit(which, retryCount = 0) {
   const isDaily = which === "daily";
   const isLessons = which === "lessons";
   const shell = document.getElementById(isDaily ? "dailyPaperShell" : (isLessons ? "lessonsPaperShell" : "monthlyPaperShell"));
@@ -27911,30 +27986,78 @@ function applyReportPreviewFit(which) {
   const btn = document.getElementById(isDaily ? "btnFitDailyPreview" : (isLessons ? "btnFitLessonsPreview" : "btnFitMonthlyPreview"));
   if (!shell || !paper) return;
 
+  if (_repFitRetryTimers[which]) {
+    clearTimeout(_repFitRetryTimers[which]);
+    _repFitRetryTimers[which] = null;
+  }
+
   const fitOn = Boolean(reportFitMode[which]);
   if (btn) {
     btn.textContent = fitOn ? "↔️ تكبير وتمرير" : "🔍 عرض كامل الصفحة";
     btn.classList.toggle("on-slate", fitOn);
   }
 
-  paper.style.transform = "";
+  // v213: ALWAYS reset RTL horizontal/vertical scroll BEFORE & AFTER scaling so WebView NEVER clips the table into a blank white box!
+  shell.scrollLeft = 0;
+  shell.scrollTop = 0;
+  paper.style.transform = "none";
   paper.style.width = "";
+  paper.style.minWidth = "";
+  paper.style.display = "block";
   shell.style.height = "";
   shell.classList.toggle("fit-mobile", fitOn);
 
-  if (!fitOn) return;
+  if (!fitOn) {
+    void paper.offsetWidth;
+    shell.scrollLeft = 0;
+    return;
+  }
+
   const content = paper.firstElementChild;
   if (!content) return;
+
+  // If the report panel is mid-transition / hidden (clientWidth === 0), retry safely once layout settles
+  if (shell.clientWidth < 120) {
+    if (retryCount < 6) {
+      _repFitRetryTimers[which] = setTimeout(() => applyReportPreviewFit(which, retryCount + 1), 65);
+    }
+    return;
+  }
+
   const availW = Math.max(240, shell.clientWidth - 16);
   const minNatural = isDaily ? 1240 : (isLessons ? 820 : 1080);
   const naturalW = Math.max(content.scrollWidth || minNatural, minNatural);
-  if (availW >= naturalW) return;
+  if (availW >= naturalW) {
+    shell.scrollLeft = 0;
+    return;
+  }
 
   const scale = availW / naturalW;
   paper.style.width = naturalW + "px";
+  paper.style.transformOrigin = "top right";
   paper.style.transform = `scale(${scale})`;
-  const naturalH = content.offsetHeight || paper.scrollHeight;
-  shell.style.height = Math.ceil(naturalH * scale + 18) + "px";
+  // Force clean paint & layout measurement on Android WebView
+  void paper.offsetHeight;
+  const naturalH = Math.max(content.offsetHeight || 0, paper.scrollHeight || 0);
+  if (naturalH > 0) {
+    shell.style.height = Math.ceil(naturalH * scale + 18) + "px";
+  }
+  shell.scrollLeft = 0;
+  shell.scrollTop = 0;
+
+  // Safety re-verify after WebView finishes painting when switching tabs
+  if (retryCount === 0) {
+    _repFitRetryTimers[which] = setTimeout(() => {
+      if (shell.scrollLeft !== 0) shell.scrollLeft = 0;
+      const curH = Math.max(content.offsetHeight || 0, paper.scrollHeight || 0);
+      if (curH > 0 && reportFitMode[which]) {
+        const expectedH = Math.ceil(curH * scale + 18);
+        if (Math.abs((parseInt(shell.style.height, 10) || 0) - expectedH) > 6) {
+          shell.style.height = expectedH + "px";
+        }
+      }
+    }, 120);
+  }
 }
 
 window.addEventListener("resize", () => {
@@ -30161,9 +30284,13 @@ async function renderReportToHDCanvas(paperId) {
   const origInputs = source.querySelectorAll("input");
   const cloneInputs = clone.querySelectorAll("input");
   cloneInputs.forEach((inp, i) => {
-    const val = origInputs[i]?.value || inp.value || "";
+    const val = (origInputs[i]?.value ?? inp.value ?? "").trim();
+    if (!val && inp.classList.contains("daily-note-inp")) {
+      inp.remove();
+      return;
+    }
     const span = document.createElement("span");
-    span.textContent = val;
+    span.textContent = origInputs[i]?.value ?? inp.value ?? "";
     inp.replaceWith(span);
   });
   clone.querySelectorAll(".only-print-txt").forEach(sp => sp.remove());
@@ -33120,6 +33247,7 @@ function fallbackStyledXls(paperId, filename) {
   if (!el) return;
   const clone = el.cloneNode(true);
   clone.querySelectorAll("input").forEach(inp => { const sp = document.createElement("span"); sp.textContent = inp.value; inp.replaceWith(sp); });
+  clone.querySelectorAll(".only-print-txt").forEach(sp => sp.remove());
   const html = `<html dir="rtl"><head><meta charset="UTF-8"><style>table{border-collapse:collapse;font-family:Arial;}th,td{border:1px solid #000000;padding:6px;text-align:center;color:#000000;font-weight:bold;}</style></head><body>${clone.innerHTML}</body>
 <!-- Makin App v121 -->
 </html>`;
@@ -42328,7 +42456,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v212";
+const TIBYAN_APP_VERSION = "v213";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
