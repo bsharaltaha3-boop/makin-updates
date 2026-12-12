@@ -4280,6 +4280,35 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
 .ir-cmp-opt-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 2px 1px;margin-top:7px;border-top:1px dashed var(--line);font-size:11.5px;font-weight:700;color:var(--ink-700);cursor:pointer}
 .ir-cmp-opt-row input{width:15px;height:15px;accent-color:#142a46;flex-shrink:0}
 
+/* MAKIN v215: Sheikh Personal Avatar (Visual Only), Unified 4-Tab Settings, Persistent Templates */
+.dr-hero-profile-row{display:flex;align-items:center;gap:10px;margin-top:2px}
+.dr-avatar-btn{position:relative;width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,0.45);background:linear-gradient(135deg,#1d4ed8 0%,#0f2340 100%);color:#ffffff;font-size:16px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0;overflow:visible;box-shadow:0 4px 12px rgba(0,0,0,0.22);transition:transform 0.12s ease}
+.dr-avatar-btn:active{transform:scale(0.94)}
+.dr-avatar-img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.dr-avatar-cam{position:absolute;bottom:-2px;left:-2px;width:18px;height:18px;border-radius:50%;background:#ffffff;color:#142a46;border:1.5px solid #142a46;font-size:10px;display:inline-flex;align-items:center;justify-content:center;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,0.25)}
+.dr-hero-id-txt{min-width:0;flex:1}
+.dr-hero-id-txt .drawer-hero-title{margin-top:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dr-hero-id-txt .drawer-hero-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ta-avatar-btn{position:relative;width:46px;height:46px;border-radius:50%;border:2px solid #c8a14b;background:linear-gradient(135deg,#102540 0%,#1d3c61 100%);color:#f4d98d;font-size:15px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0;overflow:visible}
+.ta-avatar-btn img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+#settingsModal .exec-modal-tabs.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;padding:7px 10px!important}
+#settingsModal .exec-modal-tabs.cols-4 .exec-tab-btn{flex-direction:column;gap:2.5px;padding:6.5px 2px;font-size:11px;border-radius:10px}
+#settingsModal .exec-modal-tabs.cols-4 .exec-tab-btn .mk-ico{width:14.5px;height:14.5px}
+.cd-day-tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.cd-day-tab{flex:1;min-width:68px;border:1.5px solid var(--line-strong);background:var(--bg);color:var(--ink-700);border-radius:10px;padding:6px 5px;font-size:11.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;transition:all 0.14s ease}
+.cd-day-tab.on{background:#142a46;border-color:#142a46;color:#ffffff;box-shadow:0 2px 7px rgba(20,42,70,0.2)}
+[data-theme="dark"] .cd-day-tab.on{background:#2563eb;border-color:#2563eb;color:#ffffff}
+.cd-day-dot{width:6px;height:6px;border-radius:50%;background:#16a34a;display:inline-block;flex-shrink:0}
+.cd-day-tab.on .cd-day-dot{background:#86efac}
+.cd-wa-meta-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;flex-wrap:wrap}
+.cd-saved-pill{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--green-bg);color:var(--green);border:1px solid rgba(22,121,76,0.28)}
+.cd-saved-pill.is-def{background:var(--brand-tint);color:var(--ink-500);border-color:var(--line)}
+.note-tpl-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.note-tpl-btn{border:1px solid rgba(21,98,154,0.3);background:var(--blue-bg);color:var(--blue);border-radius:8px;padding:3.5px 8px;font-size:10.8px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.note-tpl-btn:active{transform:scale(0.96)}
+.note-tpl-btn.is-reset{background:var(--bg);color:var(--ink-700);border-color:var(--line-strong)}
+.note-tpl-saved{font-size:10.5px;font-weight:800;color:var(--green);display:inline-flex;align-items:center;gap:3px}
+
 </style>
 </head>
 <body>
@@ -4769,12 +4798,21 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
   <div id="rightDrawerBackdrop" class="drawer-backdrop no-print" onclick="closeRightDrawer()"></div>
   <aside id="rightDrawer" class="right-drawer modern-drawer no-print">
     <div class="drawer-hero">
+      <input type="file" id="sheikhAvatarFileInput" accept="image/*" style="display:none;" onchange="handleSheikhAvatarFileChange(event)">
       <div class="dr-hero-top-row">
         <div class="brand-logo-pill" style="display:inline-flex; height:32px; padding:4px 10px;"><img id="drawerLogoImg" alt="صروح مكين" style="height:20px;"></div>
         <button type="button" class="dr-close-v203" onclick="closeRightDrawer()" aria-label="إغلاق"><svg class="mk-ico" aria-hidden="true"><use href="#ico-x"/></svg></button>
       </div>
-      <div class="drawer-hero-title" id="drawerHalaqaName">حلقة ...</div>
-      <div class="drawer-hero-sub" id="drawerSheikhInfo">...</div>
+      <div class="dr-hero-profile-row">
+        <button type="button" class="dr-avatar-btn" id="drawerSheikhAvatarBtn" onclick="openSheikhAvatarPicker()" title="صورة الشيخ (للمظهر الشخصي فقط)">
+          <span id="drawerSheikhAvatarInner">ش</span>
+          <span class="dr-avatar-cam" aria-hidden="true">📷</span>
+        </button>
+        <div class="dr-hero-id-txt">
+          <div class="drawer-hero-title" id="drawerHalaqaName">حلقة ...</div>
+          <div class="drawer-hero-sub" id="drawerSheikhInfo">...</div>
+        </div>
+      </div>
       <button type="button" class="dr-hero-acc-pill" onclick="closeRightDrawer(); openTeacherAccountModal();">
         <span class="dr-hero-acc-l"><svg class="mk-ico" aria-hidden="true"><use href="#ico-lock"/></svg><span>حسابي والربط بالصرح</span></span>
         <span class="badge b-slate" id="drawerAccountStatusBadge" style="font-size:10px;">محلي</span>
@@ -4803,19 +4841,12 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
 
       <div class="dr-sec-label-v203">إدارة الحلقة والبرامج</div>
       <div class="dr-group-v203">
-        <button type="button" class="drawer-item" onclick="closeRightDrawer(); openHalaqaSettingsModal('eval');">
+        <button type="button" class="drawer-item" onclick="closeRightDrawer(); openSettingsModal('halaqa');">
           <span class="drawer-item-l">
             <span class="dr-ico-v203"><svg class="mk-ico" aria-hidden="true"><use href="#ico-sliders"/></svg></span>
-            <span class="dr-item-txt"><b>إعدادات الحلقة</b><small>التقييم، الدوام، المراجعة، الجلسة</small></span>
+            <span class="dr-item-txt"><b>إعدادات الحلقة</b><small>الهوية، الدوام، التقييم، المراجعة، النسخ الاحتياطي</small></span>
           </span>
           <span class="badge b-blue" id="drawerHalaqaRulesBadge" style="font-size:10px;">الصغار</span>
-        </button>
-        <button type="button" class="drawer-item" onclick="closeRightDrawer(); openSettingsModal();">
-          <span class="drawer-item-l">
-            <span class="dr-ico-v203"><svg class="mk-ico" aria-hidden="true"><use href="#ico-settings"/></svg></span>
-            <span class="dr-item-txt"><b>بيانات الحلقة والمزامنة</b><small>الهوية، الحلقات، النسخ الاحتياطي</small></span>
-          </span>
-          <span class="drawer-chev">‹</span>
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); openProgramsModal('points');">
           <span class="drawer-item-l">
@@ -4846,21 +4877,21 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); openClassDayWaModal();">
           <span class="drawer-item-l">
             <span class="dr-ico-v203 teal"><svg class="mk-ico" aria-hidden="true"><use href="#ico-message"/></svg></span>
-            <span class="dr-item-txt"><b>تذكير الطلاب (واتساب)</b><small>رسالة التذكير بموعد الحلقة</small></span>
+            <span class="dr-item-txt"><b>رسالة تذكير الدوام (واتساب)</b><small>تخصيص وحفظ رسالة لكل يوم دوام</small></span>
           </span>
           <span class="drawer-chev">‹</span>
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); openParentAlertsModal();">
           <span class="drawer-item-l">
             <span class="dr-ico-v203 danger"><svg class="mk-ico" aria-hidden="true"><use href="#ico-alert"/></svg></span>
-            <span class="dr-item-txt"><b>بطاقات التنبيه والتجويد</b><small>غياب، إعادة، تجويد، فصل لبق</small></span>
+            <span class="dr-item-txt"><b>إشعارات وتنبيهات الأهل</b><small>غياب، إعادة، تجويد، إيقاف واعتذار</small></span>
           </span>
           <span class="badge b-red" id="drawerParentAlertsBadge" style="font-size:10px; display:none;"></span>
         </button>
         <button type="button" class="drawer-item" onclick="closeRightDrawer(); openNotifCenterModal();">
           <span class="drawer-item-l">
             <span class="dr-ico-v203"><svg class="mk-ico" aria-hidden="true"><use href="#ico-bell"/></svg></span>
-            <span class="dr-item-txt"><b>الإشعارات والمنبّه</b><small>تذكير الدوام وسجل التنبيهات</small></span>
+            <span class="dr-item-txt"><b>الإشعارات ومنبّه الهاتف</b><small>منبّه الشيخ، الومضة، وسجل الإشعارات</small></span>
           </span>
           <span class="badge b-slate" id="drawerNotifBadge" style="font-size:10px;">مفعّلة ✓</span>
         </button>
@@ -4898,7 +4929,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       </div>
       <button type="button" class="dr-ver-btn" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
         <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-refresh"/></svg><span>فحص تحديثات التطبيق</span></span>
-        <span class="badge b-blue" id="drawerAppVerBadge">v214</span>
+        <span class="badge b-blue" id="drawerAppVerBadge">v215</span>
       </button>
     </div>
   </aside>
@@ -6278,7 +6309,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     </div>
     <div class="exec-modal-body" id="quickGuideSupportBody"></div>
     <div class="exec-modal-footer">
-      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v214</span>
+      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v215</span>
       <button type="button" class="el-btn el-btn-navy el-btn-sm" style="min-width:90px;" onclick="closeModal('quickGuideSupportModal')">إغلاق</button>
     </div>
   </div>
@@ -6317,8 +6348,8 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       <div class="es-handle"></div>
       <div class="exec-modal-hdr-row">
         <div style="min-width:0; flex:1;">
-          <h3>📩 إشعارات وتنبيهات الأهل (بطاقة رسمية)</h3>
-          <div class="exec-modal-sub">تنبيه الغياب • تنبيه الإعادة • بطاقة فصل لبق للأهل</div>
+          <h3>📩 إشعارات وتنبيهات الأهل</h3>
+          <div class="exec-modal-sub">غياب • إعادة • تجويد • إيقاف واعتذار</div>
         </div>
         <button type="button" class="exec-modal-close" onclick="closeModal('parentAlertModal')" aria-label="إغلاق">×</button>
       </div>
@@ -6345,27 +6376,29 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
   </div>
 </div>
 
-<!-- ===== MODAL: SETTINGS (v68 3-TAB EXECUTIVE SHEET) ===== -->
+<!-- ===== MODAL: UNIFIED HALAQA SETTINGS (v215 4-TAB EXECUTIVE — ZERO DUPLICATION) ===== -->
 <div class="modal-backdrop exec-modal-backdrop" id="settingsModal" onclick="if(event.target===this) closeModal('settingsModal')">
   <div class="modal-box exec-modal-box">
     <div class="exec-modal-hdr el-hdr-v166">
       <div class="es-handle" style="margin:0 auto 7px;"></div>
       <div class="exec-modal-hdr-row">
         <div style="min-width:0; flex:1;">
-          <h3>بيانات الحلقة والمزامنة</h3>
-          <div class="exec-modal-sub">هوية الحلقة والتقويم • السحابة والنسخ الاحتياطي</div>
+          <h3>إعدادات الحلقة</h3>
+          <div class="exec-modal-sub">الهوية والتقويم • التقييم • المراجعة • النظام والنسخ</div>
         </div>
         <button type="button" class="el-hdr-icon-btn" onclick="closeModal('settingsModal')" aria-label="إغلاق"><svg class="mk-ico" aria-hidden="true"><use href="#ico-x"/></svg></button>
       </div>
     </div>
 
-    <div class="exec-modal-tabs cols-2">
-      <button type="button" class="exec-tab-btn on" id="setTabBtn_halaqa" onclick="switchSettingsTab('halaqa')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-building"/></svg><span>بيانات الحلقة</span></button>
-      <button type="button" class="exec-tab-btn" id="setTabBtn_cloud" onclick="switchSettingsTab('cloud')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-cloud"/></svg><span>السحابة والنسخ</span></button>
+    <div class="exec-modal-tabs cols-4">
+      <button type="button" class="exec-tab-btn on" id="setTabBtn_halaqa" onclick="switchSettingsTab('halaqa')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-building"/></svg><span>الهوية</span></button>
+      <button type="button" class="exec-tab-btn" id="setTabBtn_eval" onclick="switchSettingsTab('eval')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-sliders"/></svg><span>التقييم</span></button>
+      <button type="button" class="exec-tab-btn" id="setTabBtn_rev" onclick="switchSettingsTab('rev')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-book-open"/></svg><span>المراجعة</span></button>
+      <button type="button" class="exec-tab-btn" id="setTabBtn_sess" onclick="switchSettingsTab('sess')"><svg class="mk-ico" aria-hidden="true"><use href="#ico-settings"/></svg><span>النظام والنسخ</span></button>
     </div>
 
     <div class="exec-modal-body">
-      <!-- SETTINGS TAB 1: HALAQA IDENTITY & BRANDING -->
+      <!-- TAB 1: HALAQA IDENTITY & CALENDAR -->
       <div class="set-pane active" id="setPane_halaqa">
         <div class="exec-card">
           <div class="exec-card-ttl"><span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" style="color:#c8a14b;" aria-hidden="true"><use href="#ico-building"/></svg>بيانات الحلقة والصرح</span><span class="badge b-green" style="font-size:10px;">تحديث فوري</span></div>
@@ -6400,31 +6433,21 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
             </select>
           </div>
         </div>
-
-        <button type="button" class="hr-link-banner" onclick="closeModal('settingsModal'); openHalaqaSettingsModal('eval');">
-          <div style="display:flex; align-items:center; gap:9px; min-width:0;">
-            <span class="hr-sec-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-sliders"/></svg></span>
-            <div style="min-width:0;">
-              <div style="font-size:12.6px; font-weight:800; color:var(--ink-900);">التقييم والدوام ونظام الحلقة</div>
-              <div style="font-size:10.8px; font-weight:600; color:var(--ink-500);">انتقلت إلى «إعدادات الحلقة» لسهولة الوصول</div>
-            </div>
-          </div>
-          <span class="badge b-blue">فتح ‹</span>
-        </button>
       </div>
-      <!-- SETTINGS TAB 3: CLOUD SYNC, MULTI-HALAQA & BACKUP -->
-      <div class="set-pane" id="setPane_cloud">
-        <div class="exec-card">
-          <div class="exec-card-ttl"><span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" style="color:#c8a14b;" aria-hidden="true"><use href="#ico-cloud"/></svg>المزامنة السحابية التلقائية</span></div>
-          <div class="cloud-status-card" id="setAutoCloudStatusBox">
-            <div style="font-size:12.5px; font-weight:800; color:var(--ink-900); margin-bottom:4px;" id="setAutoCloudTitle">الحفظ السحابي التلقائي نشط</div>
-            <div style="font-size:11.5px; color:var(--ink-700); margin-bottom:9px;" id="setAutoCloudSub">تُحفظ بيانات الطلاب والجلسات والتقارير تلقائياً على حسابك بمجرد توفر الإنترنت.</div>
-            <button type="button" class="el-btn el-btn-navy el-btn-sm" style="width:100%;" onclick="syncCentralCloudNow(true)"><svg class="mk-ico" aria-hidden="true"><use href="#ico-refresh"/></svg><span>مزامنة فورية الآن</span></button>
-          </div>
-          <input type="hidden" id="setFbUrl">
-          <input type="hidden" id="setRoomCode">
-          <input type="checkbox" id="setCloudAutoSync" checked style="display:none;">
-        </div>
+
+      <!-- TAB 2: EVALUATION & CLASS DAYS -->
+      <div class="set-pane" id="setPane_eval">
+        <div id="setRulesEvalHost"></div>
+      </div>
+
+      <!-- TAB 3: MEMORIZATION & REVIEW RULES -->
+      <div class="set-pane" id="setPane_rev">
+        <div id="setRulesRevHost"></div>
+      </div>
+
+      <!-- TAB 4: SESSION, MULTI-HALAQA & BACKUP -->
+      <div class="set-pane" id="setPane_sess">
+        <div id="setRulesSessHost"></div>
 
         <div class="exec-card">
           <div class="exec-card-ttl">
@@ -6450,6 +6473,10 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
             <input type="file" id="settingsImportFile" accept=".json" style="display:none;" onchange="importBackupFile(event)">
           </div>
         </div>
+
+        <input type="hidden" id="setFbUrl">
+        <input type="hidden" id="setRoomCode">
+        <input type="checkbox" id="setCloudAutoSync" checked style="display:none;">
       </div>
     </div>
 
@@ -6693,8 +6720,11 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
 
     <!-- Row 4: Reason + Clean 3-Column Quick Phrase Picker -->
     <div class="field" style="margin-bottom:9px;">
-      <label>نصّ الشهادة (قابل للتعديل)</label>
-      <input type="text" id="certReasonInput" oninput="renderCertificatePaper()">
+      <div class="cd-wa-meta-row" style="margin-bottom:4px;">
+        <label style="margin:0;">نصّ الشهادة (يُحفظ تعديلك تلقائياً)</label>
+        <button type="button" class="note-tpl-btn is-reset" id="certResetReasonBtn" style="display:none;" onclick="resetSavedCertReason()">↺ افتراضي</button>
+      </div>
+      <input type="text" id="certReasonInput" oninput="onCertReasonInput(this.value)">
       <div class="cert-phrase-grid-3" id="certPhraseChips"></div>
     </div>
 
@@ -7965,6 +7995,75 @@ function stripTajweedSuffix(noteStr) {
 }
 
 
+function getHalaqaCustomNoteTemplate(key, hOverride = null) {
+  const h = hOverride || getActiveHalaqa();
+  if (!h || !h.customNoteTemplates || typeof h.customNoteTemplates !== "object") return "";
+  const val = h.customNoteTemplates[String(key || "").trim()];
+  return typeof val === "string" ? val.trim() : "";
+}
+
+function getAbsenceAutoNote(status, hOverride = null) {
+  const tpl = getHalaqaCustomNoteTemplate(status, hOverride);
+  if (tpl) return tpl;
+  if (status === "حضر ولم يُسمّع") return "حضر ولم يُسمّع — يُرحّل نفس الواجب للجلسة القادمة.";
+  return status === "غياب مبرر" ? "غياب مبرر." : "غياب غير مبرر، يُرجى الالتزام.";
+}
+
+function getActiveNoteTemplateKey(r, s) {
+  if (!r) return "";
+  if (r.attendance === "غياب غير مبرر" || r.attendance === "غياب مبرر" || r.attendance === "حضر ولم يُسمّع") {
+    return r.attendance;
+  }
+  if (s?.type === "saturday") {
+    const ev = r.majEval || r.minEval || "";
+    return (ev && ev !== "بانتظار التقييم") ? ev : "";
+  }
+  const ev = r.recEval || "";
+  return (ev && ev !== "بانتظار التقييم") ? ev : "";
+}
+
+function saveCurrentNoteAsTemplate(studentId, gradeKey) {
+  const h = getActiveHalaqa(), s = getCurrentSession();
+  if (!h || !s || !gradeKey) return;
+  const r = getStudentRecord(s, studentId);
+  const txt = stripTajweedSuffix(r.notes || "").trim();
+  if (!txt) {
+    showToast("اكتب نص الملاحظة أولاً ثم اضغط حفظ كنمط");
+    return;
+  }
+  if (!h.customNoteTemplates || typeof h.customNoteTemplates !== "object") h.customNoteTemplates = {};
+  h.customNoteTemplates[gradeKey] = txt;
+  saveState();
+  if (document.getElementById("studentEvalSheet")?.classList.contains("show")) syncStudentEvalSheet();
+  showToast(`تم حفظ الملاحظة كنمط دائم لـ «${gradeKey}» ✓`);
+}
+
+function resetGradeNoteTemplate(studentId, gradeKey) {
+  const h = getActiveHalaqa();
+  if (!h || !gradeKey) return;
+  if (h.customNoteTemplates && typeof h.customNoteTemplates === "object") {
+    delete h.customNoteTemplates[gradeKey];
+  }
+  saveState();
+  if (document.getElementById("studentEvalSheet")?.classList.contains("show")) syncStudentEvalSheet();
+  showToast(`تمت استعادة النمط الافتراضي لـ «${gradeKey}» ↺`);
+}
+
+function renderNoteTemplateActionBar(st, r, s) {
+  const h = getActiveHalaqa();
+  if (!h || !st || !r) return "";
+  const gKey = getActiveNoteTemplateKey(r, s);
+  if (!gKey) return "";
+  const hasSavedTpl = Boolean(getHalaqaCustomNoteTemplate(gKey, h));
+  return `<div class="note-tpl-bar">
+    <span class="note-tpl-saved">${hasSavedTpl ? `✓ نمط مخصّص لـ «${escapeHtml(gKey)}»` : ''}</span>
+    <div style="display:inline-flex; align-items:center; gap:5px; flex-wrap:wrap;">
+      <button type="button" class="note-tpl-btn" onclick="saveCurrentNoteAsTemplate('${st.id}','${escapeHtml(gKey)}')">📌 حفظ كنمط لـ «${escapeHtml(gKey)}»</button>
+      ${hasSavedTpl ? `<button type="button" class="note-tpl-btn is-reset" onclick="resetGradeNoteTemplate('${st.id}','${escapeHtml(gKey)}')" title="استعادة النمط الافتراضي">↺</button>` : ''}
+    </div>
+  </div>`;
+}
+
 function updateRecNoteFreeText(studentId, freeVal) {
   const s = getCurrentSession();
   if (!s) return;
@@ -8249,7 +8348,9 @@ function buildConciseRecNote(ev, opts = {}) {
     if (ev === "إعادة") return `إعادة سبر ${cleanJ}${sc}، يُرجى المراجعة.`;
     return `مبارك سبر ${cleanJ}${sc}، فتح الله عليك.`;
   }
+  const customTpl = getHalaqaCustomNoteTemplate(ev);
   if (isRashidi) {
+    if (customTpl) return customTpl;
     if (ev === "ممتاز") return "فتح الله عليك، قراءة متقنة.";
     if (ev === "جيد جداً") return "أحسنت، تقدّم طيّب.";
     if (ev === "جيد") return "جهد طيّب، يُرجى التدريب.";
@@ -8259,6 +8360,8 @@ function buildConciseRecNote(ev, opts = {}) {
   let base = "";
   if (completedJuz && ev !== "إعادة") {
     base = `مبارك إتمام ${formatJuzCompactLabel(completedJuz)} — الواجب: سرد ${formatJuzCompactLabel(completedJuz)}.`;
+  } else if (customTpl) {
+    base = customTpl;
   } else if (ev === "ممتاز") {
     base = "فتح الله عليك، حفظ متقن.";
   } else if (ev === "جيد جداً") {
@@ -16569,8 +16672,90 @@ function renderHeader() {
   if (dName) dName.textContent = `حلقة ${bm.name}`;
   const dSub = document.getElementById("drawerSheikhInfo");
   if (dSub) dSub.textContent = `${_gtHdr.teacher} ${bm.sheikh} • ${bm.branch} • ${h.students.length} ${_gtHdr.studentUnit}`;
+  updateSheikhAvatarUI(h);
   updateDrawerQuickStates();
   updateCentralCloudIndicatorUI();
+}
+
+
+// ==================== MAKIN v215: SHEIKH PERSONAL AVATAR (DRAWER & ACCOUNT VISUAL ONLY) ====================
+function getSheikhAvatarInitials(h) {
+  const name = String(h?.sheikh || getCurrentAccountUser()?.name || "ش").trim();
+  const parts = name.split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+  return (parts[0]?.[0] || "ش").toUpperCase();
+}
+
+function updateSheikhAvatarUI(hOverride = null) {
+  const h = hOverride || getActiveHalaqa();
+  const inner = document.getElementById("drawerSheikhAvatarInner");
+  if (!inner) return;
+  const src = String(h?.sheikhAvatar || "").trim();
+  if (src && src.startsWith("data:image/")) {
+    inner.innerHTML = `<img class="dr-avatar-img" src="${src}" alt="صورة الشيخ">`;
+  } else {
+    inner.textContent = getSheikhAvatarInitials(h);
+  }
+}
+
+function openSheikhAvatarPicker() {
+  const inp = document.getElementById("sheikhAvatarFileInput");
+  if (!inp) return;
+  inp.value = "";
+  inp.click();
+}
+
+function handleSheikhAvatarFileChange(evt) {
+  const file = evt?.target?.files?.[0];
+  const h = getActiveHalaqa();
+  if (!file || !h) return;
+  if (!file.type || !file.type.startsWith("image/")) {
+    showToast("يرجى اختيار ملف صورة صالح");
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const size = 160;
+        const canvas = document.createElement("canvas");
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        const minSide = Math.min(img.width, img.height);
+        const sx = (img.width - minSide) / 2;
+        const sy = (img.height - minSide) / 2;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, size, size);
+        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+        const compressed = canvas.toDataURL("image/jpeg", 0.78);
+        h.sheikhAvatar = compressed;
+        saveState();
+        updateSheikhAvatarUI(h);
+        if (document.getElementById("teacherAccountModal")?.classList.contains("show")) {
+          openTeacherAccountModal();
+        }
+        showToast("تم حفظ الصورة الشخصية في القائمة وحسابك ✓");
+      } catch {
+        showToast("تعذّر معالجة الصورة، جرّب صورة أخرى");
+      }
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function removeSheikhAvatar() {
+  const h = getActiveHalaqa();
+  if (!h || !h.sheikhAvatar) return;
+  delete h.sheikhAvatar;
+  saveState();
+  updateSheikhAvatarUI(h);
+  if (document.getElementById("teacherAccountModal")?.classList.contains("show")) {
+    openTeacherAccountModal();
+  }
+  showToast("تمت إزالة الصورة الشخصية ↺");
 }
 
 function openRightDrawer() {
@@ -17392,9 +17577,12 @@ function renderStudentWaHub() {
     </div>
 
     <div class="field" style="margin-bottom:0;">
-      <label>✉️ رسالة سريعة مخصّصة لرقم الطالب:</label>
+      <div class="cd-wa-meta-row" style="margin-bottom:4px;">
+        <label style="margin:0;">✉️ رسالة سريعة مخصّصة (تُحفظ تلقائياً):</label>
+        ${String(h.customWaHubMsg || '').trim() ? `<button type="button" class="note-tpl-btn is-reset" onclick="clearSavedWaHubCustomMsg()">✕ مسح</button>` : ''}
+      </div>
       <div style="display:flex; gap:6px;">
-        <input type="text" id="waHubCustomMsg" placeholder="اكتب رسالتك هنا...">
+        <input type="text" id="waHubCustomMsg" value="${escapeHtml(h.customWaHubMsg || '')}" placeholder="اكتب رسالتك هنا (تبقى محفوظة للطلاب)..." oninput="onWaHubCustomMsgInput(this.value)">
         <button type="button" class="btn btn-success btn-sm" onclick="waHubSendText('custom')">📲 إرسال</button>
       </div>
     </div>
@@ -17462,6 +17650,21 @@ function buildStudentTodaySummaryWAText(st, s, h) {
   return txt;
 }
 
+function onWaHubCustomMsgInput(val) {
+  const h = getActiveHalaqa();
+  if (!h) return;
+  const sVal = String(val || "");
+  if (sVal.trim()) h.customWaHubMsg = sVal;
+  else delete h.customWaHubMsg;
+  saveStateDebounced();
+}
+
+function clearSavedWaHubCustomMsg() {
+  const h = getActiveHalaqa();
+  if (h) { delete h.customWaHubMsg; saveState(); }
+  renderStudentWaHub();
+}
+
 function waHubSendText(kind) {
   const h = getActiveHalaqa(), s = getCurrentSession();
   const st = h?.students.find(x => x.id === _waHubStudentId);
@@ -17494,8 +17697,9 @@ function waHubSendText(kind) {
     const m = getExactHijriInfo(todayISO()).monthLabel;
     txt = buildStudentParentWAText(st.id, m);
   } else if (kind === "custom") {
-    const msg = (document.getElementById("waHubCustomMsg")?.value || "").trim();
-    if (!msg) { showToast("اكتب الرسالة أولاً"); return; }
+    const rawMsg = (document.getElementById("waHubCustomMsg")?.value || "").trim();
+    if (!rawMsg) { showToast("اكتب الرسالة أولاً"); return; }
+    const msg = rawMsg.replace(/\{الطالب\}/g, st.name).replace(/\{التاريخ\}/g, getExactHijriInfo(todayISO()).formatted);
     txt = `السلام عليكم ورحمة الله وبركاته 🌿\n*بخصوص ${gt.student}: ${st.name}*\n${msg}\n— *${gt.supervisorTitle}: ${bm.sheikh}*`;
   }
 
@@ -20827,9 +21031,9 @@ function switchCurrentSessionType(newType) {
         r.dRevFrom = ""; r.dRevTo = ""; r.dRevEval = ""; r.dRevPages = 0;
         mirrorDailyRecToHomework(st, r);
         if (isNoRecSw && !String(r.notes || "").trim()) {
-          r.notes = applyTajweedToNote("حضر ولم يُسمّع — يُرحّل نفس الواجب للجلسة القادمة.", r);
+          r.notes = applyTajweedToNote(getAbsenceAutoNote("حضر ولم يُسمّع"), r);
         } else if (isAbsSw && !String(r.notes || "").trim()) {
-          r.notes = r.attendance === "غياب مبرر" ? "غياب مبرر." : "غياب غير مبرر، يُرجى الالتزام.";
+          r.notes = getAbsenceAutoNote(r.attendance);
         }
       } else if (newType === "saturday" && st.track !== "rashidi") {
         if (!r.majFrom && !r.majSardLabel && !r.sabrJuz) {
@@ -22194,9 +22398,9 @@ function applyAbsenceCarryOver(s, st, r, status) {
 
   if (status === "حضر ولم يُسمّع") {
     r.points = computeRecordPoints(s, r, st);
-    r.notes = applyTajweedToNote("حضر ولم يُسمّع — يُرحّل نفس الواجب للجلسة القادمة.", r);
+    r.notes = applyTajweedToNote(getAbsenceAutoNote("حضر ولم يُسمّع"), r);
   } else {
-    r.notes = status === "غياب مبرر" ? "غياب مبرر." : "غياب غير مبرر، يُرجى الالتزام.";
+    r.notes = getAbsenceAutoNote(status);
   }
   if (st?.id) syncUpcomingSaturdayMajorForStudent(getActiveHalaqa(), s, st.id);
 }
@@ -24202,6 +24406,7 @@ function renderCardBody(s, st, r, idx) {
           <div class="field" style="margin-bottom:0;">
             <textarea rows="2" placeholder="اكتب ملاحظة..." oninput="updateRecNoteFreeText('${st.id}',this.value)">${escapeHtml(stripTajweedSuffix(r.notes || ''))}</textarea>
             <div class="quick-note-chips">${QUICK_NOTE_CHIPS.map(p => `<button type="button" class="qn-chip" onclick="appendQuickNote('${st.id}','${escapeHtml(p)}')">+ ${escapeHtml(p)}</button>`).join("")}</div>
+            ${renderNoteTemplateActionBar(st, r, s)}
           </div>
         </div>
       ` : ''}
@@ -24293,6 +24498,7 @@ function renderCardBody(s, st, r, idx) {
           <div class="field" style="margin-bottom:0;">
             <textarea rows="2" placeholder="اكتب ملاحظة للتقرير وولي الأمر..." oninput="updateRecNoteFreeText('${st.id}',this.value)">${escapeHtml(stripTajweedSuffix(r.notes || ''))}</textarea>
             <div class="quick-note-chips">${QUICK_NOTE_CHIPS.map(p => `<button type="button" class="qn-chip" onclick="appendQuickNote('${st.id}','${escapeHtml(p)}')">+ ${escapeHtml(p)}</button>`).join("")}</div>
+            ${renderNoteTemplateActionBar(st, r, s)}
           </div>
         </div>`;
     }
@@ -24597,6 +24803,7 @@ function renderCardBody(s, st, r, idx) {
           <div class="field" style="margin-bottom:0;">
             <textarea rows="2" placeholder="اكتب ملاحظة..." oninput="updateRecNoteFreeText('${st.id}',this.value)">${escapeHtml(stripTajweedSuffix(r.notes || ''))}</textarea>
             <div class="quick-note-chips">${QUICK_NOTE_CHIPS.map(p => `<button type="button" class="qn-chip" onclick="appendQuickNote('${st.id}','${escapeHtml(p)}')">+ ${escapeHtml(p)}</button>`).join("")}</div>
+            ${renderNoteTemplateActionBar(st, r, s)}
           </div>
         </div>`;
     }
@@ -26088,6 +26295,9 @@ function buildSaturdayAutoNote(st, r, errMin = null, errMaj = null, wrapped = fa
     base = minEv === "ممتاز" ? "بارك الله فيك، صغرى متقنة."
       : (minEv === "جيد جداً" ? "أحسنت، صغرى طيّبة." : "جهد طيّب، يُرجى التثبيت.");
   }
+  const _satTplKey = (minEv && majEv && minEv === majEv) ? majEv : ((!minEv && majEv) ? majEv : ((minEv && !majEv) ? minEv : ""));
+  const _satCustom = _satTplKey ? getHalaqaCustomNoteTemplate(_satTplKey) : "";
+  if (_satCustom && !r.sabrJuz) base = _satCustom;
   return applyTajweedToNote(base ? `${base}${wrapTag}` : "", r);
 }
 
@@ -32223,7 +32433,7 @@ function renderCertPhraseChips() {
   ];
 
   wrap.innerHTML = phrases.map((p, i) =>
-    `<button type="button" class="qn-chip" onclick="document.getElementById('certReasonInput').value=this.dataset.p; renderCertificatePaper();" data-p="${escapeHtml(p)}">✨ عبارة ${i + 1}</button>`
+    `<button type="button" class="qn-chip" onclick="document.getElementById('certReasonInput').value=this.dataset.p; onCertReasonInput(this.dataset.p);" data-p="${escapeHtml(p)}">✨ عبارة ${i + 1}</button>`
   ).join("");
 }
 
@@ -32309,8 +32519,45 @@ function applyCertPreset() {
     document.getElementById("certTitleInput").value = "شهادةُ تَمَيُّز";
     document.getElementById("certReasonInput").value = `قد تميّز باجتهاده وتفوّقه في حفظ كتاب الله تعالى${pgs} خلال شهر ${_certMonthLabel} هـ`;
   }
+  const _cPresetKey = (_certMode === "adab" || preset === "adab") ? "adab" : String(preset || "excellence");
+  const _savedCertTxt = (h?.customCertReasons && typeof h.customCertReasons === "object") ? String(h.customCertReasons[_cPresetKey] || "").trim() : "";
+  const _resetBtn = document.getElementById("certResetReasonBtn");
+  if (_savedCertTxt) {
+    document.getElementById("certReasonInput").value = _savedCertTxt;
+    if (_resetBtn) _resetBtn.style.display = "inline-flex";
+  } else {
+    if (_resetBtn) _resetBtn.style.display = "none";
+  }
   renderCertPhraseChips();
   renderCertificatePaper();
+}
+
+function onCertReasonInput(val) {
+  const h = getActiveHalaqa();
+  if (h && _certMode !== "hifz") {
+    const preset = document.getElementById("certPresetSelect")?.value || "excellence";
+    const key = _certMode === "adab" ? "adab" : String(preset);
+    if (!h.customCertReasons || typeof h.customCertReasons !== "object") h.customCertReasons = {};
+    const txt = String(val || "").trim();
+    if (txt) h.customCertReasons[key] = txt;
+    else delete h.customCertReasons[key];
+    saveStateDebounced();
+    const rb = document.getElementById("certResetReasonBtn");
+    if (rb) rb.style.display = txt ? "inline-flex" : "none";
+  }
+  renderCertificatePaper();
+}
+
+function resetSavedCertReason() {
+  const h = getActiveHalaqa();
+  if (h && h.customCertReasons) {
+    const preset = document.getElementById("certPresetSelect")?.value || "excellence";
+    const key = _certMode === "adab" ? "adab" : String(preset);
+    delete h.customCertReasons[key];
+    saveState();
+  }
+  applyCertPreset();
+  showToast("تمت استعادة نص الشهادة الافتراضي ↺");
 }
 
 function fitCertPreviewToModal() {
@@ -34082,17 +34329,17 @@ function copyText(text, msg) {
 
 // ==================== SETTINGS & CLOUD SYNC ====================
 function switchSettingsTab(tabKey) {
-  if (tabKey === "system") {
-    closeModal("settingsModal");
-    openHalaqaSettingsModal("eval");
-    return;
-  }
-  const activeKey = tabKey === "cloud" ? "cloud" : "halaqa";
-  ["halaqa", "cloud"].forEach(k => {
+  const map = { halaqa: "halaqa", eval: "eval", system: "eval", rev: "rev", sess: "sess", cloud: "sess" };
+  const activeKey = map[tabKey] || "halaqa";
+  ["halaqa", "eval", "rev", "sess"].forEach(k => {
     document.getElementById("setTabBtn_" + k)?.classList.toggle("on", k === activeKey);
     document.getElementById("setPane_" + k)?.classList.toggle("active", k === activeKey);
   });
-  if (activeKey === "cloud" && typeof renderTechHardeningCard === "function") {
+  if (activeKey === "eval" || activeKey === "rev" || activeKey === "sess") {
+    _halaqaRulesTab = activeKey;
+    renderHalaqaSettingsModal();
+  }
+  if (activeKey === "sess" && typeof renderTechHardeningCard === "function") {
     renderTechHardeningCard();
   }
 }
@@ -34116,7 +34363,7 @@ async function deleteExtraHalaqa(hid) {
   showToast(`✓ تمت إزالة «حلقة ${item.name}»`);
 }
 
-function openSettingsModal() {
+function openSettingsModal(initialTab = "halaqa") {
   const h = getActiveHalaqa();
   if (!h) return;
   const bm = getBrandMeta(h);
@@ -34164,7 +34411,7 @@ function openSettingsModal() {
   const cdSum = document.getElementById("setClassDaysSummary");
   if (cdSum) cdSum.innerHTML = getClassDaysSummaryHtml(h);
   renderSettingsStudentsList();
-  switchSettingsTab("halaqa");
+  switchSettingsTab(initialTab || "halaqa");
   if (typeof updateCentralCloudIndicatorUI === "function") updateCentralCloudIndicatorUI();
   openModal("settingsModal");
 }
@@ -36318,12 +36565,21 @@ function openTeacherAccountModal() {
       }).join("")}
     </div>` : "";
 
+  const _sheikhAvSrc = String(h?.sheikhAvatar || "").trim();
+  const _hasSheikhAv = Boolean(_sheikhAvSrc && _sheikhAvSrc.startsWith("data:image/"));
   body.innerHTML = `
     <div class="ta-profile-strip">
-      <span class="ta-avatar">${escapeHtml(initials)}</span>
+      <button type="button" class="ta-avatar-btn" onclick="openSheikhAvatarPicker()" title="اضغط لتغيير الصورة الشخصية (للمظهر فقط)">
+        ${_hasSheikhAv ? `<img src="${_sheikhAvSrc}" alt="الصورة الشخصية">` : `<span>${escapeHtml(initials)}</span>`}
+        <span class="dr-avatar-cam" aria-hidden="true">📷</span>
+      </button>
       <div class="ta-pinfo">
         <div class="ta-pname">${escapeHtml(u.name)}</div>
         <div class="ta-pemail">${escapeHtml(u.email)}</div>
+        <div style="display:flex; align-items:center; gap:6px; margin-top:4px; flex-wrap:wrap;">
+          <button type="button" class="note-tpl-btn" style="padding:2px 7px; font-size:10px;" onclick="openSheikhAvatarPicker()">📷 ${_hasSheikhAv ? 'تغيير الصورة' : 'إضافة صورة شخصية'}</button>
+          ${_hasSheikhAv ? `<button type="button" class="note-tpl-btn is-reset" style="padding:2px 7px; font-size:10px;" onclick="removeSheikhAvatar()">حذف</button>` : ''}
+        </div>
       </div>
       <span class="badge b-slate" style="flex-shrink:0;">معلم</span>
     </div>
@@ -41332,22 +41588,15 @@ function openPendingJuzSabrNow(studentId, juzId) {
 let _halaqaRulesTab = "eval"; // "eval" | "rev" | "sess"
 
 function switchHalaqaRulesTab(tabKey) {
-  _halaqaRulesTab = (tabKey === "rev" || tabKey === "sess") ? tabKey : "eval";
-  ["eval", "rev", "sess"].forEach(k => {
-    document.getElementById("hrTabBtn_" + k)?.classList.toggle("on", k === _halaqaRulesTab);
-  });
-  renderHalaqaSettingsModal();
+  const k = (tabKey === "rev" || tabKey === "sess" || tabKey === "halaqa") ? tabKey : "eval";
+  switchSettingsTab(k);
 }
 
-function openHalaqaSettingsModal(initialTab = "") {
-  if (initialTab === "eval" || initialTab === "rev" || initialTab === "sess") {
-    _halaqaRulesTab = initialTab;
-  }
-  ["eval", "rev", "sess"].forEach(k => {
-    document.getElementById("hrTabBtn_" + k)?.classList.toggle("on", k === _halaqaRulesTab);
-  });
-  renderHalaqaSettingsModal();
-  openModal("halaqaRulesModal");
+function openHalaqaSettingsModal(initialTab = "eval") {
+  const targetTab = (initialTab === "eval" || initialTab === "rev" || initialTab === "sess" || initialTab === "halaqa")
+    ? initialTab
+    : "eval";
+  openSettingsModal(targetTab);
 }
 
 function updateHalaqaRuleSetting(key, value) {
@@ -41429,13 +41678,10 @@ function updateHalaqaRuleSetting(key, value) {
 
 function renderHalaqaSettingsModal() {
   const h = getActiveHalaqa();
-  const body = document.getElementById("halaqaRulesModalBody");
-  if (!h || !body) return;
-
   const tab = _halaqaRulesTab || "eval";
-  ["eval", "rev", "sess"].forEach(k => {
-    document.getElementById("hrTabBtn_" + k)?.classList.toggle("on", k === tab);
-  });
+  const hostId = tab === "rev" ? "setRulesRevHost" : (tab === "sess" ? "setRulesSessHost" : "setRulesEvalHost");
+  const body = document.getElementById(hostId) || document.getElementById("halaqaRulesModalBody");
+  if (!h || !body) return;
 
   const ptsOn = isPointsEnabled(h);
   const memCalcMode = getHalaqaMemPagesCalcMode(h);
@@ -41703,7 +41949,7 @@ function renderHalaqaSettingsModal() {
       <div style="font-size:11.5px; color:var(--ink-500); font-weight:600; line-height:1.5; margin-bottom:9px;">
         ${escapeHtml(_mbStatusSub)}
       </div>
-      <button type="button" class="el-btn el-btn-navy el-btn-sm" style="width:100%;" onclick="closeModal('halaqaRulesModal'); openMonthlyBaselineModal('${escapeHtml(_todayM)}');">
+      <button type="button" class="el-btn el-btn-navy el-btn-sm" style="width:100%;" onclick="closeModal('settingsModal'); openMonthlyBaselineModal('${escapeHtml(_todayM)}');">
         ${mkIcon("edit")}<span>إدخال / تعديل الرصيد السابق للحلقة</span>
       </button>
     </div>
@@ -41761,16 +42007,6 @@ function renderHalaqaSettingsModal() {
           <span class="m-switch ${h.autoSortStudentsAlpha ? 'on' : ''}" aria-hidden="true"></span>
         </button>
       </div>
-      <button type="button" class="hr-link-banner" onclick="closeModal('halaqaRulesModal'); openSettingsModal();">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <span class="hr-sec-ico">${mkIcon("building")}</span>
-          <div>
-            <div style="font-size:12.4px; font-weight:800; color:var(--ink-900);">بيانات الحلقة والمزامنة السحابية</div>
-            <div style="font-size:10.5px; font-weight:600; color:var(--ink-500);">تعديل اسم الحلقة، الصرح، الهجري، والنسخ الاحتياطي</div>
-          </div>
-        </div>
-        <span class="badge b-slate">فتح ‹</span>
-      </button>
     </div>`;
 }
 // ==================== MAKIN v133: TRIPLE ABSENCE / TRIPLE REPEAT PARENT ALERT STUDIO ====================
@@ -41781,10 +42017,10 @@ let _paDismissKind = "final"; // "final" | "temp"
 let _paDismissReasonKey = "absences"; // "absences" | "prep" | "conduct" | "custom"
 
 const PA_DISMISS_REASONS = [
-  { key: "absences", short: "تجاوز حد الغياب", phrase: "تكرّر الغياب وتجاوز الحد المسموح به في نظام الحلقة" },
-  { key: "prep", short: "ضعف المتابعة والتحضير", phrase: "عدم الانتظام في التحضير ومتابعة مقرر الحفظ والمراجعة" },
-  { key: "conduct", short: "ضوابط وآداب الحلقة", phrase: "عدم الالتزام بضوابط وآداب الحلقة بعد عدّة تنبيهات سابقة" },
-  { key: "custom", short: "سبب مخصّص", phrase: "عدم توافق الظروف الحالية مع ضوابط الاستمرار في الحلقة" }
+  { key: "absences", short: "تجاوز حد الغياب", phrase: "تجاوز الحدّ المسموح به من الغياب في نظام الحلقة" },
+  { key: "prep", short: "تراجع المتابعة والتحضير", phrase: "تراجع الانتظام في التحضير ومتابعة مقرّر الحفظ والمراجعة" },
+  { key: "conduct", short: "ضوابط وآداب الحلقة", phrase: "عدم الالتزام بضوابط الحلقة وآدابها رغم التنبيهات السابقة" },
+  { key: "custom", short: "سبب مخصّص", phrase: "عدم ملاءمة الظروف الحالية لضوابط الاستمرار في الحلقة" }
 ];
 
 function getStudentConsecutiveStreaks(h, refSession, studentId) {
@@ -41936,14 +42172,50 @@ function openParentAlertsModal(studentId = "", alertType = "") {
     _paStudentId = h.students[0].id;
     _paAlertType = validType || "absent";
   }
-  _paCustomNote = "";
+  _paCustomNote = getSavedParentAlertNote(h, _paAlertType, _paDismissReasonKey);
   renderParentAlertsModal();
   openModal("parentAlertModal");
+}
+
+function _getParentAlertNoteStoreKey(alertType, reasonKey) {
+  if (alertType === "dismissal" && reasonKey === "custom") return "dismissal_custom";
+  return String(alertType || "absent");
+}
+
+function getSavedParentAlertNote(h, alertType, reasonKey) {
+  if (!h || !h.customParentAlertNotes || typeof h.customParentAlertNotes !== "object") return "";
+  const val = h.customParentAlertNotes[_getParentAlertNoteStoreKey(alertType, reasonKey)];
+  return typeof val === "string" ? val : "";
+}
+
+function onParentAlertNoteInput(val) {
+  _paCustomNote = String(val || "");
+  const h = getActiveHalaqa();
+  if (h) {
+    if (!h.customParentAlertNotes || typeof h.customParentAlertNotes !== "object") h.customParentAlertNotes = {};
+    const k = _getParentAlertNoteStoreKey(_paAlertType, _paDismissReasonKey);
+    if (_paCustomNote.trim()) h.customParentAlertNotes[k] = _paCustomNote;
+    else delete h.customParentAlertNotes[k];
+    saveStateDebounced();
+  }
+  updateParentAlertPreviewOnly();
+}
+
+function clearSavedParentAlertNote() {
+  _paCustomNote = "";
+  const h = getActiveHalaqa();
+  if (h && h.customParentAlertNotes) {
+    delete h.customParentAlertNotes[_getParentAlertNoteStoreKey(_paAlertType, _paDismissReasonKey)];
+    saveState();
+  }
+  renderParentAlertsModal();
 }
 
 function selectParentAlertTarget(studentId, alertType) {
   _paStudentId = studentId;
   if (alertType) _paAlertType = alertType;
+  const h = getActiveHalaqa();
+  _paCustomNote = getSavedParentAlertNote(h, _paAlertType, _paDismissReasonKey);
   renderParentAlertsModal();
 }
 
@@ -41954,6 +42226,8 @@ function setParentDismissKind(kind) {
 
 function setParentDismissReason(reasonKey) {
   _paDismissReasonKey = reasonKey || "absences";
+  const h = getActiveHalaqa();
+  _paCustomNote = getSavedParentAlertNote(h, _paAlertType, _paDismissReasonKey);
   renderParentAlertsModal();
 }
 
@@ -41973,19 +42247,16 @@ function buildParentAlertCardHtml(st, h, s, alertType, customNote = "") {
   if (alertType === "dismissal") {
     const isTemp = _paDismissKind === "temp";
     const reasonPhrase = getDismissReasonPhrase(customNote);
-    const parentGreeting = st.parentName
-      ? `وليّ الأمر الفاضل الأستاذ / ${escapeHtml(st.parentName)} حفظكم الله،`
-      : `وليّ الأمر الفاضل حفظكم الله،`;
     const titleTxt = isTemp
-      ? `إشعار إيقاف مؤقت لوليّ الأمر`
-      : `إشعار اعتذار عن متابعة ${gt.student}`;
-    const badgeTxt = isTemp ? `⏸️ إيقاف مؤقت لحين المراجعة` : `📩 إشعار إداري من الحلقة`;
+      ? `إشعار إيقاف مؤقّت`
+      : `إشعار اعتذار عن المتابعة`;
+    const badgeTxt = isTemp ? `⏸️ إيقاف مؤقّت لحين التواصل` : `📩 إشعار إداري`;
     const mainMsg = isTemp
-      ? `${parentGreeting}<br>نحيّيكم أطيب تحية من حلقة «${escapeHtml(bm.name)}» (${escapeHtml(bm.branch)})، ونقدّر لكم ثقتكم وتعاونكم الدائم معنا.<br>حرصاً على مصلحة ${gt.boyGirl} «<b>${escapeHtml(st.name)}</b>» وانتظام سير الحلقة، ونظراً لـ <b>${escapeHtml(reasonPhrase)}</b>، نودّ إعلامكم بكل ودّ وتقدير بتعليق دوام ${gt.student} مؤقتاً لحين تواصلكم الكريم مع إدارة الحلقة للاتفاق على خطة الالتزام والعودة المباركة بإذن الله.`
-      : `${parentGreeting}<br>نحيّيكم أطيب تحية من حلقة «${escapeHtml(bm.name)}» (${escapeHtml(bm.branch)})، ونشكر لكم ثقتكم الغالية وتعاونكم معنا خلال الفترة الماضية.<br>حرصاً على انضباط الحلقة وتحقيق أهدافها التربوية، ونظراً لـ <b>${escapeHtml(reasonPhrase)}</b>، نعتذر منكم بكل ودّ واحترام عن استمرار ${gt.boyGirl} «<b>${escapeHtml(st.name)}</b>» في الحلقة خلال هذه المرحلة، سائلين المولى عزّ وجلّ أن يبارك في ${gt.isFem ? "عمرها وعلمها" : "عمره وعلمه"} ويوفّق${gt.isFem ? "ها" : "ه"} للتمسّك بكتاب الله الكريم.`;
+      ? `السلام عليكم ورحمة الله وبركاته،<br>تهديكم إدارة حلقة «${escapeHtml(bm.name)}» (${escapeHtml(bm.branch)}) أطيب التحيات، شاكرين لكم ثقتكم وتعاونكم الدائم.<br>حرصاً على مصلحة ${gt.boyGirl} «<b>${escapeHtml(st.name)}</b>» وانتظام سير الحلقة، ونظراً إلى <b>${escapeHtml(reasonPhrase)}</b>، تقرّر تعليق دوام ${gt.student} مؤقّتاً لحين تواصلكم مع إدارة الحلقة للاتفاق على خطة الالتزام والعودة بإذن الله.`
+      : `السلام عليكم ورحمة الله وبركاته،<br>تهديكم إدارة حلقة «${escapeHtml(bm.name)}» (${escapeHtml(bm.branch)}) أطيب التحيات، شاكرين لكم حسن تعاونكم خلال الفترة الماضية.<br>حرصاً على انضباط الحلقة وتحقيق أهدافها التربوية، ونظراً إلى <b>${escapeHtml(reasonPhrase)}</b>، نعتذر عن استمرار ${gt.boyGirl} «<b>${escapeHtml(st.name)}</b>» في الحلقة خلال هذه المرحلة، سائلين الله أن يبارك في ${gt.isFem ? "عمرها وعلمها" : "عمره وعلمه"} ويوفّق${gt.isFem ? "ها" : "ه"} للتمسّك بكتاب الله الكريم.`;
     const courtesyTxt = isTemp
-      ? `🤝 يسعدنا تواصلكم المباشر مع إدارة الحلقة لتجاوز هذه المرحلة والعودة بجدّ وهمّة عالية.`
-      : `🌿 باب التواصل والتفاهم مع إدارة الصرح مفتوح دائماً، ونسأل الله أن يجمعنا بكم دائماً على خير وبركة.`;
+      ? `🤝 يسعدنا تواصلكم المباشر مع إدارة الحلقة لتجاوز هذه المرحلة وعودة ${gt.student} بجدّ وهمّة.`
+      : `🌿 باب التواصل مع إدارة الصرح مفتوح دائماً، ونسأل الله لنا ولكم التوفيق والسداد.`;
     const showExtraNote = Boolean(customNote && customNote.trim() && _paDismissReasonKey !== "custom");
 
     return `<div class="pa-card-canvas" id="parentAlertCardCanvas">
@@ -42020,12 +42291,9 @@ function buildParentAlertCardHtml(st, h, s, alertType, customNote = "") {
     const scopeKey = window._paTajweedScope === "all" ? "ALL" : (getSessionReportMonth(s) || getExactHijriInfo(todayISO()).monthLabel);
     const focus = computeStudentFocusReport(h, st.id, scopeKey);
     const periodLbl = scopeKey === "ALL" ? "المتابعة الشاملة" : `شهر ${scopeKey} هـ`;
-    const parentGreeting = st.parentName
-      ? `وليّ الأمر الفاضل / ${escapeHtml(st.parentName)} حفظكم الله،`
-      : `وليّ الأمر الفاضل حفظكم الله،`;
     const tjRowsHtml = focus.ranked.length
       ? `<div class="pac-tj-list">
-          <div class="pac-tj-list-ttl">🎙️ أبرز ملاحظات التجويد والأداء (${escapeHtml(periodLbl)}):</div>
+          <div class="pac-tj-list-ttl">🎙️ أبرز نقاط التجويد والأداء (${escapeHtml(periodLbl)}):</div>
           ${focus.ranked.slice(0, 6).map(x => `
             <div class="pac-tj-row">
               <span class="pac-tj-tag">• ${escapeHtml(x.tag)}</span>
@@ -42034,15 +42302,15 @@ function buildParentAlertCardHtml(st, h, s, alertType, customNote = "") {
             </div>`).join("")}
         </div>`
       : `<div class="pac-tj-list" style="text-align:center; color:#16794c; font-size:15.5px; font-weight:800;">
-          ✅ لم تُسجّل ملاحظات تجويد سلبية خلال ${escapeHtml(periodLbl)} — أداء منضبط ومتميّز بحمد الله.
+          ✅ لم تُسجّل تنبيهات تجويدية متكرّرة خلال ${escapeHtml(periodLbl)} — أداء منضبط ومتميّز بحمد الله.
         </div>`;
-    const guidanceTxt = `${parentGreeting}<br>حرصاً على إتقان تلاوة ${gt.boyGirl} «<b>${escapeHtml(st.name)}</b>» وضبط أحكام التجويد، نشارككم خلاصة الملاحظات التجويدية المسجّلة في الحلقة للتركيز عليها أثناء المراجعة المنزلية:<br><b>💡 التوصية:</b> ${escapeHtml(focus.summary)}`;
+    const guidanceTxt = `السلام عليكم ورحمة الله وبركاته،<br>حرصاً على تجويد تلاوة ${gt.boyGirl} «<b>${escapeHtml(st.name)}</b>» وإتقانها، نشارككم أبرز الملاحظات الأدائية المسجّلة في الحلقة للتركيز عليها أثناء المراجعة المنزلية:<br><b>💡 التوصية:</b> ${escapeHtml(focus.summary)}`;
 
     return `<div class="pa-card-canvas" id="parentAlertCardCanvas">
       <div class="pac-hdr">
         <div class="pac-hdr-org">${escapeHtml(bm.org)}<br>${escapeHtml(bm.branch)}</div>
         <div class="pac-hdr-mid">
-          <h2>بطاقة متابعة وتنبيه التجويد</h2>
+          <h2>بطاقة متابعة التجويد والأداء</h2>
           <p>حلقة ${escapeHtml(bm.name)} • ${escapeHtml(periodLbl)}</p>
         </div>
         <div class="ccp-logo-box"><img src="${bm.logoSrc}" alt="الشعار"></div>
@@ -42072,11 +42340,11 @@ function buildParentAlertCardHtml(st, h, s, alertType, customNote = "") {
   const cnt = isAbs ? Math.max(thr, sk.absStreak) : Math.max(thr, sk.repStreak);
   const sessList = isAbs ? sk.absSessions.slice(0, 5) : sk.repSessions.slice(0, 5);
 
-  const titleTxt = isAbs ? "إشعار وتنبيه انقطاع لوليّ الأمر" : "إشعار متابعة وتنبيه لوليّ الأمر";
+  const titleTxt = isAbs ? "إشعار غياب متكرّر" : "إشعار متابعة وتثبيت الحفظ";
   const badgeTxt = isAbs ? `🚨 ${cnt} غيابات متتالية` : `⚠️ ${cnt} إعادات متتالية`;
   const mainMsg = isAbs
-    ? `نحيّيكم أطيب تحية من حلقة «${bm.name}» (${bm.branch})، ونودّ إعلامكم بأنّ ${gt.boyGirl} «${st.name}» قد ${gt.isFem ? "تغيّبت" : "تغيّب"} عن الحلقة لمدة (${cnt}) جلسات متتالية، مما يؤثّر على استمرارية الحفظ وثباته.<br>نرجو منكم الاهتمام والتواصل معنا للاطمئنان ${gt.isFem ? "عليها وحثّها" : "عليه وحثّه"} على المواظبة والحضور في الجلسة القادمة بإذن الله.`
-    : `نحيّيكم أطيب تحية من حلقة «${bm.name}» (${bm.branch})، ونودّ إعلامكم بأنّ ${gt.boyGirl} «${st.name}» قد تكرّرت ${gt.isFem ? "لديها" : "لديه"} «الإعادة» في التسميع لمدة (${cnt}) جلسات متتالية.<br>نأمل منكم متابعة التحضير والتكرار المنزلي يومياً والاهتمام بورد الحفظ قبل موعد الحلقة لنرى ${gt.isFem ? "منها" : "منه"} التميّز والإتقان بإذن الله.`;
+    ? `السلام عليكم ورحمة الله وبركاته،<br>تهديكم إدارة حلقة «${escapeHtml(bm.name)}» (${escapeHtml(bm.branch)}) أطيب التحيات، ونُعلمكم بأنّ ${gt.boyGirl} «<b>${escapeHtml(st.name)}</b>» قد ${gt.isFem ? "تغيّبت" : "تغيّب"} عن الحضور لـ <b>(${cnt}) جلسات متتالية</b>، الأمر الذي يؤثّر سلباً في انتظام الحفظ وثبات المحفوظ.<br>نرجو منكم التواصل معنا للاطمئنان ${gt.isFem ? "عليها" : "عليه"}، والتعاون على حثّ${gt.isFem ? "ها" : "ه"} على المواظبة والالتزام بدءاً من الجلسة القادمة بإذن الله.`
+    : `السلام عليكم ورحمة الله وبركاته،<br>تهديكم إدارة حلقة «${escapeHtml(bm.name)}» (${escapeHtml(bm.branch)}) أطيب التحيات، ونُعلمكم بتكرار إعادة المقرّر لدى ${gt.boyGirl} «<b>${escapeHtml(st.name)}</b>» خلال <b>(${cnt}) جلسات متتالية</b>.<br>نرجو تكثيف المتابعة المنزلية وتكرار الورد اليومي قبل موعد الحلقة، ليتحقّق ${gt.isFem ? "لها" : "له"} الثبات والإتقان بإذن الله.`;
 
   const datesHtml = sessList.length
     ? `<div class="pac-dates-box">
@@ -42121,7 +42389,8 @@ function fitParentAlertPreview() {
   const scale = Math.min(1, avail / 780);
   card.style.transform = `scale(${scale})`;
   card.style.transformOrigin = "top right";
-  host.style.height = Math.ceil(card.offsetHeight * scale) + "px";
+  const hPx = Math.ceil((card.scrollHeight || card.offsetHeight) * scale) + 6;
+  host.style.height = hPx + "px";
 }
 
 function renderParentAlertsModal() {
@@ -42205,8 +42474,11 @@ function renderParentAlertsModal() {
       ${dismissControlsHtml}
       ${tajweedScopeHtml}
       <div class="field" style="margin-bottom:8px;">
-        <label>${noteLabel}</label>
-        <input type="text" id="paCustomNoteInp" value="${escapeHtml(_paCustomNote)}" placeholder="${notePlaceholder}" oninput="_paCustomNote=this.value; updateParentAlertPreviewOnly();">
+        <div class="cd-wa-meta-row" style="margin-bottom:4px;">
+          <label style="margin:0;">${noteLabel}</label>
+          ${_paCustomNote.trim() ? `<button type="button" class="note-tpl-btn is-reset" onclick="clearSavedParentAlertNote()">✕ مسح</button>` : `<span class="cd-saved-pill is-def" style="font-size:10px;">يُحفظ تلقائياً</span>`}
+        </div>
+        <input type="text" id="paCustomNoteInp" value="${escapeHtml(_paCustomNote)}" placeholder="${notePlaceholder}" oninput="onParentAlertNoteInput(this.value)">
       </div>
       <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
         <span style="font-size:11.5px; font-weight:800; color:var(--brand-slate);">🖼️ معاينة البطاقة الرسمية للأهل:</span>
@@ -42224,6 +42496,7 @@ function renderParentAlertsModal() {
     </div>`;
   if (typeof enhanceAllVisibleSelects === "function") enhanceAllVisibleSelects(body);
   requestAnimationFrame(fitParentAlertPreview);
+  setTimeout(fitParentAlertPreview, 120);
 }
 
 async function dismissAndRemoveStudentFromHalaqa(studentId) {
@@ -42316,10 +42589,10 @@ function sendParentAlertTextWA() {
     const gt = getGenderTerms(h), bm = getBrandMeta(h);
     const isTemp = _paDismissKind === "temp";
     const reasonPhrase = getDismissReasonPhrase(_paCustomNote);
-    const greeting = st.parentName ? `السلام عليكم ورحمة الله وبركاته أستاذنا الفاضل ${st.parentName}،` : "السلام عليكم ورحمة الله وبركاته وليّ الأمر الفاضل،";
+    const greeting = "السلام عليكم ورحمة الله وبركاته،";
     const body = isTemp
-      ? `نحيّيكم أطيب تحية من حلقة *${bm.name}* (${bm.branch})، ونقدّر لكم ثقتكم وتعاونكم معنا.\nحرصاً على مصلحة ${gt.boyGirl} *${st.name}* وانتظام سير الحلقة، ونظراً لـ *${reasonPhrase}*، نودّ إعلامكم بكل ودّ وتقدير بتعليق دوام ${gt.student} مؤقتاً لحين تواصلكم الكريم مع إدارة الحلقة للاتفاق على خطة الالتزام القادمة بإذن الله.`
-      : `نحيّيكم أطيب تحية من حلقة *${bm.name}* (${bm.branch})، ونشكر لكم ثقتكم الغالية وتعاونكم معنا خلال الفترة الماضية.\nحرصاً على انضباط الحلقة وتحقيق أهدافها التربوية، ونظراً لـ *${reasonPhrase}*، نعتذر منكم بكل ودّ واحترام عن استمرار ${gt.boyGirl} *${st.name}* في الحلقة خلال هذه المرحلة، مع خالص دعواتنا ${gt.isFem ? "لها" : "له"} بالتوفيق والسداد والتمسّك بكتاب الله الكريم.\nوباب التواصل مع إدارة الصرح مفتوح دائماً.`;
+      ? `تهديكم إدارة حلقة *${bm.name}* (${bm.branch}) أطيب التحيات، شاكرين لكم ثقتكم وتعاونكم الدائم.\nحرصاً على مصلحة ${gt.boyGirl} *${st.name}* وانتظام سير الحلقة، ونظراً إلى *${reasonPhrase}*، تقرّر تعليق دوام ${gt.student} مؤقّتاً لحين تواصلكم مع إدارة الحلقة للاتفاق على خطة الالتزام والعودة بإذن الله.`
+      : `تهديكم إدارة حلقة *${bm.name}* (${bm.branch}) أطيب التحيات، شاكرين لكم حسن تعاونكم خلال الفترة الماضية.\nحرصاً على انضباط الحلقة وتحقيق أهدافها التربوية، ونظراً إلى *${reasonPhrase}*، نعتذر عن استمرار ${gt.boyGirl} *${st.name}* في الحلقة خلال هذه المرحلة، سائلين الله أن يبارك في ${gt.isFem ? "عمرها وعلمها" : "عمره وعلمه"} ويوفّق${gt.isFem ? "ها" : "ه"} للتمسّك بكتاب الله الكريم.\nوباب التواصل مع إدارة الصرح مفتوح دائماً.`;
     const extraLine = (_paCustomNote && _paCustomNote.trim() && _paDismissReasonKey !== "custom") ? `\n\nملاحظة: ${_paCustomNote.trim()}` : "";
     const fullTxt = `${greeting}\n\n${body}${extraLine}\n\nمع خالص التقدير والاحترام،\n${gt.teacher} ${bm.sheikh}`;
     const cleanPhone = toAsciiDigits(st.phone || "").replace(/[^0-9]/g, "");
@@ -42344,10 +42617,10 @@ function sendParentFollowupAlertWA(studentId, alertType, count) {
   if (!h || !st) return;
   const gt = getGenderTerms(h);
   const bm = getBrandMeta(h);
-  const greeting = st.parentName ? `السلام عليكم ورحمة الله وبركاته أستاذنا الفاضل ${st.parentName}،` : "السلام عليكم ورحمة الله وبركاته وليّ الأمر الكريم،";
+  const greeting = "السلام عليكم ورحمة الله وبركاته،";
   const body = alertType === "absent"
-    ? `نفتقد ${gt.boyGirl} *${st.name}* في حلقة *${bm.name}* (${bm.branch}) حيث ${gt.isFem ? "تغيّبت" : "تغيّب"} لـ *${count} جلسات متتالية*.\nنرجو الاطمئنان على ${gt.isFem ? "صحتها وأحوالها، وحثّها" : "صحته وأحواله، وحثّه"} على العودة للحلقة في الجلسة القادمة بإذن الله.`
-    : `نحيّيكم من حلقة *${bm.name}* (${bm.branch})، ونودّ التنسيق معكم بخصوص ${gt.boyGirl} *${st.name}* حيث تكرّرت ${gt.isFem ? "لديها" : "لديه"} *الإعادة في التسميع لـ ${count} جلسات متتالية*.\nنأمل متابعة التحضير والتكرار في المنزل يومياً لنرى ${gt.isFem ? "منها" : "منه"} التميّز والإتقان بإذن الله.`;
+    ? `تهديكم إدارة حلقة *${bm.name}* (${bm.branch}) أطيب التحيات، ونُعلمكم بأنّ ${gt.boyGirl} *${st.name}* قد ${gt.isFem ? "تغيّبت" : "تغيّب"} عن الحضور لـ *${count} جلسات متتالية*، الأمر الذي يؤثّر سلباً في انتظام الحفظ وثبات المحفوظ.\nنرجو التواصل معنا للاطمئنان ${gt.isFem ? "عليها" : "عليه"}، وحثّ${gt.isFem ? "ها" : "ه"} على المواظبة بدءاً من الجلسة القادمة بإذن الله.`
+    : `تهديكم إدارة حلقة *${bm.name}* (${bm.branch}) أطيب التحيات، ونُعلمكم بتكرار إعادة المقرّر لدى ${gt.boyGirl} *${st.name}* خلال *${count} جلسات متتالية*.\nنرجو تكثيف المتابعة المنزلية وتكرار الورد اليومي قبل موعد الحلقة، ليتحقّق ${gt.isFem ? "لها" : "له"} الثبات والإتقان بإذن الله.`;
   const fullTxt = `${greeting}\n\n${body}\n\nمع التقدير،\n${gt.teacher} ${bm.sheikh}`;
 
   const cleanPhone = toAsciiDigits(st.phone || "").replace(/[^0-9]/g, "");
@@ -42468,7 +42741,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v214";
+const TIBYAN_APP_VERSION = "v215";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -45091,11 +45364,35 @@ function startClassDayReminderWatcher() {
   }, 60000);
 }
 
-function buildClassDayStudentWaMessage(h = null, targetIso = null) {
+function getSavedClassDayWaTemplate(h, dow) {
+  if (!h || !h.customClassWaByDow || typeof h.customClassWaByDow !== "object") return "";
+  const val = h.customClassWaByDow[String(dow)];
+  return typeof val === "string" ? val : "";
+}
+
+function findNextISOForDow(baseIso, targetDow) {
+  const parts = String(baseIso || todayISO()).split("-").map(Number);
+  const d = (parts.length === 3 && parts[0] > 2000) ? new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0) : new Date();
+  for (let i = 0; i < 7; i++) {
+    const test = new Date(d.getTime() + i * 86400000);
+    if (test.getDay() === Number(targetDow)) {
+      return `${test.getFullYear()}-${String(test.getMonth() + 1).padStart(2, "0")}-${String(test.getDate()).padStart(2, "0")}`;
+    }
+  }
+  return baseIso || todayISO();
+}
+
+function buildClassDayStudentWaMessage(h = null, targetIso = null, forceDefault = false) {
   const hal = h || getActiveHalaqa();
   if (!hal) return "";
   const iso = targetIso || todayISO();
   const hj = getExactHijriInfo(iso);
+  if (!forceDefault) {
+    const saved = getSavedClassDayWaTemplate(hal, hj.dow);
+    if (saved.trim()) {
+      return saved.replace(/\{التاريخ\}/g, hj.formatted).replace(/\{اليوم\}/g, hj.dayName);
+    }
+  }
   const gt = getGenderTerms(hal);
   const bm = getBrandMeta(hal);
   const isRev = getHalaqaReviewDays(hal).includes(hj.dow);
@@ -45122,7 +45419,9 @@ function buildClassDayStudentWaMessage(h = null, targetIso = null) {
   return msg;
 }
 
-function openClassDayWaModal() {
+let _cdWaSelectedDow = null;
+
+function openClassDayWaModal(dowOverride = null) {
   const h = getActiveHalaqa();
   const body = document.getElementById("classDayWaBody");
   if (!body) return;
@@ -45131,17 +45430,41 @@ function openClassDayWaModal() {
     return;
   }
   const iso = todayISO();
-  const hj = getExactHijriInfo(iso);
+  const todayHj = getExactHijriInfo(iso);
+  const classDays = getHalaqaClassDays(h);
   const isTodayClass = isAllowedClassISO(iso, h);
-  const targetIso = isTodayClass ? iso : findNearestClassISO(iso, h);
+  const defaultIso = isTodayClass ? iso : findNearestClassISO(iso, h);
+  const defaultDow = getExactHijriInfo(defaultIso).dow;
+
+  const selDow = (dowOverride !== null && dowOverride !== undefined && !isNaN(Number(dowOverride)))
+    ? Number(dowOverride)
+    : defaultDow;
+  _cdWaSelectedDow = selDow;
+
+  const targetIso = selDow === todayHj.dow ? iso : findNextISOForDow(iso, selDow);
   const targetHj = getExactHijriInfo(targetIso);
-  const isRev = getHalaqaReviewDays(h).includes(targetHj.dow);
-  const msg = buildClassDayStudentWaMessage(h, targetIso);
+  const isRev = getHalaqaReviewDays(h).includes(selDow);
+  const savedRaw = getSavedClassDayWaTemplate(h, selDow);
+  const hasCustom = Boolean(savedRaw.trim());
+  const msg = hasCustom ? savedRaw : buildClassDayStudentWaMessage(h, targetIso, true);
+  const dayTabsList = classDays.includes(selDow) ? classDays : [selDow, ...classDays];
 
   body.innerHTML = `
+    <div style="font-size:11px; font-weight:800; color:var(--ink-500); margin-bottom:5px;">اختر يوم الدوام لتخصيص رسالته الدائمة:</div>
+    <div class="cd-day-tabs">
+      ${dayTabsList.map(d => {
+        const isSel = Number(d) === selDow;
+        const isSavedDay = Boolean(getSavedClassDayWaTemplate(h, d).trim());
+        return `<button type="button" class="cd-day-tab ${isSel ? 'on' : ''}" onclick="openClassDayWaModal(${d})">
+          ${isSavedDay ? '<span class="cd-day-dot" title="رسالة مخصّصة محفوظة"></span>' : ''}
+          <span>${escapeHtml(ARABIC_DAYS[d] || '')}</span>
+        </button>`;
+      }).join("")}
+    </div>
+
     <div class="panel-block" style="margin-bottom:9px; border-right:4px solid ${isRev ? '#caa642' : 'var(--green)'};">
       <div style="font-size:13px; font-weight:800; color:var(--ink-900); margin-bottom:3px;">
-        ${isTodayClass ? `📅 اليوم يوم دوام — ${targetHj.dayName}` : `📅 أقرب يوم دوام قادم — ${targetHj.dayName}`} (${escapeHtml(targetHj.formatted)})
+        ${selDow === todayHj.dow ? `📅 اليوم — ${targetHj.dayName}` : `📅 يوم ${targetHj.dayName} القادم`} (${escapeHtml(targetHj.formatted)})
       </div>
       <div style="font-size:11.5px; color:var(--ink-500);">
         حلقة <b>${escapeHtml(h.name)}</b> • ${isRev ? '📘 يوم مراجعة (صغرى وكبرى)' : '📖 يوم تسميع وحفظ'}
@@ -45149,40 +45472,93 @@ function openClassDayWaModal() {
     </div>
 
     <div class="field" style="margin-bottom:9px;">
-      <label style="font-size:12px;">⏰ موعد الحلقة المعتاد (اختياري — يُحفظ تلقائياً للرسائل القادمة)</label>
-      <input type="text" id="cdWaTimeInput" value="${escapeHtml(h.classTimeNote || '')}" placeholder="مثال: بعد صلاة العصر مباشرة / الساعة 4:00 عصراً" oninput="onClassDayWaTimeChange(this.value, '${targetIso}')">
+      <label style="font-size:12px;">⏰ موعد الحلقة المعتاد (يُستخدم في الرسالة الافتراضية)</label>
+      <input type="text" id="cdWaTimeInput" value="${escapeHtml(h.classTimeNote || '')}" placeholder="مثال: بعد صلاة العصر مباشرة / الساعة 4:00 عصراً" oninput="onClassDayWaTimeChange(this.value, '${targetIso}', ${selDow})">
     </div>
 
     <div class="field" style="margin-bottom:10px;">
-      <label style="font-size:12px;">💬 نص رسالة الواتساب للطلاب (يمكنك التعديل عليها قبل الإرسال):</label>
-      <textarea id="cdWaTextArea" rows="8" style="line-height:1.65; font-size:13px;">${escapeHtml(msg)}</textarea>
+      <div class="cd-wa-meta-row">
+        <label style="font-size:12px; margin:0;">💬 رسالة يوم ${escapeHtml(targetHj.dayName)}:</label>
+        <div style="display:inline-flex; align-items:center; gap:5px;">
+          <span id="cdWaSavedPill" class="cd-saved-pill ${hasCustom ? '' : 'is-def'}">${hasCustom ? `✓ محفوظة ليوم ${escapeHtml(targetHj.dayName)}` : 'النمط الافتراضي'}</span>
+          ${hasCustom ? `<button type="button" class="note-tpl-btn is-reset" onclick="resetClassDayWaTemplate(${selDow}, '${targetIso}')">↺ افتراضي</button>` : ''}
+        </div>
+      </div>
+      <textarea id="cdWaTextArea" rows="8" style="line-height:1.65; font-size:13px;" oninput="onClassDayWaTextChange(this.value, ${selDow})">${escapeHtml(msg)}</textarea>
+      <div style="font-size:10.5px; color:var(--ink-500); margin-top:4px; line-height:1.45;">
+        أي تعديل تكتبه هنا يُحفظ تلقائياً كرسالة دائمة ليوم <b>${escapeHtml(targetHj.dayName)}</b> ولن يتغيّر لاحقاً. (اختياري: اكتب <code>{التاريخ}</code> لتحديث التاريخ الهجري تلقائياً).
+      </div>
     </div>
 
     <div style="display:grid; grid-template-columns:1.35fr 1fr; gap:7px;">
-      <button type="button" class="btn btn-success" onclick="sendClassDayWaNow()">📲 إرسال عبر واتساب</button>
-      <button type="button" class="btn btn-primary" onclick="copyClassDayWaNow()">📋 نسخ الرسالة</button>
+      <button type="button" class="btn btn-success" onclick="sendClassDayWaNow('${targetIso}')">📲 إرسال عبر واتساب</button>
+      <button type="button" class="btn btn-primary" onclick="copyClassDayWaNow('${targetIso}')">📋 نسخ الرسالة</button>
     </div>
   `;
   openModal("classDayWaModal");
 }
 
-function onClassDayWaTimeChange(val, targetIso) {
+function onClassDayWaTextChange(val, dow) {
+  const h = getActiveHalaqa();
+  if (!h) return;
+  if (!h.customClassWaByDow || typeof h.customClassWaByDow !== "object") h.customClassWaByDow = {};
+  const txt = String(val || "");
+  const key = String(dow);
+  if (txt.trim()) {
+    h.customClassWaByDow[key] = txt;
+  } else {
+    delete h.customClassWaByDow[key];
+  }
+  saveStateDebounced();
+  const pill = document.getElementById("cdWaSavedPill");
+  if (pill) {
+    if (txt.trim()) {
+      pill.classList.remove("is-def");
+      pill.textContent = `✓ محفوظة ليوم ${ARABIC_DAYS[dow] || ''}`;
+    } else {
+      pill.classList.add("is-def");
+      pill.textContent = "النمط الافتراضي";
+    }
+  }
+}
+
+function resetClassDayWaTemplate(dow, targetIso) {
+  const h = getActiveHalaqa();
+  if (!h) return;
+  if (h.customClassWaByDow && typeof h.customClassWaByDow === "object") {
+    delete h.customClassWaByDow[String(dow)];
+  }
+  saveState();
+  openClassDayWaModal(dow);
+  showToast(`تمت استعادة الرسالة الافتراضية ليوم ${ARABIC_DAYS[dow] || ''} ↺`);
+}
+
+function onClassDayWaTimeChange(val, targetIso, dow) {
   const h = getActiveHalaqa();
   if (!h) return;
   h.classTimeNote = String(val || "").trim();
   saveStateDebounced();
+  const selDow = (dow !== undefined && dow !== null) ? Number(dow) : getExactHijriInfo(targetIso).dow;
+  if (getSavedClassDayWaTemplate(h, selDow).trim()) return;
   const ta = document.getElementById("cdWaTextArea");
-  if (ta) ta.value = buildClassDayStudentWaMessage(h, targetIso);
+  if (ta) ta.value = buildClassDayStudentWaMessage(h, targetIso, true);
 }
 
-function sendClassDayWaNow() {
-  const txt = (document.getElementById("cdWaTextArea")?.value || "").trim();
+function _resolveClassDayWaTextForSend(targetIso = null) {
+  const raw = (document.getElementById("cdWaTextArea")?.value || "").trim();
+  if (!raw) return "";
+  const hj = getExactHijriInfo(targetIso || todayISO());
+  return raw.replace(/\{التاريخ\}/g, hj.formatted).replace(/\{اليوم\}/g, hj.dayName);
+}
+
+function sendClassDayWaNow(targetIso = null) {
+  const txt = _resolveClassDayWaTextForSend(targetIso);
   if (!txt) return;
   window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, "_blank");
 }
 
-function copyClassDayWaNow() {
-  const txt = (document.getElementById("cdWaTextArea")?.value || "").trim();
+function copyClassDayWaNow(targetIso = null) {
+  const txt = _resolveClassDayWaTextForSend(targetIso);
   if (!txt) return;
   copyText(txt, "تم نسخ رسالة تذكير الطلاب للواتساب 💬");
 }
@@ -45420,20 +45796,17 @@ function openNotifCenterModal() {
     ${h ? `
     <div class="panel-block" style="margin-bottom:9px; border-right:4px solid #caa642;">
       <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:6px;">
-        <span style="font-weight:800; font-size:13px; color:var(--brand-slate);">⏰ تذكير أيام الدوام تلقائياً</span>
+        <span style="font-weight:800; font-size:13px; color:var(--brand-slate);">⏰ منبّه الهاتف للشيخ (أيام الدوام)</span>
         <span class="badge ${remOn ? 'b-green' : 'b-muted'}" style="font-size:10.5px;">${remOn ? (hasNativeAlarm ? 'منبّه بالخلفية ✓' : 'مفعّل ✓') : 'متوقف'}</span>
       </div>
       <div style="font-size:11.5px; color:var(--ink-700); margin-bottom:7px; line-height:1.55;">
-        يُرسل تذكيراً تلقائياً كل يوم دوام (<b>${escapeHtml(activeDaysTxt)}</b>) الساعة <b>${escapeHtml(formatReminderTimeArabic(remH, remM))}</b> لتبليغ الطلاب على الواتساب.
+        يرنّ تنبيه على هاتفك كل يوم دوام (<b>${escapeHtml(activeDaysTxt)}</b>) الساعة <b>${escapeHtml(formatReminderTimeArabic(remH, remM))}</b>.
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; align-items:center; margin-bottom:7px;">
-        <button type="button" class="btn ${remOn ? 'btn-success' : 'btn-outline'} btn-sm" onclick="toggleClassDayReminderPref()">${remOn ? '⏰ التذكير: مفعّل' : '⏰ التذكير: متوقف'}</button>
+        <button type="button" class="btn ${remOn ? 'btn-success' : 'btn-outline'} btn-sm" onclick="toggleClassDayReminderPref()">${remOn ? '⏰ المنبّه: مفعّل' : '⏰ المنبّه: متوقف'}</button>
         <input type="time" value="${timeVal}" onchange="updateClassDayReminderTime(this.value)" style="padding:5px 8px; border:1px solid var(--line-strong); border-radius:8px; font-weight:800; text-align:center; background:var(--white); color:var(--ink-900);">
       </div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
-        <button type="button" class="btn btn-primary btn-sm" onclick="closeModal('notifCenterModal'); openClassDayWaModal();">💬 رسالة الواتساب الآن</button>
-        <button type="button" class="btn btn-soft btn-sm" onclick="sendTestTibyanNotification()">🔔 تجربة إشعار</button>
-      </div>
+      <button type="button" class="btn btn-soft btn-sm" style="width:100%;" onclick="sendTestTibyanNotification()">🔔 تجربة إشعار مع صوت الآن</button>
     </div>
     ` : `<button type="button" class="btn btn-soft btn-sm" style="width:100%; margin-bottom:9px;" onclick="sendTestTibyanNotification()">✨ تجربة إشعار مع صوت الآن</button>`}
 
