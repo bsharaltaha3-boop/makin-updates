@@ -4888,7 +4888,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       </div>
       <button type="button" class="dr-ver-btn" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
         <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-refresh"/></svg><span>فحص تحديثات التطبيق</span></span>
-        <span class="badge b-blue" id="drawerAppVerBadge">v211</span>
+        <span class="badge b-blue" id="drawerAppVerBadge">v212</span>
       </button>
     </div>
   </aside>
@@ -6268,7 +6268,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     </div>
     <div class="exec-modal-body" id="quickGuideSupportBody"></div>
     <div class="exec-modal-footer">
-      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v211</span>
+      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v212</span>
       <button type="button" class="el-btn el-btn-navy el-btn-sm" style="min-width:90px;" onclick="closeModal('quickGuideSupportModal')">إغلاق</button>
     </div>
   </div>
@@ -20740,10 +20740,37 @@ function switchCurrentSessionType(newType) {
   if (newType === "saturday") prefillSaturdayReviews(false);
   else prefillDailyRecitation(false);
 
-  // Re-sync points for all students under the new session type
+  // v212: Ensure Absent & Present-No-Recite students have complete carried-over homework & clean fields after type switch!
+  const curMonthSw = getSessionReportMonth(s);
   (h.students || []).forEach(st => {
     const r = s.records?.[st.id];
-    if (r) r.points = computeRecordPoints(s, r, st);
+    if (!r) return;
+    const isAbsSw = Boolean(r.attendance && String(r.attendance || "").includes("غياب"));
+    const isNoRecSw = isPresentNoRecite(r.attendance);
+    if (isAbsSw || isNoRecSw) {
+      if (newType === "daily") {
+        // Clear any leftover daily review fields for absent/no-recite and mirror carried-over rec -> hw
+        r.dRevSurahId = ""; r.dRevFromAyah = ""; r.dRevToAyah = ""; r.dRevExtras = [];
+        r.dRevIsPages = false; r.dRevPageFrom = ""; r.dRevPageTo = ""; r.dRevSardJuzIds = []; r.dRevSardLabel = "";
+        r.dRevSabrJuz = ""; r.dRevAuto = false; r.manualDRev = false;
+        r.dRevFrom = ""; r.dRevTo = ""; r.dRevEval = ""; r.dRevPages = 0;
+        mirrorDailyRecToHomework(st, r);
+        if (isNoRecSw && !String(r.notes || "").trim()) {
+          r.notes = applyTajweedToNote("حضر ولم يُسمّع — يُرحّل نفس الواجب للجلسة القادمة.", r);
+        } else if (isAbsSw && !String(r.notes || "").trim()) {
+          r.notes = r.attendance === "غياب مبرر" ? "غياب مبرر." : "غياب غير مبرر، يُرجى الالتزام.";
+        }
+      } else if (newType === "saturday" && st.track !== "rashidi") {
+        if (!r.majFrom && !r.majSardLabel && !r.sabrJuz) {
+          const planSw = computeSmartMajorReviewForDate(h, s.date, st, curMonthSw);
+          if (planSw) applySmartMajorPlanToSatRecord(r, planSw);
+        }
+        if (r.majStartPage || r.majFrom || r.majStartSurahId || extractSardJuzIds(r.majSardJuzIds, r.majSardLabel, r.majFrom, r.majTo).length || r.sabrJuz) {
+          applyNextMajorReview(st, r, false);
+        }
+      }
+    }
+    r.points = computeRecordPoints(s, r, st);
   });
 
   saveState();
@@ -21612,6 +21639,44 @@ function clearStackedExtraSard(studentId) {
 }
 
 // ==================== AUTO-PREFILL ENGINES ====================
+function mirrorDailyRecToHomework(st, r) {
+  if (!st || !r) return false;
+  if (st.track === "rashidi") {
+    const rf = parseArabicNum(r.rashidiFrom, 0);
+    if (rf > 0) {
+      const rt = Math.max(rf, parseArabicNum(r.rashidiTo, rf));
+      r.hwRashidiFrom = rf;
+      r.hwRashidiTo = rt;
+      return true;
+    }
+    return false;
+  }
+  if (r.recIsSard && r.sardJuz) {
+    r.hwSardJuz = r.sardJuz;
+    r.hwSabrJuz = "";
+    r.hwSurahId = ""; r.hwEndSurahId = ""; r.hwFrom = ""; r.hwTo = ""; r.hwExtras = [];
+    return true;
+  }
+  if (r.recIsSabr && r.sabrJuz) {
+    r.hwSabrJuz = r.sabrJuz;
+    r.hwSardJuz = "";
+    r.hwSurahId = ""; r.hwEndSurahId = ""; r.hwFrom = ""; r.hwTo = ""; r.hwExtras = [];
+    return true;
+  }
+  const rs = getSegments(r, "rec");
+  if (rs.length) {
+    r.hwSabrJuz = "";
+    r.hwSardJuz = "";
+    r.hwSurahId = String(rs[0].surahId);
+    r.hwEndSurahId = "";
+    r.hwFrom = rs[0].from;
+    r.hwTo = rs[0].to;
+    r.hwExtras = rs.slice(1).map(x => ({ ...x }));
+    return true;
+  }
+  return false;
+}
+
 function prefillDailyRecitation(notify = true, forceRefresh = false) {
   const h = getActiveHalaqa(), cur = getCurrentSession();
   if (!cur || cur.type !== "daily") return;
@@ -21663,13 +21728,34 @@ function prefillDailyRecitation(notify = true, forceRefresh = false) {
       }
       return;
     }
-    if (curIsAbsent) return;
+    const curHasRecAssign = st.track === "rashidi"
+      ? Boolean(parseArabicNum(rec.rashidiFrom, 0) > 0)
+      : Boolean(getSegments(rec, "rec").length || (rec.recIsSabr && rec.sabrJuz) || (rec.recIsSard && rec.sardJuz));
+    const curHasHwAssign = st.track === "rashidi"
+      ? Boolean(parseArabicNum(rec.hwRashidiFrom, 0) > 0)
+      : Boolean(getSegments(rec, "hw").length || rec.hwSabrJuz || rec.hwSardJuz);
+
+    if (curIsAbsent) {
+      if (curHasRecAssign) {
+        if (!curHasHwAssign && mirrorDailyRecToHomework(st, rec)) filled++;
+        if (!forceRefresh) return;
+      }
+      // If student was marked absent BEFORE their daily assignment was filled (e.g. converted from Review Day),
+      // fall through to populate their carried-over assignment & mirror it to homework cleanly!
+    }
     if (st.track === "rashidi") {
-      if (prefillSingleRashidiStudent(h, cur, st, rec, forceRefresh)) filled++;
+      const didFillR = prefillSingleRashidiStudent(h, cur, st, rec, forceRefresh);
+      if (didFillR) filled++;
+      if ((curIsAbsent || curIsNoRec) && (!curHasHwAssign || didFillR)) {
+        mirrorDailyRecToHomework(st, rec);
+      }
       return;
     }
     // Preserve manual surah/ayah edits unless user explicitly pressed "تحديث وتعبئة واجبات التسميع"
-    if (rec.recSurahId && rec.manualRec && !forceRefresh) return;
+    if (rec.recSurahId && rec.manualRec && !forceRefresh) {
+      if ((curIsAbsent || curIsNoRec) && !curHasHwAssign && mirrorDailyRecToHomework(st, rec)) filled++;
+      return;
+    }
     if (forceRefresh) rec.manualRec = false;
 
     let found = false;
@@ -21798,7 +21884,7 @@ function prefillDailyRecitation(notify = true, forceRefresh = false) {
         }
       }
     }
-    if (!found && !rec.recSurahId && st.startSurahId && SURAH_MAP[Number(st.startSurahId)]) {
+    if (!found && !rec.recSurahId && !rec.recIsSabr && !rec.recIsSard && st.startSurahId && SURAH_MAP[Number(st.startSurahId)]) {
       const s0 = SURAH_MAP[Number(st.startSurahId)];
       const pace = st.pace || 0.5;
       const fA = Math.max(1, Math.min(s0.a, parseArabicNum(st.startFromAyah, 1)));
@@ -21808,6 +21894,9 @@ function prefillDailyRecitation(notify = true, forceRefresh = false) {
       rec.recTo = (rem <= targetA * 1.25) ? s0.a : Math.min(s0.a, fA + targetA - 1);
       rec.recPages = calcRangePages(rec.recSurahId, rec.recFrom, rec.recTo);
       filled++;
+    }
+    if (curIsAbsent || curIsNoRec) {
+      mirrorDailyRecToHomework(st, rec);
     }
   });
   saveState(true);
@@ -37631,10 +37720,11 @@ function prefillSingleRashidiStudent(h, cur, st, rec, forceRefresh = false) {
     const pr = ps.records?.[st.id];
     if (!pr) continue;
     const isAbs = Boolean(pr.attendance && String(pr.attendance || "").includes("غياب"));
+    const isNoRec = isPresentNoRecite(pr.attendance);
     const hasEv = Boolean(pr.recEval && String(pr.recEval).trim());
-    if (!isAbs && !hasEv) continue;
+    if (!isAbs && !isNoRec && !hasEv) continue;
 
-    if (isAbs || pr.recEval === "إعادة") {
+    if (isAbs || isNoRec || pr.recEval === "إعادة") {
       const f = parseArabicNum(pr.rashidiFrom, st.rashidiPage || 1);
       const t = parseArabicNum(pr.rashidiTo, f);
       rec.rashidiFrom = f;
@@ -42238,7 +42328,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v211";
+const TIBYAN_APP_VERSION = "v212";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
