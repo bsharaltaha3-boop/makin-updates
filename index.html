@@ -4888,7 +4888,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       </div>
       <button type="button" class="dr-ver-btn" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
         <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-refresh"/></svg><span>فحص تحديثات التطبيق</span></span>
-        <span class="badge b-blue" id="drawerAppVerBadge">v210</span>
+        <span class="badge b-blue" id="drawerAppVerBadge">v211</span>
       </button>
     </div>
   </aside>
@@ -6268,7 +6268,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     </div>
     <div class="exec-modal-body" id="quickGuideSupportBody"></div>
     <div class="exec-modal-footer">
-      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v210</span>
+      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v211</span>
       <button type="button" class="el-btn el-btn-navy el-btn-sm" style="min-width:90px;" onclick="closeModal('quickGuideSupportModal')">إغلاق</button>
     </div>
   </div>
@@ -7828,13 +7828,17 @@ function formatPointsBreakdownText(s, r, st) {
       }
     } else {
       if (r.recEval) {
-        const ppPts = computePerPageMemPoints(r);
-        if (ppPts !== null) {
-          const passedN = r.recPageEvals.filter(p => isPerPageItemGraded(p) && p.eval && p.eval !== "إعادة").length;
-          parts.push(`حفظ (${passedN}/${r.recPageEvals.length} ص): ${ppPts}`);
+        if (isRecordRecTathbit(s, st, r, "rec")) {
+          parts.push(`إعادة تثبيت (مراجعة): ${REV_POINTS[r.recEval] || 0}`);
         } else {
-          const pg = Number(r.recPages) || calcRecordRecPages(r) || Number(st?.pace || 0.5);
-          parts.push(`حفظ (${formatNum(pg)} ص): ${calcMemPointsForEval(r.recEval, pg)}`);
+          const ppPts = computePerPageMemPoints(r);
+          if (ppPts !== null) {
+            const passedN = r.recPageEvals.filter(p => isPerPageItemGraded(p) && p.eval && p.eval !== "إعادة").length;
+            parts.push(`حفظ (${passedN}/${r.recPageEvals.length} ص): ${ppPts}`);
+          } else {
+            const pg = Number(r.recPages) || calcRecordRecPages(r) || Number(st?.pace || 0.5);
+            parts.push(`حفظ (${formatNum(pg)} ص): ${calcMemPointsForEval(r.recEval, pg)}`);
+          }
         }
       }
       if (r.sabrJuz) {
@@ -7853,13 +7857,17 @@ function formatPointsBreakdownText(s, r, st) {
     if (hasMaj && !r.sabrJuz) parts.push(`كبرى: ${SAT_MAJ_POINTS[r.majEval] || 0}`);
     else if (r.sabrJuz) parts.push("سبر الجزء: 0");
     if (r.satRecEval && getSegments(r, "satRec").length) {
-      const sPpPts = computePerPageMemPoints(r, "satRecPageEvals");
-      if (sPpPts !== null) {
-        const sPassedN = r.satRecPageEvals.filter(p => isPerPageItemGraded(p) && p.eval && p.eval !== "إعادة").length;
-        parts.push(`تسميع جديد (${sPassedN}/${r.satRecPageEvals.length} ص): ${sPpPts}`);
+      if (isRecordRecTathbit(s, st, r, "satRec")) {
+        parts.push(`إعادة تثبيت (مراجعة): ${REV_POINTS[r.satRecEval] || 0}`);
       } else {
-        const sPg = Number(r.satRecPages) || calcSegmentsPages(getSegments(r, "satRec")) || Number(st?.pace || 0.5);
-        parts.push(`تسميع جديد (${formatNum(sPg)} ص): ${calcMemPointsForEval(r.satRecEval, sPg)}`);
+        const sPpPts = computePerPageMemPoints(r, "satRecPageEvals");
+        if (sPpPts !== null) {
+          const sPassedN = r.satRecPageEvals.filter(p => isPerPageItemGraded(p) && p.eval && p.eval !== "إعادة").length;
+          parts.push(`تسميع جديد (${sPassedN}/${r.satRecPageEvals.length} ص): ${sPpPts}`);
+        } else {
+          const sPg = Number(r.satRecPages) || calcSegmentsPages(getSegments(r, "satRec")) || Number(st?.pace || 0.5);
+          parts.push(`تسميع جديد (${formatNum(sPg)} ص): ${calcMemPointsForEval(r.satRecEval, sPg)}`);
+        }
       }
     }
     if (Array.isArray(r.extraSardJuzIds) && r.extraSardJuzIds.length && r.extraSardEval) {
@@ -8415,17 +8423,35 @@ function applyStModalTathbitStartSurah(silent = false) {
   if (!silent) showToast(`✓ تم ضبط البداية من أول ${getTathbitJuzCompactLabel(jId) || ('الجزء ' + jId)} (${SURAH_MAP[Number(pt.surahId)]?.n || ''})`);
 }
 
+let _stPreTathbitStartBackup = null;
 function toggleStModalTathbitMode() {
   const hid = document.getElementById("stTathbitModeInput");
   if (!hid) return;
   const nextOn = hid.value !== "1";
   hid.value = nextOn ? "1" : "0";
   if (nextOn) {
+    const startSel = document.getElementById("stStartSurahInput");
+    const ayahInp = document.getElementById("stStartAyahInput");
+    _stPreTathbitStartBackup = {
+      surahId: startSel?.value || "",
+      ayah: ayahInp?.value || "1"
+    };
     const sel = document.getElementById("stTathbitJuzSelect");
     const jId = Number(sel?.value || 30);
-    const curSid = Number(document.getElementById("stStartSurahInput")?.value || 0);
+    const curSid = Number(startSel?.value || 0);
     const curJuz = curSid && SURAH_MAP[curSid] ? getJuzAtPage(SURAH_MAP[curSid].p)?.id : 0;
     if (curJuz !== jId) applyStModalTathbitStartSurah(true);
+  } else if (_stPreTathbitStartBackup) {
+    const dir = document.getElementById("stDirectionInput")?.value || "desc";
+    const startSel = document.getElementById("stStartSurahInput");
+    const ayahInp = document.getElementById("stStartAyahInput");
+    if (startSel && _stPreTathbitStartBackup.surahId) {
+      startSel.innerHTML = surahOptionsHtml(_stPreTathbitStartBackup.surahId, "-- اختر السورة التي يبدأ بها --", dir);
+      startSel.value = _stPreTathbitStartBackup.surahId;
+      if (typeof syncAutoSelectTriggerLabel === "function") { try { syncAutoSelectTriggerLabel(startSel); } catch {} }
+    }
+    if (ayahInp) ayahInp.value = _stPreTathbitStartBackup.ayah || "1";
+    _stPreTathbitStartBackup = null;
   }
   syncStModalTathbitUI();
   updateStudentModalPreview();
@@ -13359,6 +13385,8 @@ function setPageDirectEval(studentId, kind, pageIdx, ev) {
 function setPerPageOverallOverride(studentId, kind, ev) {
   const h = getActiveHalaqa(), s = getCurrentSession();
   if (!h || !s) return;
+  const st = h.students.find(x => x.id === studentId);
+  if (!st) return;
   const r = getStudentRecord(s, studentId);
   const savedKindEval = kind === "min" ? r.minEval : (kind === "maj" ? r.majEval : (kind === "satRec" ? r.satRecEval : r.recEval));
   if (savedKindEval === ev) {
@@ -13366,6 +13394,18 @@ function setPerPageOverallOverride(studentId, kind, ev) {
     return;
   }
   captureUndoSnapshot(studentId);
+  const pages = getSyncedPageEvals(r, st, kind, h);
+  if (Array.isArray(pages) && pages.length >= 2) {
+    const anyGraded = pages.some(p => isPerPageItemGraded(p) && p.eval);
+    pages.forEach(p => {
+      if (!anyGraded || !isPerPageItemGraded(p) || !p.eval) {
+        p.eval = ev;
+        p.manualEval = ev;
+        p.touched = true;
+      }
+    });
+    r[getPageEvalKey(kind)] = pages;
+  }
   const ovKey = getPageOverallKey(kind);
   r[ovKey] = ev;
   applyPerPageAutoEval(studentId, kind, ev, false);
@@ -13374,8 +13414,20 @@ function setPerPageOverallOverride(studentId, kind, ev) {
 function computePerPageMemPoints(r, evalKey = "recPageEvals") {
   const arr = r ? r[evalKey] : null;
   if (!Array.isArray(arr) || arr.length < 2) return null;
+  const isSatR = evalKey === "satRecPageEvals";
+  const ovVal = isSatR ? (r.satRecOverallOverride || "") : (r.recOverallOverride || "");
+  const mainEv = isSatR ? (r.satRecEval || "") : (r.recEval || "");
+  // If teacher explicitly chose an Overall Grade override, calculate points directly from that override across all pages!
+  if (ovVal) {
+    if (ovVal === "إعادة") return 0;
+    return null;
+  }
   const passed = arr.filter(p => isPerPageItemGraded(p) && p.eval && p.eval !== "إعادة");
-  if (!passed.length) return 0;
+  if (!passed.length) {
+    const hasExplicitFail = arr.some(p => isPerPageItemGraded(p) && p.eval === "إعادة");
+    if (!hasExplicitFail && mainEv && mainEv !== "إعادة") return null;
+    return 0;
+  }
   const totalPassedPg = passed.reduce((a, p) => a + Math.max(0.05, Number(p.pages) || 0.5), 0);
   const weightedBase = passed.reduce((a, p) => a + (MEM_FULL_POINTS[p.eval] || 0) * Math.max(0.05, Number(p.pages) || 0.5), 0) / totalPassedPg;
   let factor = 1;
@@ -13565,6 +13617,17 @@ function applyPerPageAutoEval(studentId, kind, overrideOverallEv = null, trigger
   if (r.attendance === "لم يُسمّع" || r.attendance === "حضر ولم يُسمّع" || String(r.attendance || "").includes("غياب")) r.attendance = "حاضر";
   ensureRecordBonuses(r);
 
+  if (overrideOverallEv) {
+    const anyGradedNow = pages.some(p => isPerPageItemGraded(p) && p.eval);
+    pages.forEach(p => {
+      if (!anyGradedNow || !isPerPageItemGraded(p) || !p.eval) {
+        p.eval = overrideOverallEv;
+        p.manualEval = overrideOverallEv;
+        p.touched = true;
+      }
+    });
+    r[getPageEvalKey(kind)] = pages;
+  }
   const totalErrs = pages.reduce((a, p) => a + (Number(p.errors) || 0), 0);
   const totalAlrts = pages.reduce((a, p) => a + (Number(p.alerts) || 0), 0);
   const { overallEv: calcEv, passed, failed } = computePerPageOverallGrade(pages);
@@ -13586,10 +13649,10 @@ function applyPerPageAutoEval(studentId, kind, overrideOverallEv = null, trigger
     r.recAlerts = totalAlrts;
     r.recEval = overallEv;
     r.recTotalPages = actualTotalPg;
-    r.recPages = failed.length === 0 ? actualTotalPg : (passed.length > 0 ? Math.max(0.1, actualPassedPg) : actualTotalPg);
+    r.recPages = (failed.length === 0 || Boolean(savedManOv && overallEv !== "إعادة")) ? actualTotalPg : (passed.length > 0 ? Math.max(0.1, actualPassedPg) : actualTotalPg);
 
     const dir = st?.direction || h.defaultDir || "desc";
-    if (overallEv === "إعادة" || passed.length === 0) {
+    if (overallEv === "إعادة" || (passed.length === 0 && !overrideOverallEv && !savedManOv)) {
       if (segs.length) {
         r.hwSabrJuz = "";
         r.hwSurahId = segs[0].surahId; r.hwEndSurahId = "";
@@ -13658,7 +13721,10 @@ function applyPerPageAutoEval(studentId, kind, overrideOverallEv = null, trigger
     r.satRecAlerts = totalAlrts;
     r.satRecEval = overallEv;
     r.satRecTotalPages = actualTotalPg;
-    r.satRecPages = failed.length === 0 ? actualTotalPg : (passed.length > 0 ? Math.max(0.1, actualPassedPg) : actualTotalPg);
+    r.satRecPages = (failed.length === 0 || Boolean(savedManOv && overallEv !== "إعادة")) ? actualTotalPg : (passed.length > 0 ? Math.max(0.1, actualPassedPg) : actualTotalPg);
+    const _satPpTathbit = isRecordRecTathbit(s, st, r, "satRec");
+    r.satRecIsTathbit = _satPpTathbit;
+    r.satRecTathbitJuzId = _satPpTathbit ? getRecordTathbitJuzId(s, st, r, "satRec") : 0;
     syncSatAutoHwToNextDaily(h, s, st, r);
     if (isStudentFullyDone(s, st, r)) removeStudentFromQueue(s, studentId);
   }
@@ -18821,12 +18887,17 @@ function saveStudentModal() {
     let savedSt = null;
     const _curActiveS = getCurrentSession();
     const _curHijriM = getSessionReportMonth(_curActiveS) || getExactHijriInfo(todayISO()).monthLabel;
+    let _prevTathbitMode = false, _prevTathbitJuzId = 0, _prevTathbitMonth = "", _prevTathbitSinceDate = "";
     if (id) {
       savedSt = h.students.find(x => x.id === id);
       if (savedSt) {
-        const wasTathbitSame = Boolean(savedSt.tathbitMode && Number(savedSt.tathbitJuzId) === tathbitJuzId);
-        const tathbitMonth = tathbitMode ? (wasTathbitSame && savedSt.tathbitMonth ? savedSt.tathbitMonth : _curHijriM) : "";
-        const tathbitSinceDate = tathbitMode ? (wasTathbitSame && savedSt.tathbitSinceDate ? savedSt.tathbitSinceDate : (_curActiveS?.date || todayISO())) : "";
+        _prevTathbitMode = Boolean(savedSt.tathbitMode);
+        _prevTathbitJuzId = Number(savedSt.tathbitJuzId) || 0;
+        _prevTathbitMonth = savedSt.tathbitMonth || "";
+        _prevTathbitSinceDate = savedSt.tathbitSinceDate || "";
+        const wasTathbitSame = Boolean(_prevTathbitMode && _prevTathbitJuzId === tathbitJuzId);
+        const tathbitMonth = tathbitMode ? (wasTathbitSame && _prevTathbitMonth ? _prevTathbitMonth : _curHijriM) : "";
+        const tathbitSinceDate = tathbitMode ? (wasTathbitSame && _prevTathbitSinceDate ? _prevTathbitSinceDate : (_curActiveS?.date || todayISO())) : "";
         Object.assign(savedSt, { name, age, schoolGrade, parentName, bioNotes, track, rashidiPage, rashidiPace, direction, juzOrder, schedule, pace, revPace, minorLookbackWeeks, startSurahId, startFromAyah, revPage, revStartSurahId, revMode, memorizedJuz, extraMemJuzIds, phone, tathbitMode, tathbitJuzId, tathbitMonth, tathbitSinceDate });
       }
     }
@@ -18919,7 +18990,21 @@ function saveStudentModal() {
       }
     }
 
-    // v199: When Tathbit Mode is active -> remove that Juz from memorized list AND convert its current-month sessions from Hifz to Review + Review Points!
+    // v211: Tathbit Mode instant sync — Turning ON converts current-month matching Juz to Tathbit; Turning OFF (or changing Juz) IMMEDIATELY removes Tathbit flags & restores Hifz points!
+    const _clearTathbitOnSessionRec = (sx, rx) => {
+      let changed = false;
+      if (rx.recIsTathbit) {
+        rx.recIsTathbit = false;
+        rx.recTathbitJuzId = 0;
+        changed = true;
+      }
+      if (rx.satRecIsTathbit) {
+        rx.satRecIsTathbit = false;
+        rx.satRecTathbitJuzId = 0;
+        changed = true;
+      }
+      if (changed) rx.points = computeRecordPoints(sx, rx, savedSt);
+    };
     if (isStudentInTathbitMode(savedSt)) {
       const tjId = Number(savedSt.tathbitJuzId);
       if (Array.isArray(savedSt.extraMemJuzIds)) {
@@ -18927,9 +19012,15 @@ function saveStudentModal() {
       }
       const targetMonth = savedSt.tathbitMonth || _curHijriM;
       (h.sessions || []).forEach(sx => {
-        if (!sx || sx.noClass || getSessionReportMonth(sx) !== targetMonth) return;
+        if (!sx || sx.noClass) return;
+        const sM = getSessionReportMonth(sx);
         const rx = sx.records?.[savedSt.id];
         if (!rx) return;
+        // If teacher changed Tathbit Juz, clear old Juz's flags in current/prev month first
+        if (_prevTathbitMode && _prevTathbitJuzId && _prevTathbitJuzId !== tjId && (sM === targetMonth || sM === _prevTathbitMonth)) {
+          _clearTathbitOnSessionRec(sx, rx);
+        }
+        if (sM !== targetMonth) return;
         if (sx.type === "daily" && !rx.recIsSabr && !rx.recIsSard) {
           const rSegs = getSegments(rx, "rec");
           if (rSegs.length && areSegmentsInJuz(rSegs, tjId)) {
@@ -18945,6 +19036,19 @@ function saveStudentModal() {
             if (rx.satRecEval) rx.points = computeRecordPoints(sx, rx, savedSt);
           }
         }
+      });
+    } else {
+      // Tathbit Mode is OFF -> immediately strip any active-session / current-month / previous-tathbit-month stamps & restore normal Hifz points!
+      (h.sessions || []).forEach(sx => {
+        if (!sx || sx.noClass) return;
+        const rx = sx.records?.[savedSt.id];
+        if (!rx || (!rx.recIsTathbit && !rx.satRecIsTathbit)) return;
+        const sM = getSessionReportMonth(sx);
+        const isCurrentScope = (_curActiveS && sx.id === _curActiveS.id)
+          || sM === _curHijriM
+          || (_prevTathbitMonth && sM === _prevTathbitMonth)
+          || (_prevTathbitSinceDate && sx.date && sx.date >= _prevTathbitSinceDate);
+        if (isCurrentScope) _clearTathbitOnSessionRec(sx, rx);
       });
     }
 
@@ -19039,6 +19143,8 @@ function saveStudentModal() {
     renderHeader();
     if (typeof renderStudentsTab === "function") renderStudentsTab();
     if (typeof renderSessionPreservingScroll === "function") renderSessionPreservingScroll(true);
+    if (openCardId === savedSt.id && document.getElementById("studentEvalSheet")?.classList.contains("show") && typeof syncStudentEvalSheet === "function") syncStudentEvalSheet();
+    if (typeof renderDailyReport === "function") renderDailyReport();
     if (typeof renderMonthlyReport === "function") renderMonthlyReport();
     if (typeof renderStats === "function") renderStats();
     showToast(priorHasData ? `✓ تم حفظ خطة الطالب «${name}» ودمج رصيد الشهر بالتقرير` : `✓ تم حفظ خطة الطالب «${name}» بنجاح`);
@@ -20579,18 +20685,77 @@ function syncWeekOffsetToSession(s) {
 }
 
 function switchCurrentSessionType(newType) {
+  const h = getActiveHalaqa();
   const s = getCurrentSession();
-  if (!s || s.type === newType) return;
+  if (!h || !s || s.type === newType) return;
+  const prevType = s.type;
   s.type = newType;
+  let migratedSatRecCount = 0;
+
+  // v211: Converting Review Day (saturday) -> Recitation Day (daily):
+  // Migrate every student's Saturday extra new recitation (satRec) directly into the primary daily recitation (rec)!
+  if (prevType === "saturday" && newType === "daily") {
+    (h.students || []).forEach(st => {
+      if (st.track === "rashidi") return;
+      const r = s.records?.[st.id];
+      if (!r) return;
+      const satSegs = getSegments(r, "satRec");
+      if (satSegs.length) {
+        r.recIsSabr = false;
+        r.recIsSard = false;
+        r.sardJuz = "";
+        r.recSurahId = String(satSegs[0].surahId);
+        r.recFrom = satSegs[0].from;
+        r.recTo = satSegs[0].to;
+        r.recEndSurahId = "";
+        r.twoSurahs = false;
+        r.recExtras = satSegs.slice(1).map(x => ({ ...x }));
+        r.recPages = Number(r.satRecPages) || calcSegmentsPages(satSegs);
+        r.recTotalPages = Number(r.satRecTotalPages) || calcSegmentsPages(satSegs);
+        r.recEval = r.satRecEval || "";
+        r.recErrors = Math.max(0, Number(r.satRecErrors) || 0);
+        r.recAlerts = Math.max(0, Number(r.satRecAlerts) || 0);
+        r.recPageEvals = Array.isArray(r.satRecPageEvals) ? r.satRecPageEvals.map(p => ({ ...p })) : null;
+        r.recOverallOverride = r.satRecOverallOverride || "";
+        r.recPageMode = r.satRecPageMode || "";
+        r.recIsTathbit = r.satRecIsTathbit === true ? true : (r.satRecIsTathbit === false ? false : isRecordRecTathbit(s, st, r, "rec"));
+        r.recTathbitJuzId = r.recIsTathbit ? (Number(r.satRecTathbitJuzId) || getRecordTathbitJuzId(s, st, r, "rec")) : 0;
+        r.manualRec = true;
+        // Clear satRec fields so it is never double-counted in monthly totals or points
+        r.satRecSurahId = ""; r.satRecFrom = ""; r.satRecTo = ""; r.satRecExtras = [];
+        r.satRecPages = 0; r.satRecTotalPages = 0; r.satRecEval = "";
+        r.satRecErrors = 0; r.satRecAlerts = 0;
+        r.satRecPageEvals = null; r.satRecOverallOverride = ""; r.satRecPageMode = "";
+        r.satRecIsTathbit = false; r.satRecTathbitJuzId = 0;
+        if (r.recEval) {
+          const completedJuz = recomputeAutoDailyHomework(st, r, h);
+          r.notes = applyTajweedToNote(buildConciseRecNote(r.recEval, { completedJuz }), r);
+        }
+        migratedSatRecCount++;
+      }
+      r.points = computeRecordPoints(s, r, st);
+    });
+  }
+
   if (newType === "saturday") prefillSaturdayReviews(false);
   else prefillDailyRecitation(false);
+
+  // Re-sync points for all students under the new session type
+  (h.students || []).forEach(st => {
+    const r = s.records?.[st.id];
+    if (r) r.points = computeRecordPoints(s, r, st);
+  });
+
   saveState();
   populateSessionSelectors();
   renderSessionView();
   renderDailyReport();
+  if (typeof renderMonthlyReport === "function") renderMonthlyReport();
   showToast(newType === "saturday"
     ? "تم التحويل إلى: 📘 يوم مراجعة (صغرى وكبرى) — وتحديث التقرير والملفات"
-    : "تم التحويل إلى: 📖 يوم تسميع يومي — وتحديث التقرير والملفات");
+    : (migratedSatRecCount > 0
+      ? `تم التحويل إلى: 📖 يوم تسميع — وترحيل التسميع الجديد لـ ${migratedSatRecCount} طالب ✓`
+      : "تم التحويل إلى: 📖 يوم تسميع يومي — وتحديث التقرير والملفات"));
 }
 
 function selectModalSessionType(type) {
@@ -20818,7 +20983,49 @@ function createSessionCore(type, dayName, date, hijriDate, hijriMonth, autoPrefi
 }
 
 
-// ==================== MAKIN v159: REVIEW-DAY NEW RECITATION + MINOR-BASED MONDAY HOMEWORK + STACKED SARD ====================
+// ==================== MAKIN v159/v211: REVIEW-DAY NEW RECITATION + NO-REGRESSION HOMEWORK GUARD ====================
+function compareSegsProgressOnPath(segsA, segsB, st, h) {
+  if (!Array.isArray(segsA) || !segsA.length || !Array.isArray(segsB) || !segsB.length) return 0;
+  const a0 = segsA[0], b0 = segsB[0];
+  const sA = SURAH_MAP[Number(a0?.surahId)], sB = SURAH_MAP[Number(b0?.surahId)];
+  if (!sA || !sB) return 0;
+  const fA = Math.max(1, Math.min(sA.a, parseArabicNum(a0.from, 1)));
+  const fB = Math.max(1, Math.min(sB.a, parseArabicNum(b0.from, 1)));
+  const dir = st?.direction || h?.defaultDir || "desc";
+  const jo = getStudentJuzOrder(st, h);
+  const jA = (typeof getJuzForPlanSurahAyah === "function" ? getJuzForPlanSurahAyah(sA.id, fA) : getJuzAtPage(getPageForSurahAyah(sA.id, fA)))?.id || 30;
+  const jB = (typeof getJuzForPlanSurahAyah === "function" ? getJuzForPlanSurahAyah(sB.id, fB) : getJuzAtPage(getPageForSurahAyah(sB.id, fB)))?.id || 30;
+  if (jA !== jB) {
+    return jo === "juz_desc" ? (jB - jA) : (jA - jB);
+  }
+  if (sA.id !== sB.id) {
+    return dir === "desc" ? (sB.id - sA.id) : (sA.id - sB.id);
+  }
+  return fA - fB;
+}
+
+function getExpectedNextSegsFromDailyRecord(pr, st, h) {
+  if (!pr || !st || !h) return [];
+  if (pr.hwSardJuz || pr.hwSabrJuz) return [];
+  const isAbs = Boolean(pr.attendance && String(pr.attendance || "").includes("غياب"));
+  const isNoRec = isPresentNoRecite(pr.attendance);
+  const hwSegs = getSegments(pr, "hw");
+  const recSegs = getSegments(pr, "rec");
+  if (isAbs || isNoRec || pr.recEval === "إعادة") {
+    return hwSegs.length ? hwSegs.map(x => ({ ...x })) : recSegs.map(x => ({ ...x }));
+  }
+  if (hwSegs.length) return hwSegs.map(x => ({ ...x }));
+  if (recSegs.length && pr.recEval && !pr.recIsSabr && !pr.recIsSard) {
+    const dir = st.direction || h.defaultDir || "desc";
+    const pace = Number(st.pace) || 0.5;
+    const l = recSegs[recSegs.length - 1];
+    if (detectCompletedJuz([l], dir)) return [];
+    const nxt = computeNextHomework(l.surahId, l.from, l.to, "", dir, pace);
+    if (nxt?.hwSurahId) return [{ surahId: String(nxt.hwSurahId), from: nxt.hwFrom, to: nxt.hwTo }, ...(nxt.hwExtras || [])];
+  }
+  return [];
+}
+
 function computeHomeworkFromSatRecord(h, satSession, st, prSat, latestDailyRecord = null) {
   if (!h || !satSession || !st || !prSat || st.track === "rashidi") return null;
   const isAbs = Boolean(prSat.attendance && String(prSat.attendance || "").includes("غياب"));
@@ -20901,10 +21108,26 @@ function computeHomeworkFromSatRecord(h, satSession, st, prSat, latestDailyRecor
       }
       return { kind: "sard", juzName: compMinJuz.name, source: "satMin" };
     }
+    // v211 NO-REGRESSION GUARD: Never let Saturday Minor Review pull a student backwards past their authoritative previous daily homework (e.g. after a Wednesday holiday)!
+    if (latestDailyRecord) {
+      if (latestDailyRecord.hwSardJuz || latestDailyRecord.hwSabrJuz) return null;
+      const prevDailyAbsOrRep = Boolean(
+        (latestDailyRecord.attendance && String(latestDailyRecord.attendance || "").includes("غياب")) ||
+        isPresentNoRecite(latestDailyRecord.attendance) ||
+        latestDailyRecord.recEval === "إعادة"
+      );
+      if (prevDailyAbsOrRep) return null;
+    }
     const lastMin = minSegs[minSegs.length - 1];
     const nxtM = computeNextHomework(lastMin.surahId, lastMin.from, lastMin.to, "", dir, pace);
     if (nxtM?.hwSurahId) {
       const mSegs = [{ surahId: String(nxtM.hwSurahId), from: nxtM.hwFrom, to: nxtM.hwTo }, ...(nxtM.hwExtras || [])];
+      if (latestDailyRecord) {
+        const baseDailySegs = getExpectedNextSegsFromDailyRecord(latestDailyRecord, st, h);
+        if (baseDailySegs.length && compareSegsProgressOnPath(mSegs, baseDailySegs, st, h) < 0) {
+          return null;
+        }
+      }
       return { kind: "segs", segs: mSegs, source: "satMin" };
     }
   }
@@ -21045,6 +21268,23 @@ function computeDefaultSatRecSegments(h, s, st, r) {
   if (getStudentPendingSardSabrForSat(h, s, st, r)) return [];
   const dir = st.direction || h.defaultDir || "desc";
   const pace = Number(st.pace) || 0.5;
+
+  // v211: ALWAYS prioritize the latest authoritative daily session (skipping holidays & unevaluated ghost days) so homework NEVER regresses!
+  let dailySegs = [];
+  const prevDaily = (h.sessions || []).filter(x => x && x.type === "daily" && !x.noClass && x.date && x.date < s.date).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  for (const ps of prevDaily) {
+    const pr = ps.records?.[st.id];
+    if (!pr) continue;
+    const isAbs = Boolean(pr.attendance && String(pr.attendance || "").includes("غياب"));
+    const isNoRec = isPresentNoRecite(pr.attendance);
+    const hasEv = Boolean(pr.recEval && String(pr.recEval).trim());
+    if (!hasEv && !isAbs && !isNoRec && !pr.hwSardJuz && !pr.hwSabrJuz) continue;
+    if (pr.hwSardJuz || pr.hwSabrJuz) return [];
+    const candDaily = getExpectedNextSegsFromDailyRecord(pr, st, h);
+    if (candDaily.length) { dailySegs = candDaily; break; }
+  }
+
+  let minNextSegs = [];
   const minSegs = (!r?.minSkipped && !r?.minIsPages && !(Array.isArray(r?.minSardJuzIds) && r.minSardJuzIds.length))
     ? getSegments(r, "min") : [];
   if (minSegs.length) {
@@ -21052,28 +21292,16 @@ function computeDefaultSatRecSegments(h, s, st, r) {
     if (!detectCompletedJuz([lastM], dir)) {
       const nxtM = computeNextHomework(lastM.surahId, lastM.from, lastM.to, "", dir, pace);
       if (nxtM?.hwSurahId) {
-        return [{ surahId: String(nxtM.hwSurahId), from: nxtM.hwFrom, to: nxtM.hwTo }, ...(nxtM.hwExtras || [])];
+        minNextSegs = [{ surahId: String(nxtM.hwSurahId), from: nxtM.hwFrom, to: nxtM.hwTo }, ...(nxtM.hwExtras || [])];
       }
     }
   }
-  const prevDaily = (h.sessions || []).filter(x => x && x.type === "daily" && !x.noClass && x.date && x.date < s.date).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-  for (const ps of prevDaily) {
-    const pr = ps.records?.[st.id];
-    if (!pr) continue;
-    if (pr.hwSardJuz || pr.hwSabrJuz) return [];
-    const hwSegs = getSegments(pr, "hw");
-    if (hwSegs.length) return hwSegs.map(x => ({ ...x }));
-    const recSegs = getSegments(pr, "rec");
-    if (recSegs.length) {
-      if (pr.recEval && pr.recEval !== "إعادة") {
-        const l = recSegs[recSegs.length - 1];
-        if (detectCompletedJuz([l], dir)) return [];
-        const nxt = computeNextHomework(l.surahId, l.from, l.to, "", dir, pace);
-        if (nxt?.hwSurahId) return [{ surahId: String(nxt.hwSurahId), from: nxt.hwFrom, to: nxt.hwTo }, ...(nxt.hwExtras || [])];
-      }
-      return recSegs.map(x => ({ ...x }));
-    }
+
+  if (dailySegs.length && minNextSegs.length) {
+    return compareSegsProgressOnPath(minNextSegs, dailySegs, st, h) > 0 ? minNextSegs : dailySegs;
   }
+  if (dailySegs.length) return dailySegs;
+  if (minNextSegs.length) return minNextSegs;
   if (st.startSurahId && SURAH_MAP[Number(st.startSurahId)]) {
     const s0 = SURAH_MAP[Number(st.startSurahId)];
     const fA = Math.max(1, Math.min(s0.a, parseArabicNum(st.startFromAyah, 1)));
@@ -21203,9 +21431,26 @@ function setSatRecEval(studentId, ev, errCount = null) {
   r.satRecEval = ev;
   const segs = getSegments(r, "satRec");
   if (segs.length) r.satRecPages = calcSegmentsPages(segs);
+  if (shouldUsePerPageMode(r, st, "satRec", h)) {
+    const syncedSat = getSyncedPageEvals(r, st, "satRec", h);
+    if (syncedSat && syncedSat.length >= 2) {
+      const anySatGraded = syncedSat.some(p => isPerPageItemGraded(p) && p.eval);
+      syncedSat.forEach(p => {
+        if (!anySatGraded || !isPerPageItemGraded(p) || !p.eval) {
+          p.manualEval = ev;
+          p.eval = ev;
+          p.touched = true;
+        }
+      });
+      r.satRecPageEvals = syncedSat;
+      applyPerPageAutoEval(studentId, "satRec", ev, false);
+      showToast(`📖 التسميع الجديد (${st.name}): ${ev} — تم تحديث المحفوظ والواجب القادم ✓`, { undo: true });
+      return;
+    }
+  }
   const _satTathbit = isRecordRecTathbit(s, st, r, "satRec");
   r.satRecIsTathbit = _satTathbit;
-  if (_satTathbit) r.satRecTathbitJuzId = getRecordTathbitJuzId(s, st, r, "satRec");
+  r.satRecTathbitJuzId = _satTathbit ? getRecordTathbitJuzId(s, st, r, "satRec") : 0;
   r.points = computeRecordPoints(s, r, st);
   syncSatAutoHwToNextDaily(h, s, st, r);
   if (isStudentFullyDone(s, st, r)) removeStudentFromQueue(s, studentId);
@@ -25064,14 +25309,17 @@ function setRecEval(studentId, ev, errCount = null) {
   r.recEval = ev;
   // If per-page evaluations exist, adopt this button as the OVERALL grade while preserving repeated page(s) in notes!
   if (shouldUsePerPageMode(r, st, "rec", h)) {
-    if (!Array.isArray(r.recPageEvals) || r.recPageEvals.length < 2) {
-      const seeded = getSyncedPageEvals(r, st, "rec", h);
-      if (seeded && seeded.length >= 2) {
-        seeded.forEach(p => { p.manualEval = ev; p.eval = ev; p.touched = true; });
-        r.recPageEvals = seeded;
-      }
-    }
-    if (Array.isArray(r.recPageEvals) && r.recPageEvals.length >= 2) {
+    const synced = getSyncedPageEvals(r, st, "rec", h);
+    if (synced && synced.length >= 2) {
+      const anyGraded = synced.some(p => isPerPageItemGraded(p) && p.eval);
+      synced.forEach(p => {
+        if (!anyGraded || !isPerPageItemGraded(p) || !p.eval) {
+          p.manualEval = ev;
+          p.eval = ev;
+          p.touched = true;
+        }
+      });
+      r.recPageEvals = synced;
       applyPerPageAutoEval(studentId, "rec", ev, true);
       return;
     }
@@ -25151,7 +25399,7 @@ function setRecEval(studentId, ev, errCount = null) {
   // Case 2: Regular Memorization or Tathbit Recitation
   const _recTathbitNow = isRecordRecTathbit(s, st, r, "rec");
   r.recIsTathbit = _recTathbitNow;
-  if (_recTathbitNow) r.recTathbitJuzId = getRecordTathbitJuzId(s, st, r, "rec");
+  r.recTathbitJuzId = _recTathbitNow ? getRecordTathbitJuzId(s, st, r, "rec") : 0;
   if (segs.length) {
     completedJuz = recomputeAutoDailyHomework(st, r, h);
   }
@@ -41990,7 +42238,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v210";
+const TIBYAN_APP_VERSION = "v211";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
