@@ -3182,7 +3182,6 @@ table.t-lessons td.txt-right{text-align:right;font-weight:700}
 .mlr-add-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:7px}
 .mlr-manual-row{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:6px 8px;border:1px solid var(--line);border-right:3.5px solid #142a46;border-radius:9px;background:var(--bg);margin-bottom:5px;font-size:11.8px}
 [data-theme="dark"] .mlr-manual-row{border-right-color:#c8a14b}
-#notifCenterModal .exec-modal-box{max-width:500px!important}
 .hdr-btn.notif-muted{opacity:0.55}
 
 /* MAKIN v181: SHEIKH SABR (NO-SCORE), AUTO JUZ INFERENCE & STUDENT MODAL MONTHLY PLAN TAB */
@@ -3951,8 +3950,15 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
 .dr-hero-acc-l{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#eef4fb;min-width:0}
 .dr-hero-acc-l .mk-ico{width:14.5px;height:14.5px;color:#93c5fd;flex-shrink:0}
 .modern-drawer .drawer-scroll-body{flex:1;overflow-y:auto;padding:11px 12px 12px;-webkit-overflow-scrolling:touch}
-.dr-quick-dock-v203{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
-.dr-qtile-v203{border:1px solid var(--line);background:var(--white);color:var(--ink-900);border-radius:13px;padding:9px 3px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:0 1px 3px rgba(15,35,64,0.04);transition:transform 0.1s ease,border-color 0.14s ease}
+.dr-quick-dock-v203{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:12px}
+.dr-qtile-v203{border:1px solid var(--line);background:var(--white);color:var(--ink-900);border-radius:13px;padding:9px 10px;cursor:pointer;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;box-shadow:0 1px 3px rgba(15,35,64,0.04);transition:transform 0.1s ease,border-color 0.14s ease}
+.dr-qtile-v203 .dr-qtile-lbl{font-size:12px;font-weight:800;color:var(--ink-900)}
+/* MAKIN v217: UNIFIED NOTIFICATIONS HUB (3 TABS: PARENT ALERTS + CLASS REMINDER + PHONE ALARM) */
+#notifCenterModal .exec-modal-box{max-width:560px!important}
+.nc-pane{display:none}
+.nc-pane.active{display:block}
+.nc-tab-cnt{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:#dc2626;color:#ffffff;font-size:9.5px;font-weight:900;line-height:1;margin-right:2px}
+.exec-tab-btn.on .nc-tab-cnt{background:#f4d98d;color:#0e2038}
 .dr-qtile-v203:active{transform:scale(0.95);border-color:#1d4ed8}
 .dr-qtile-ico{width:32px;height:32px;border-radius:10px;background:#eef4fb;color:#143666;display:inline-flex;align-items:center;justify-content:center}
 [data-theme="dark"] .dr-qtile-ico{background:#1b2e47;color:#93c5fd}
@@ -4930,14 +4936,6 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
           <span class="dr-qtile-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-bar-chart"/></svg></span>
           <span class="dr-qtile-lbl" id="drawerStatsLbl">الإحصائيات</span>
         </button>
-        <button type="button" class="dr-qtile-v203" onclick="drawerNav('stats'); setStatsSubtab('plan');">
-          <span class="dr-qtile-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-target"/></svg></span>
-          <span class="dr-qtile-lbl">خطة الشهر</span>
-        </button>
-        <button type="button" class="dr-qtile-v203" onclick="closeRightDrawer(); openQuickIndivReport();">
-          <span class="dr-qtile-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-clipboard"/></svg></span>
-          <span class="dr-qtile-lbl">كشف فردي</span>
-        </button>
         <button type="button" class="dr-qtile-v203" onclick="closeRightDrawer(); openQuickCertificatePicker();">
           <span class="dr-qtile-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-award"/></svg></span>
           <span class="dr-qtile-lbl">شهادة</span>
@@ -4979,24 +4977,10 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
           </span>
           <span class="badge b-red" id="drawerSupMsgBadge" style="font-size:10px; display:none;"></span>
         </button>
-        <button type="button" class="drawer-item" onclick="closeRightDrawer(); openClassDayWaModal();">
-          <span class="drawer-item-l">
-            <span class="dr-ico-v203 teal"><svg class="mk-ico" aria-hidden="true"><use href="#ico-message"/></svg></span>
-            <span class="dr-item-txt"><b>رسالة تذكير الدوام (واتساب)</b><small>تخصيص وحفظ رسالة لكل يوم دوام</small></span>
-          </span>
-          <span class="drawer-chev">‹</span>
-        </button>
-        <button type="button" class="drawer-item" onclick="closeRightDrawer(); openParentAlertsModal();">
-          <span class="drawer-item-l">
-            <span class="dr-ico-v203 danger"><svg class="mk-ico" aria-hidden="true"><use href="#ico-alert"/></svg></span>
-            <span class="dr-item-txt"><b>إشعارات وتنبيهات الأهل</b><small>غياب، إعادة، تجويد، إيقاف واعتذار</small></span>
-          </span>
-          <span class="badge b-red" id="drawerParentAlertsBadge" style="font-size:10px; display:none;"></span>
-        </button>
-        <button type="button" class="drawer-item" onclick="closeRightDrawer(); openNotifCenterModal();">
+        <button type="button" class="drawer-item" onclick="closeRightDrawer(); openNotifCenterModal('alerts');">
           <span class="drawer-item-l">
             <span class="dr-ico-v203"><svg class="mk-ico" aria-hidden="true"><use href="#ico-bell"/></svg></span>
-            <span class="dr-item-txt"><b>الإشعارات ومنبّه الهاتف</b><small>منبّه الشيخ، الومضة، وسجل الإشعارات</small></span>
+            <span class="dr-item-txt"><b>الإشعارات</b><small>تنبيهات الأهل، تذكير الدوام، ومنبّه الهاتف</small></span>
           </span>
           <span class="badge b-slate" id="drawerNotifBadge" style="font-size:10px;">مفعّلة ✓</span>
         </button>
@@ -5034,7 +5018,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       </div>
       <button type="button" class="dr-ver-btn" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
         <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-refresh"/></svg><span>فحص تحديثات التطبيق</span></span>
-        <span class="badge b-blue" id="drawerAppVerBadge">v216</span>
+        <span class="badge b-blue" id="drawerAppVerBadge">v217</span>
       </button>
     </div>
   </aside>
@@ -5469,31 +5453,42 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
   </div>
 </div>
 
-<!-- ===== MODAL: NOTIFICATION CENTER & SOUND SETTINGS (v179 EXECUTIVE) ===== -->
-<div class="modal-backdrop exec-modal-backdrop" id="notifCenterModal" style="z-index:145;">
-  <div class="exec-modal-box">
+<!-- ===== MODAL: UNIFIED NOTIFICATIONS HUB (v217: PARENT ALERTS + CLASS REMINDER + PHONE ALARM) ===== -->
+<div class="modal-backdrop exec-modal-backdrop" id="notifCenterModal" style="z-index:152;" onclick="if(event.target===this) closeModal('notifCenterModal')">
+  <div class="exec-modal-box" style="max-width:560px;">
     <div class="exec-modal-hdr el-hdr-v166">
       <div class="es-handle" style="margin:0 auto 7px;"></div>
       <div class="exec-modal-hdr-row">
         <div style="min-width:0; flex:1;">
-          <h3>مركز الإشعارات والمنبّه</h3>
-          <div class="exec-modal-sub">إدارة التنبيهات، الصوت، ومنبّه أيام الدوام</div>
+          <h3 id="notifHubTitle">الإشعارات</h3>
+          <div class="exec-modal-sub" id="notifHubSub">تنبيهات الأهل • تذكير الدوام • منبّه الهاتف</div>
         </div>
         <button type="button" class="el-hdr-icon-btn" onclick="closeModal('notifCenterModal')" aria-label="إغلاق"><svg class="mk-ico" aria-hidden="true"><use href="#ico-x"/></svg></button>
       </div>
     </div>
-    <div id="notifCenterBody" class="exec-modal-body"></div>
-  </div>
-</div>
-
-<!-- ===== MODAL: CLASS-DAY WHATSAPP REMINDER FOR STUDENTS (v64) ===== -->
-<div class="modal-backdrop" id="classDayWaModal" style="z-index:146;">
-  <div class="modal-box" style="max-width:480px;">
-    <div class="modal-header">
-      <h3>💬 تذكير الطلاب بدوام اليوم</h3>
-      <button class="close-x" onclick="closeModal('classDayWaModal')">×</button>
+    <div class="exec-modal-tabs cols-3" id="notifHubTabsBar">
+      <button type="button" class="exec-tab-btn on" id="ncTabBtn_alerts" onclick="switchNotifHubTab('alerts')">
+        <svg class="mk-ico" aria-hidden="true"><use href="#ico-alert"/></svg><span>تنبيهات الأهل</span><span class="nc-tab-cnt" id="ncTabAlertsCnt" style="display:none;">0</span>
+      </button>
+      <button type="button" class="exec-tab-btn" id="ncTabBtn_reminder" onclick="switchNotifHubTab('reminder')">
+        <svg class="mk-ico" aria-hidden="true"><use href="#ico-message"/></svg><span>تذكير الدوام</span>
+      </button>
+      <button type="button" class="exec-tab-btn" id="ncTabBtn_phone" onclick="switchNotifHubTab('phone')">
+        <svg class="mk-ico" aria-hidden="true"><use href="#ico-bell"/></svg><span>المنبّه والهاتف</span>
+      </button>
     </div>
-    <div id="classDayWaBody"></div>
+    <div class="exec-modal-body">
+      <div class="nc-pane active" id="ncPane_alerts"><div id="parentAlertModalBody"></div></div>
+      <div class="nc-pane" id="ncPane_reminder"><div id="classDayWaBody"></div></div>
+      <div class="nc-pane" id="ncPane_phone"><div id="notifCenterBody"></div></div>
+    </div>
+    <div class="exec-modal-footer" id="notifHubAlertsFooter" style="display:none;">
+      <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('notifCenterModal')">إغلاق</button>
+      <div style="display:flex; gap:6px; flex:1; justify-content:flex-end;">
+        <button type="button" class="btn btn-soft btn-sm" onclick="downloadParentAlertImage()">🖼️ حفظ</button>
+        <button type="button" class="btn btn-success btn-sm" id="paShareWaBtn" style="flex:1;" onclick="shareParentAlertImageWA()">📲 إرسال البطاقة للأهل</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -6414,7 +6409,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     </div>
     <div class="exec-modal-body" id="quickGuideSupportBody"></div>
     <div class="exec-modal-footer">
-      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v216</span>
+      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v217</span>
       <button type="button" class="el-btn el-btn-navy el-btn-sm" style="min-width:90px;" onclick="closeModal('quickGuideSupportModal')">إغلاق</button>
     </div>
   </div>
@@ -6447,28 +6442,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
 </div>
 
 <!-- ===== MODAL: PARENT ALERTS STUDIO (3 CONSECUTIVE ABSENCES / 3 CONSECUTIVE REPEATS HD CARD — v133) ===== -->
-<div class="modal-backdrop exec-modal-backdrop" id="parentAlertModal" style="z-index:152;" onclick="if(event.target===this) closeModal('parentAlertModal')">
-  <div class="exec-modal-box" style="max-width:560px;">
-    <div class="exec-modal-hdr">
-      <div class="es-handle"></div>
-      <div class="exec-modal-hdr-row">
-        <div style="min-width:0; flex:1;">
-          <h3>📩 إشعارات وتنبيهات الأهل</h3>
-          <div class="exec-modal-sub">غياب • إعادة • تجويد • إيقاف واعتذار</div>
-        </div>
-        <button type="button" class="exec-modal-close" onclick="closeModal('parentAlertModal')" aria-label="إغلاق">×</button>
-      </div>
-    </div>
-    <div class="exec-modal-body" id="parentAlertModalBody"></div>
-    <div class="exec-modal-footer">
-      <button type="button" class="btn btn-outline btn-sm" onclick="closeModal('parentAlertModal')">إغلاق</button>
-      <div style="display:flex; gap:6px; flex:1; justify-content:flex-end;">
-        <button type="button" class="btn btn-soft btn-sm" onclick="downloadParentAlertImage()">🖼️ حفظ</button>
-        <button type="button" class="btn btn-success btn-sm" id="paShareWaBtn" style="flex:1;" onclick="shareParentAlertImageWA()">📲 إرسال البطاقة للأهل</button>
-      </div>
-    </div>
-  </div>
-</div>
+<!-- #parentAlertModal unified into #notifCenterModal in v217 -->
 
 <!-- ===== MODAL: STUDENT INDIVIDUAL PROFILE & PARENT WHATSAPP CARD ===== -->
 <div class="modal-backdrop" id="studentProfileModal">
@@ -16936,18 +16910,7 @@ function updateDrawerQuickStates() {
     const _hR = getActiveHalaqa();
     hrb.textContent = _hR?.majorRevSystem === "seniors" ? "الكبار" : "الصغار";
   }
-  const pab = document.getElementById("drawerParentAlertsBadge");
-  if (pab && typeof getUnseenParentAlertsCount === "function") {
-    const unseenPa = getUnseenParentAlertsCount();
-    if (unseenPa > 0) {
-      pab.style.display = "inline-flex";
-      pab.textContent = `${unseenPa} جديد`;
-      pab.className = "badge b-red";
-    } else {
-      pab.style.display = "none";
-      pab.textContent = "";
-    }
-  }
+  // Parent alerts count is unified into #drawerNotifBadge via updateNotifToggleUI()
   if (typeof updateEliteDrawerBadgeUI === "function") updateEliteDrawerBadgeUI();
 }
 
@@ -35641,6 +35604,9 @@ function captureModalNavMeta(id) {
     const active = ["basic", "path", "rev"].find(k => document.getElementById("stmTab_" + k)?.classList.contains("on"));
     return { stmTab: active || "basic" };
   }
+  if (id === "notifCenterModal") {
+    return { notifTab: typeof _activeNotifHubTab !== "undefined" ? _activeNotifHubTab : "alerts" };
+  }
   return null;
 }
 
@@ -35660,6 +35626,8 @@ function restoreModalById(id, meta) {
     openMonthlyPlanModal();
   } else if (id === "parentAlertModal") {
     openParentAlertsModal();
+  } else if (id === "notifCenterModal") {
+    openNotifCenterModal(meta?.notifTab || "alerts");
   } else if (id === "studentEvalSheet") {
     if (openCardId) { openModal("studentEvalSheet"); syncStudentEvalSheet(); }
   } else {
@@ -42257,29 +42225,44 @@ function markParentAlertsSeen(h, flaggedList) {
   try { localStorage.setItem(SEEN_PARENT_ALERTS_KEY, JSON.stringify(Array.from(seen).slice(-160))); } catch {}
 }
 
-function openParentAlertsModal(studentId = "", alertType = "") {
+function _prepareParentAlertsTabData(studentId = "", alertType = "", optsFresh = false) {
   const h = getActiveHalaqa(), s = getCurrentSession();
-  if (!h || !h.students?.length) { showToast("أضف طلاباً أولاً"); return; }
+  const body = document.getElementById("parentAlertModalBody");
+  const ftr = document.getElementById("notifHubAlertsFooter");
+  if (!h || !h.students?.length) {
+    if (body) {
+      body.innerHTML = `<div class="empty-state" style="padding:26px 14px;"><p>أضف طلاباً في الحلقة أولاً لإصدار بطاقات تنبيهات الأهل (غياب، إعادة، تجويد، إيقاف واعتذار).</p></div>`;
+    }
+    if (ftr) ftr.style.display = "none";
+    return false;
+  }
   const flagged = getFlaggedParentAlertsList(h, s);
   markParentAlertsSeen(h, flagged);
-  if (typeof updateDrawerQuickStates === "function") updateDrawerQuickStates();
+  if (typeof updateNotifToggleUI === "function") updateNotifToggleUI();
   const validType = (alertType === "repeat" || alertType === "absent" || alertType === "dismissal" || alertType === "tajweed") ? alertType : "";
   if (studentId && h.students.some(x => x.id === studentId)) {
     _paStudentId = studentId;
     _paAlertType = validType || (flagged.find(x => x.student.id === studentId)?.type || "absent");
   } else if (validType === "dismissal" || validType === "tajweed") {
-    _paStudentId = h.students[0].id;
+    _paStudentId = (_paStudentId && h.students.some(x => x.id === _paStudentId)) ? _paStudentId : h.students[0].id;
     _paAlertType = validType;
-  } else if (flagged.length) {
+  } else if (flagged.length && (!_paStudentId || !h.students.some(x => x.id === _paStudentId) || optsFresh)) {
     _paStudentId = flagged[0].student.id;
     _paAlertType = validType || flagged[0].type;
-  } else {
+  } else if (!_paStudentId || !h.students.some(x => x.id === _paStudentId)) {
     _paStudentId = h.students[0].id;
     _paAlertType = validType || "absent";
   }
   _paCustomNote = getSavedParentAlertNote(h, _paAlertType, _paDismissReasonKey);
   renderParentAlertsModal();
-  openModal("parentAlertModal");
+  if (ftr) ftr.style.display = "flex";
+  return true;
+}
+
+function openParentAlertsModal(studentId = "", alertType = "") {
+  const h = getActiveHalaqa();
+  if (!h || !h.students?.length) { showToast("أضف طلاباً أولاً"); return; }
+  openNotifCenterModal("alerts", { studentId, alertType });
 }
 
 function _getParentAlertNoteStoreKey(alertType, reasonKey) {
@@ -42612,7 +42595,7 @@ async function dismissAndRemoveStudentFromHalaqa(studentId) {
   h.students = h.students.filter(x => x.id !== studentId);
   if (openCardId === studentId) openCardId = null;
   saveState();
-  closeModal("parentAlertModal");
+  closeModal("notifCenterModal");
   renderHeader();
   renderStudentsTab();
   renderSessionView();
@@ -42846,7 +42829,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v216";
+const TIBYAN_APP_VERSION = "v217";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -45020,9 +45003,13 @@ function updateNotifToggleUI() {
   const badgeCls = fullSys ? "badge b-green" : (isOn ? "badge b-blue" : "badge b-muted");
 
   const unreadHist = (typeof getNotifHistory === "function") ? getNotifHistory().filter(x => x && !x.read).length : 0;
+  const unseenPa = (typeof getUnseenParentAlertsCount === "function") ? getUnseenParentAlertsCount() : 0;
   const dBadge = document.getElementById("drawerNotifBadge");
   if (dBadge) {
-    if (unreadHist > 0) {
+    if (unseenPa > 0) {
+      dBadge.textContent = `${unseenPa} تنبيه`;
+      dBadge.className = "badge b-red";
+    } else if (unreadHist > 0) {
       dBadge.textContent = `${unreadHist} جديد`;
       dBadge.className = "badge b-red";
     } else {
@@ -45600,7 +45587,10 @@ function openClassDayWaModal(dowOverride = null) {
       <button type="button" class="btn btn-primary" onclick="copyClassDayWaNow('${targetIso}')">📋 نسخ الرسالة</button>
     </div>
   `;
-  openModal("classDayWaModal");
+  if (typeof _syncNotifHubShell === "function") _syncNotifHubShell("reminder");
+  if (!document.getElementById("notifCenterModal")?.classList.contains("show")) {
+    openModal("notifCenterModal");
+  }
 }
 
 function onClassDayWaTextChange(val, dow) {
@@ -45852,7 +45842,59 @@ function pushNotifHistoryItem(item) {
   } catch {}
 }
 
-function openNotifCenterModal() {
+let _activeNotifHubTab = "alerts";
+
+function _isTeacherNotifHubCtx() {
+  const h = getActiveHalaqa();
+  if (!h) return false;
+  const supEl = document.getElementById("supervisorShell");
+  const ownEl = document.getElementById("ownerShell");
+  const inSup = supEl && supEl.style.display !== "none" && getComputedStyle(supEl).display !== "none";
+  const inOwn = ownEl && ownEl.style.display !== "none" && getComputedStyle(ownEl).display !== "none";
+  return !inSup && !inOwn;
+}
+
+function _syncNotifHubShell(tab) {
+  const isTeacher = _isTeacherNotifHubCtx();
+  const target = isTeacher ? (["alerts", "reminder", "phone"].includes(tab) ? tab : "alerts") : "phone";
+  _activeNotifHubTab = target;
+
+  const tabsBar = document.getElementById("notifHubTabsBar");
+  if (tabsBar) tabsBar.style.display = isTeacher ? "grid" : "none";
+
+  const subEl = document.getElementById("notifHubSub");
+  if (subEl) {
+    subEl.textContent = isTeacher
+      ? "تنبيهات الأهل • تذكير الدوام • منبّه الهاتف"
+      : "إدارة التنبيهات، الصوت، وسجل الإشعارات";
+  }
+
+  ["alerts", "reminder", "phone"].forEach(t => {
+    document.getElementById("ncTabBtn_" + t)?.classList.toggle("on", t === target);
+    document.getElementById("ncPane_" + t)?.classList.toggle("active", t === target);
+  });
+
+  const cntEl = document.getElementById("ncTabAlertsCnt");
+  if (cntEl) {
+    const h = getActiveHalaqa(), s = getCurrentSession();
+    const flaggedCnt = (isTeacher && h && typeof getFlaggedParentAlertsList === "function")
+      ? getFlaggedParentAlertsList(h, s).length : 0;
+    if (flaggedCnt > 0) {
+      cntEl.textContent = String(flaggedCnt);
+      cntEl.style.display = "inline-flex";
+    } else {
+      cntEl.style.display = "none";
+    }
+  }
+
+  const ftr = document.getElementById("notifHubAlertsFooter");
+  if (ftr) {
+    const h = getActiveHalaqa();
+    ftr.style.display = (target === "alerts" && isTeacher && h?.students?.length) ? "flex" : "none";
+  }
+}
+
+function _renderNotifPhonePane() {
   const body = document.getElementById("notifCenterBody");
   if (!body) return;
   const perm = getSystemNotifPermission();
@@ -45932,7 +45974,36 @@ function openNotifCenterModal() {
       `).join("") : `<div class="empty-state" style="padding:16px;"><p>لا توجد إشعارات بعد — اضغط «تجربة إشعار» بالأعلى.</p></div>`}
     </div>
   `;
-  openModal("notifCenterModal");
+}
+
+function switchNotifHubTab(tab, opts = {}) {
+  const isTeacher = _isTeacherNotifHubCtx();
+  const target = isTeacher ? (["alerts", "reminder", "phone"].includes(tab) ? tab : "alerts") : "phone";
+  _syncNotifHubShell(target);
+  if (target === "alerts") {
+    _prepareParentAlertsTabData(opts.studentId || "", opts.alertType || "", Boolean(opts.fresh));
+    _syncNotifHubShell("alerts");
+  } else if (target === "reminder") {
+    openClassDayWaModal(opts.dowOverride ?? null);
+  } else {
+    _renderNotifPhonePane();
+  }
+}
+
+function openNotifCenterModal(tab = "", opts = {}) {
+  const modalEl = document.getElementById("notifCenterModal");
+  const isAlreadyOpen = Boolean(modalEl?.classList.contains("show"));
+  const isTeacher = _isTeacherNotifHubCtx();
+  let targetTab = tab;
+  if (!targetTab) {
+    if (!isTeacher) targetTab = "phone";
+    else if (isAlreadyOpen) targetTab = _activeNotifHubTab || "phone";
+    else targetTab = "alerts";
+  }
+  if (!isAlreadyOpen) {
+    openModal("notifCenterModal");
+  }
+  switchNotifHubTab(targetTab, { ...opts, fresh: !isAlreadyOpen && !opts.studentId });
 }
 
 function toggleIkhlasOnOpen() {
