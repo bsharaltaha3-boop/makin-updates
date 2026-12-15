@@ -1027,7 +1027,7 @@ html{scroll-behavior:auto}
 .smo-line-val.is-reason{font-size:20.5px!important;padding-bottom:6px!important;min-height:31px!important}
 .smo-val-txt{position:relative;z-index:2;display:inline-block;line-height:1.18;top:0}
 .smo-line-val.is-name .smo-val-txt{top:0}
-.smo-dot-rule{position:absolute;left:0;right:0;bottom:6.5px;height:0;border-bottom:2px dotted #7890a8;pointer-events:none;z-index:1}
+.smo-dot-rule{position:absolute;left:0;right:0;bottom:1.5px;height:0;border-bottom:2px dotted #7890a8;pointer-events:none;z-index:1}
 .smo-custom-reason-lined{font-size:20.5px;font-weight:700;color:#183c66;line-height:2.05;text-align:center;padding:0 6px}
 .smo-custom-reason-lined span{border-bottom:2px dotted #7890a8;padding-bottom:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .smo-footer{align-items:flex-end!important}
@@ -1035,7 +1035,7 @@ html{scroll-behavior:auto}
 .smo-f-lbl{color:#203354;font-weight:700;display:inline-block;line-height:1.18;padding-bottom:5px}
 .smo-f-val{position:relative;display:inline-flex;align-items:flex-end;justify-content:center;min-width:118px;padding:0 8px 5px;color:#183c66;font-weight:800;line-height:1.18}
 .smo-f-val .smo-val-txt{top:0;line-height:1.18}
-.smo-f-val .smo-dot-rule{bottom:6.5px;border-bottom-width:1.6px}
+.smo-f-val .smo-dot-rule{bottom:2.5px;border-bottom-width:1.6px}
 #hdExportStage.is-cert-stage .smo-body{padding:6px 34px 11px 48px!important;gap:20px!important}
 #hdExportStage.is-cert-stage .smo-line{font-size:30.8px!important;gap:14px!important;line-height:1.18!important;align-items:flex-end!important}
 #hdExportStage.is-cert-stage .smo-line-lbl{line-height:1.18!important;padding-bottom:7.5px!important}
@@ -1044,14 +1044,14 @@ html{scroll-behavior:auto}
 #hdExportStage.is-cert-stage .smo-line-val.is-reason{font-size:28.7px!important;padding-bottom:8.5px!important;min-height:44px!important}
 #hdExportStage.is-cert-stage .smo-val-txt{top:0!important;line-height:1.18!important}
 #hdExportStage.is-cert-stage .smo-line-val.is-name .smo-val-txt{top:0!important}
-#hdExportStage.is-cert-stage .smo-dot-rule{bottom:9px!important;border-bottom-width:2.8px!important}
+#hdExportStage.is-cert-stage .smo-dot-rule{bottom:2px!important;border-bottom-width:2.8px!important}
 #hdExportStage.is-cert-stage .smo-custom-reason-lined{font-size:28.7px!important;line-height:2.05!important}
 #hdExportStage.is-cert-stage .smo-footer{align-items:flex-end!important}
 #hdExportStage.is-cert-stage .smo-foot-l{line-height:1.18!important;padding-bottom:7px!important}
 #hdExportStage.is-cert-stage .smo-f-lbl{line-height:1.18!important;padding-bottom:7px!important}
 #hdExportStage.is-cert-stage .smo-f-val{min-width:165px!important;padding:0 11px 7px!important;line-height:1.18!important}
 #hdExportStage.is-cert-stage .smo-f-val .smo-val-txt{top:0!important;line-height:1.18!important}
-#hdExportStage.is-cert-stage .smo-f-val .smo-dot-rule{bottom:9px!important;border-bottom-width:2.2px!important}
+#hdExportStage.is-cert-stage .smo-f-val .smo-dot-rule{bottom:3.5px!important;border-bottom-width:2.2px!important}
 .app-header{background:#142a46;border-bottom:2px solid #c8a14b;box-shadow:0 2px 14px rgba(16,36,62,0.16)}
 [data-theme="dark"] .app-header{background:#0f2036;border-bottom-color:rgba(200,161,75,0.55)}
 .right-drawer.modern-drawer{width:292px;max-width:86vw;border-radius:22px 0 0 22px;background:var(--bg);border-left:none;box-shadow:-12px 0 38px rgba(10,24,42,0.28);overflow:hidden}
@@ -5063,7 +5063,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       </div>
       <button type="button" class="dr-ver-btn" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
         <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-refresh"/></svg><span>فحص تحديثات التطبيق</span></span>
-        <span class="badge b-blue" id="drawerAppVerBadge">v222</span>
+        <span class="badge b-blue" id="drawerAppVerBadge">v223</span>
       </button>
     </div>
   </aside>
@@ -6454,7 +6454,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     </div>
     <div class="exec-modal-body" id="quickGuideSupportBody"></div>
     <div class="exec-modal-footer">
-      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v222</span>
+      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v223</span>
       <button type="button" class="el-btn el-btn-navy el-btn-sm" style="min-width:90px;" onclick="closeModal('quickGuideSupportModal')">إغلاق</button>
     </div>
   </div>
@@ -43326,7 +43326,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v222";
+const TIBYAN_APP_VERSION = "v223";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -50833,4 +50833,4 @@ window.addEventListener("DOMContentLoaded", initApp);
 
 <!-- Makin App v188 -->
 </html>
-<!-- MAKIN v222 READY -->
+<!-- MAKIN v223 READY -->
