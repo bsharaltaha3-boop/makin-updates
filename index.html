@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&amp;family=Aref+Ruqaa:wght@700&amp;family=Cairo:wght@600;700;800;900&amp;family=El+Messiri:wght@700&amp;family=Rakkas&amp;family=Reem+Kufi:wght@700&amp;family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&amp;family=Aref+Ruqaa:wght@700&amp;family=Cairo:wght@600;700;800;900&amp;family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script>
@@ -429,7 +429,7 @@ table.t-monthly tfoot tr.tm-summary-sub td{background:#e7e4d9;color:#000000!impo
 @keyframes syncPulse{0%, 100% { opacity: 1; } 50% { opacity: 0.35; }}
 .cert-preview-scroll{overflow:hidden;display:flex;justify-content:center;align-items:flex-start}
 .cert-scale-host{position:relative;overflow:hidden;width:100%}
-.cert-paper,.cert-paper *:not(.smo-title){letter-spacing:0!important;font-kerning:none;box-sizing:border-box}
+.cert-paper,.cert-paper *{letter-spacing:0!important;font-kerning:none;box-sizing:border-box}
 .cert-paper{width:1000px;min-width:1000px;height:707px;background:#ffffff;color:#1a242c;padding:24px;font-family:'Tajawal','MakinFallbackUI',Arial,sans-serif;display:flex;flex-direction:column}
 #hdExportStage.is-cert-stage{background:#ffffff!important}
 #hdExportStage.is-cert-stage .cert-paper{width:1400px!important;min-width:1400px!important;height:990px!important;padding:32px!important}
@@ -817,14 +817,8 @@ table.t-indiv td.txt-right{text-align:right}
 .smo-logo-col{width:215px;display:flex;justify-content:flex-start;align-items:flex-start;padding-top:8px;flex-shrink:0}
 .smo-logo-col img{height:66px;width:auto;max-width:205px;object-fit:contain;display:block}
 .smo-title-col{flex:1;text-align:center;padding-top:42px}
-.smo-title{font-family:'Aref Ruqaa','MakinFallbackTitle','Tajawal','MakinFallbackUI',serif;font-size:64px;font-weight:700;color:#203354;line-height:1.28;box-sizing:border-box;letter-spacing:0!important;font-kerning:normal!important;font-variant-ligatures:common-ligatures contextual!important;font-feature-settings:"kern" 1,"liga" 1,"calt" 1,"mark" 1,"mkmk" 1!important;-webkit-font-feature-settings:"kern" 1,"liga" 1,"calt" 1,"mark" 1,"mkmk" 1!important;font-synthesis:none!important}
-.smo-title.cfont-rakkas{font-family:'Rakkas','Aref Ruqaa','MakinFallbackTitle','Tajawal',serif;font-size:62px;font-weight:400;line-height:1.28}
-.smo-title.cfont-messiri{font-family:'El Messiri','Cairo','Tajawal','MakinFallbackUI',sans-serif;font-size:54px;font-weight:700;line-height:1.34;padding-top:4px}
-.smo-title.cfont-kufi{font-family:'Reem Kufi','Cairo','Tajawal','MakinFallbackUI',sans-serif;font-size:54px;font-weight:700;line-height:1.34;padding-top:4px}
-.cert-font-picker-v225{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:8px}
-.cert-fp-btn{border:1.5px solid var(--line-strong);background:var(--bg);color:var(--ink-900);border-radius:9px;padding:6px 3px;font-size:12.5px;font-weight:700;cursor:pointer;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:all 0.14s ease}
-.cert-fp-btn.on{background:#142a46;border-color:#142a46;color:#ffffff;box-shadow:0 2px 7px rgba(20,42,70,0.22)}
-[data-theme="dark"] .cert-fp-btn.on{background:#c8a14b;border-color:#c8a14b;color:#0f233c}
+.smo-title{font-family:'Aref Ruqaa','MakinFallbackTitle','Tajawal','MakinFallbackUI',serif;font-size:64px;font-weight:700;color:#203354;line-height:1.28;box-sizing:border-box;letter-spacing:0!important;font-kerning:none!important;font-feature-settings:"kern" 0!important;-webkit-font-feature-settings:"kern" 0!important;font-synthesis:none!important}
+.smo-t-iso{display:inline-block}
 .smo-serial-col{width:210px;text-align:left;padding-top:44px;padding-left:24px;flex-shrink:0}
 .smo-serial{font-size:18px;font-weight:700;color:#203354;white-space:nowrap}
 .smo-body{flex:1;display:flex;flex-direction:column;justify-content:center}
@@ -842,10 +836,7 @@ table.t-indiv td.txt-right{text-align:right}
 #hdExportStage.is-cert-stage .smo-logo-col{width:300px!important;padding-top:11px!important}
 #hdExportStage.is-cert-stage .smo-logo-col img{height:92px!important;width:auto!important;max-width:286px!important}
 #hdExportStage.is-cert-stage .smo-title-col{padding-top:58px!important}
-#hdExportStage.is-cert-stage .smo-title{font-family:'Aref Ruqaa','MakinFallbackTitle','Tajawal','MakinFallbackUI',serif!important;font-size:90px!important;font-weight:700!important;line-height:1.28!important;font-kerning:normal!important;font-variant-ligatures:common-ligatures contextual!important;font-feature-settings:"kern" 1,"liga" 1,"calt" 1,"mark" 1,"mkmk" 1!important;-webkit-font-feature-settings:"kern" 1,"liga" 1,"calt" 1,"mark" 1,"mkmk" 1!important;font-synthesis:none!important}
-#hdExportStage.is-cert-stage .smo-title.cfont-rakkas{font-family:'Rakkas','Aref Ruqaa','MakinFallbackTitle','Tajawal',serif!important;font-size:86px!important;font-weight:400!important;line-height:1.28!important}
-#hdExportStage.is-cert-stage .smo-title.cfont-messiri{font-family:'El Messiri','Cairo','Tajawal','MakinFallbackUI',sans-serif!important;font-size:76px!important;font-weight:700!important;line-height:1.34!important;padding-top:6px!important}
-#hdExportStage.is-cert-stage .smo-title.cfont-kufi{font-family:'Reem Kufi','Cairo','Tajawal','MakinFallbackUI',sans-serif!important;font-size:76px!important;font-weight:700!important;line-height:1.34!important;padding-top:6px!important}
+#hdExportStage.is-cert-stage .smo-title{font-family:'Aref Ruqaa','MakinFallbackTitle','Tajawal','MakinFallbackUI',serif!important;font-size:90px!important;font-weight:700!important;line-height:1.28!important;font-kerning:none!important;font-feature-settings:"kern" 0!important;-webkit-font-feature-settings:"kern" 0!important;font-synthesis:none!important}
 #hdExportStage.is-cert-stage .smo-serial-col{width:294px!important;padding-top:62px!important;padding-left:34px!important}
 #hdExportStage.is-cert-stage .smo-serial{font-size:25px!important}
 #hdExportStage.is-cert-stage .smo-line-val{border-bottom-width:2.5px!important}
@@ -1034,7 +1025,7 @@ html{scroll-behavior:auto}
 .smo-line-lbl{line-height:1.18!important;padding-bottom:5.5px!important}
 .smo-line-val{position:relative!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;border-bottom:none!important;padding:0 12px 3.2px!important;min-height:32px!important;line-height:1.18!important;font-size:24px!important}
 .smo-line-val.is-name{font-size:28px!important;padding-bottom:1.8px!important;min-height:36px!important;color:#12345a!important}
-.smo-line-val.is-reason{font-size:20.5px!important;padding-bottom:3.5px!important;min-height:31px!important}
+.smo-line-val.is-reason{font-size:20.5px!important;padding-bottom:4.8px!important;min-height:31px!important}
 .smo-val-txt{position:relative;z-index:2;display:inline-block;line-height:1.18;top:0}
 .smo-line-val.is-name .smo-val-txt{top:0}
 .smo-dot-rule{position:absolute;left:0;right:0;bottom:4.2px;height:0;border-bottom:2px dotted #7890a8;pointer-events:none;z-index:1}
@@ -1051,7 +1042,7 @@ html{scroll-behavior:auto}
 #hdExportStage.is-cert-stage .smo-line-lbl{line-height:1.18!important;padding-bottom:7.5px!important}
 #hdExportStage.is-cert-stage .smo-line-val{font-size:33.6px!important;padding:0 17px 4.5px!important;min-height:45px!important;line-height:1.18!important;border-bottom:none!important}
 #hdExportStage.is-cert-stage .smo-line-val.is-name{font-size:39.2px!important;padding-bottom:2.5px!important;min-height:50px!important}
-#hdExportStage.is-cert-stage .smo-line-val.is-reason{font-size:28.7px!important;padding-bottom:5px!important;min-height:44px!important}
+#hdExportStage.is-cert-stage .smo-line-val.is-reason{font-size:28.7px!important;padding-bottom:6.8px!important;min-height:44px!important}
 #hdExportStage.is-cert-stage .smo-val-txt{top:0!important;line-height:1.18!important}
 #hdExportStage.is-cert-stage .smo-line-val.is-name .smo-val-txt{top:0!important}
 #hdExportStage.is-cert-stage .smo-dot-rule{bottom:5.8px!important;border-bottom-width:2.8px!important}
@@ -2156,7 +2147,7 @@ table.t-daily{table-layout:fixed}
 .th-off-pill>span:last-child{white-space:nowrap;flex-shrink:0}
 .th-meter-top>span:first-child{min-width:0;flex:1}
 .th-meter-top>span:last-child{white-space:nowrap;flex-shrink:0;direction:ltr;unicode-bidi:isolate}
-#hdExportStage,#hdExportStage *:not(.smo-title){letter-spacing:0!important;font-kerning:none!important;font-variant-ligatures:normal!important;font-feature-settings:"kern" 0!important;-webkit-font-feature-settings:"kern" 0!important}
+#hdExportStage,#hdExportStage *{letter-spacing:0!important;font-kerning:none!important;font-variant-ligatures:normal!important;font-feature-settings:"kern" 0!important;-webkit-font-feature-settings:"kern" 0!important}
 #hdExportStage:not(.is-cert-stage):not(.is-poster-stage):not(.is-card-stage),#hdExportStage:not(.is-cert-stage):not(.is-poster-stage):not(.is-card-stage) *{word-spacing:0.12em!important}
 #hdExportStage.is-cert-stage,#hdExportStage.is-cert-stage *,#hdExportStage.is-poster-stage,#hdExportStage.is-poster-stage *,#hdExportStage.is-card-stage,#hdExportStage.is-card-stage *{word-spacing:normal!important}
 #hdExportStage.is-card-stage{padding:0!important;background:#ffffff!important}
@@ -5073,7 +5064,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       </div>
       <button type="button" class="dr-ver-btn" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
         <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-refresh"/></svg><span>فحص تحديثات التطبيق</span></span>
-        <span class="badge b-blue" id="drawerAppVerBadge">v225</span>
+        <span class="badge b-blue" id="drawerAppVerBadge">v226</span>
       </button>
     </div>
   </aside>
@@ -6464,7 +6455,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     </div>
     <div class="exec-modal-body" id="quickGuideSupportBody"></div>
     <div class="exec-modal-footer">
-      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v225</span>
+      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v226</span>
       <button type="button" class="el-btn el-btn-navy el-btn-sm" style="min-width:90px;" onclick="closeModal('quickGuideSupportModal')">إغلاق</button>
     </div>
   </div>
@@ -6824,17 +6815,6 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       <div class="field" id="certTitleWrap">
         <label>عنوان الشهادة</label>
         <input type="text" id="certTitleInput" value="شهادة حِفظ" oninput="renderCertificatePaper()">
-      </div>
-    </div>
-
-    <!-- Row 2b (v225): Quick Calligraphic Font Picker for Certificate Title -->
-    <div style="margin-bottom:8px;">
-      <div style="font-size:11px; font-weight:800; color:var(--ink-500); margin-bottom:4px;">خط عنوان الشهادة:</div>
-      <div class="cert-font-picker-v225" id="certFontPickerRow">
-        <button type="button" class="cert-fp-btn on" data-cfont="ruqaa" onclick="setCertTitleFont('ruqaa')" style="font-family:'Aref Ruqaa',serif;">رقعة رسمي</button>
-        <button type="button" class="cert-fp-btn" data-cfont="rakkas" onclick="setCertTitleFont('rakkas')" style="font-family:'Rakkas',serif; font-weight:400;">رقعة عريض</button>
-        <button type="button" class="cert-fp-btn" data-cfont="messiri" onclick="setCertTitleFont('messiri')" style="font-family:'El Messiri',sans-serif;">مسيري أنيق</button>
-        <button type="button" class="cert-fp-btn" data-cfont="kufi" onclick="setCertTitleFont('kufi')" style="font-family:'Reem Kufi',sans-serif;">كوفي زخرفي</button>
       </div>
     </div>
 
@@ -30813,10 +30793,7 @@ async function renderReportToHDCanvas(paperId) {
           fl('800 24px "Cairo"', "بطاقة متابعة إشعار غياب"),
           fl('900 28px "Cairo"', "لوحة الشرف وأبطال النخبة"),
           fl('700 64px "Aref Ruqaa"', "شهادة حفظ تميز أدب التزام"),
-          fl('400 62px "Rakkas"', "شهادة حفظ تميز أدب التزام"),
-          fl('700 54px "El Messiri"', "شهادة حفظ تميز أدب التزام"),
-          fl('700 54px "Reem Kufi"', "شهادة حفظ تميز أدب التزام"),
-          fl('700 62px "Amiri"', "شهادة حفظ تميز أدب والتزام مؤسسة صروح مكين")
+          fl('700 44px "Amiri"', "مؤسسة صروح مكين")
         ]),
         new Promise(r => setTimeout(r, preserveDesign ? 950 : 480))
       ]);
@@ -30824,22 +30801,19 @@ async function renderReportToHDCanvas(paperId) {
   }
   await new Promise(r => setTimeout(r, preserveDesign ? 180 : 140));
 
-  // v225: Browser-Native SVG->PNG Calligraphy Title Rasterizer for Certificates!
-  // Renders .smo-title via Blink/HarfBuzz SVG engine (exact match to live preview, zero html2canvas ة/mark distortion)
-  // using inlined Base64 @font-face (100% offline, zero canvas taint) with automatic safe fallback to DOM text.
+  // v226: Browser-Native SVG->PNG Aref Ruqaa Title Rasterizer with kern:0!
+  // Disabling GPOS kern on Aref Ruqaa keeps ة cleanly on baseline below its dots (matches live preview exactly).
   if (isCert) {
     try {
       const titleEl = clone.querySelector(".smo-title");
       const titleTxt = (titleEl?.textContent || "").trim();
       const offStyleEl = document.getElementById("makinOfflineFontsStyle");
       if (titleEl && titleTxt && offStyleEl && offStyleEl.textContent) {
-        const fk = titleEl.dataset.cfont || (typeof _certTitleFont === "string" ? _certTitleFont : "ruqaa");
-        const cfg = (typeof CERT_TITLE_FONTS !== "undefined" && CERT_TITLE_FONTS[fk]) ? CERT_TITLE_FONTS[fk] : { primary: "Aref Ruqaa", weight: 700, expSize: 90 };
         const faceRe = new RegExp("@font-face\\s*\\{[^}]+\\}", "gi");
         const matchedFaces = [];
         let fm;
         while ((fm = faceRe.exec(offStyleEl.textContent)) !== null) {
-          if (fm[0].includes(`'${cfg.primary}'`) || fm[0].includes(`"${cfg.primary}"`) || fm[0].includes(`font-family:${cfg.primary}`) || fm[0].includes(`font-family: ${cfg.primary}`)) {
+          if (fm[0].includes("'Aref Ruqaa'") || fm[0].includes('"Aref Ruqaa"') || fm[0].includes("font-family:Aref Ruqaa") || fm[0].includes("font-family: Aref Ruqaa")) {
             matchedFaces.push(fm[0]);
           }
         }
@@ -30848,8 +30822,8 @@ async function renderReportToHDCanvas(paperId) {
           const svgW = Math.max(460, Math.ceil(rect.width || 720));
           const svgH = Math.max(150, Math.ceil(rect.height || 135) + 28);
           const safeXml = titleTxt.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-          const baselineY = Math.round(svgH * 0.64);
-          const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}"><defs><style><![CDATA[${matchedFaces.join("\n")}]]></style></defs><text x="${svgW / 2}" y="${baselineY}" text-anchor="middle" direction="rtl" unicode-bidi="embed" fill="#203354" font-family="'${cfg.primary}', serif" font-size="${cfg.expSize}" font-weight="${cfg.weight}">${safeXml}</text></svg>`;
+          const baselineY = Math.round(svgH * 0.67);
+          const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}"><defs><style><![CDATA[${matchedFaces.join("\n")}\ntext{font-kerning:none;font-feature-settings:"kern" 0;letter-spacing:0;font-synthesis:none;}]]></style></defs><text x="${svgW / 2}" y="${baselineY}" text-anchor="middle" direction="rtl" unicode-bidi="embed" fill="#203354" font-family="'Aref Ruqaa', serif" font-size="90" font-weight="700" style="font-kerning:none;font-feature-settings:'kern' 0;letter-spacing:0;font-synthesis:none;">${safeXml}</text></svg>`;
           const svgUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgMarkup);
           const tImg = await new Promise((resolve) => {
             const im = new Image();
@@ -30876,7 +30850,7 @@ async function renderReportToHDCanvas(paperId) {
               titleEl.innerHTML = "";
               titleEl.style.setProperty("padding-top", "0", "important");
               titleEl.style.setProperty("line-height", "1", "important");
-              titleEl.style.setProperty("margin-top", "-14px", "important");
+              titleEl.style.setProperty("margin-top", "-6px", "important");
               const outImg = document.createElement("img");
               outImg.src = pngUrl;
               outImg.alt = titleTxt;
@@ -31041,10 +31015,7 @@ async function renderReportToHDCanvas(paperId) {
                   cfl('800 24px "Cairo"', "خطة الحفظ الشهرية بطاقة متابعة"),
                   cfl('900 28px "Cairo"', "خطة الحفظ الشهرية لوحة الشرف"),
                   cfl('700 90px "Aref Ruqaa"', "شهادة حفظ تميز أدب التزام"),
-                  cfl('400 86px "Rakkas"', "شهادة حفظ تميز أدب التزام"),
-                  cfl('700 76px "El Messiri"', "شهادة حفظ تميز أدب التزام"),
-                  cfl('700 76px "Reem Kufi"', "شهادة حفظ تميز أدب التزام"),
-                  cfl('700 86px "Amiri"', "شهادة حفظ تميز أدب والتزام مؤسسة صروح مكين")
+                  cfl('700 44px "Amiri"', "مؤسسة صروح مكين")
                 ]),
                 new Promise(r => setTimeout(r, preserveDesign ? 850 : 420))
               ]);
@@ -32978,45 +32949,10 @@ function buildSorouhCertBgSvg(mode) {
   </svg>`;
 }
 
-const CERT_TITLE_FONT_KEY = "makin_cert_title_font_v1";
-const CERT_TITLE_FONTS = {
-  ruqaa: { primary: "Aref Ruqaa", weight: 700, expSize: 90, cssCls: "cfont-ruqaa" },
-  rakkas: { primary: "Rakkas", weight: 400, expSize: 86, cssCls: "cfont-rakkas" },
-  messiri: { primary: "El Messiri", weight: 700, expSize: 76, cssCls: "cfont-messiri" },
-  kufi: { primary: "Reem Kufi", weight: 700, expSize: 76, cssCls: "cfont-kufi" }
-};
-let _certTitleFont = (() => {
-  try {
-    const saved = localStorage.getItem(CERT_TITLE_FONT_KEY);
-    return (saved && CERT_TITLE_FONTS[saved]) ? saved : "ruqaa";
-  } catch { return "ruqaa"; }
-})();
-
-function syncCertFontPickerUI() {
-  document.querySelectorAll("#certFontPickerRow .cert-fp-btn").forEach(btn => {
-    btn.classList.toggle("on", btn.dataset.cfont === _certTitleFont);
-  });
-}
-
-function setCertTitleFont(fontKey) {
-  if (!CERT_TITLE_FONTS[fontKey]) return;
-  _certTitleFont = fontKey;
-  try { localStorage.setItem(CERT_TITLE_FONT_KEY, fontKey); } catch {}
-  syncCertFontPickerUI();
-  renderCertificatePaper();
-  const cfg = CERT_TITLE_FONTS[fontKey];
-  if (document.fonts && document.fonts.load) {
-    document.fonts.load(`${cfg.weight} 64px "${cfg.primary}"`, "شهادة حفظ تميز أدب التزام").then(() => {
-      renderCertificatePaper();
-    }).catch(() => {});
-  }
-}
-
 function renderCertificatePaper() {
   const h = getActiveHalaqa(), bm = getBrandMeta(h);
   const st = h?.students.find(x => x.id === _certStudentId);
   if (!st) return;
-  syncCertFontPickerUI();
 
   const isHifz = _certMode === "hifz";
   const isAdab = _certMode === "adab";
@@ -33108,7 +33044,7 @@ function renderCertificatePaper() {
             <img src="${bm.logoSrc}" alt="الشعار">
           </div>
           <div class="smo-title-col">
-            <div class="smo-title ${(CERT_TITLE_FONTS[_certTitleFont] || CERT_TITLE_FONTS.ruqaa).cssCls}" data-cfont="${escapeHtml(_certTitleFont)}">${escapeHtml(title)}</div>
+            <div class="smo-title">${escapeHtml(title).replace(/([ادذرزوآأإؤ])(ة)/g, '$1<span class="smo-t-iso">$2</span>')}</div>
           </div>
           <div class="smo-serial-col">
             <div class="smo-serial">الرقم: ( ${serialVal ? escapeHtml(serialVal) : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'} )</div>
@@ -41847,7 +41783,7 @@ function runSilentDataSanitizer() {
 }
 
 // ===== MAKIN v219: PERMANENT OFFLINE GOOGLE FONTS VAULT (IDB BASE64 + ALL ARABIC WEIGHTS + ZERO SYSTEM FONT DRIFT) =====
-const OFFLINE_FONTS_IDB_KEY = "googleFontsCss_v3";
+const OFFLINE_FONTS_IDB_KEY = "googleFontsCss_v2";
 let _offlineFontsCacheInFlight = null;
 
 function _arrayBufferToBase64Chunked(buf) {
@@ -41878,10 +41814,7 @@ function injectOfflineGoogleFontsStyle(cssText) {
 
 async function hydrateOfflineGoogleFontsFromIDB() {
   try {
-    let rec = await idbGet(IDB_STORE_LIBS, OFFLINE_FONTS_IDB_KEY);
-    if (!rec || typeof rec.code !== "string" || rec.code.length <= 5000) {
-      rec = await idbGet(IDB_STORE_LIBS, "googleFontsCss_v2");
-    }
+    const rec = await idbGet(IDB_STORE_LIBS, OFFLINE_FONTS_IDB_KEY);
     if (rec && typeof rec.code === "string" && rec.code.length > 5000) {
       return injectOfflineGoogleFontsStyle(rec.code);
     }
@@ -41925,7 +41858,7 @@ async function precacheOfflineGoogleFonts(forceRefresh = false) {
       if (!urls.length) return false;
 
       const urlMap = new Map();
-      const cacheObj = (typeof caches !== "undefined") ? await caches.open("makin-offline-fonts-v3").catch(() => null) : null;
+      const cacheObj = (typeof caches !== "undefined") ? await caches.open("makin-offline-fonts-v2").catch(() => null) : null;
       if (cacheObj) {
         try { await cacheObj.put(fontLink.href, new Response(rawCss, { headers: { "Content-Type": "text/css; charset=utf-8" } })); } catch {}
       }
@@ -43490,7 +43423,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v225";
+const TIBYAN_APP_VERSION = "v226";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -50997,4 +50930,4 @@ window.addEventListener("DOMContentLoaded", initApp);
 
 <!-- Makin App v188 -->
 </html>
-<!-- MAKIN v225 READY -->
+<!-- MAKIN v226 READY -->
