@@ -1643,8 +1643,8 @@ table.t-daily td.td-rev-slim{white-space:nowrap!important;font-size:11.5px}
 #hdExportStage.is-indiv-stage .cmp-card-paper{width:100%!important;min-width:0!important}
 table.t-daily th,table.t-daily td{word-break:keep-all!important;overflow-wrap:normal!important;word-wrap:normal!important}
 table.t-daily td.td-note{word-break:normal!important;overflow-wrap:break-word!important;white-space:normal!important}
-table.t-daily td.td-span-range{white-space:nowrap!important;font-size:11.5px;font-weight:800;padding-left:4px!important;padding-right:4px!important}
-#hdExportStage table.t-daily td.td-span-range{white-space:nowrap!important;font-size:12.5px!important;font-weight:800!important}
+table.t-daily td.td-span-range{white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;font-size:11.5px;font-weight:800;padding-left:4px!important;padding-right:4px!important;line-height:1.32!important}
+#hdExportStage table.t-daily td.td-span-range{white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;font-size:12.5px!important;font-weight:800!important;line-height:1.3!important}
 .cmp-studio-card,.repeat-abs-card,.pts-cycle-banner,#view-stats .card{overflow:hidden;max-width:100%}
 .cmp-studio-card .sp-mode-tabs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px;width:100%;box-sizing:border-box}
 .cmp-studio-card .sp-mode-tab{min-width:0;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 6px;font-size:12px}
@@ -2278,8 +2278,8 @@ details.stm-opt-drawer[open]>summary{margin-bottom:8px;padding-bottom:6px;border
 #btnCloudQuick #cloudSyncLbl{display:none!important}
 #btnCloudQuick::after{content:"☁️";font-size:13px;line-height:1}
 }
-table.t-daily td.td-span-3{white-space:nowrap!important;font-weight:800;padding-left:5px!important;padding-right:5px!important}
-#hdExportStage table.t-daily td.td-span-3{white-space:nowrap!important;font-size:13.4px!important}
+table.t-daily td.td-span-3{white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;font-weight:800;padding-left:5px!important;padding-right:5px!important;line-height:1.32!important}
+#hdExportStage table.t-daily td.td-span-3{white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;font-size:13.4px!important;line-height:1.3!important}
 .hdr-owner-btn{background:linear-gradient(135deg,#d4af37 0%,#b88f28 100%);color:#102540;border:1px solid rgba(255,245,200,0.55);height:32px;min-width:32px;padding:0 8px;border-radius:9px;font-size:13px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;box-shadow:0 2px 8px rgba(0,0,0,0.22);flex-shrink:0}
 .hdr-owner-btn:active{transform:scale(0.95)}
 @media (max-width: 520px){
@@ -2338,7 +2338,8 @@ table.t-daily th.th-sub-ochre{background:#c5a147!important;color:#ffffff!importa
 table.t-daily tbody tr:nth-child(even){background:#f8fafc!important}
 table.t-daily td.td-idx{font-size:11.8px!important}
 table.t-daily td.td-name-col{padding-right:9px!important;white-space:nowrap!important}
-table.t-daily td.td-range-unified{white-space:nowrap!important}
+table.t-daily td.td-range-unified{white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;line-height:1.32!important}
+.rep-seg-tok{display:inline-block;white-space:nowrap}
 table.t-daily td.td-eval-slim{font-weight:800!important}
 table.t-daily td.td-pts{background:#f8fafc!important;color:#142a46!important;font-weight:800!important}
 .pts-zero-dash{color:#94a3b8;font-weight:600}
@@ -2353,7 +2354,7 @@ table.t-daily tfoot td{background:#eef2f6!important;color:#0f172a!important;font
 #hdExportStage table.t-daily th.th-sub,#hdExportStage table.t-daily th.th-sub-slate,#hdExportStage table.t-daily th.th-sub-ochre{font-size:12.6px!important;padding:5px 5px!important}
 #hdExportStage table.t-daily td{padding:5.5px 8px!important;font-size:13.8px!important;line-height:1.3!important}
 #hdExportStage table.t-daily td.td-name-col{font-size:14.2px!important}
-#hdExportStage table.t-daily td.td-range-unified{font-weight:600!important;white-space:nowrap!important}
+#hdExportStage table.t-daily td.td-range-unified{font-weight:600!important;white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;line-height:1.3!important}
 #hdExportStage table.t-daily td.td-eval-slim,#hdExportStage table.t-daily td.td-pts{font-weight:700!important}
 #hdExportStage table.t-daily td.td-note{font-size:12.8px!important;padding:5px 10px!important}
 #hdExportStage table.t-daily tfoot td{font-size:14px!important;padding:7px 12px!important}
@@ -5064,7 +5065,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       </div>
       <button type="button" class="dr-ver-btn" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
         <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-refresh"/></svg><span>فحص تحديثات التطبيق</span></span>
-        <span class="badge b-blue" id="drawerAppVerBadge">v227</span>
+        <span class="badge b-blue" id="drawerAppVerBadge">v228</span>
       </button>
     </div>
   </aside>
@@ -6455,7 +6456,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     </div>
     <div class="exec-modal-body" id="quickGuideSupportBody"></div>
     <div class="exec-modal-footer">
-      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v227</span>
+      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v228</span>
       <button type="button" class="el-btn el-btn-navy el-btn-sm" style="min-width:90px;" onclick="closeModal('quickGuideSupportModal')">إغلاق</button>
     </div>
   </div>
@@ -10369,30 +10370,149 @@ function isShortFullSurah(surahInfo, fromA, toA) {
   return f <= 1 && t >= surahInfo.a;
 }
 
-function formatSegmentsInline(segs) {
-  if (!segs || !segs.length) return "";
-  const first = segs[0], last = segs[segs.length - 1];
-  const s1 = SURAH_MAP[Number(first.surahId)], s2 = SURAH_MAP[Number(last.surahId)];
-  if (!s1) return "";
-  const f1 = parseArabicNum(first.from, 1);
-  const t2 = parseArabicNum(last.to, (s2 || s1).a);
+// v228: Smart Segment Compactor & Consecutive-Run Grouper
+// Deduplicates/merges touching or overlapping same-surah segments (even across days or out-of-order entries),
+// orders contiguous surah clusters cleanly along reading direction, and splits ONLY at real ayah gaps.
+function compactAndGroupSegments(segs, preferDir = "") {
+  if (!Array.isArray(segs) || !segs.length) return [];
+  const bySid = new Map();
+  const firstIdx = new Map();
+  segs.forEach((seg, idx) => {
+    const sid = Number(seg?.surahId);
+    const info = SURAH_MAP[sid];
+    if (!info) return;
+    const f = Math.max(1, Math.min(info.a, parseArabicNum(seg.from, 1)));
+    const t = Math.max(f, Math.min(info.a, parseArabicNum(seg.to, info.a)));
+    if (!firstIdx.has(sid)) firstIdx.set(sid, idx);
+    if (!bySid.has(sid)) bySid.set(sid, []);
+    bySid.get(sid).push([f, t]);
+  });
+  if (!bySid.size) return [];
 
-  if (segs.length === 1 || (s2 && s1.id === s2.id)) {
-    return formatSingleSurahInline(s1, f1, t2);
-  }
-  if (!isConsecutiveSurahRun(segs)) {
-    return segs.map(seg => {
-      const si = SURAH_MAP[Number(seg.surahId)];
-      if (!si) return "";
-      const sf = Math.max(1, Math.min(si.a, parseArabicNum(seg.from, 1)));
-      const st = Math.max(sf, Math.min(si.a, parseArabicNum(seg.to, si.a)));
-      return formatSingleSurahInline(si, sf, st);
-    }).filter(Boolean).join(" + ");
-  }
-  if (s2) {
-    return `${formatSurahAyahPoint(s1, f1, false)} ← ${formatSurahAyahPoint(s2, t2, true)}`;
-  }
-  return s1.n;
+  const mergedBySid = new Map();
+  bySid.forEach((ivs, sid) => {
+    ivs.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const out = [[ivs[0][0], ivs[0][1]]];
+    for (let i = 1; i < ivs.length; i++) {
+      if (ivs[i][0] <= out[out.length - 1][1] + 1) {
+        out[out.length - 1][1] = Math.max(out[out.length - 1][1], ivs[i][1]);
+      } else {
+        out.push([ivs[i][0], ivs[i][1]]);
+      }
+    }
+    mergedBySid.set(sid, out);
+  });
+
+  const singleSids = [];
+  mergedBySid.forEach((ivs, sid) => { if (ivs.length === 1) singleSids.push(sid); });
+  singleSids.sort((a, b) => a - b);
+
+  const idRuns = [];
+  singleSids.forEach(sid => {
+    if (!idRuns.length || sid > idRuns[idRuns.length - 1][idRuns[idRuns.length - 1].length - 1] + 1) {
+      idRuns.push([sid]);
+    } else {
+      idRuns[idRuns.length - 1].push(sid);
+    }
+  });
+
+  const clusters = [];
+  idRuns.forEach(run => {
+    const earl = Math.min(...run.map(sid => firstIdx.get(sid)));
+    if (run.length === 1) {
+      const sid = run[0];
+      const [f, t] = mergedBySid.get(sid)[0];
+      clusters.push({ earl, segs: [{ surahId: String(sid), from: f, to: t }], isConsec: false });
+      return;
+    }
+
+    const scoreDir = d => {
+      const ord = d === "asc" ? run : [...run].reverse();
+      let sc = 0;
+      for (let i = 0; i < ord.length - 1; i++) {
+        const sA = SURAH_MAP[ord[i]];
+        const ivA = mergedBySid.get(ord[i])[0];
+        const ivB = mergedBySid.get(ord[i + 1])[0];
+        if (ivA[1] >= sA.a && ivB[0] <= 1) sc += 3;
+        else {
+          if (ivA[1] >= sA.a) sc += 1;
+          if (ivB[0] <= 1) sc += 1;
+        }
+      }
+      return sc;
+    };
+
+    const scAsc = scoreDir("asc");
+    const scDesc = scoreDir("desc");
+    let effDir = "";
+    if (preferDir === "asc" || preferDir === "desc") {
+      if (preferDir === "desc" && scAsc > scDesc && scDesc === 0) effDir = "asc";
+      else if (preferDir === "asc" && scDesc > scAsc && scAsc === 0) effDir = "desc";
+      else effDir = preferDir;
+    } else if (scDesc > scAsc) {
+      effDir = "desc";
+    } else if (scAsc > scDesc) {
+      effDir = "asc";
+    } else {
+      const fFirst = firstIdx.get(run[0]);
+      const fLast = firstIdx.get(run[run.length - 1]);
+      effDir = fLast < fFirst ? "desc" : "asc";
+    }
+
+    const ordered = effDir === "asc" ? run : [...run].reverse();
+    let subRun = [{ surahId: String(ordered[0]), from: mergedBySid.get(ordered[0])[0][0], to: mergedBySid.get(ordered[0])[0][1] }];
+    for (let i = 1; i < ordered.length; i++) {
+      const prevSeg = subRun[subRun.length - 1];
+      const prevInfo = SURAH_MAP[Number(prevSeg.surahId)];
+      const curSid = ordered[i];
+      const [cf, ct] = mergedBySid.get(curSid)[0];
+      const seamless = Boolean(prevInfo && prevSeg.to >= prevInfo.a && cf <= 1);
+      if (seamless) {
+        subRun.push({ surahId: String(curSid), from: cf, to: ct });
+      } else {
+        const subEarl = Math.min(...subRun.map(x => firstIdx.get(Number(x.surahId))));
+        clusters.push({ earl: subEarl, segs: subRun, isConsec: subRun.length >= 2 });
+        subRun = [{ surahId: String(curSid), from: cf, to: ct }];
+      }
+    }
+    const lastEarl = Math.min(...subRun.map(x => firstIdx.get(Number(x.surahId))));
+    clusters.push({ earl: lastEarl, segs: subRun, isConsec: subRun.length >= 2 });
+  });
+
+  mergedBySid.forEach((ivs, sid) => {
+    if (ivs.length > 1) {
+      const earl = firstIdx.get(sid);
+      ivs.forEach(([f, t]) => {
+        clusters.push({ earl, segs: [{ surahId: String(sid), from: f, to: t }], isConsec: false });
+      });
+    }
+  });
+
+  clusters.sort((a, b) => a.earl - b.earl);
+  return clusters;
+}
+
+function flattenCompactedSegments(segs, preferDir = "") {
+  const clusters = compactAndGroupSegments(segs, preferDir);
+  const flat = [];
+  clusters.forEach(c => c.segs.forEach(s => flat.push({ ...s })));
+  return flat;
+}
+
+function formatSegmentsInline(segs, preferDir = "") {
+  if (!segs || !segs.length) return "";
+  const clusters = compactAndGroupSegments(segs, preferDir);
+  if (!clusters.length) return "";
+  return clusters.map(c => {
+    const rSegs = c.segs;
+    const first = rSegs[0], last = rSegs[rSegs.length - 1];
+    const s1 = SURAH_MAP[Number(first.surahId)], s2 = SURAH_MAP[Number(last.surahId)];
+    if (!s1) return "";
+    if (!c.isConsec || rSegs.length < 2 || !s2 || s1.id === s2.id) {
+      return formatSingleSurahInline(s1, first.from, first.to);
+    }
+    return `${formatSurahAyahPoint(s1, first.from, false)} ← ${formatSurahAyahPoint(s2, last.to, true)}`;
+  }).filter(Boolean).join(" + ");
 }
 
 function isConsecutiveSurahRun(segs) {
@@ -10410,65 +10530,55 @@ function formatCircledAyahBadge(num, isHtml = true) {
   return isHtml ? `<span class="ayah-num">${num}</span>` : String(num);
 }
 
-function formatSegmentsColumns(segs, isHtml = true) {
+function formatSegmentsColumns(segs, isHtml = true, preferDir = "") {
   if (!segs || !segs.length) return { surah: "", from: "", to: "", lines: 1, merged3: false, mergedHtml: "", mergedText: "" };
   const esc = v => isHtml ? escapeHtml(String(v ?? "")) : String(v ?? "");
+  const clusters = compactAndGroupSegments(segs, preferDir);
+  if (!clusters.length) return { surah: "", from: "", to: "", lines: 1, merged3: false, mergedHtml: "", mergedText: "" };
 
-  const first = segs[0], last = segs[segs.length - 1];
-  const s1 = SURAH_MAP[Number(first.surahId)], s2 = SURAH_MAP[Number(last.surahId)];
-  if (!s1) return { surah: "", from: "", to: "", lines: 1, merged3: false, mergedHtml: "", mergedText: "" };
-
-  const endS = s2 || s1;
-  const fNum = Math.max(1, Math.min(s1.a, parseArabicNum(first.from, 1)));
-  const tNum = Math.max(1, Math.min(endS.a, parseArabicNum(last.to, endS.a)));
-  const fromCell = String(fNum);
-  const toCell = String(tNum);
-
-  if (segs.length === 1 || (s2 && s1.id === s2.id)) {
-    return { surah: esc(s1.n), from: esc(fromCell), to: esc(toCell), lines: 1, merged3: false, mergedHtml: "", mergedText: "" };
+  if (clusters.length === 1 && clusters[0].segs.length === 1) {
+    const only = clusters[0].segs[0];
+    const s1 = SURAH_MAP[Number(only.surahId)];
+    if (!s1) return { surah: "", from: "", to: "", lines: 1, merged3: false, mergedHtml: "", mergedText: "" };
+    return { surah: esc(s1.n), from: esc(String(only.from)), to: esc(String(only.to)), lines: 1, merged3: false, mergedHtml: "", mergedText: "" };
   }
 
-  if (s2) {
-    const isConsec = isConsecutiveSurahRun(segs);
-    const sepHtml = isConsec ? ` <span class="rep-arrow-sep">←</span> ` : ` <span class="rep-arrow-sep">+</span> `;
-    const sepTxt = isConsec ? ` ← ` : ` + `;
-    const sep = isHtml ? sepHtml : sepTxt;
-    const surahLbl = isConsec
-      ? `${esc(s1.n)}${sep}${esc(s2.n)}`
-      : segs.map(x => esc(SURAH_MAP[Number(x.surahId)]?.n || "")).filter(Boolean).join(sep);
+  const arrowHtml = ` <span class="rep-arrow-sep">←</span> `;
+  const plusHtml = ` <span class="rep-arrow-sep">+</span> `;
+  const htmlParts = [];
+  const txtParts = [];
+  const surahLblParts = [];
 
-    const hasMidAyah = true;
-    let mergedHtml = "", mergedText = "";
-    if (isConsec) {
-      const p1Html = `${escapeHtml(s1.n)} <span class="ayah-num">${fNum}</span>`;
-      const p2Html = `${escapeHtml(endS.n)} <span class="ayah-num">${tNum}</span>`;
-      mergedHtml = `${p1Html}${sepHtml}${p2Html}`;
-      mergedText = `${s1.n} ${fNum}${sepTxt}${endS.n} ${tNum}`;
+  clusters.forEach(c => {
+    const rSegs = c.segs;
+    const first = rSegs[0], last = rSegs[rSegs.length - 1];
+    const s1 = SURAH_MAP[Number(first.surahId)], s2 = SURAH_MAP[Number(last.surahId)];
+    if (!s1) return;
+    if (c.isConsec && rSegs.length >= 2 && s2 && s1.id !== s2.id) {
+      const p1Html = `<span class="rep-seg-tok">${escapeHtml(s1.n)} <span class="ayah-num">${first.from}</span></span>`;
+      const p2Html = `<span class="rep-seg-tok">${escapeHtml(s2.n)} <span class="ayah-num">${last.to}</span></span>`;
+      htmlParts.push(`${p1Html}${arrowHtml}${p2Html}`);
+      txtParts.push(`${s1.n} ${first.from} ← ${s2.n} ${last.to}`);
+      surahLblParts.push(`${esc(s1.n)}${isHtml ? arrowHtml : " ← "}${esc(s2.n)}`);
     } else {
-      const htmlParts = [], txtParts = [];
-      segs.forEach(seg => {
-        const si = SURAH_MAP[Number(seg.surahId)];
-        if (!si) return;
-        const sf = Math.max(1, Math.min(si.a, parseArabicNum(seg.from, 1)));
-        const st = Math.max(sf, Math.min(si.a, parseArabicNum(seg.to, si.a)));
-        htmlParts.push(`${escapeHtml(si.n)} <span class="ayah-range">(${sf}–${st})</span>`);
-        txtParts.push(`${si.n} (${sf}–${st})`);
-      });
-      mergedHtml = htmlParts.join(sepHtml);
-      mergedText = txtParts.join(sepTxt);
+      htmlParts.push(`<span class="rep-seg-tok">${escapeHtml(s1.n)} <span class="ayah-range">(${first.from}–${first.to})</span></span>`);
+      txtParts.push(`${s1.n} (${first.from}–${first.to})`);
+      surahLblParts.push(esc(s1.n));
     }
-    return {
-      surah: surahLbl,
-      from: esc(fromCell),
-      to: esc(toCell),
-      lines: 1,
-      merged3: hasMidAyah,
-      mergedHtml,
-      mergedText
-    };
-  }
+  });
 
-  return { surah: esc(s1.n), from: esc(fromCell), to: esc(toCell), lines: 1, merged3: false, mergedHtml: "", mergedText: "" };
+  const firstSeg = clusters[0].segs[0];
+  const lastCluster = clusters[clusters.length - 1];
+  const lastSeg = lastCluster.segs[lastCluster.segs.length - 1];
+  return {
+    surah: surahLblParts.join(isHtml ? plusHtml : " + "),
+    from: esc(String(firstSeg.from)),
+    to: esc(String(lastSeg.to)),
+    lines: clusters.length,
+    merged3: true,
+    mergedHtml: htmlParts.join(plusHtml),
+    mergedText: txtParts.join(" + ")
+  };
 }
 
 function upgradeLegacyPagePair(fromStr, toStr) {
@@ -22578,19 +22688,9 @@ function computeStudentMinorFromPrevDaily(h, cur, stId) {
   }
   if (!allSegs.length) return null;
 
-  // Merge contiguous OR overlapping segments in the same Surah cleanly
-  const merged = [];
-  allSegs.forEach(seg => {
-    const f = parseArabicNum(seg.from, 1);
-    const t = parseArabicNum(seg.to, SURAH_MAP[Number(seg.surahId)]?.a || f);
-    const prev = merged[merged.length - 1];
-    if (prev && prev.surahId === seg.surahId && f <= Number(prev.to) + 1 && t >= Number(prev.from) - 1) {
-      prev.from = Math.min(Number(prev.from), f);
-      prev.to = Math.max(Number(prev.to), t);
-    } else {
-      merged.push({ surahId: String(seg.surahId), from: f, to: t });
-    }
-  });
+  // v228: Merge non-adjacent duplicates & sort contiguous surah runs cleanly along student's memorization direction
+  const _minDir = st?.direction || h?.defaultDir || "desc";
+  const merged = flattenCompactedSegments(allSegs, _minDir);
   const prefix = lookbackWeeks === 2 ? "أسبوعان: " : "";
   return { merged, srcLabel: prefix + srcDays.join(" + ") };
 }
@@ -27630,12 +27730,12 @@ function computeUpcomingReviewHomework(h, s, st, r, nextCtx) {
     try {
       const exRec = nextCtx.existingNext?.records?.[st.id];
       if (exRec && exRec.manualMin) {
-        minorText = formatSegmentsInline(getSegments(exRec, "min")) || stripMushafPageTokens(exRec.minText || "");
+        minorText = formatSegmentsInline(getSegments(exRec, "min"), st?.direction || h?.defaultDir || "desc") || stripMushafPageTokens(exRec.minText || "");
       } else {
         const virtualSat = { id: "__virtual_next_rev__", date: nextCtx.nextIso, type: "saturday" };
         const res = computeStudentMinorFromPrevDaily(h, virtualSat, st.id);
         if (res && res.merged && res.merged.length) {
-          minorText = formatSegmentsInline(res.merged);
+          minorText = formatSegmentsInline(res.merged, st?.direction || h?.defaultDir || "desc");
         }
       }
     } catch (eMin) { console.warn("Minor preview err:", eMin); }
@@ -28028,13 +28128,15 @@ function formatUnifiedReviewCell(pairCols, isHtml = true) {
     return esc(fPlain);
   }
 
-  return `${styleSurahAyahToken(fPlain, isHtml)}${sep}${styleSurahAyahToken(tPlain, isHtml)}`;
+  return isHtml
+    ? `<span class="rep-seg-tok">${styleSurahAyahToken(fPlain, true)}</span>${sep}<span class="rep-seg-tok">${styleSurahAyahToken(tPlain, true)}</span>`
+    : `${styleSurahAyahToken(fPlain, false)}${sep}${styleSurahAyahToken(tPlain, false)}`;
 }
 
 function formatInlineReviewHwHtml(text) {
   const txt = stripHtmlSimple(text);
   if (!txt || txt === "—") return escapeHtml(txt || "");
-  return txt.split(/\s*←\s*/).map(part => {
+  const formatPart = part => {
     const p = part.trim();
     const mRange = p.match(/^(.+?)\s*\(\s*([0-9٠-٩]+)\s*[–-]\s*([0-9٠-٩]+|آخرها|نهايتها)\s*\)$/);
     if (mRange) {
@@ -28043,18 +28145,21 @@ function formatInlineReviewHwHtml(text) {
       const endTok = mRange[3].trim();
       const sObj = findSurahByName(sName);
       const endTxt = isSurahEndToken(endTok) ? String(sObj ? sObj.a : SURAH_END_TOKEN) : String(parseArabicNum(endTok, a1));
-      return `${escapeHtml(sName)} <span class="ayah-range">(${a1}–${endTxt})</span>`;
+      return `<span class="rep-seg-tok">${escapeHtml(sName)} <span class="ayah-range">(${a1}–${endTxt})</span></span>`;
     }
     const mTo = p.match(/^(.+?)\s*\(\s*إلى\s+([0-9٠-٩]+)\s*\)$/);
     if (mTo) {
-      return `${escapeHtml(mTo[1].trim())} <span class="ayah-range">(1–${parseArabicNum(mTo[2], 1)})</span>`;
+      return `<span class="rep-seg-tok">${escapeHtml(mTo[1].trim())} <span class="ayah-range">(1–${parseArabicNum(mTo[2], 1)})</span></span>`;
     }
     const mSingle = p.match(/^(.+?)\s*\(\s*([0-9٠-٩]+)\s*\)$/);
     if (mSingle) {
-      return `${escapeHtml(mSingle[1].trim())} <span class="ayah-num">${parseArabicNum(mSingle[2], 1)}</span>`;
+      return `<span class="rep-seg-tok">${escapeHtml(mSingle[1].trim())} <span class="ayah-num">${parseArabicNum(mSingle[2], 1)}</span></span>`;
     }
-    return styleSurahAyahToken(p, true);
-  }).join(` <span class="rep-arrow-sep">←</span> `);
+    return `<span class="rep-seg-tok">${styleSurahAyahToken(p, true)}</span>`;
+  };
+  return txt.split(/\s*\+\s*/).map(group =>
+    group.split(/\s*←\s*/).map(formatPart).join(` <span class="rep-arrow-sep">←</span> `)
+  ).join(` <span class="rep-arrow-sep">+</span> `);
 }
 
 function getDailyReportPointsDisplay(s, r, st, isAbs, isNoRec) {
@@ -28263,7 +28368,7 @@ function renderDailyReport() {
             ? { surah: escapeHtml(`سرد ${formatJuzCompactLabel(_recSardObj)}`), from: "", to: "", lines: 1, isSard: true }
             : (_recSabrObj
               ? { surah: escapeHtml(`سبر ${formatJuzCompactLabel(_recSabrObj)}`), from: "", to: "", lines: 1, isSabr: true }
-              : formatSegmentsColumns(getSegments(r, "rec"), true)));
+              : formatSegmentsColumns(getSegments(r, "rec"), true, st.direction || h.defaultDir || "desc")));
         const recHtml = formatUnifiedRangeCell(recCols, true);
         const recPlainLen = stripHtmlSimple(recHtml).length;
         if (recPlainLen > maxRecLen) maxRecLen = recPlainLen;
@@ -28305,7 +28410,7 @@ function renderDailyReport() {
         } else {
           const hwCols = isRashidiRow
             ? { surah: r.hwRashidiFrom ? "الرشيدي" : "", from: escapeHtml(r.hwRashidiFrom ? `ص ${r.hwRashidiFrom}` : ""), to: escapeHtml(r.hwRashidiTo ? `ص ${r.hwRashidiTo}` : ""), lines: 1 }
-            : (r.hwSardJuz ? formatHwSardColumns(r.hwSardJuz, true) : (r.hwSabrJuz ? formatHwSabrColumns(r.hwSabrJuz, true) : formatSegmentsColumns(getSegments(r, "hw"), true)));
+            : (r.hwSardJuz ? formatHwSardColumns(r.hwSardJuz, true) : (r.hwSabrJuz ? formatHwSabrColumns(r.hwSabrJuz, true) : formatSegmentsColumns(getSegments(r, "hw"), true, st.direction || h.defaultDir || "desc")));
           hwHtml = formatUnifiedRangeCell(hwCols, true);
           hwCls = r.hwSardJuz ? "td-sard" : (r.hwSabrJuz ? "td-sabr" : "");
           const hl = stripHtmlSimple(hwHtml).length;
@@ -28465,7 +28570,7 @@ function renderDailyReport() {
             ? { surah: "الرشيدي", from: escapeHtml(r.rashidiFrom ? `ص ${r.rashidiFrom}` : ""), to: escapeHtml(r.rashidiTo ? `ص ${r.rashidiTo}` : ""), lines: 1 }
             : (r.minIsPages
               ? (() => { const _mp = formatPagesReviewDisplay(r.minFrom, r.minTo, r.minPageFrom, r.minPageTo, r.minPageFromSurahId, r.minPageToSurahId); return { surah: "", from: "", to: "", lines: 1, merged3: true, mergedHtml: escapeHtml(_mp), mergedText: _mp }; })()
-              : (minSegs.length ? formatSegmentsColumns(minSegs, true) : { surah: escapeHtml(r.minSurah || r.minText || ""), from: escapeHtml(r.minFrom || ""), to: escapeHtml(r.minTo || ""), lines: 1 })));
+              : (minSegs.length ? formatSegmentsColumns(minSegs, true, st.direction || h.defaultDir || "desc") : { surah: escapeHtml(r.minSurah || r.minText || ""), from: escapeHtml(r.minFrom || ""), to: escapeHtml(r.minTo || ""), lines: 1 })));
         const minHtml = formatUnifiedRangeCell(minCols, true);
         const mnL = stripHtmlSimple(minHtml).length;
         if (mnL > maxMinLen) maxMinLen = mnL;
@@ -33697,7 +33802,7 @@ async function exportDailyExcelStyled() {
             ? { surah: `سرد ${formatJuzCompactLabel(_xlSardObj)}`, from: "", to: "", lines: 1 }
             : (_xlSabrObj
               ? { surah: `سبر ${formatJuzCompactLabel(_xlSabrObj)}`, from: "", to: "", lines: 1 }
-              : formatSegmentsColumns(getSegments(r, "rec"), false)));
+              : formatSegmentsColumns(getSegments(r, "rec"), false, st.direction || h.defaultDir || "desc")));
         const recTxt = formatUnifiedRangeCell(recCols, false);
 
         const isPendingSabrOnly = Boolean(r.recIsSabr && r.sabrJuz && !r.recEval && !isAbs);
@@ -33719,7 +33824,7 @@ async function exportDailyExcelStyled() {
         const hwColsStd = !xlDailyNextIsReview
           ? (isRashidiRow
             ? { surah: r.hwRashidiFrom ? "الرشيدي" : "", from: r.hwRashidiFrom ? `ص ${r.hwRashidiFrom}` : "", to: r.hwRashidiTo ? `ص ${r.hwRashidiTo}` : "", lines: 1 }
-            : (r.hwSardJuz ? formatHwSardColumns(r.hwSardJuz, false) : (r.hwSabrJuz ? formatHwSabrColumns(r.hwSabrJuz, false) : formatSegmentsColumns(getSegments(r, "hw"), false))))
+            : (r.hwSardJuz ? formatHwSardColumns(r.hwSardJuz, false) : (r.hwSabrJuz ? formatHwSabrColumns(r.hwSabrJuz, false) : formatSegmentsColumns(getSegments(r, "hw"), false, st.direction || h.defaultDir || "desc"))))
           : null;
         const hwTxtStd = hwColsStd ? formatUnifiedRangeCell(hwColsStd, false) : "";
 
@@ -43655,7 +43760,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v227";
+const TIBYAN_APP_VERSION = "v228";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -51162,4 +51267,4 @@ window.addEventListener("DOMContentLoaded", initApp);
 
 <!-- Makin App v188 -->
 </html>
-<!-- MAKIN v227 READY -->
+<!-- MAKIN v228 READY -->
