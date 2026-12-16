@@ -4602,6 +4602,75 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
 .tj-mgr-chip.off{opacity:0.55;text-decoration:line-through;background:var(--bg)}
 .tj-mgr-chip.is-custom{background:var(--green-bg);border-color:rgba(22,121,76,0.35);color:var(--green);cursor:default}
 .tj-mgr-chip.is-custom button{border:none;background:rgba(185,34,34,0.14);color:var(--red);width:17px;height:17px;border-radius:50%;font-size:12px;font-weight:900;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+
+/* MAKIN v232: UNIFIED EXECUTIVE EVAL SHEET (TABS + FLAT CARDS + ONE-TAP EXCELLENT + TAJWEED QUICK SHEET) */
+.es-seg-tabs{display:grid;gap:4px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:3.5px;margin-bottom:8px;box-shadow:0 1px 4px rgba(15,35,64,0.04)}
+.es-seg-tabs.cols-2{grid-template-columns:1fr 1fr}
+.es-seg-tabs.cols-3{grid-template-columns:1.15fr 0.92fr 0.93fr}
+.es-seg-tab{border:none;background:transparent;color:var(--ink-700);border-radius:9px;padding:7px 4px;font-size:11.6px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:all 0.14s ease}
+.es-seg-tab:active{transform:scale(0.97)}
+.es-seg-tab.on.is-rec{background:#142a46;color:#ffffff;box-shadow:0 2px 8px rgba(20,42,70,0.22)}
+.es-seg-tab.on.is-min{background:#16794c;color:#ffffff;box-shadow:0 2px 8px rgba(22,121,76,0.22)}
+.es-seg-tab.on.is-maj,.es-seg-tab.on.is-rev{background:#b8861b;color:#ffffff;box-shadow:0 2px 8px rgba(184,134,27,0.24)}
+[data-theme="dark"] .es-seg-tab.on.is-rec{background:#2563eb}
+.es-tab-chk{width:15px;height:15px;border-radius:50%;background:var(--green);color:#ffffff;font-size:9.5px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1}
+.es-tab-chk.is-rep{background:var(--red)}
+.es-seg-tab.on .es-tab-chk{background:rgba(255,255,255,0.26);color:#ffffff}
+.es-tab-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;display:inline-block}
+.es-tab-dot.is-pend{background:#f59e0b}
+.es-tab-dot.is-ok{background:var(--green)}
+.es-tab-dot.is-muted{background:var(--line-strong)}
+.es-seg-tab.on .es-tab-dot.is-pend{background:#fde68a}
+/* Flat, non-nested Eval Card */
+.es-card.v232-flat-card{background:var(--white)!important;border:1px solid var(--line)!important;border-right-width:4px!important;border-radius:14px!important;padding:10px 11px!important;margin-bottom:8px!important;box-shadow:0 2px 10px rgba(15,35,64,0.045)!important}
+[data-theme="dark"] .es-card.v232-flat-card{background:var(--white)!important;border-color:var(--line)!important}
+.es-rec-flat-head{padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+.es-hw-slim-bar{margin-top:6px;padding-top:7px;border-top:1px dashed var(--line)}
+.es-hw-slim-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.es-pace-pill-btn{border:1px solid var(--line-strong);background:var(--bg);color:var(--brand-slate);border-radius:8px;padding:3.5px 8px;font-size:10.8px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.es-pace-pill-btn.on{background:#142a46;border-color:#142a46;color:#f6dc93}
+[data-theme="dark"] .es-pace-pill-btn.on{background:#c8a14b;border-color:#c8a14b;color:#0f233c}
+/* Flat Per-Page Studio + One-Tap Excellent Button */
+.pp-studio-v86.v232-pp-flat{background:transparent!important;border:none!important;padding:0!important;margin-bottom:7px!important}
+.pp-all-ex-btn{width:100%;border:1.5px solid rgba(22,121,76,0.34);background:var(--green-bg);color:var(--green);border-radius:10px;padding:7px 10px;margin-bottom:7px;font-size:11.8px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform 0.08s ease,background 0.14s ease}
+.pp-all-ex-btn:active{transform:scale(0.98);background:var(--green);color:#ffffff}
+.pp-active-box.v232-pp-active{background:var(--bg)!important;border:1px solid var(--line)!important;border-right:3.5px solid #142a46!important;border-radius:11px!important;padding:8px 9px!important;margin-bottom:7px!important}
+[data-theme="dark"] .pp-active-box.v232-pp-active{border-right-color:#c8a14b!important}
+.pp-overall-slim{background:var(--brand-tint);border:1px solid var(--line);border-radius:10px;padding:6px 9px;margin-top:6px}
+.pp-ov-slim-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.pp-ov-slim-txt{font-size:11.2px;font-weight:700;color:var(--ink-700);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-ov-slim-txt b{color:var(--ink-900);font-weight:800}
+/* Dedicated Tajweed Quick Sheet + Flexible Auto-Fit Chips */
+.tj-compact-wrap.v232-tj-bar{margin-top:5px;margin-bottom:2px}
+.tj-compact-wrap.v232-tj-bar .tj-compact-bar{border-radius:10px!important;padding:5.5px 8px;background:var(--bg)}
+.tj-sheet-box{max-width:500px!important;max-height:84vh!important}
+.tj-sheet-hdr{background:var(--white);padding:8px 14px 10px;border-bottom:1px solid var(--line);flex-shrink:0}
+.tj-sheet-hdr-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tj-sheet-ttl{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:800;color:var(--brand-slate)}
+[data-theme="dark"] .tj-sheet-ttl{color:#eef3f7}
+.tj-sheet-sub{font-size:11.2px;font-weight:700;color:var(--ink-500);margin-top:1px}
+.tj-sheet-close-btn{border:1px solid var(--line-strong);background:var(--bg);color:var(--ink-700);border-radius:9px;padding:5px 10px;font-size:11.8px;font-weight:800;cursor:pointer;flex-shrink:0}
+.tj-sheet-sel-strip{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;padding-top:7px;border-top:1px dashed var(--line)}
+.tj-sheet-body{padding:11px 13px 12px!important}
+.tj-sheet-sec{margin-bottom:11px}
+.tj-sheet-sec:last-child{margin-bottom:0}
+.tj-sheet-sec-lbl{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:var(--brand-slate);margin-bottom:7px}
+[data-theme="dark"] .tj-sheet-sec-lbl{color:#cbd5e1}
+.tj-flex-wrap{display:flex;flex-wrap:wrap;gap:6px}
+.tj-flex-chip{border:1.5px solid var(--line-strong);background:var(--white);color:var(--ink-900);border-radius:10px;padding:7px 11px;font-size:12.2px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;line-height:1.2;transition:all 0.12s ease}
+.tj-flex-chip.sm{padding:5.5px 9px;font-size:11.5px;border-radius:9px}
+.tj-flex-chip:active{transform:scale(0.96)}
+.tj-flex-chip.on{background:#142a46;border-color:#142a46;color:#f6dc93;box-shadow:0 2px 7px rgba(20,42,70,0.22)}
+.tj-flex-chip.is-expanded:not(.on){border-color:#142a46;background:var(--brand-tint);color:#142a46}
+[data-theme="dark"] .tj-flex-chip.on{background:#c8a14b;border-color:#c8a14b;color:#0f233c}
+[data-theme="dark"] .tj-flex-chip.is-expanded:not(.on){border-color:#c8a14b;color:#f4d98d}
+.tj-flex-chip .tj-chk{font-size:11px;font-weight:900}
+.tj-flex-chip .tj-chev{font-size:10px;opacity:0.75}
+.tj-sub-panel.v232-sub{margin-top:8px;padding:9px 10px;border-radius:11px}
+.tj-sheet-footer{gap:8px!important}
+.tj-sheet-footer .btn{padding:10px 12px;border-radius:11px;font-size:13px;font-weight:800}
+/* Clean crisp grade button accents */
+.es-eval-btn,.pp-pe-btn{border-radius:10px!important}
 </style>
 </head>
 <body>
@@ -5200,7 +5269,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       </div>
       <button type="button" class="dr-ver-btn" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
         <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-refresh"/></svg><span>فحص تحديثات التطبيق</span></span>
-        <span class="badge b-blue" id="drawerAppVerBadge">v231</span>
+        <span class="badge b-blue" id="drawerAppVerBadge">v232</span>
       </button>
     </div>
   </aside>
@@ -6598,7 +6667,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     </div>
     <div class="exec-modal-body" id="quickGuideSupportBody"></div>
     <div class="exec-modal-footer">
-      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v231</span>
+      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v232</span>
       <button type="button" class="el-btn el-btn-navy el-btn-sm" style="min-width:90px;" onclick="closeModal('quickGuideSupportModal')">إغلاق</button>
     </div>
   </div>
@@ -7095,6 +7164,15 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     <div class="es-header" id="esHeader"></div>
     <div class="es-body" id="esBody"></div>
     <div class="es-footer" id="esFooter"></div>
+  </div>
+</div>
+
+<!-- ===== MODAL: DEDICATED TAJWEED QUICK SHEET (v232) ===== -->
+<div class="modal-backdrop exec-modal-backdrop no-print" id="tajweedQuickSheet" style="z-index:225;" onclick="if(event.target===this) closeTajweedQuickSheet()">
+  <div class="exec-modal-box tj-sheet-box">
+    <div class="tj-sheet-hdr" id="tjSheetHdr"></div>
+    <div class="exec-modal-body tj-sheet-body" id="tjSheetBody"></div>
+    <div class="exec-modal-footer tj-sheet-footer" id="tjSheetFooter"></div>
   </div>
 </div>
 
@@ -8351,8 +8429,35 @@ function getEffectiveTajweedListsForStudent(st, h, forceShowAll = false) {
   return { coreList, rulesList, subLimits, stageInfo, useGradual };
 }
 
+let _tajweedSheetStudentId = null;
+
+function openTajweedQuickSheet(studentId = null) {
+  const sid = studentId || openCardId;
+  if (!sid) return;
+  _tajweedSheetStudentId = sid;
+  _evalTajweedOpen = true;
+  renderTajweedQuickSheet();
+  const sh = document.getElementById("tajweedQuickSheet");
+  if (sh) sh.classList.add("show");
+  if (typeof syncBodyScrollLock === "function") syncBodyScrollLock();
+}
+
+function closeTajweedQuickSheet() {
+  _evalTajweedOpen = false;
+  _evalTajweedSubGroup = "";
+  const sh = document.getElementById("tajweedQuickSheet");
+  if (sh) sh.classList.remove("show");
+  if (typeof syncBodyScrollLock === "function") syncBodyScrollLock();
+  if (openCardId && document.getElementById("studentEvalSheet")?.classList.contains("show")) {
+    syncStudentEvalSheet();
+  }
+}
+
 function toggleTajweedShowAllOverride() {
   _evalTajweedShowAllOverride = !_evalTajweedShowAllOverride;
+  if (document.getElementById("tajweedQuickSheet")?.classList.contains("show")) {
+    renderTajweedQuickSheet();
+  }
   if (openCardId && document.getElementById("studentEvalSheet")?.classList.contains("show")) {
     syncStudentEvalSheet();
   }
@@ -8629,11 +8734,10 @@ function applyTajweedToNote(baseNote, r, hOverride = null) {
   return clean ? `${clean}${tj}` : tj.trim();
 }
 
-function toggleTajweedDrawer() {
-  _evalTajweedOpen = !_evalTajweedOpen;
-  if (document.getElementById("studentEvalSheet")?.classList.contains("show")) {
-    syncStudentEvalSheet();
-  }
+function toggleTajweedDrawer(studentId = null) {
+  const sh = document.getElementById("tajweedQuickSheet");
+  if (sh && sh.classList.contains("show")) closeTajweedQuickSheet();
+  else openTajweedQuickSheet(studentId || openCardId);
 }
 
 function toggleTajweedTag(studentId, tag) {
@@ -8650,6 +8754,9 @@ function toggleTajweedTag(studentId, tag) {
   r.notes = applyTajweedToNote(r.notes || "", r);
   openCardId = studentId;
   saveState();
+  if (document.getElementById("tajweedQuickSheet")?.classList.contains("show")) {
+    renderTajweedQuickSheet();
+  }
   if (document.getElementById("studentEvalSheet")?.classList.contains("show")) {
     syncStudentEvalSheet();
   }
@@ -8663,6 +8770,9 @@ function clearStudentSessionTajweed(studentId) {
   r.tajweedTags = [];
   r.notes = applyTajweedToNote(r.notes || "", r);
   saveState();
+  if (document.getElementById("tajweedQuickSheet")?.classList.contains("show")) {
+    renderTajweedQuickSheet();
+  }
   if (document.getElementById("studentEvalSheet")?.classList.contains("show")) {
     syncStudentEvalSheet();
   }
@@ -8671,23 +8781,29 @@ function clearStudentSessionTajweed(studentId) {
 
 function toggleTajweedSubGroup(groupName) {
   _evalTajweedSubGroup = (_evalTajweedSubGroup === groupName) ? "" : groupName;
+  if (document.getElementById("tajweedQuickSheet")?.classList.contains("show")) {
+    renderTajweedQuickSheet();
+    return;
+  }
   if (openCardId && document.getElementById("studentEvalSheet")?.classList.contains("show")) {
     syncStudentEvalSheet();
   }
 }
 
-function renderTajweedTagsBar(studentId, r) {
-  const h = getActiveHalaqa();
-  if (!isTajweedEnabled(h)) return "";
-  const st = h?.students?.find(x => x.id === studentId) || null;
+function renderTajweedQuickSheet() {
+  const hdr = document.getElementById("tjSheetHdr");
+  const body = document.getElementById("tjSheetBody");
+  const foot = document.getElementById("tjSheetFooter");
+  const h = getActiveHalaqa(), s = getCurrentSession();
+  const studentId = _tajweedSheetStudentId || openCardId;
+  if (!hdr || !body || !foot || !h || !s || !studentId) return;
+  const st = h.students.find(x => x.id === studentId);
+  if (!st) return;
+  const r = getStudentRecord(s, studentId);
   const active = getNormalizedTajweedTags(r);
   const eff = getEffectiveTajweedListsForStudent(st, h, _evalTajweedShowAllOverride);
   const gradOn = isTajweedGradualEnabled(h);
-  const stgBadge = (gradOn && st) ? getStudentTajweedStageInfo(st, h) : null;
-
-  const pillsHtml = active.length
-    ? active.map(t => `<button type="button" class="tj-sel-pill" onclick="toggleTajweedTag('${studentId}','${escapeHtml(t)}')" title="اضغط للإزالة">${escapeHtml(t)} <span>×</span></button>`).join("")
-    : `<span class="tj-placeholder">${stgBadge ? `تدرّج م${stgBadge.level}/5` : 'لا توجد ملاحظات تجويد'}</span>`;
+  const stgBadge = gradOn ? getStudentTajweedStageInfo(st, h) : null;
 
   const getAllowedSubs = (parentTag) => {
     const rawSubs = TAJWEED_SUB_RULES[parentTag];
@@ -8698,29 +8814,48 @@ function renderTajweedTagsBar(studentId, r) {
     return rawSubs;
   };
 
-  const renderTagBtn = (t) => {
+  const renderFlexChip = (t) => {
     const subs = getAllowedSubs(t);
     const safeT = escapeHtml(t);
     if (subs && subs.length) {
       const subCnt = subs.filter(x => active.includes(x)).length;
       const isGrpActive = active.includes(t) || subCnt > 0;
       const isGrpOpen = _evalTajweedSubGroup === t;
-      return `<button type="button" class="tj-opt-btn ${isGrpActive ? 'on' : ''}" onclick="toggleTajweedSubGroup('${safeT}')">${isGrpActive ? '✓ ' : ''}${safeT}${subCnt > 0 ? `<span class="tj-parent-cnt">${subCnt}</span>` : ''} ${isGrpOpen ? '▴' : '▾'}</button>`;
+      return `<button type="button" class="tj-flex-chip ${isGrpActive ? 'on' : ''} ${isGrpOpen ? 'is-expanded' : ''}" onclick="toggleTajweedSubGroup('${safeT}')">${isGrpActive ? '<span class="tj-chk">✓</span>' : ''}<span>${safeT}</span>${subCnt > 0 ? `<span class="tj-parent-cnt">${subCnt}</span>` : ''}<span class="tj-chev">${isGrpOpen ? '▴' : '▾'}</span></button>`;
     }
-    return `<button type="button" class="tj-opt-btn ${active.includes(t) ? 'on' : ''}" onclick="toggleTajweedTag('${studentId}','${safeT}')">${active.includes(t) ? '✓ ' : ''}${safeT}</button>`;
+    const isOn = active.includes(t);
+    return `<button type="button" class="tj-flex-chip ${isOn ? 'on' : ''}" onclick="toggleTajweedTag('${studentId}','${safeT}')">${isOn ? '<span class="tj-chk">✓</span>' : ''}<span>${safeT}</span></button>`;
   };
 
   const subOpts = _evalTajweedSubGroup ? (getAllowedSubs(_evalTajweedSubGroup) || []) : [];
   const subPanelHtml = (_evalTajweedSubGroup && subOpts.length) ? `
-    <div class="tj-sub-panel">
+    <div class="tj-sub-panel v232-sub">
       <div class="tj-sub-hdr">
-        <span>تفصيل ${escapeHtml(_evalTajweedSubGroup)}:</span>
-        <button type="button" class="tj-opt-btn ${active.includes(_evalTajweedSubGroup) ? 'on' : ''}" style="padding:2.5px 8px; font-size:10.2px;" onclick="toggleTajweedTag('${studentId}','${escapeHtml(_evalTajweedSubGroup)}')">${active.includes(_evalTajweedSubGroup) ? '✓ ' : ''}عام</button>
+        <span>تفصيل ${escapeHtml(_evalTajweedSubGroup)}</span>
+        <button type="button" class="tj-flex-chip sm ${active.includes(_evalTajweedSubGroup) ? 'on' : ''}" onclick="toggleTajweedTag('${studentId}','${escapeHtml(_evalTajweedSubGroup)}')">${active.includes(_evalTajweedSubGroup) ? '<span class="tj-chk">✓</span>' : ''}<span>عام</span></button>
       </div>
-      <div class="tj-sub-grid ${subOpts.length === 3 ? 'cols-3' : (subOpts.length >= 5 ? 'cols-3' : '')}">
-        ${subOpts.map(stTag => `<button type="button" class="tj-opt-btn ${active.includes(stTag) ? 'on' : ''}" onclick="toggleTajweedTag('${studentId}','${escapeHtml(stTag)}')">${active.includes(stTag) ? '✓ ' : ''}${escapeHtml(stTag)}</button>`).join("")}
+      <div class="tj-flex-wrap">
+        ${subOpts.map(stTag => {
+          const isOn = active.includes(stTag);
+          return `<button type="button" class="tj-flex-chip sm ${isOn ? 'on' : ''}" onclick="toggleTajweedTag('${studentId}','${escapeHtml(stTag)}')">${isOn ? '<span class="tj-chk">✓</span>' : ''}<span>${escapeHtml(stTag)}</span></button>`;
+        }).join("")}
       </div>
     </div>` : "";
+
+  const subInCore = Boolean(_evalTajweedSubGroup && eff.coreList.includes(_evalTajweedSubGroup));
+  const subInRules = Boolean(_evalTajweedSubGroup && !subInCore);
+
+  hdr.innerHTML = `
+    <div class="es-handle" style="background:var(--line-strong); margin:0 auto 8px;"></div>
+    <div class="tj-sheet-hdr-row">
+      <div style="min-width:0; flex:1;">
+        <div class="tj-sheet-ttl">${mkIcon("volume", "sm")} <span>ملاحظات التجويد والأداء</span></div>
+        <div class="tj-sheet-sub">${escapeHtml(st.name)} • ${active.length ? `${active.length} ملاحظة مختارة` : '0 ملاحظة مختارة'}</div>
+      </div>
+      <button type="button" class="tj-sheet-close-btn" onclick="closeTajweedQuickSheet()">إغلاق ×</button>
+    </div>
+    ${active.length ? `<div class="tj-sheet-sel-strip">${active.map(t => `<button type="button" class="tj-sel-pill" onclick="toggleTajweedTag('${studentId}','${escapeHtml(t)}')" title="إزالة">${escapeHtml(t)} <span>×</span></button>`).join("")}</div>` : ''}
+  `;
 
   const gradStripHtml = gradOn && stgBadge ? `
     <div class="tj-grad-strip">
@@ -8728,39 +8863,50 @@ function renderTajweedTagsBar(studentId, r) {
       <button type="button" class="tj-grad-toggle" onclick="toggleTajweedShowAllOverride()">${_evalTajweedShowAllOverride ? 'حسب المرحلة' : 'إظهار الكل'}</button>
     </div>` : "";
 
-  const drawerHtml = _evalTajweedOpen ? `
-    <div class="tj-drawer-panel">
-      ${gradStripHtml}
-      ${eff.coreList.length ? `
-        <div class="tj-group-lbl">
-          <span>الأداء والحركات والمدود</span>
-          ${active.length ? `<button type="button" style="border:none; background:transparent; color:var(--red); font-size:10.5px; font-weight:800; cursor:pointer;" onclick="clearStudentSessionTajweed('${studentId}')">مسح الكل</button>` : ''}
-        </div>
-        <div class="tj-grid-balanced">
-          ${eff.coreList.map(renderTagBtn).join("")}
-        </div>` : ''}
-      ${eff.rulesList.length ? `
-        <div class="tj-group-lbl" style="margin-top:4px;">
-          <span>الأحكام والصفات</span>
-          ${(!eff.coreList.length && active.length) ? `<button type="button" style="border:none; background:transparent; color:var(--red); font-size:10.5px; font-weight:800; cursor:pointer;" onclick="clearStudentSessionTajweed('${studentId}')">مسح الكل</button>` : ''}
-        </div>
-        <div class="tj-grid-2">
-          ${eff.rulesList.map(renderTagBtn).join("")}
-        </div>` : ''}
-      ${subPanelHtml}
-    </div>` : "";
+  body.innerHTML = `
+    ${gradStripHtml}
+    ${eff.coreList.length ? `
+      <div class="tj-sheet-sec">
+        <div class="tj-sheet-sec-lbl">${mkIcon("sliders", "sm")} <span>الأداء والحركات والمدود</span></div>
+        <div class="tj-flex-wrap">${eff.coreList.map(renderFlexChip).join("")}</div>
+        ${subInCore ? subPanelHtml : ''}
+      </div>` : ''}
+    ${eff.rulesList.length ? `
+      <div class="tj-sheet-sec">
+        <div class="tj-sheet-sec-lbl">${mkIcon("book-open", "sm")} <span>الأحكام والصفات</span></div>
+        <div class="tj-flex-wrap">${eff.rulesList.map(renderFlexChip).join("")}</div>
+        ${subInRules ? subPanelHtml : ''}
+      </div>` : ''}
+  `;
 
-  return `<div class="tj-compact-wrap">
-    <div class="tj-compact-bar ${_evalTajweedOpen ? 'is-open' : ''}">
-      <div class="tj-selected-strip">
+  foot.innerHTML = `
+    ${active.length ? `<button type="button" class="btn btn-danger btn-sm" style="flex:0.45;" onclick="clearStudentSessionTajweed('${studentId}')">مسح الكل</button>` : ''}
+    <button type="button" class="btn btn-primary" style="flex:1; background:#142a46; color:#ffffff;" onclick="closeTajweedQuickSheet()">${mkIcon("check", "sm")} <span>حفظ الملاحظات${active.length ? ` (${active.length})` : ''}</span></button>
+  `;
+}
+
+function renderTajweedTagsBar(studentId, r) {
+  const h = getActiveHalaqa();
+  if (!isTajweedEnabled(h)) return "";
+  const st = h?.students?.find(x => x.id === studentId) || null;
+  const active = getNormalizedTajweedTags(r);
+  const gradOn = isTajweedGradualEnabled(h);
+  const stgBadge = (gradOn && st) ? getStudentTajweedStageInfo(st, h) : null;
+
+  const pillsHtml = active.length
+    ? active.map(t => `<button type="button" class="tj-sel-pill" onclick="toggleTajweedTag('${studentId}','${escapeHtml(t)}')" title="اضغط للإزالة">${escapeHtml(t)} <span>×</span></button>`).join("")
+    : `<span class="tj-placeholder">${stgBadge ? `تدرّج م${stgBadge.level}/5 • لا توجد ملاحظات` : 'لا توجد ملاحظات'}</span>`;
+
+  return `<div class="tj-compact-wrap v232-tj-bar">
+    <div class="tj-compact-bar">
+      <div class="tj-selected-strip" onclick="openTajweedQuickSheet('${studentId}')" style="cursor:pointer;">
         <span class="tj-tag-lbl">${mkIcon("volume", "sm")} التجويد:</span>
         ${pillsHtml}
       </div>
-      <button type="button" class="tj-toggle-btn ${_evalTajweedOpen ? 'on' : ''}" onclick="toggleTajweedDrawer()">
-        ${_evalTajweedOpen ? 'إغلاق ▴' : (active.length ? `تعديل (${active.length}) ▾` : '+ تحديد ▾')}
+      <button type="button" class="tj-toggle-btn ${active.length ? 'on' : ''}" onclick="openTajweedQuickSheet('${studentId}')">
+        ${active.length ? `تعديل (${active.length})` : '+ تحديد ▾'}
       </button>
     </div>
-    ${drawerHtml}
   </div>`;
 }
 
@@ -14994,6 +15140,43 @@ function confirmPerPageOverallEval(studentId, kind) {
   applyPerPageAutoEval(studentId, kind, null, true);
 }
 
+function gradeAllPerPagesExcellent(studentId, kind) {
+  const h = getActiveHalaqa(), s = getCurrentSession();
+  if (!h || !s) return;
+  const st = h.students.find(x => x.id === studentId);
+  if (!st) return;
+  const r = getStudentRecord(s, studentId);
+  const pages = getSyncedPageEvals(r, st, kind, h);
+  if (!pages || pages.length < 2) return;
+  captureUndoSnapshot(studentId);
+  pages.forEach(p => {
+    p.errors = 0;
+    p.alerts = 0;
+    p.manualEval = "ممتاز";
+    p.eval = "ممتاز";
+    p.touched = true;
+  });
+  r[getPageEvalKey(kind)] = pages;
+  r[getPageOverallKey(kind)] = "";
+  if (kind === "min") {
+    const majStillPending = !r.majSkipped && !r.majEval;
+    if (majStillPending) {
+      _evalSatTab = "maj";
+      applyPerPageAutoEval(studentId, "min", null, false);
+      showToast(`✓ ممتاز لجميع صفحات الصغرى (${st.name}) — انتقلت للكبرى`, { undo: true });
+      return;
+    }
+    applyPerPageAutoEval(studentId, "min", null, true);
+    return;
+  }
+  if (kind === "rec") {
+    applyPerPageAutoEval(studentId, "rec", null, true);
+    return;
+  }
+  applyPerPageAutoEval(studentId, kind, null, false);
+  showToast(`✓ ممتاز لجميع الصفحات (${st.name})`, { undo: true });
+}
+
 function renderErrorCounterBar(studentId, kind, errs, alerts = 0) {
   const h = getActiveHalaqa(), s = getCurrentSession();
   const st = h?.students?.find(x => x.id === studentId);
@@ -15022,7 +15205,7 @@ function renderErrorCounterBar(studentId, kind, errs, alerts = 0) {
       const graded = isPgGraded(p);
       return `<button type="button" class="pp-tab-btn ${graded ? evCls(p.eval) : ""} ${idx === activeIdx ? "active" : ""}" onclick="selectPerPageTab('${studentId}','${kind}',${idx})">
         <span class="pp-t-num">ص ${p.mushafPage}</span>
-        <span class="pp-t-ev">${graded ? `${p.eval === "إعادة" ? "🔁 إعادة" : evShort(p.eval)}` : "بانتظار"}</span>
+        <span class="pp-t-ev">${graded ? `${p.eval === "إعادة" ? "إعادة" : evShort(p.eval)}` : "بانتظار"}</span>
       </button>`;
     }).join("");
 
@@ -15056,20 +15239,22 @@ function renderErrorCounterBar(studentId, kind, errs, alerts = 0) {
 
     const ovMode = getHalaqaOverallEvalMode(h);
     const isOvEditable = ovMode === "auto_editable";
-    return `<div class="pp-studio-v86">
+    const allAlreadyEx = gradedPages.length === pages.length && pages.every(p => p.eval === "ممتاز" && !(Number(p.errors) > 0) && !(Number(p.alerts) > 0));
+    return `<div class="pp-studio-v86 v232-pp-flat">
       <div class="pp-eval-hdr">
-        <span>📄 تقييم صفحة بصفحة (${pages.length} صفحات)</span>
+        <span style="display:inline-flex; align-items:center; gap:5px;">${mkIcon("file-text", "sm")} تقييم صفحة بصفحة (${pages.length} ص)</span>
         ${isOvEditable
-          ? `<button type="button" class="pp-mode-link" onclick="togglePerPageEvalMode('${studentId}','${kind}','single')">↩️ وضع موحّد</button>`
-          : `<span style="font-size:10.5px; font-weight:800; color:var(--green);">⚡ حساب تلقائي</span>`}
+          ? `<button type="button" class="pp-mode-link" onclick="togglePerPageEvalMode('${studentId}','${kind}','single')">وضع موحّد</button>`
+          : `<span style="display:inline-flex; align-items:center; gap:3px; font-size:10.5px; font-weight:800; color:var(--green);">${mkIcon("zap", "sm")} حساب تلقائي</span>`}
       </div>
       <div class="pp-tabs-strip ${pages.length > 6 ? 'is-many' : ''}" style="grid-template-columns:repeat(${pages.length <= 4 ? pages.length : (pages.length <= 6 ? 3 : 4)}, minmax(0, 1fr));">${tabsHtml}</div>
-      <div class="pp-active-box">
+      ${!allAlreadyEx ? `<button type="button" class="pp-all-ex-btn" onclick="gradeAllPerPagesExcellent('${studentId}','${kind}')">${mkIcon("check-circle", "sm")} <span>ممتاز للكل (تقييم بضغطة واحدة)</span></button>` : ''}
+      <div class="pp-active-box v232-pp-active">
         <div class="pp-active-top">
-          <span style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">📖 صفحة ${activeIdx + 1}/${pages.length}: <b>${escapeHtml(curPg.label)}</b> (ص ${curPg.mushafPage})</span>
+          <span style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:inline-flex; align-items:center; gap:4px;">${mkIcon("book-open", "sm")} <span>${activeIdx + 1}/${pages.length}: <b>${escapeHtml(curPg.label)}</b> (ص ${curPg.mushafPage})</span></span>
           <button type="button" class="lms-btn accent" style="padding:2px 8px; font-size:10.5px;" onclick="selectPerPageTab('${studentId}','${kind}',${nextIdx})">التالية ←</button>
         </div>
-        <div class="es-err-grid-2" style="margin-bottom:0;">
+        <div class="es-err-grid-2" style="margin-bottom:6px;">
           <div class="es-err-cap" title="أخطاء هذه الصفحة فقط">
             <button type="button" class="es-cap-btn plus-err" onclick="stepPageCounter('${studentId}','${kind}',${activeIdx},'error',1)" aria-label="تسجيل خطأ">+</button>
             <span class="es-cap-lbl" onclick="stepPageCounter('${studentId}','${kind}',${activeIdx},'error',1)">أخطاء: <b>${curPg.errors}</b></span>
@@ -15077,26 +15262,22 @@ function renderErrorCounterBar(studentId, kind, errs, alerts = 0) {
           </div>
           <div class="es-err-cap is-alert" title="تنبيهات هذه الصفحة فقط">
             <button type="button" class="es-cap-btn plus-alrt" onclick="stepPageCounter('${studentId}','${kind}',${activeIdx},'alert',1)" aria-label="تسجيل تنبيه">+</button>
-            <span class="es-cap-lbl" onclick="stepPageCounter('${studentId}','${kind}',${activeIdx},'alert',1)">تنبيه: <b>${curPg.alerts}</b></span>
+            <span class="es-cap-lbl" onclick="stepPageCounter('${studentId}','${kind}',${activeIdx},'alert',1)">تنبيهات: <b>${curPg.alerts}</b></span>
             <button type="button" class="es-cap-btn" onclick="stepPageCounter('${studentId}','${kind}',${activeIdx},'alert',-1)" aria-label="إنقاص تنبيه">−</button>
           </div>
-        </div>
-        <div class="pp-page-grade-lbl">
-          <span>🎯 تقييم <b>ص ${curPg.mushafPage}</b> فقط</span>
-          <span>${curPgGraded ? (curPg.manualEval ? "يدوي (اضغط مجدداً للإلغاء)" : "حسب الأخطاء") : "غير مقيّمة"}</span>
         </div>
         <div class="pp-page-eval-4">${pageGradeBtnsHtml}</div>
       </div>
       ${repeatHtml}
-      <div class="pp-overall-card">
-        <div class="pp-ov-row1" style="margin-bottom:${isOvEditable ? '6px' : '0'};">
-          <div class="pp-ov-info">
-            <div>📊 التقييم الإجمالي${savedOv && isOvEditable ? " (معدّل يدوياً)" : " (تلقائي)"}: <span class="badge ${ovCls}">${effectiveOv || savedKindEval || "بانتظار التقييم"}</span></div>
-            <small>مقيّم: ${gradedPages.length}/${pages.length} • أخطاء: ${totE} • تنبيه: ${totA}${failed.length ? " • يوجد صفحة إعادة" : ""}</small>
+      <div class="pp-overall-slim">
+        <div class="pp-ov-slim-row">
+          <span class="pp-ov-slim-txt">الإجمالي: <b>${gradedPages.length}/${pages.length}</b> • أخطاء <b>${totE}</b> • تنبيه <b>${totA}</b></span>
+          <div style="display:inline-flex; align-items:center; gap:5px; flex-shrink:0;">
+            <span class="badge ${ovCls}">${effectiveOv || savedKindEval || "بانتظار"}</span>
+            ${savedKindEval ? `<button type="button" class="lms-btn" style="padding:2px 6px; color:var(--red); border-color:rgba(185,34,34,0.28); background:var(--red-bg);" onclick="clearPerPageEvaluation('${studentId}','${kind}')" title="إلغاء التقييم">✕</button>` : ""}
           </div>
-          ${savedKindEval ? `<button type="button" class="lms-btn" style="padding:4px 8px; color:var(--red); border-color:rgba(185,34,34,0.28); background:var(--red-bg); flex-shrink:0;" onclick="clearPerPageEvaluation('${studentId}','${kind}')" title="إلغاء التقييم بالكامل">✕</button>` : ""}
         </div>
-        ${isOvEditable ? `<div class="pp-ov-override-row">
+        ${isOvEditable ? `<div class="pp-ov-override-row" style="margin-top:5px;">
           <span>تعديل الإجمالي:</span>
           <div class="pp-ov-mini-4">${ovMiniBtnsHtml}</div>
         </div>` : ""}
@@ -15108,7 +15289,7 @@ function renderErrorCounterBar(studentId, kind, errs, alerts = 0) {
   const a = Math.max(0, Number(alerts) || 0);
   const showManualSwitch = canMulti;
   const multiSwitchHtml = showManualSwitch
-    ? `<div style="display:flex; justify-content:flex-end; margin-bottom:5px;"><button type="button" class="pp-mode-link" onclick="togglePerPageEvalMode('${studentId}','${kind}','multi')">📄 تقييم صفحة بصفحة (${slots.length} صفحات)</button></div>`
+    ? `<div style="display:flex; justify-content:flex-end; margin-bottom:5px;"><button type="button" class="pp-mode-link" onclick="togglePerPageEvalMode('${studentId}','${kind}','multi')">${mkIcon("file-text", "sm")} تقييم صفحة بصفحة (${slots.length} ص)</button></div>`
     : "";
   return `${multiSwitchHtml}<div class="es-err-grid-2">
     <div class="es-err-cap" title="تسجيل أخطاء الحفظ">
@@ -22855,6 +23036,7 @@ function clearSatRec(studentId) {
   r.points = computeRecordPoints(s, r, st);
   syncSatAutoHwToNextDaily(h, s, st, r);
   openCardId = studentId;
+  if (_evalSatTab === "satRec") _evalSatTab = (!r.minEval && !r.minSkipped) ? "min" : "maj";
   saveState(); renderSessionPreservingScroll();
   showToast("تم إلغاء التسميع الجديد لهذا اليوم ↩️", { undo: true });
 }
@@ -24783,6 +24965,10 @@ function closeStudentEvalSheet(rerenderCards = true) {
   evalSheetTool = "";
   evalBonusOpen = false;
   _lastEvalSheetStudentId = null;
+  const tjSh = document.getElementById("tajweedQuickSheet");
+  if (tjSh) tjSh.classList.remove("show");
+  _evalTajweedOpen = false;
+  _evalTajweedSubGroup = "";
   const sheet = document.getElementById("studentEvalSheet");
   if (sheet) sheet.classList.remove("show");
   document.body.classList.remove("modal-open-lock");
@@ -25321,6 +25507,44 @@ function toggleHwSabrManual(studentId) {
   showToast(`تم تعيين الواجب القادم: سبر ${juz.name} 🎓`);
 }
 
+let _evalSatTab = "min";
+let _evalDailyTab = "rec";
+let _evalPaceOpen = false;
+
+function setEvalSatTab(tab) {
+  _evalSatTab = (tab === "maj" || tab === "satRec") ? tab : "min";
+  if (openCardId && document.getElementById("studentEvalSheet")?.classList.contains("show")) {
+    syncStudentEvalSheet();
+  }
+}
+
+function setEvalDailyTab(tab) {
+  _evalDailyTab = tab === "dRev" ? "dRev" : "rec";
+  if (openCardId && document.getElementById("studentEvalSheet")?.classList.contains("show")) {
+    syncStudentEvalSheet();
+  }
+}
+
+function toggleEvalPaceDrawer() {
+  _evalPaceOpen = !_evalPaceOpen;
+  if (openCardId && document.getElementById("studentEvalSheet")?.classList.contains("show")) {
+    syncStudentEvalSheet();
+  }
+}
+
+function switchSatTabToRec(studentId) {
+  const s = getCurrentSession();
+  const r = s ? getStudentRecord(s, studentId) : null;
+  _evalSatTab = "satRec";
+  if (r && !getSegments(r, "satRec").length) {
+    openSatRecSetup(studentId);
+    return;
+  }
+  if (openCardId && document.getElementById("studentEvalSheet")?.classList.contains("show")) {
+    syncStudentEvalSheet();
+  }
+}
+
 function syncStudentEvalSheet() {
   ensureEvalSheetObserver();
   const sheet = document.getElementById("studentEvalSheet");
@@ -25352,18 +25576,25 @@ function syncStudentEvalSheet() {
   if (!sameStudent) {
     evalSheetTool = "";
     evalBonusOpen = false;
+    _evalPaceOpen = false;
+    _evalTajweedOpen = false;
+    _evalTajweedSubGroup = "";
+    _evalDailyTab = "rec";
+    _evalSatTab = (s.type === "saturday" && (r.minSkipped || (r.minEval && !r.majEval && !r.majSkipped))) ? "maj" : "min";
     _lastEvalSheetStudentId = st.id;
   }
 
   const isRashidi = st.track === "rashidi";
-  const trackTag = isRashidi ? "🔤 الرشيدي" : (s.type === "saturday" ? "📘 مراجعة" : "📖 تسميع");
+  const trackTag = isRashidi
+    ? `${mkIcon("file-text", "sm")} الرشيدي`
+    : (s.type === "saturday" ? `${mkIcon("refresh", "sm")} مراجعة` : `${mkIcon("book-open", "sm")} تسميع`);
   const isAbsHdr = String(r.attendance || "").includes("غياب");
   const isNoRecHdr = isPresentNoRecite(r.attendance);
   const curEvalBadgeTxt = isAbsHdr ? r.attendance : (isNoRecHdr ? "لم يُسمّع" : ((s.type === "daily" || isRashidi) ? (r.recEval || "") : (r.majEval || r.minEval || "")));
   const stChipCls = isAbsHdr || curEvalBadgeTxt === "إعادة" ? "bad" : (curEvalBadgeTxt ? "ok" : "warn");
   const statusChipHtml = `<span class="es-status-chip ${stChipCls}">${escapeHtml(curEvalBadgeTxt || "بانتظار")}</span>`;
   const ptsPill = (isPointsEnabled(h) && isAbsHdr)
-    ? `<span class="es-pts-pill" id="esHeaderPtsBadge">⭐ ${r.points || 0}</span>`
+    ? `<span class="es-pts-pill" id="esHeaderPtsBadge">${mkIcon("star", "sm")} ${r.points || 0}</span>`
     : "";
   const _curGoalM = getSessionReportMonth(s);
   const _stGoalObj = typeof getStudentMonthlyGoalQuick === "function" ? getStudentMonthlyGoalQuick(st, h, _curGoalM) : null;
@@ -25371,8 +25602,8 @@ function syncStudentEvalSheet() {
     ? (() => {
         const useRevOnly = _stGoalObj.target <= 0 && _stGoalObj.revTarget > 0;
         const gLabel = useRevOnly
-          ? `🔄 ${formatNum(_stGoalObj.revAchieved)}/${formatNum(_stGoalObj.revTarget)} ص`
-          : `🎯 ${formatNum(_stGoalObj.achieved)}/${formatNum(_stGoalObj.target)} ص${_stGoalObj.revTarget > 0 ? ` • 🔄 ${formatNum(_stGoalObj.revAchieved)}/${formatNum(_stGoalObj.revTarget)}` : ''}`;
+          ? `${mkIcon("refresh", "sm")} ${formatNum(_stGoalObj.revAchieved)}/${formatNum(_stGoalObj.revTarget)} ص`
+          : `${mkIcon("target", "sm")} ${formatNum(_stGoalObj.achieved)}/${formatNum(_stGoalObj.target)} ص${_stGoalObj.revTarget > 0 ? ` • ${formatNum(_stGoalObj.revAchieved)}/${formatNum(_stGoalObj.revTarget)}` : ''}`;
         const isWarn = useRevOnly ? _stGoalObj.revPct < 60 : _stGoalObj.pct < 60;
         return `<button type="button" class="es-goal-pill ${isWarn ? 'warn' : ''}" onclick="openEditStudentModal('${st.id}', 'plan', '${escapeHtml(_curGoalM)}')" title="تعديل خطة الحفظ والمراجعة الشهرية">${gLabel}</button>`;
       })()
@@ -25388,7 +25619,7 @@ function syncStudentEvalSheet() {
       </div>
       <div class="es-hdr-top-l">
         ${statusChipHtml}
-        <button type="button" class="es-ico-btn close" onclick="closeStudentEvalSheet()" aria-label="إغلاق">×</button>
+        <button type="button" class="es-ico-btn close" onclick="closeStudentEvalSheet()" aria-label="إغلاق">${mkIcon("x", "sm")}</button>
       </div>
     </div>
     <div class="es-hdr-subbar">
@@ -25399,7 +25630,7 @@ function syncStudentEvalSheet() {
       </div>
       <div class="es-hdr-actions">
         ${st.phone && String(st.phone).replace(/[^0-9]/g, "").length >= 7 ? `<button type="button" class="es-ico-btn es-ico-wa" onclick="openStudentWaHub('${st.id}')" title="إرسال مباشر لواتساب الطالب">${mkIcon("message")}</button>` : ''}
-        ${!isAbsHdr && !isStudentFullyDone(s, st, r) ? `<button type="button" class="es-ico-btn es-ico-q" onclick="toggleStudentQueue('${st.id}', true)" title="تأجيل الطالب لآخر الدور">✋↩️</button>` : ''}
+        ${!isAbsHdr && !isStudentFullyDone(s, st, r) ? `<button type="button" class="es-ico-btn es-ico-q" onclick="toggleStudentQueue('${st.id}', true)" title="تأجيل الطالب لآخر الدور">${mkIcon("clock")}</button>` : ''}
         <button type="button" class="es-ico-btn" onclick="openStudentProfile('${st.id}')" title="ملف الطالب وكشفه">${mkIcon("bar-chart")}</button>
         <button type="button" class="es-ico-btn" onclick="openEditStudentModal('${st.id}')" title="تعديل خطة الحفظ والمراجعة">${mkIcon("edit")}</button>
       </div>
@@ -25417,13 +25648,13 @@ function syncStudentEvalSheet() {
   const nextIsQueued = Boolean(nextTargetSt && _navLists.queued.some(x => x.id === nextTargetSt.id));
   const nextIsDeferred = Boolean(nextTargetSt && _navLists.deferred.some(x => x.id === nextTargetSt.id));
   const nextBtnLbl = hasNext
-    ? (nextIsQueued ? 'التالي ✋ ←' : (nextIsDeferred ? 'المؤجّل ↩️ ←' : 'التالي ←'))
+    ? (nextIsQueued ? 'التالي (دور) ←' : (nextIsDeferred ? 'المؤجّل ←' : 'التالي ←'))
     : 'إنهاء ✓';
   footEl.innerHTML = `
     <div id="esAutoAdvSlot"></div>
     <div class="es-footer-row v73-nav">
       <button type="button" class="btn btn-outline es-btn-prev" onclick="openPrevStudent(${idx})" ${hasPrev ? '' : 'disabled'}>→ السابق</button>
-      <button type="button" class="btn btn-soft" onclick="openNextPendingStudent(${idx})">⏭️ المتبقي${pendingRemCnt > 0 ? ` <span class="es-pend-badge">${pendingRemCnt}</span>` : ''}</button>
+      <button type="button" class="btn btn-soft" onclick="openNextPendingStudent(${idx})">${mkIcon("skip-next", "sm")} المتبقي${pendingRemCnt > 0 ? ` <span class="es-pend-badge">${pendingRemCnt}</span>` : ''}</button>
       <button type="button" class="btn es-btn-next" onclick="openNextStudent(${idx})">${nextBtnLbl}</button>
     </div>
   `;
@@ -25466,7 +25697,7 @@ function renderCardBody(s, st, r, idx) {
   const bonusSectionHtml = (!isAbsCard && isPointsEnabled(h)) ? `
       <button type="button" class="es-pts-bar-v114 ${evalBonusOpen ? 'is-open' : ''} ${(forgotSheetOn || dayPtsZeroed) ? 'is-forgot' : ''}" onclick="toggleEvalBonusDrawer('${st.id}')">
         <span class="es-pts-bar-l">
-          <span class="es-pts-bar-val">${forgotSheetOn ? '📄 0 نقطة' : (dayPtsZeroed ? '🔄 0 نقطة' : `⭐ ${r.points || 0} نقطة`)}</span>
+          <span class="es-pts-bar-val">${forgotSheetOn ? `${mkIcon("file", "sm")} 0 نقطة` : (dayPtsZeroed ? `${mkIcon("refresh", "sm")} 0 نقطة` : `${mkIcon("star", "sm")} ${r.points || 0} نقطة`)}</span>
           <span class="es-pts-bar-sub">${forgotSheetOn ? 'نسي إحضار ورقة النقاط' : (dayPtsZeroed ? 'نقاط هذا اليوم مُصفّرة للجميع' : escapeHtml(bonusActiveWords))}</span>
         </span>
         <span class="es-pts-bar-r">${evalBonusOpen ? 'إخفاء ▴' : 'النقاط والسلوك ▾'}</span>
@@ -25634,11 +25865,50 @@ function renderCardBody(s, st, r, idx) {
             </div>
           ` : ''}
         </div>`;
+    } else if (evalSheetTool === "hw") {
+      const _dNextCtxTool = getNextClassDayContext(s, h);
+      const _upMajTool = computeUpcomingMajorReviewForNextSat(h, _dNextCtxTool.nextIso, st, _dNextCtxTool.existingNext);
+      const _upMajToolTxt = (r.manualNextMaj && (r.nextMajSabrJuz || r.nextMajSardLabel || r.nextMajFrom))
+        ? (r.nextMajSabrJuz ? `سبر ${formatJuzClean(r.nextMajSabrJuz)}` : (r.nextMajSardLabel ? r.nextMajSardLabel : (r.nextMajIsPages ? formatPagesReviewDisplay(r.nextMajFrom, r.nextMajTo, r.nextMajStartPage, r.nextMajEndPage, r.nextMajStartSurahId, r.nextMajEndSurahId) : formatMajStripDisplay(r.nextMajFrom, r.nextMajTo))))
+        : (_upMajTool?.text || "يُضبط تلقائياً");
+      toolPanelHtml = `
+        <div class="es-tool-panel compact-v115">
+          <div class="es-tool-panel-hdr">
+            <span>${mkIcon("file-text", "sm")} الواجبات ومقدار الحفظ</span>
+            <button type="button" class="lms-btn" onclick="toggleEvalSheetTool('${st.id}','hw')">إخفاء</button>
+          </div>
+          <div class="adv-row-card" style="margin-bottom:6px; border-right:3.5px solid #142a46;">
+            <div class="arc-l lms-tap-area" onclick="openSurahPicker('${st.id}','hw')">
+              <div class="arc-t">واجب التسميع القادم ${r.manualHw ? '<span class="badge b-blue" style="font-size:9.5px; padding:1px 6px;">يدوي</span>' : '<span class="badge b-muted" style="font-size:9.5px; padding:1px 6px;">تلقائي</span>'}</div>
+              <div class="arc-v">${escapeHtml(hwPreview)}</div>
+            </div>
+            <div style="display:flex; gap:4px; flex-shrink:0;">
+              ${r.manualHw ? `<button type="button" class="lms-btn" onclick="resetDailyHwToAuto('${st.id}')">تلقائي</button>` : ''}
+              <button type="button" class="lms-btn accent" onclick="openSurahPicker('${st.id}','hw')" aria-label="تعديل">${mkIcon("edit", "sm")}</button>
+            </div>
+          </div>
+          <div class="adv-row-card" style="margin-bottom:6px; border-right:3.5px solid var(--brand-ochre);">
+            <div class="arc-l lms-tap-area" onclick="openSurahPicker('${st.id}','nextMaj')">
+              <div class="arc-t">واجب الكبرى القادم (${escapeHtml(_dNextCtxTool.nextDayName)}) ${r.manualNextMaj ? '<span class="badge b-blue" style="font-size:9.5px; padding:1px 6px;">يدوي</span>' : '<span class="badge b-muted" style="font-size:9.5px; padding:1px 6px;">تلقائي</span>'}</div>
+              <div class="arc-v">${escapeHtml(_upMajToolTxt)}</div>
+            </div>
+            <div style="display:flex; gap:4px; flex-shrink:0;">
+              ${r.manualNextMaj ? `<button type="button" class="lms-btn" onclick="resetDailyNextMajToAuto('${st.id}')">تلقائي</button>` : ''}
+              <button type="button" class="lms-btn accent" onclick="openSurahPicker('${st.id}','nextMaj')" aria-label="تعديل">${mkIcon("edit", "sm")}</button>
+            </div>
+          </div>
+          <div class="es-pace-row" style="padding-top:4px;">
+            <span>مقدار الحفظ اليومي:</span>
+            <div class="pace-seg pace-6">
+              ${[0.5, 1, 2, 3, 4, 5].map(p => `<button type="button" class="${Number(st.pace||0.5)===p?'on':''}" onclick="setStudentPace('${st.id}',${p})">${p===0.5?'½':p}</button>`).join("")}
+            </div>
+          </div>
+        </div>`;
     } else if (evalSheetTool === "notes") {
       toolPanelHtml = `
         <div class="es-tool-panel">
           <div class="es-tool-panel-hdr">
-            <span>💬 ملاحظات وتنبيهات الحفظ</span>
+            <span>${mkIcon("message", "sm")} ملاحظات وتنبيهات الحفظ</span>
             <button type="button" class="lms-btn" onclick="toggleEvalSheetTool('${st.id}','notes')">إخفاء</button>
           </div>
           ${renderLockedTajweedNoteBox(r)}
@@ -25649,6 +25919,16 @@ function renderCardBody(s, st, r, idx) {
           </div>
         </div>`;
     }
+
+    clearDuplicateAutoDailyRevIfNeeded(r);
+    const dRevVisLbl = formatDailyReviewShortLabel(r);
+    const dRevVisPg = calcDailyReviewAssignedPages(r);
+    const dRevVisEv = (r.dRevEval && r.dRevEval !== "بانتظار التقييم") ? r.dRevEval : "";
+    const hasRevClearable = Boolean(r.dRevSabrJuz || r.dRevFrom || r.dRevSurahId || dRevExtras.length || Number(r.dRevPages) > 0 || dRevVisEv);
+    const dNextCtx = getNextClassDayContext(s, h);
+    const showNextMajRow = dNextCtx.nextType === "saturday" || Boolean(dRevVisEv) || Boolean(r.manualNextMaj);
+    const curPaceVal = Number(st.pace || 0.5);
+    const curPaceDisp = curPaceVal === 0.5 ? "½" : formatNum(curPaceVal);
 
     const _isPureRecSabr = Boolean(r.recIsSabr && r.sabrJuz);
     const _isPureRecSard = Boolean(r.recIsSard && r.sardJuz);
@@ -25663,9 +25943,9 @@ function renderCardBody(s, st, r, idx) {
     const _extraSardCardHtml = _exSardInfoDaily ? `
       <div class="es-sard-stack-box">
         <div class="es-sard-stack-top">
-          <div class="es-sard-stack-ttl">📚 ${_exSardInfoDaily.label} <span style="font-size:10.5px; opacity:0.8;">(${_exSardInfoDaily.totalPages} ص مراجعة)</span></div>
+          <div class="es-sard-stack-ttl">${mkIcon("layers", "sm")} ${_exSardInfoDaily.label} <span style="font-size:10.5px; opacity:0.8;">(${_exSardInfoDaily.totalPages} ص مراجعة)</span></div>
           <div style="display:flex; gap:4px; flex-shrink:0;">
-            <button type="button" class="lms-btn" style="padding:2px 7px;" onclick="openSurahPicker('${st.id}','extraSard','sard')" title="تعديل أجزاء السرد">✏️</button>
+            <button type="button" class="lms-btn" style="padding:2px 7px;" onclick="openSurahPicker('${st.id}','extraSard','sard')" title="تعديل أجزاء السرد">${mkIcon("edit", "sm")}</button>
             <button type="button" class="lms-btn" style="color:var(--red); padding:2px 7px;" onclick="clearStackedExtraSard('${st.id}')" title="إلغاء السرد الإضافي">✕</button>
           </div>
         </div>
@@ -25679,114 +25959,134 @@ function renderCardBody(s, st, r, idx) {
     const _recHeaderBlock = _isPureRecSabr
       ? `<div class="es-sabr-hero-box">
           <div class="es-sabr-hero-info" onclick="openSurahPicker('${st.id}','rec')" title="اضغط لتغيير الجزء أو اختيار سورة">
-            <div class="es-sabr-hero-title">🎓 سبر ${escapeHtml(formatJuzCompactLabel(r.sabrJuz))} كاملاً${r.sabrScore !== "" && r.sabrScore !== undefined && r.sabrScore !== null ? ` • ${r.sabrScore}%` : ''}</div>
+            <div class="es-sabr-hero-title">${mkIcon("grad", "sm")} سبر ${escapeHtml(formatJuzCompactLabel(r.sabrJuz))} كاملاً${r.sabrScore !== "" && r.sabrScore !== undefined && r.sabrScore !== null ? ` • ${r.sabrScore}%` : ''}</div>
             <div class="es-sabr-hero-sub">اضغط للتغيير • لا يُحتسب ضمن صفحات الحفظ</div>
           </div>
           <div style="display:flex; gap:4px; flex-shrink:0;">
-            <button type="button" class="lms-btn accent" style="padding:3px 7px;" onclick="openSurahPicker('${st.id}','recAdd')" title="إضافة تسميع جديد مع السبر">➕ تسميع</button>
-            ${(!r.sabrAtSheikh && getDailySabrEval(r) !== "إعادة") ? `<button type="button" class="btn btn-success btn-sm" style="padding:3px 8px; font-size:11px;" onclick="openSabrHifzCertificate('${st.id}')">🎓 شهادة</button>` : ''}
+            <button type="button" class="lms-btn accent" style="padding:3px 7px;" onclick="openSurahPicker('${st.id}','recAdd')" title="إضافة تسميع جديد مع السبر">+ تسميع</button>
+            ${(!r.sabrAtSheikh && getDailySabrEval(r) !== "إعادة") ? `<button type="button" class="btn btn-success btn-sm" style="padding:3px 8px; font-size:11px;" onclick="openSabrHifzCertificate('${st.id}')">شهادة</button>` : ''}
             <button type="button" class="lms-btn" style="color:var(--red); padding:3px 7px;" onclick="onSabrJuzChange('${st.id}','')" title="إلغاء السبر">✕</button>
           </div>
         </div>${_extraSardCardHtml}`
       : `${r.sabrJuz ? `<div class="sabr-active-strip">
-          <span>🎓 سبر إضافي: ${escapeHtml(formatJuzClean(r.sabrJuz))}${r.sabrScore !== "" && r.sabrScore !== undefined && r.sabrScore !== null ? ` • ${r.sabrScore}%` : ''}</span>
+          <span>${mkIcon("grad", "sm")} سبر إضافي: ${escapeHtml(formatJuzClean(r.sabrJuz))}${r.sabrScore !== "" && r.sabrScore !== undefined && r.sabrScore !== null ? ` • ${r.sabrScore}%` : ''}</span>
           <div style="display:flex; gap:4px;">
-            ${(!r.sabrAtSheikh && getDailySabrEval(r) !== "إعادة") ? `<button type="button" class="btn btn-success btn-sm" style="padding:2px 8px; font-size:11px;" onclick="openSabrHifzCertificate('${st.id}')">🎓 شهادة</button>` : ''}
+            ${(!r.sabrAtSheikh && getDailySabrEval(r) !== "إعادة") ? `<button type="button" class="btn btn-success btn-sm" style="padding:2px 8px; font-size:11px;" onclick="openSabrHifzCertificate('${st.id}')">شهادة</button>` : ''}
             <button type="button" class="lms-btn" style="color:var(--red); padding:2px 7px;" onclick="onSabrJuzChange('${st.id}','')" title="إلغاء السبر">✕</button>
           </div>
         </div>` : ''}
-        <div class="es-rec-box">
-          <div class="es-rec-top" style="margin-bottom:7px !important;" onclick="openSurahPicker('${st.id}','rec')" title="اضغط لتعديل السورة والآيات">
-            <div class="es-rec-title">${_isPureRecSard ? `📚 سرد ${escapeHtml(formatJuzCompactLabel(r.sardJuz))} كاملاً` : `📖 ${escapeHtml(recSummary)}`}</div>
-            <span class="es-rec-pg-badge">${_isPureRecSard ? `${formatNum(getJuzByName(r.sardJuz)?.pages || 20)} ص` : `${formatNum(r.recPages || 0)} ص`} <span class="es-rec-edit-hint">✏️</span></span>
+        <div class="es-rec-flat-head">
+          <div class="es-rec-top" style="margin-bottom:6px !important;" onclick="openSurahPicker('${st.id}','rec')" title="اضغط لتعديل السورة والآيات">
+            <div class="es-rec-title" style="display:flex; align-items:center; gap:6px;">${_isPureRecSard ? `${mkIcon("layers", "sm")} <span>سرد ${escapeHtml(formatJuzCompactLabel(r.sardJuz))} كاملاً</span>` : `${mkIcon("book-open", "sm")} <span>${escapeHtml(recSummary)}</span>`}</div>
+            <span class="es-rec-pg-badge">${_isPureRecSard ? `${formatNum(getJuzByName(r.sardJuz)?.pages || 20)} ص` : `${formatNum(r.recPages || 0)} ص`} ${mkIcon("edit", "sm")}</span>
           </div>
           ${_recSegChipsHtml}
           ${_isPureRecSard ? `
             <div style="display:flex; gap:5px;">
-              <button type="button" class="lms-btn accent" style="flex:1; padding:6px 8px;" onclick="openSurahPicker('${st.id}','recAdd')">➕ إضافة تسميع جديد فوق السرد</button>
+              <button type="button" class="lms-btn accent" style="flex:1; padding:6px 8px;" onclick="openSurahPicker('${st.id}','recAdd')">+ إضافة تسميع جديد فوق السرد</button>
             </div>` : `
             <div class="es-rec-act-4">
               <button type="button" class="lms-btn minus-half-v133" onclick="shrinkRecTodayQuick('${st.id}', 0.5)" title="إنقاص نصف صفحة">−½ ص</button>
               <button type="button" class="lms-btn plus-half-v133" onclick="extendRecTodayQuick('${st.id}', 0.5)" title="زيادة نصف صفحة">+½ ص</button>
-              <button type="button" class="lms-btn add-rec-btn" onclick="openSurahPicker('${st.id}','recAdd')" title="إضافة تسميع جديد فوق الواجب الحالي">➕ تسميع</button>
-              <button type="button" class="lms-btn" onclick="finishRecSurahQuick('${st.id}')" title="إكمال لآخر السورة">🏁 آخر السورة</button>
+              <button type="button" class="lms-btn add-rec-btn" onclick="openSurahPicker('${st.id}','recAdd')" title="إضافة مقطع تسميع آخر">+ مقطع</button>
+              <button type="button" class="lms-btn" onclick="finishRecSurahQuick('${st.id}')" title="إكمال لآخر السورة">آخر السورة</button>
             </div>`}
         </div>${_extraSardCardHtml}`;
 
     const _esIsTathbit = isRecordRecTathbit(s, st, r, "rec");
     const _esTathbitLbl = _esIsTathbit ? getTathbitJuzCompactLabel(getRecordTathbitJuzId(s, st, r, "rec")) : "";
-    bodyCore = `
-      <div class="es-card es-sec-rec${_esIsTathbit ? ' is-tathbit' : ''}">
-        <div class="es-sec-pill">${_esIsTathbit ? `🔄 تسميع تثبيت${_esTathbitLbl ? ' (' + escapeHtml(_esTathbitLbl) + ')' : ''} • يُحسب مراجعة` : '📖 التسميع الجديد'}</div>
+    const _dailyTab = _evalDailyTab === "dRev" ? "dRev" : "rec";
+    const _recDoneDot = r.recEval
+      ? `<span class="es-tab-chk ${r.recEval === 'إعادة' ? 'is-rep' : ''}">${r.recEval === 'إعادة' ? '!' : '✓'}</span>`
+      : `<span class="es-tab-dot is-pend"></span>`;
+    const _dRevDoneDot = dRevVisEv
+      ? `<span class="es-tab-chk ${dRevVisEv === 'إعادة' ? 'is-rep' : ''}">${dRevVisEv === 'إعادة' ? '!' : '✓'}</span>`
+      : (dRevVisLbl ? `<span class="es-tab-dot is-pend"></span>` : (r.rabt ? `<span class="es-tab-dot is-ok"></span>` : ''));
+
+    const dailyRecPaneHtml = `
+      <div class="es-card v232-flat-card es-sec-rec${_esIsTathbit ? ' is-tathbit' : ''}">
+        ${_esIsTathbit ? `<div class="es-sec-pill" style="margin-bottom:6px;">${mkIcon("refresh", "sm")} تسميع تثبيت${_esTathbitLbl ? ' (' + escapeHtml(_esTathbitLbl) + ')' : ''} • يُحسب مراجعة</div>` : ''}
         ${_recHeaderBlock}
         ${r.sabrJuz ? renderSabrScoreBox(st.id, r, false) : ''}
         ${!_isPureRecSabr ? renderErrorCounterBar(st.id, "rec", r.recErrors, r.recAlerts) : ''}
         ${!shouldUsePerPageMode(r, st, "rec", h) ? `<div class="es-eval-4" id="esEvalRow_rec">${makeSmartEvalBtns(r.recEval, "setRecEval", r.recErrors, r.recAlerts)}</div>` : ''}
         ${renderTajweedTagsBar(st.id, r)}
-        <div class="es-hw-block">
-          <div class="es-hw-row v145-clean">
+        <div class="es-hw-slim-bar">
+          <div class="es-hw-slim-top">
             <div class="es-hw-tap-pill" onclick="openSurahPicker('${st.id}','hw')" title="اضغط لتعديل الواجب القادم">
-              <span class="es-hw-tap-txt">📝 <b>الواجب:</b> ${escapeHtml(hwPreview)}${r.manualHw ? ' <span class="badge b-blue" style="font-size:9px; padding:1px 5px;">يدوي</span>' : ''}</span>
-              <span class="es-hw-edit-ico">✏️</span>
+              <span class="es-hw-tap-txt">${mkIcon("file-text", "sm")} <b>الواجب القادم:</b> ${escapeHtml(hwPreview)}${r.manualHw ? ' <span class="badge b-blue" style="font-size:9px; padding:1px 5px;">يدوي</span>' : ''}</span>
             </div>
-            ${r.manualHw ? `<button type="button" class="lms-btn" style="padding:3px 7px; font-size:10.5px; flex-shrink:0;" onclick="resetDailyHwToAuto('${st.id}')" title="العودة للواجب التلقائي">↺ تلقائي</button>` : ''}
+            <div style="display:inline-flex; align-items:center; gap:4px; flex-shrink:0;">
+              ${r.manualHw ? `<button type="button" class="lms-btn" style="padding:2.5px 6px; font-size:10px;" onclick="resetDailyHwToAuto('${st.id}')" title="العودة للتلقائي">↺</button>` : ''}
+              <button type="button" class="es-pace-pill-btn ${_evalPaceOpen ? 'on' : ''}" onclick="toggleEvalPaceDrawer()" title="تعديل مقدار الحفظ اليومي">مقدار: ${curPaceDisp} ص ${_evalPaceOpen ? '▴' : '▾'}</button>
+            </div>
           </div>
-          <div class="es-pace-row">
+          ${_evalPaceOpen ? `
+          <div class="es-pace-row" style="margin-top:6px; padding-top:6px; border-top:1px dashed var(--line);">
             <span>مقدار الحفظ اليومي:</span>
             <div class="pace-seg pace-6" title="مقدار الحفظ اليومي (حتى 5 صفحات)">
-              ${[0.5, 1, 2, 3, 4, 5].map(p => `<button type="button" class="${Number(st.pace||0.5)===p?'on':''}" onclick="setStudentPace('${st.id}',${p})">${p===0.5?'½':p}</button>`).join("")}
+              ${[0.5, 1, 2, 3, 4, 5].map(p => `<button type="button" class="${curPaceVal===p?'on':''}" onclick="setStudentPace('${st.id}',${p})">${p===0.5?'½':p}</button>`).join("")}
             </div>
-          </div>
+          </div>` : ''}
         </div>
-      </div>
+      </div>`;
 
-      ${(() => {
-        clearDuplicateAutoDailyRevIfNeeded(r);
-        const dRevVisLbl = formatDailyReviewShortLabel(r);
-        const dRevVisPg = calcDailyReviewAssignedPages(r);
-        const dRevVisEv = (r.dRevEval && r.dRevEval !== "بانتظار التقييم") ? r.dRevEval : "";
-        const hasRevClearable = Boolean(r.dRevSabrJuz || r.dRevFrom || r.dRevSurahId || dRevExtras.length || Number(r.dRevPages) > 0 || dRevVisEv);
-        const dRevStatusPill = dRevVisEv
-          ? `<span class="badge ${dRevVisEv === 'ممتاز' ? 'b-green' : (dRevVisEv === 'إعادة' ? 'b-red' : 'b-blue')}" style="font-size:10.5px;">${escapeHtml(dRevVisEv)}</span>`
-          : `<span class="badge b-muted" style="font-size:10px;">بانتظار</span>`;
-        return `<div class="es-card es-sec-drev" style="padding:9px 10px !important;">
-          <div class="es-sec-pill">📘 المراجعة</div>
-          <div class="live-mushaf-strip es-drev-strip" style="margin-bottom:7px;">
-            <div class="lms-info lms-tap-area" style="flex:1; min-width:0;" onclick="openSurahPicker('${st.id}','dRev')" title="اضغط لتعديل مقرر المراجعة">
-              <div class="lms-main" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(dRevVisLbl || "لا يوجد مقطع مراجعة")}</div>
-              <div class="lms-sub">${dRevVisLbl ? `${r.dRevSabrJuz ? 'سبر (لا يُحتسب صفحات)' : `${formatNum(dRevVisPg)} ص`} • ${dRevVisEv ? (isMajorPassEval(dRevVisEv) ? 'مُنجزة ← مقرر جديد للقادم' : 'تُرحّل تلقائياً للقادم') : 'اضغط للتعديل • فارغة بالتقرير حتى التقييم'}` : 'اضغط هنا لتحديد مقطع مراجعة أو سرد'}</div>
+    const dailyRevPaneHtml = (() => {
+      const upMaj = showNextMajRow ? computeUpcomingMajorReviewForNextSat(h, dNextCtx.nextIso, st, dNextCtx.existingNext) : null;
+      const upMajTxt = showNextMajRow
+        ? ((r.manualNextMaj && (r.nextMajSabrJuz || r.nextMajSardLabel || r.nextMajFrom))
+            ? (r.nextMajSabrJuz ? `سبر ${formatJuzClean(r.nextMajSabrJuz)}` : (r.nextMajSardLabel ? r.nextMajSardLabel : (r.nextMajIsPages ? formatPagesReviewDisplay(r.nextMajFrom, r.nextMajTo, r.nextMajStartPage, r.nextMajEndPage, r.nextMajStartSurahId, r.nextMajEndSurahId) : formatMajStripDisplay(r.nextMajFrom, r.nextMajTo))))
+            : (upMaj?.text || "لا يوجد مقرر بعد"))
+        : "";
+      const isSameAsToday = Boolean(!r.manualNextMaj && dRevVisLbl && upMajTxt === dRevVisLbl);
+      const dispNextLbl = isSameAsToday ? "نفس المقرر حتى الإنجاز" : upMajTxt;
+      return `
+      <div class="es-card v232-flat-card es-sec-drev">
+        <div class="es-rec-flat-head">
+          <div class="es-rec-top" style="margin-bottom:0 !important;" onclick="openSurahPicker('${st.id}','dRev')" title="اضغط لتعديل مقرر المراجعة">
+            <div style="min-width:0; flex:1;">
+              <div class="es-rec-title" style="display:flex; align-items:center; gap:6px;">${mkIcon("refresh", "sm")} <span>${escapeHtml(dRevVisLbl || "لا يوجد مقطع مراجعة اليوم")}</span></div>
+              <div class="lms-sub" style="margin-top:2px;">${dRevVisLbl ? `${r.dRevSabrJuz ? 'سبر (لا يُحتسب صفحات)' : `${formatNum(dRevVisPg)} ص`} • ${dRevVisEv ? (isMajorPassEval(dRevVisEv) ? 'مُنجزة ← مقرر جديد للقادم' : 'تُرحّل تلقائياً للقادم') : 'اضغط للتعديل • فارغة بالتقرير حتى التقييم'}` : 'اضغط هنا لتحديد مقطع مراجعة أو سرد اختياري'}</div>
             </div>
-            <div class="lms-btns">
-              ${dRevStatusPill}
+            <div class="lms-btns" onclick="event.stopPropagation();">
+              ${dRevVisLbl && !r.dRevSabrJuz ? `<span class="badge b-blue" style="font-size:10.5px;">${formatNum(dRevVisPg)} ص</span>` : ''}
               ${hasRevClearable ? `<button type="button" class="lms-btn" style="padding:3px 7px; font-size:11px; color:var(--red);" onclick="clearDailyRev('${st.id}')" title="مسح مراجعة اليوم">✕</button>` : ''}
             </div>
           </div>
+        </div>
+        ${dRevVisLbl ? `
           ${renderErrorCounterBar(st.id, "dRev", r.dRevErrors, r.dRevAlerts)}
           <div class="es-eval-4" id="esEvalRow_dRev" style="margin-bottom:7px;">${makeSmartEvalBtns(r.dRevEval, "setDailyRevEval", r.dRevErrors, r.dRevAlerts)}</div>
-          <button type="button" class="es-rabt-toggle-card ${r.rabt ? 'on' : ''}" onclick="updateRecField('${st.id}','rabt',${!r.rabt},true)">
-            <span>🔗 الربط مع المحفوظ السابق</span>
-            <span class="m-switch ${r.rabt ? 'on' : ''}" aria-hidden="true"></span>
-          </button>
-          ${(() => {
-            const dNextCtx = getNextClassDayContext(s, h);
-            const showNextMajRow = dNextCtx.nextType === "saturday" || Boolean(dRevVisEv) || Boolean(r.manualNextMaj);
-            if (!showNextMajRow) return "";
-            const upMaj = computeUpcomingMajorReviewForNextSat(h, dNextCtx.nextIso, st, dNextCtx.existingNext);
-            const upMajTxt = (r.manualNextMaj && (r.nextMajSabrJuz || r.nextMajSardLabel || r.nextMajFrom))
-              ? (r.nextMajSabrJuz ? `🎓 سبر ${formatJuzClean(r.nextMajSabrJuz)}` : (r.nextMajSardLabel ? `📚 ${r.nextMajSardLabel}` : (r.nextMajIsPages ? formatPagesReviewDisplay(r.nextMajFrom, r.nextMajTo, r.nextMajStartPage, r.nextMajEndPage, r.nextMajStartSurahId, r.nextMajEndSurahId) : formatMajStripDisplay(r.nextMajFrom, r.nextMajTo))))
-              : (upMaj?.text || "لا يوجد مقرر بعد");
-            const isSameAsToday = Boolean(!r.manualNextMaj && dRevVisLbl && upMajTxt === dRevVisLbl);
-            const dispNextLbl = isSameAsToday ? "نفس المقرر حتى الإنجاز" : upMajTxt;
-            return `<div class="es-hw-row v145-clean" style="margin-top:7px; padding-top:7px; border-top:1px dashed var(--line);">
-              <div class="es-hw-tap-pill" onclick="openSurahPicker('${st.id}','nextMaj')" title="اضغط لتعديل واجب الكبرى القادم">
-                <span class="es-hw-tap-txt">📘 <b>واجب الكبرى (${escapeHtml(dNextCtx.nextDayName)}):</b> ${escapeHtml(dispNextLbl)}${r.manualNextMaj ? ' <span class="badge b-blue" style="font-size:9px; padding:1px 5px;">يدوي</span>' : ''}</span>
-                <span class="es-hw-edit-ico">✏️</span>
-              </div>
-              ${r.manualNextMaj ? `<button type="button" class="lms-btn" style="padding:3px 7px; font-size:10.5px; flex-shrink:0;" onclick="resetDailyNextMajToAuto('${st.id}')" title="العودة للتلقائي">↺ تلقائي</button>` : ''}
-            </div>`;
-          })()}
-        </div>`;
-      })()}
+        ` : ''}
+        <button type="button" class="es-rabt-toggle-card ${r.rabt ? 'on' : ''}" onclick="updateRecField('${st.id}','rabt',${!r.rabt},true)">
+          <span style="display:inline-flex; align-items:center; gap:6px;">${mkIcon("refresh", "sm")} <span>الربط مع المحفوظ السابق</span></span>
+          <span class="m-switch ${r.rabt ? 'on' : ''}" aria-hidden="true"></span>
+        </button>
+        ${renderTajweedTagsBar(st.id, r)}
+        ${showNextMajRow ? `
+        <div class="es-hw-slim-bar" style="margin-top:6px;">
+          <div class="es-hw-slim-top">
+            <div class="es-hw-tap-pill" onclick="openSurahPicker('${st.id}','nextMaj')" title="اضغط لتعديل واجب الكبرى القادم">
+              <span class="es-hw-tap-txt">${mkIcon("book-open", "sm")} <b>واجب الكبرى (${escapeHtml(dNextCtx.nextDayName)}):</b> ${escapeHtml(dispNextLbl)}${r.manualNextMaj ? ' <span class="badge b-blue" style="font-size:9px; padding:1px 5px;">يدوي</span>' : ''}</span>
+            </div>
+            ${r.manualNextMaj ? `<button type="button" class="lms-btn" style="padding:2.5px 6px; font-size:10px; flex-shrink:0;" onclick="resetDailyNextMajToAuto('${st.id}')" title="العودة للتلقائي">↺ تلقائي</button>` : ''}
+          </div>
+        </div>` : ''}
+      </div>`;
+    })();
+
+    bodyCore = `
+      <div class="es-seg-tabs cols-2">
+        <button type="button" class="es-seg-tab ${_dailyTab === 'rec' ? 'on is-rec' : ''}" onclick="setEvalDailyTab('rec')">
+          ${_recDoneDot}
+          <span>${_esIsTathbit ? 'تسميع تثبيت' : 'التسميع الجديد'}</span>
+        </button>
+        <button type="button" class="es-seg-tab ${_dailyTab === 'dRev' ? 'on is-rev' : ''}" onclick="setEvalDailyTab('dRev')">
+          ${_dRevDoneDot}
+          <span>المراجعة اليومية${dRevVisLbl && !r.dRevSabrJuz ? ` (${formatNum(dRevVisPg)} ص)` : ''}</span>
+        </button>
+      </div>
+      ${_dailyTab === "dRev" ? dailyRevPaneHtml : dailyRecPaneHtml}
 
       ${(() => {
         if (evalSheetTool === "notes") return "";
@@ -25794,11 +26094,11 @@ function renderCardBody(s, st, r, idx) {
         const _freeN = stripLegacyRepeatPagesNoteSuffix(stripMushafPageTokens(r.notes || ""));
         if (!_repLock.hasBadge && !_freeN) return "";
         return `<div class="es-note-preview ${_repLock.hasBadge ? 'has-rep-lock' : ''}" onclick="toggleEvalSheetTool('${st.id}','notes')" title="اضغط لتعديل الملاحظة">
-          <span class="es-note-preview-txt">${_repLock.hasBadge ? `${_repLock.html} ` : ''}${_freeN ? `💬 ${escapeHtml(_freeN)}` : ''}</span>
-          <span style="font-size:10.5px; font-weight:800; opacity:0.75; white-space:nowrap;">تعديل ✏️</span>
+          <span class="es-note-preview-txt">${_repLock.hasBadge ? `${_repLock.html} ` : ''}${_freeN ? `${escapeHtml(_freeN)}` : ''}</span>
+          <span style="font-size:10.5px; font-weight:800; opacity:0.75; white-space:nowrap;">تعديل</span>
         </div>`;
       })()}
-      <div class="es-tools-3">
+      <div class="es-tools-4">
         <button type="button" class="es-tool-btn ${evalSheetTool==='sard'?'on':''}" onclick="toggleEvalSheetTool('${st.id}','sard')">
           ${hasSardDot ? '<span class="es-tool-dot"></span>' : ''}
           <span class="et-ico">${mkIcon("layers")}</span><span class="et-lbl">سرد</span>
@@ -25806,6 +26106,10 @@ function renderCardBody(s, st, r, idx) {
         <button type="button" class="es-tool-btn ${evalSheetTool==='sabr'?'on':''}" onclick="toggleEvalSheetTool('${st.id}','sabr')">
           ${hasSabrDot ? '<span class="es-tool-dot"></span>' : ''}
           <span class="et-ico">${mkIcon("grad")}</span><span class="et-lbl">سبر</span>
+        </button>
+        <button type="button" class="es-tool-btn ${evalSheetTool==='hw'?'on':''}" onclick="toggleEvalSheetTool('${st.id}','hw')">
+          ${(r.manualHw || r.manualNextMaj) ? '<span class="es-tool-dot"></span>' : ''}
+          <span class="et-ico">${mkIcon("file-text")}</span><span class="et-lbl">واجب</span>
         </button>
         <button type="button" class="es-tool-btn ${evalSheetTool==='notes'?'on':''}" onclick="toggleEvalSheetTool('${st.id}','notes')">
           ${hasNotesDot ? '<span class="es-tool-dot"></span>' : ''}
@@ -25974,115 +26278,154 @@ function renderCardBody(s, st, r, idx) {
     const _hasSatSardDot = Boolean(extractSardJuzIds(r.majSardJuzIds, r.majSardLabel, r.majFrom, r.majTo).length);
     const _hasSatMajVal = Boolean(r.majFrom || r.majSardLabel || r.sabrJuz || r.majEval);
 
-    bodyCore = `
-      <div class="es-card es-sec-min">
-        <div class="es-sec-pill">📗 المراجعة الصغرى</div>
-        <div class="live-mushaf-strip">
-          <div class="lms-info lms-tap-area" style="flex:1; min-width:0;" onclick="openSurahPicker('${st.id}','min')" title="اضغط لتعديل مقطع الصغرى">
-            <div class="lms-main">${escapeHtml(minSummary)}</div>
-            <div class="lms-sub">${formatNum(calcRecordMinPages(r) || r.minPages || 0)} ص ${r.minSourceLabel ? `• ${escapeHtml(r.minSourceLabel)}` : '• اضغط على الشريط للتعديل'}</div>
+    const satRecSegs = getSegments(r, "satRec");
+    const hasSatRec = satRecSegs.length > 0;
+    const _satExSardIds = Array.isArray(r.extraSardJuzIds) ? r.extraSardJuzIds.map(Number).filter(id => JUZ_PAGE_MAP[id]) : [];
+    const _satExSardInfo = _satExSardIds.length ? formatSardJuzInfo(_satExSardIds) : null;
+    const satExSardHtml = _satExSardInfo ? `
+      <div class="es-sard-stack-box">
+        <div class="es-sard-stack-top">
+          <div class="es-sard-stack-ttl">${mkIcon("layers", "sm")} ${_satExSardInfo.label} <span style="font-size:10.5px; opacity:0.8;">(${_satExSardInfo.totalPages} ص مراجعة)</span></div>
+          <div style="display:flex; gap:4px; flex-shrink:0;">
+            <button type="button" class="lms-btn" style="padding:2px 7px;" onclick="openSurahPicker('${st.id}','extraSard','sard')" title="تعديل">${mkIcon("edit", "sm")}</button>
+            <button type="button" class="lms-btn" style="color:var(--red); padding:2px 7px;" onclick="clearStackedExtraSard('${st.id}')" title="إلغاء">✕</button>
           </div>
-          <div class="lms-btns">
-            <button type="button" class="lms-btn" onclick="refreshStudentSatMinor('${st.id}')" title="سحب محفوظ الأسبوع">🔄</button>
-            ${(!r.minSkipped && (r.minSurahId || r.minSurah || r.minText || r.minEval)) ? `<button type="button" class="lms-btn" style="color:var(--red);" onclick="clearSatMin('${st.id}')" title="ما سمّع الصغرى (حذف من التقرير)">✕</button>` : ''}
+        </div>
+        <div class="es-eval-4" style="margin-bottom:0;">
+          ${["ممتاز", "جيد جداً", "جيد", "إعادة"].map(ev => {
+            const cls = ev === "ممتاز" ? "on-green" : (ev === "إعادة" ? "on-red" : "on-blue");
+            return `<button type="button" class="es-eval-btn ${r.extraSardEval === ev ? cls : ''}" style="padding:6px 2px; font-size:11.5px;" onclick="setExtraSardEval('${st.id}','${ev}')">${ev}</button>`;
+          }).join("")}
+        </div>
+      </div>` : "";
+
+    const _minPgNum = calcRecordMinPages(r) || r.minPages || 0;
+    const _satTab = (_evalSatTab === "maj" || _evalSatTab === "satRec") ? _evalSatTab : "min";
+    const _minTabBadge = r.minEval
+      ? `<span class="es-tab-chk ${r.minEval === 'إعادة' ? 'is-rep' : ''}">${r.minEval === 'إعادة' ? '!' : '✓'}</span>`
+      : (r.minSkipped ? `<span class="es-tab-dot is-muted"></span>` : `<span class="es-tab-dot is-pend"></span>`);
+    const _majTabBadge = r.majEval
+      ? `<span class="es-tab-chk ${r.majEval === 'إعادة' ? 'is-rep' : ''}">${r.majEval === 'إعادة' ? '!' : '✓'}</span>`
+      : (r.majSkipped ? `<span class="es-tab-dot is-muted"></span>` : `<span class="es-tab-dot is-pend"></span>`);
+    const _satRecTabBadge = r.satRecEval
+      ? `<span class="es-tab-chk ${r.satRecEval === 'إعادة' ? 'is-rep' : ''}">${r.satRecEval === 'إعادة' ? '!' : '✓'}</span>`
+      : (hasSatRec ? `<span class="es-tab-dot is-pend"></span>` : '');
+
+    const satMinPaneHtml = `
+      <div class="es-card v232-flat-card es-sec-min">
+        <div class="es-rec-flat-head">
+          <div class="es-rec-top" style="margin-bottom:0 !important;" onclick="openSurahPicker('${st.id}','min')" title="اضغط لتعديل مقطع الصغرى">
+            <div style="min-width:0; flex:1;">
+              <div class="es-rec-title">${escapeHtml(minSummary)}</div>
+              <div class="lms-sub" style="margin-top:2px;">${formatNum(_minPgNum)} ص ${r.minSourceLabel ? `• ${escapeHtml(r.minSourceLabel)}` : '• اضغط للتعديل'}</div>
+            </div>
+            <div class="lms-btns" onclick="event.stopPropagation();">
+              <button type="button" class="lms-btn" onclick="refreshStudentSatMinor('${st.id}')" title="سحب محفوظ الأسبوع">${mkIcon("refresh", "sm")}</button>
+              ${(!r.minSkipped && (r.minSurahId || r.minSurah || r.minText || r.minEval)) ? `<button type="button" class="lms-btn" style="color:var(--red);" onclick="clearSatMin('${st.id}')" title="ما سمّع الصغرى (حذف من التقرير)">✕</button>` : ''}
+            </div>
           </div>
         </div>
         ${renderErrorCounterBar(st.id, "min", r.minErrors, r.minAlerts)}
         ${!shouldUsePerPageMode(r, st, "min", h) ? `<div class="es-eval-4" id="esEvalRow_min" style="margin-bottom:6px;">${makeSmartEvalBtns(r.minEval, "setSatMinEval", r.minErrors, r.minAlerts)}</div>` : ''}
         ${renderTajweedTagsBar(st.id, r)}
-      </div>
+      </div>`;
 
-      <div class="es-card es-sec-maj">
-        <div class="es-sec-pill">📘 المراجعة الكبرى${_satRevScope === "half" ? " • 🌗 نصف المحفوظ" : (_satRevScope === "full" ? " • 🌕 كامل المحفوظ" : "")}</div>
+    const satMajPaneHtml = `
+      <div class="es-card v232-flat-card es-sec-maj">
+        ${_satRevScope !== "fixed" ? `<div class="es-sec-pill" style="margin-bottom:6px;">${_satRevScope === "half" ? "نصف المحفوظ" : "كامل المحفوظ"}</div>` : ''}
         ${sabrInlineChip}
         ${r.majSkipped ? `
-          <div class="live-mushaf-strip rev-gold" style="opacity:0.86;">
-            <div class="lms-info lms-tap-area" style="flex:1; min-width:0;" onclick="openSurahPicker('${st.id}','maj')">
-              <div class="lms-main">📘 الكبرى: لم يُسمّع اليوم</div>
-              <div class="lms-sub">فارغة بالتقرير • يُرحّل نفس المقرر تلقائياً للجلسة القادمة</div>
-            </div>
-            <div class="lms-btns">
-              <button type="button" class="lms-btn accent" onclick="restoreSatMaj('${st.id}')">↺ استعادة</button>
+          <div class="es-rec-flat-head" style="opacity:0.86;">
+            <div class="es-rec-top" style="margin-bottom:0 !important;" onclick="openSurahPicker('${st.id}','maj')">
+              <div style="min-width:0; flex:1;">
+                <div class="es-rec-title">الكبرى: لم يُسمّع اليوم</div>
+                <div class="lms-sub" style="margin-top:2px;">فارغة بالتقرير • يُرحّل نفس المقرر تلقائياً للجلسة القادمة</div>
+              </div>
+              <button type="button" class="lms-btn accent" onclick="event.stopPropagation(); restoreSatMaj('${st.id}')">استعادة</button>
             </div>
           </div>
         ` : (r.sabrJuz ? `
           <div class="es-sabr-hero-box">
             <div class="es-sabr-hero-info" onclick="openSurahPicker('${st.id}','maj')" title="اضغط لتغيير السبر أو الكبرى">
-              <div class="es-sabr-hero-title">🎓 سبر ${escapeHtml(formatJuzClean(r.sabrJuz))}${r.sabrScore !== "" && r.sabrScore !== undefined && r.sabrScore !== null ? ` • ${r.sabrScore}%` : ''}</div>
+              <div class="es-sabr-hero-title">${mkIcon("grad", "sm")} سبر ${escapeHtml(formatJuzClean(r.sabrJuz))}${r.sabrScore !== "" && r.sabrScore !== undefined && r.sabrScore !== null ? ` • ${r.sabrScore}%` : ''}</div>
               <div class="es-sabr-hero-sub">اضغط للتغيير • لا يُحتسب ضمن صفحات المراجعة</div>
             </div>
             <div style="display:flex; gap:4px; flex-shrink:0;">
-              ${(!r.sabrAtSheikh && r.majEval !== "إعادة") ? `<button type="button" class="btn btn-success btn-sm" style="padding:3px 8px; font-size:11px;" onclick="openSabrHifzCertificate('${st.id}')">🎓 شهادة</button>` : ''}
+              ${(!r.sabrAtSheikh && r.majEval !== "إعادة") ? `<button type="button" class="btn btn-success btn-sm" style="padding:3px 8px; font-size:11px;" onclick="openSabrHifzCertificate('${st.id}')">شهادة</button>` : ''}
               <button type="button" class="lms-btn" style="color:var(--red); padding:3px 7px;" onclick="onSabrJuzChange('${st.id}','')" title="إلغاء السبر">✕</button>
             </div>
           </div>
           ${renderSabrScoreBox(st.id, r, true)}
           <div class="es-eval-4" id="esEvalRow_maj" style="margin-bottom:6px;">${makeSmartEvalBtns(r.majEval, "setSatMajEval", r.majErrors, r.majAlerts)}</div>
         ` : `
-          <div class="live-mushaf-strip rev-gold">
-            <div class="lms-info lms-tap-area" style="flex:1; min-width:0;" onclick="openSurahPicker('${st.id}','maj')" title="اضغط لتعديل الكبرى أو السرد أو السبر">
-              <div class="lms-main">📘 الكبرى: ${escapeHtml(_majDispText)}</div>
-              <div class="lms-sub">${_satMajSubText}</div>
-            </div>
-            <div class="lms-btns">
-              ${_hasSatMajVal ? `<button type="button" class="lms-btn" style="color:var(--red);" onclick="clearSatMaj('${st.id}')" title="ما سمّع الكبرى اليوم (حذف من التقرير)">✕</button>` : ''}
+          <div class="es-rec-flat-head">
+            <div class="es-rec-top" style="margin-bottom:0 !important;" onclick="openSurahPicker('${st.id}','maj')" title="اضغط لتعديل الكبرى أو السرد أو السبر">
+              <div style="min-width:0; flex:1;">
+                <div class="es-rec-title">${escapeHtml(_majDispText)}</div>
+                <div class="lms-sub" style="margin-top:2px;">${_satMajSubText}</div>
+              </div>
+              <div class="lms-btns" onclick="event.stopPropagation();">
+                ${_hasSatMajVal ? `<button type="button" class="lms-btn" style="color:var(--red);" onclick="clearSatMaj('${st.id}')" title="ما سمّع الكبرى اليوم (حذف من التقرير)">✕</button>` : ''}
+              </div>
             </div>
           </div>
           ${renderErrorCounterBar(st.id, "maj", r.majErrors, r.majAlerts)}
-          <div class="es-eval-4" id="esEvalRow_maj" style="margin-bottom:0;">${makeSmartEvalBtns(r.majEval, "setSatMajEval", r.majErrors, r.majAlerts)}</div>
+          <div class="es-eval-4" id="esEvalRow_maj" style="margin-bottom:6px;">${makeSmartEvalBtns(r.majEval, "setSatMajEval", r.majErrors, r.majAlerts)}</div>
         `)}
-      </div>
+        ${renderTajweedTagsBar(st.id, r)}
+      </div>`;
 
-      ${(() => {
-        const satRecSegs = getSegments(r, "satRec");
-        const hasSatRec = satRecSegs.length > 0;
-        const _satExSardIds = Array.isArray(r.extraSardJuzIds) ? r.extraSardJuzIds.map(Number).filter(id => JUZ_PAGE_MAP[id]) : [];
-        const _satExSardInfo = _satExSardIds.length ? formatSardJuzInfo(_satExSardIds) : null;
-        const satExSardHtml = _satExSardInfo ? `
-          <div class="es-sard-stack-box">
-            <div class="es-sard-stack-top">
-              <div class="es-sard-stack-ttl">📚 ${_satExSardInfo.label} <span style="font-size:10.5px; opacity:0.8;">(${_satExSardInfo.totalPages} ص مراجعة)</span></div>
-              <div style="display:flex; gap:4px; flex-shrink:0;">
-                <button type="button" class="lms-btn" style="padding:2px 7px;" onclick="openSurahPicker('${st.id}','extraSard','sard')" title="تعديل">✏️</button>
-                <button type="button" class="lms-btn" style="color:var(--red); padding:2px 7px;" onclick="clearStackedExtraSard('${st.id}')" title="إلغاء">✕</button>
-              </div>
-            </div>
-            <div class="es-eval-4" style="margin-bottom:0;">
-              ${["ممتاز", "جيد جداً", "جيد", "إعادة"].map(ev => {
-                const cls = ev === "ممتاز" ? "on-green" : (ev === "إعادة" ? "on-red" : "on-blue");
-                return `<button type="button" class="es-eval-btn ${r.extraSardEval === ev ? cls : ''}" style="padding:6px 2px; font-size:11.5px;" onclick="setExtraSardEval('${st.id}','${ev}')">${ev}</button>`;
-              }).join("")}
-            </div>
-          </div>` : "";
-        if (!hasSatRec) {
-          return `${satExSardHtml}<button type="button" class="es-sat-add-rec-btn" onclick="openSatRecSetup('${st.id}')">📖 + إضافة تسميع جديد في يوم المراجعة (اختياري)</button>`;
-        }
-        const satRecSegChips = satRecSegs.length >= 2
-          ? `<div class="es-seg-chips-row">${satRecSegs.map((sg, sIdx) => `<span class="es-seg-chip"><span>${escapeHtml(formatSegmentsInline([sg]))}</span><button type="button" onclick="removeRecSegmentByIdx('${st.id}','satRec',${sIdx})" title="إزالة">×</button></span>`).join("")}</div>`
-          : "";
-        return `${satExSardHtml}<div class="es-card es-sec-rec">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:6px;">
-            <span class="es-sec-pill" style="margin-bottom:0;">📖 تسميع جديد (إضافي بيوم المراجعة)</span>
-            <button type="button" class="lms-btn" style="color:var(--red); padding:2px 7px;" onclick="clearSatRec('${st.id}')" title="إزالة التسميع الجديد">✕ إلغاء</button>
-          </div>
-          <div class="es-rec-box">
-            <div class="es-rec-top" style="margin-bottom:7px !important;" onclick="openSurahPicker('${st.id}','satRec')" title="اضغط لتعديل السورة والآيات">
-              <div class="es-rec-title">📖 ${escapeHtml(formatSegmentsInline(satRecSegs))}</div>
-              <span class="es-rec-pg-badge">${formatNum(r.satRecPages || calcSegmentsPages(satRecSegs) || 0)} ص <span class="es-rec-edit-hint">✏️</span></span>
-            </div>
-            ${satRecSegChips}
-            <div class="es-rec-act-4">
-              <button type="button" class="lms-btn minus-half-v133" onclick="shrinkSatRecTodayQuick('${st.id}', 0.5)" title="إنقاص نصف صفحة">−½ ص</button>
-              <button type="button" class="lms-btn plus-half-v133" onclick="extendSatRecTodayQuick('${st.id}', 0.5)" title="زيادة نصف صفحة">+½ ص</button>
-              <button type="button" class="lms-btn add-rec-btn" onclick="openSurahPicker('${st.id}','satRecAdd')" title="إضافة مقطع تسميع آخر فوقه">➕ تسميع</button>
-              <button type="button" class="lms-btn" onclick="finishSatRecSurahQuick('${st.id}')" title="إكمال لآخر السورة">🏁 آخر السورة</button>
-            </div>
-          </div>
-          ${renderErrorCounterBar(st.id, "satRec", r.satRecErrors, r.satRecAlerts)}
-          ${!shouldUsePerPageMode(r, st, "satRec", h) ? `<div class="es-eval-4" id="esEvalRow_satRec" style="margin-bottom:4px;">${makeSmartEvalBtns(r.satRecEval, "setSatRecEval", r.satRecErrors, r.satRecAlerts)}</div>` : ''}
-          <div style="font-size:10.5px; color:var(--ink-500); font-weight:700;">✓ يُضاف لمحفوظ الطالب ونقاطه ويظهر بالملاحظات بين قوسين، ويُبنى عليه واجب يوم التسميع القادم.</div>
+    const satRecPaneHtml = (() => {
+      if (!hasSatRec) {
+        return `<div class="es-card v232-flat-card es-sec-rec" style="text-align:center; padding:18px 12px !important;">
+          <div style="font-size:13px; font-weight:800; color:var(--brand-slate); margin-bottom:4px;">لا يوجد تسميع جديد مضاف اليوم</div>
+          <div style="font-size:11.5px; color:var(--ink-500); margin-bottom:10px;">يمكنك إضافة تسميع جديد فوق مراجعة اليوم وسيُحسب في محفوظ الطالب وواجبه القادم.</div>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openSatRecSetup('${st.id}')">+ تجهيز تسميع جديد</button>
         </div>`;
-      })()}
+      }
+      const satRecSegChips = satRecSegs.length >= 2
+        ? `<div class="es-seg-chips-row">${satRecSegs.map((sg, sIdx) => `<span class="es-seg-chip"><span>${escapeHtml(formatSegmentsInline([sg]))}</span><button type="button" onclick="removeRecSegmentByIdx('${st.id}','satRec',${sIdx})" title="إزالة">×</button></span>`).join("")}</div>`
+        : "";
+      return `<div class="es-card v232-flat-card es-sec-rec">
+        <div class="es-rec-flat-head">
+          <div class="es-rec-top" style="margin-bottom:6px !important;" onclick="openSurahPicker('${st.id}','satRec')" title="اضغط لتعديل السورة والآيات">
+            <div class="es-rec-title" style="display:flex; align-items:center; gap:6px;">${mkIcon("book-open", "sm")} <span>${escapeHtml(formatSegmentsInline(satRecSegs))}</span></div>
+            <div style="display:inline-flex; align-items:center; gap:4px; flex-shrink:0;" onclick="event.stopPropagation();">
+              <span class="es-rec-pg-badge" onclick="openSurahPicker('${st.id}','satRec')">${formatNum(r.satRecPages || calcSegmentsPages(satRecSegs) || 0)} ص ${mkIcon("edit", "sm")}</span>
+              <button type="button" class="lms-btn" style="color:var(--red); padding:3px 7px;" onclick="clearSatRec('${st.id}')" title="إلغاء التسميع الجديد">✕</button>
+            </div>
+          </div>
+          ${satRecSegChips}
+          <div class="es-rec-act-4">
+            <button type="button" class="lms-btn minus-half-v133" onclick="shrinkSatRecTodayQuick('${st.id}', 0.5)" title="إنقاص نصف صفحة">−½ ص</button>
+            <button type="button" class="lms-btn plus-half-v133" onclick="extendSatRecTodayQuick('${st.id}', 0.5)" title="زيادة نصف صفحة">+½ ص</button>
+            <button type="button" class="lms-btn add-rec-btn" onclick="openSurahPicker('${st.id}','satRecAdd')" title="إضافة مقطع آخر">+ مقطع</button>
+            <button type="button" class="lms-btn" onclick="finishSatRecSurahQuick('${st.id}')" title="إكمال لآخر السورة">آخر السورة</button>
+          </div>
+        </div>
+        ${renderErrorCounterBar(st.id, "satRec", r.satRecErrors, r.satRecAlerts)}
+        ${!shouldUsePerPageMode(r, st, "satRec", h) ? `<div class="es-eval-4" id="esEvalRow_satRec" style="margin-bottom:5px;">${makeSmartEvalBtns(r.satRecEval, "setSatRecEval", r.satRecErrors, r.satRecAlerts)}</div>` : ''}
+        <div style="font-size:10.5px; color:var(--ink-500); font-weight:700;">✓ يُضاف لمحفوظ الطالب ونقاطه ويُبنى عليه واجب يوم التسميع القادم.</div>
+      </div>`;
+    })();
+
+    bodyCore = `
+      <div class="es-seg-tabs cols-3">
+        <button type="button" class="es-seg-tab ${_satTab === 'min' ? 'on is-min' : ''}" onclick="setEvalSatTab('min')">
+          ${_minTabBadge}
+          <span>الصغرى${_minPgNum > 0 ? ` (${formatNum(_minPgNum)} ص)` : ''}</span>
+        </button>
+        <button type="button" class="es-seg-tab ${_satTab === 'maj' ? 'on is-maj' : ''}" onclick="setEvalSatTab('maj')">
+          ${_majTabBadge}
+          <span>الكبرى</span>
+        </button>
+        <button type="button" class="es-seg-tab ${_satTab === 'satRec' ? 'on is-rec' : ''}" onclick="switchSatTabToRec('${st.id}')">
+          ${_satRecTabBadge}
+          <span>${hasSatRec ? 'تسميع جديد' : '+ تسميع'}</span>
+        </button>
+      </div>
+      ${satExSardHtml}
+      ${_satTab === "maj" ? satMajPaneHtml : (_satTab === "satRec" ? satRecPaneHtml : satMinPaneHtml)}
 
       ${(() => {
         if (evalSheetTool === "notes") return "";
@@ -26090,8 +26433,8 @@ function renderCardBody(s, st, r, idx) {
         const _freeN = stripLegacyRepeatPagesNoteSuffix(stripMushafPageTokens(r.notes || ""));
         if (!_repLock.hasBadge && !_freeN) return "";
         return `<div class="es-note-preview ${_repLock.hasBadge ? 'has-rep-lock' : ''}" onclick="toggleEvalSheetTool('${st.id}','notes')" title="اضغط لتعديل الملاحظة">
-          <span class="es-note-preview-txt">${_repLock.hasBadge ? `${_repLock.html} ` : ''}${_freeN ? `💬 ${escapeHtml(_freeN)}` : ''}</span>
-          <span style="font-size:10.5px; font-weight:800; opacity:0.75; white-space:nowrap;">تعديل ✏️</span>
+          <span class="es-note-preview-txt">${_repLock.hasBadge ? `${_repLock.html} ` : ''}${_freeN ? `${escapeHtml(_freeN)}` : ''}</span>
+          <span style="font-size:10.5px; font-weight:800; opacity:0.75; white-space:nowrap;">تعديل</span>
         </div>`;
       })()}
       <div class="es-tools-4">
@@ -26118,8 +26461,8 @@ function renderCardBody(s, st, r, idx) {
 
   const isNoRecCard = isPresentNoRecite(r.attendance);
   const absNoticeHtml = isAbsCard
-    ? `<div class="es-abs-notice slim-v115"><span>🚫 <b>${escapeHtml(r.attendance)}</b> — الواجب مُرحّل للجلسة القادمة</span></div>`
-    : (isNoRecCard ? `<div class="es-norecite-notice slim-v115"><span>📋 <b>لم يُسمّع</b> — يُحتسب حاضراً ويُرحّل واجبه للجلسة القادمة</span></div>` : "");
+    ? `<div class="es-abs-notice slim-v115"><span style="display:inline-flex; align-items:center; gap:5px;">${mkIcon("alert", "sm")} <span><b>${escapeHtml(r.attendance)}</b> — الواجب مُرحّل للجلسة القادمة</span></span></div>`
+    : (isNoRecCard ? `<div class="es-norecite-notice slim-v115"><span style="display:inline-flex; align-items:center; gap:5px;">${mkIcon("clipboard", "sm")} <span><b>لم يُسمّع</b> — يُحتسب حاضراً ويُرحّل واجبه للجلسة القادمة</span></span></div>` : "");
   const _pendIdsEs = st.track !== "rashidi" ? getStudentPendingJuzIds(st) : [];
   const _pendJuzBannerHtml = _pendIdsEs.length ? _pendIdsEs.map(jid => `
     <div class="es-pending-juz-strip">
@@ -27550,8 +27893,9 @@ function setSatMinEval(studentId, ev, errCount = null) {
     showToast(`✓ أُتمّ تقييم ${st.name} (صغرى + كبرى${isPointsEnabled(h) ? ` • ${r.points} نقطة` : ""})`, { undo: true });
   } else {
     openCardId = studentId;
+    if (!r.majSkipped && !r.majEval) _evalSatTab = "maj";
     renderSessionPreservingScroll();
-    showToast(`✓ الصغرى (${st.name}): ${ev}${errTag}${isPointsEnabled(h) ? ` (${r.points} نقطة)` : ""} — أكمل الكبرى`, { undo: true });
+    showToast(`✓ الصغرى (${st.name}): ${ev}${errTag}${isPointsEnabled(h) ? ` (${r.points} نقطة)` : ""} — انتقلت للكبرى`, { undo: true });
   }
 }
 
@@ -44739,7 +45083,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v231";
+const TIBYAN_APP_VERSION = "v232";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -52272,4 +52616,4 @@ if (document.readyState === "loading") window.addEventListener("DOMContentLoaded
 
 <!-- Makin App v188 -->
 </html>
-<!-- MAKIN v231 READY -->
+<!-- MAKIN v232 READY -->
