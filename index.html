@@ -5065,7 +5065,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       </div>
       <button type="button" class="dr-ver-btn" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
         <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-refresh"/></svg><span>فحص تحديثات التطبيق</span></span>
-        <span class="badge b-blue" id="drawerAppVerBadge">v228</span>
+        <span class="badge b-blue" id="drawerAppVerBadge">v229</span>
       </button>
     </div>
   </aside>
@@ -5845,6 +5845,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     <input type="hidden" id="stJuzOrderInput" value="juz_desc">
     <input type="hidden" id="stPaceInput" value="0.5">
     <input type="hidden" id="stRevPaceInput" value="2">
+    <input type="hidden" id="stRevScopeInput" value="inherit">
     <input type="hidden" id="stMinorWeeksInput" value="1">
     <input type="hidden" id="stTrackInput" value="quran">
     <input type="hidden" id="stExtraMemJuzInput" value="">
@@ -6064,12 +6065,18 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
           </div>
 
           <div class="stm-rev-grp-lbl">أو بالأجزاء الكاملة:</div>
-          <div class="stm-choice-row cols-5" style="margin-bottom:9px;">
+          <div class="stm-choice-row cols-5" style="margin-bottom:7px;">
             <button type="button" class="stm-choice-btn" id="stmRevPace_20" onclick="setStModalChoice('revPace',20)">جزء<small>20 ص</small></button>
             <button type="button" class="stm-choice-btn" id="stmRevPace_40" onclick="setStModalChoice('revPace',40)">جزآن<small>40 ص</small></button>
             <button type="button" class="stm-choice-btn" id="stmRevPace_60" onclick="setStModalChoice('revPace',60)">3 أجزاء<small>60 ص</small></button>
             <button type="button" class="stm-choice-btn" id="stmRevPace_80" onclick="setStModalChoice('revPace',80)">4 أجزاء<small>80 ص</small></button>
             <button type="button" class="stm-choice-btn" id="stmRevPace_100" onclick="setStModalChoice('revPace',100)">5 أجزاء<small>100 ص</small></button>
+          </div>
+
+          <div class="stm-rev-grp-lbl">أو تسميع حسب محفوظ هذا الطالب (يتبع نظام الحلقة: صغار/كبار):</div>
+          <div class="stm-choice-row" style="margin-bottom:9px;">
+            <button type="button" class="stm-choice-btn" id="stmRevScope_half" onclick="setStModalChoice('revScope','half')">🌗 تسميع نصف المحفوظ<small>النصف 1 ← النصف 2 تلقائياً</small></button>
+            <button type="button" class="stm-choice-btn" id="stmRevScope_full" onclick="setStModalChoice('revScope','full')">🌕 تسميع كامل المحفوظ<small>كامل محفوظ الطالب كل جلسة</small></button>
           </div>
 
           <div class="surah-clean-grid" style="grid-template-columns:1.8fr 0.9fr 0.9fr; margin-bottom:5px;">
@@ -6310,7 +6317,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     </div>
     <div class="form-grid" style="margin-bottom:10px;">
       <div class="field"><label>اتجاه الحفظ</label><select id="bulkDir"><option value="desc">من الناس إلى البقرة</option><option value="asc">من البقرة إلى الناس</option></select></div>
-      <div class="field"><label>المراجعة الكبرى</label><select id="bulkRevPace"><option value="1">صفحة واحدة</option><option value="2" selected>صفحتان</option></select></div>
+      <div class="field"><label>المراجعة الكبرى</label><select id="bulkRevPace"><option value="1">صفحة واحدة</option><option value="2" selected>صفحتان</option><option value="5">ربع جزء (5 ص)</option><option value="10">نصف جزء (10 ص)</option><option value="20">جزء كامل (20 ص)</option><option value="half">🌗 تسميع نصف المحفوظ</option><option value="full">🌕 تسميع كامل المحفوظ</option></select></div>
     </div>
     <div class="field" style="margin-bottom:12px;">
       <label>الصق الأسماء (اسم في كل سطر)</label>
@@ -6456,7 +6463,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     </div>
     <div class="exec-modal-body" id="quickGuideSupportBody"></div>
     <div class="exec-modal-footer">
-      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v228</span>
+      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v229</span>
       <button type="button" class="el-btn el-btn-navy el-btn-sm" style="min-width:90px;" onclick="closeModal('quickGuideSupportModal')">إغلاق</button>
     </div>
   </div>
@@ -10649,6 +10656,11 @@ function formatReviewPairColumns(segs, fallbackFrom, fallbackTo, isHtml = true) 
   };
 
   if (segs && segs.length) {
+    const clusters = compactAndGroupSegments(segs);
+    if (clusters.length > 1) {
+      const multiTxt = formatSegmentsInline(segs);
+      return { from: esc(multiTxt), to: "", lines: clusters.length };
+    }
     const first = segs[0], last = segs[segs.length - 1];
     const s1 = SURAH_MAP[Number(first.surahId)], s2 = SURAH_MAP[Number(last.surahId)];
     if (s1) {
@@ -11090,6 +11102,221 @@ function resolveStudentMajorRevSpec(st, h, modeOverride = "") {
   else if (surahDir === "desc" && juzOrder === "juz_asc") resolvedLabel = "📚 أجزاء من الأول (كل جزء من آخره)";
 
   return { mode: rawMode, surahDir, juzOrder, isMixedJuz, resolvedLabel };
+}
+
+// ==================== MAKIN v229: HALF & FULL MEMORIZED MAJOR REVIEW SCOPE ENGINE ====================
+function resolveStudentMajorRevScope(st, h, scopeOverride = "") {
+  const raw = (scopeOverride && scopeOverride !== "inherit")
+    ? scopeOverride
+    : ((st?.revScope && st.revScope !== "inherit") ? st.revScope : (h?.majorRevScope || "fixed"));
+  if (raw === "half" || raw === "full") return raw;
+  return "fixed";
+}
+
+function getMajorRevScopeLabel(scope) {
+  if (scope === "half") return "نصف المحفوظ";
+  if (scope === "full") return "كامل المحفوظ";
+  return "المقدار المحدّد";
+}
+
+function formatStudentRevPaceBadge(st, h) {
+  const sc = resolveStudentMajorRevScope(st, h);
+  if (sc === "half") return "نصف المحفوظ";
+  if (sc === "full") return "كامل المحفوظ";
+  return formatRevPaceLabel(st?.revPace || h?.defaultRevPace || 2);
+}
+
+function expandOrderedBoundSegmentsToPieces(orderedSegs, surahDir = "desc") {
+  const pieces = [];
+  (Array.isArray(orderedSegs) ? orderedSegs : []).forEach((sg, blockIdx) => {
+    const bStart = Number(sg?.startSurahId || 0);
+    const bEnd = Number(sg?.endSurahId || 0);
+    if (!bStart || !bEnd || !SURAH_MAP[bStart] || !SURAH_MAP[bEnd]) return;
+    const bStartA = Math.max(1, parseArabicNum(sg.startAyah, 1));
+    const bEndA = Math.max(1, parseArabicNum(sg.endAyah, SURAH_MAP[bEnd].a));
+    const bStartMaxA = parseArabicNum(sg.startSurahMaxAyah, 0);
+    if (surahDir === "desc") {
+      for (let sid = bEnd; sid >= bStart; sid--) {
+        const sObj = SURAH_MAP[sid];
+        if (!sObj) continue;
+        const f = (sid === bStart && bStart === bEnd) ? bStartA : 1;
+        let t = (sid === bEnd) ? Math.min(sObj.a, bEndA) : sObj.a;
+        if (sid === bStart && bStartMaxA > 0) t = Math.min(t, bStartMaxA);
+        if (t >= f) {
+          pieces.push({ surahId: String(sid), from: f, to: t, pages: calcRawRangePages(sid, f, t), blockIdx });
+        }
+      }
+    } else {
+      for (let sid = bStart; sid <= bEnd; sid++) {
+        const sObj = SURAH_MAP[sid];
+        if (!sObj) continue;
+        const f = (sid === bStart) ? bStartA : 1;
+        let t = (sid === bEnd) ? Math.min(sObj.a, bEndA) : sObj.a;
+        if (sid === bStart && bStartMaxA > 0) t = Math.min(t, bStartMaxA);
+        if (t >= f) {
+          pieces.push({ surahId: String(sid), from: f, to: t, pages: calcRawRangePages(sid, f, t), blockIdx });
+        }
+      }
+    }
+  });
+  return pieces;
+}
+
+function splitBoundPiecesInHalf(pieces) {
+  if (!Array.isArray(pieces) || !pieces.length) return [[], []];
+  const totalPg = pieces.reduce((sum, p) => sum + (Number(p.pages) || 0), 0);
+  if (pieces.length === 1 && (pieces[0].to - pieces[0].from + 1) <= 3) {
+    return [[{ ...pieces[0] }], [{ ...pieces[0] }]];
+  }
+  const target = totalPg / 2;
+
+  let accBlock = 0;
+  let bestBlockSplitIdx = -1;
+  let bestBlockDiff = Infinity;
+  for (let i = 0; i < pieces.length - 1; i++) {
+    accBlock += Number(pieces[i].pages) || 0;
+    if (pieces[i].blockIdx !== pieces[i + 1].blockIdx) {
+      const diff = Math.abs(accBlock - target);
+      if (diff <= Math.max(2.5, totalPg * 0.12) && diff < bestBlockDiff) {
+        bestBlockDiff = diff;
+        bestBlockSplitIdx = i;
+      }
+    }
+  }
+  if (bestBlockSplitIdx >= 0) {
+    return [
+      pieces.slice(0, bestBlockSplitIdx + 1).map(p => ({ ...p })),
+      pieces.slice(bestBlockSplitIdx + 1).map(p => ({ ...p }))
+    ];
+  }
+
+  let acc = 0;
+  const h1 = [], h2 = [];
+  let splitDone = false;
+  for (let idx = 0; idx < pieces.length; idx++) {
+    const p = pieces[idx];
+    if (splitDone) {
+      h2.push({ ...p });
+      continue;
+    }
+    const pg = Number(p.pages) || 0.05;
+    const sObj = SURAH_MAP[Number(p.surahId)];
+    if (acc + pg < target - 0.05) {
+      h1.push({ ...p });
+      acc += pg;
+    } else {
+      const rem = Math.max(0.05, target - acc);
+      const isShort = Boolean(sObj && (sObj.id >= 78 || (Number(sObj.l) || 0) <= 1.25));
+      if (isShort && pieces.length >= 2) {
+        const diffIncl = Math.abs((acc + pg) - target);
+        const diffExcl = Math.abs(acc - target);
+        const canExcl = h1.length > 0;
+        const canIncl = idx < pieces.length - 1;
+        if ((diffIncl <= diffExcl && canIncl) || !canExcl) {
+          h1.push({ ...p });
+        } else {
+          h2.push({ ...p });
+        }
+        splitDone = true;
+      } else {
+        const nAyahs = Math.max(1, p.to - p.from + 1);
+        const frac = Math.max(0.05, Math.min(0.95, rem / Math.max(0.05, pg)));
+        const midA = p.from + Math.max(0, Math.min(nAyahs - 2, Math.round(frac * nAyahs) - 1));
+        if (midA - p.from <= 2 && h1.length > 0) {
+          h2.push({ ...p });
+        } else if (p.to - midA <= 2 && idx < pieces.length - 1) {
+          h1.push({ ...p });
+        } else {
+          h1.push({ surahId: p.surahId, from: p.from, to: midA, pages: calcRawRangePages(p.surahId, p.from, midA), blockIdx: p.blockIdx });
+          h2.push({ surahId: p.surahId, from: midA + 1, to: p.to, pages: calcRawRangePages(p.surahId, midA + 1, p.to), blockIdx: p.blockIdx });
+        }
+        splitDone = true;
+      }
+    }
+  }
+  if (!h2.length) return [h1, h1.map(p => ({ ...p }))];
+  if (!h1.length) return [h2.map(p => ({ ...p })), h2];
+  return [h1, h2];
+}
+
+function slicePiecesStrictlyAfterPoint(pieces, endSurahId, endAyah) {
+  const eSid = String(Number(endSurahId || 0));
+  const eInfo = SURAH_MAP[Number(endSurahId || 0)];
+  if (!eInfo || !pieces.length) return { found: false, after: [] };
+  const eA = Math.max(1, Math.min(eInfo.a, parseArabicNum(endAyah, eInfo.a)));
+  const idx = pieces.findIndex(p => p.surahId === eSid && eA >= p.from && eA <= p.to);
+  if (idx < 0) return { found: false, after: [] };
+  const cur = pieces[idx];
+  const after = [];
+  if (eA < cur.to) {
+    after.push({ surahId: cur.surahId, from: eA + 1, to: cur.to, pages: calcRawRangePages(cur.surahId, eA + 1, cur.to), blockIdx: cur.blockIdx });
+  }
+  for (let i = idx + 1; i < pieces.length; i++) {
+    after.push({ ...pieces[i] });
+  }
+  return { found: true, after };
+}
+
+function buildMajorRangeFromPieces(pieces, bounds, revSpec, wrapped = false, scopeTag = "") {
+  if (!Array.isArray(pieces) || !pieces.length) return null;
+  const first = pieces[0], last = pieces[pieces.length - 1];
+  const s1 = SURAH_MAP[Number(first.surahId)], s2 = SURAH_MAP[Number(last.surahId)];
+  if (!s1 || !s2) return null;
+  const rawPages = pieces.reduce((sum, p) => sum + (Number(p.pages) || calcRawRangePages(p.surahId, p.from, p.to)), 0);
+  const actualPages = rawPages > 0 ? snapCleanPages(rawPages) : 0.25;
+  const p1 = getPageForSurahAyah(s1.id, first.from);
+  const p2 = getPageForSurahAyah(s2.id, last.to);
+  const obj = formatMajorRangeObject(s1, first.from, s2, last.to, p1, p2, actualPages, p1, wrapped, bounds.startPage, bounds.endPage);
+  const clusters = compactAndGroupSegments(pieces, revSpec?.surahDir || "");
+  if (clusters.length > 1) {
+    const cleanSegs = pieces.map(p => ({ surahId: String(p.surahId), from: p.from, to: p.to }));
+    const multiInline = formatSegmentsInline(cleanSegs, revSpec?.surahDir || "");
+    obj.explicitSegs = cleanSegs;
+    obj.surahLabel = multiInline;
+    obj.fromLabel = multiInline;
+    obj.toLabel = "";
+    obj.inlineLabel = multiInline;
+  } else {
+    obj.explicitSegs = null;
+  }
+  obj.revSpec = revSpec;
+  obj.scopeTag = scopeTag;
+  return obj;
+}
+
+function buildScopeMajorReview(bounds, revSpec, scope, slotOrPrevEnd = 0, sabrJuz = null) {
+  if (!bounds || (scope !== "half" && scope !== "full")) return null;
+  const orderedSegs = getOrderedRevSegments(bounds, revSpec, sabrJuz);
+  const allPieces = expandOrderedBoundSegmentsToPieces(orderedSegs, revSpec?.surahDir || "desc");
+  if (!allPieces.length) return null;
+
+  if (scope === "full") {
+    return buildMajorRangeFromPieces(allPieces, bounds, revSpec, true, "full");
+  }
+
+  const [h1, h2] = splitBoundPiecesInHalf(allPieces);
+  if (slotOrPrevEnd === 0) {
+    return buildMajorRangeFromPieces(h1, bounds, revSpec, false, "half1");
+  }
+  if (slotOrPrevEnd === 1) {
+    return buildMajorRangeFromPieces(h2, bounds, revSpec, true, "half2");
+  }
+  if (slotOrPrevEnd && typeof slotOrPrevEnd === "object" && slotOrPrevEnd.endSurahId) {
+    const totalPg = allPieces.reduce((sum, p) => sum + (Number(p.pages) || 0), 0);
+    const sl = slicePiecesStrictlyAfterPoint(allPieces, slotOrPrevEnd.endSurahId, slotOrPrevEnd.endAyah);
+    if (!sl.found) {
+      return buildMajorRangeFromPieces(h1, bounds, revSpec, false, "half1");
+    }
+    const remPg = sl.after.reduce((sum, p) => sum + (Number(p.pages) || 0), 0);
+    if (!sl.after.length || remPg < Math.max(0.45, totalPg * 0.18)) {
+      return buildMajorRangeFromPieces(h1, bounds, revSpec, false, "half1");
+    }
+    if (remPg > totalPg * 0.85) {
+      return buildMajorRangeFromPieces(h2, bounds, revSpec, true, "half2");
+    }
+    return buildMajorRangeFromPieces(sl.after, bounds, revSpec, true, "half2");
+  }
+  return buildMajorRangeFromPieces(h1, bounds, revSpec, false, "half1");
 }
 
 function normalizeRevSpecArg(revSpecOrDir, bounds) {
@@ -11560,6 +11787,7 @@ function formatMajStripDisplay(fromStr, toStr) {
   const fRaw = String(fromStr || "").trim();
   const tRaw = String(toStr || "").trim();
   if (!fRaw && !tRaw) return "—";
+  if (fRaw && !tRaw && (fRaw.includes("←") || fRaw.includes("+"))) return fRaw;
   if (!fRaw.includes("ص ") && !tRaw.includes("ص ")) {
     const pf = parsePageSurahAyahString(fRaw, false);
     if (pf?.surah) {
@@ -11634,6 +11862,13 @@ function formatSatNextMajColumns(r, isHtml = true) {
     return { surah: "", from: "", to: "", lines: 1, merged3: true, mergedHtml, mergedText };
   };
 
+  if (Array.isArray(r.nextMajExtras) && r.nextMajExtras.length) {
+    return formatSegmentsColumns(r.nextMajExtras, isHtml);
+  }
+  if (r.nextMajFrom && !r.nextMajTo && (String(r.nextMajFrom).includes("←") || String(r.nextMajFrom).includes("+"))) {
+    const rawMulti = String(r.nextMajFrom).trim();
+    return { surah: "", from: "", to: "", lines: 1, merged3: true, mergedHtml: isHtml ? formatInlineReviewHwHtml(rawMulti) : rawMulti, mergedText: rawMulti };
+  }
   if (r.nextMajStartSurahId && SURAH_MAP[Number(r.nextMajStartSurahId)]) {
     const s1 = SURAH_MAP[Number(r.nextMajStartSurahId)];
     const s2 = SURAH_MAP[Number(r.nextMajEndSurahId)] || s1;
@@ -17634,7 +17869,7 @@ function renderStudentsListOnly() {
       </div>` : `
       <div class="st-mgmt-stats-3">
         <div class="st-mstat"><span class="sm-l">الحفظ اليومي</span><span class="sm-v">${formatNum(st.pace || 0.5)} صفحة</span></div>
-        <div class="st-mstat"><span class="sm-l">المراجعة (${Number(st.minorLookbackWeeks)===2 ? "أسبوعين" : "أسبوع"})</span><span class="sm-v">${escapeHtml(formatRevPaceLabel(st.revPace || 2))} • ${escapeHtml(revSurah.n)}</span></div>
+        <div class="st-mstat"><span class="sm-l">المراجعة (${Number(st.minorLookbackWeeks)===2 ? "أسبوعين" : "أسبوع"})</span><span class="sm-v">${escapeHtml(formatStudentRevPaceBadge(st, h))}${resolveStudentMajorRevScope(st, h) === "fixed" ? ` • ${escapeHtml(revSurah.n)}` : ""}</span></div>
         <div class="st-mstat"><span class="sm-l">المحفوظ</span><span class="sm-v">~${formatNum(bounds.juzCount)} جزء</span></div>
       </div>`}
       <div class="st-mgmt-actions">
@@ -18757,6 +18992,8 @@ function formatRevPaceLabel(pages) {
 function onStModalCustomRevPaceTyped(val) {
   const p = Math.max(1, Math.min(100, Math.round(parseArabicNum(val, 2))));
   document.getElementById("stRevPaceInput").value = String(p);
+  const scInp = document.getElementById("stRevScopeInput");
+  if (scInp) scInp.value = "fixed";
   syncStModalButtons();
   updateStudentModalPreview();
 }
@@ -18813,11 +19050,20 @@ function syncStModalButtons() {
   [[0.5, "stmPace_05"], [1, "stmPace_1"], [1.5, "stmPace_15"], [2, "stmPace_2"], [3, "stmPace_3"], [4, "stmPace_4"], [5, "stmPace_5"]].forEach(([v, id]) => {
     document.getElementById(id)?.classList.toggle("on-green", pace === v);
   });
+  const _hModal = getActiveHalaqa();
+  const _rawScope = document.getElementById("stRevScopeInput")?.value || "inherit";
+  const _effScope = resolveStudentMajorRevScope({ revScope: _rawScope }, _hModal);
+  const _isScopeDynamic = _effScope === "half" || _effScope === "full";
   [1, 2, 3, 5, 10, 20, 40, 60, 80, 100].forEach(v => {
-    document.getElementById("stmRevPace_" + v)?.classList.toggle("on", revPace === v);
+    document.getElementById("stmRevPace_" + v)?.classList.toggle("on", !_isScopeDynamic && revPace === v);
   });
+  document.getElementById("stmRevScope_half")?.classList.toggle("on-green", _effScope === "half");
+  document.getElementById("stmRevScope_full")?.classList.toggle("on-green", _effScope === "full");
   const customInp = document.getElementById("stRevPaceCustomInput");
-  if (customInp && document.activeElement !== customInp) customInp.value = String(revPace);
+  if (customInp) {
+    if (document.activeElement !== customInp) customInp.value = String(revPace);
+    customInp.style.opacity = _isScopeDynamic ? "0.5" : "1";
+  }
 
   document.getElementById("stmMinWk_1")?.classList.toggle("on-green", minWks === 1);
   document.getElementById("stmMinWk_2")?.classList.toggle("on-green", minWks === 2);
@@ -18837,8 +19083,16 @@ function setStModalChoice(kind, val) {
     document.getElementById("stPaceInput").value = String(val);
   } else if (kind === "revPace") {
     document.getElementById("stRevPaceInput").value = String(val);
+    const scInp = document.getElementById("stRevScopeInput");
+    if (scInp) scInp.value = "fixed";
     const ci = document.getElementById("stRevPaceCustomInput");
     if (ci) ci.value = String(val);
+  } else if (kind === "revScope") {
+    const scInp = document.getElementById("stRevScopeInput");
+    if (scInp) {
+      const curSc = resolveStudentMajorRevScope({ revScope: scInp.value || "inherit" }, getActiveHalaqa());
+      scInp.value = (curSc === val) ? "fixed" : String(val);
+    }
   } else if (kind === "track") {
     const ti = document.getElementById("stTrackInput");
     if (ti) ti.value = String(val);
@@ -18997,32 +19251,54 @@ function updateStudentModalPreview() {
   }
 
   const pathTxt = getStudentPathLabel({ direction: dir, juzOrder: jo }, h);
+  const rawScopeVal = document.getElementById("stRevScopeInput")?.value || "inherit";
+  const effScopeVal = resolveStudentMajorRevScope({ revScope: rawScopeVal }, h);
+  const revPaceDisplayLbl = effScopeVal === "half" ? "🌗 نصف المحفوظ" : (effScopeVal === "full" ? "🌕 كامل المحفوظ" : formatRevPaceLabel(revPace));
 
   box.innerHTML = `
     <div><b>المسار:</b> ${escapeHtml(pathTxt)} • <b>البداية:</b> ${escapeHtml(firstHwTxt)}</div>
-    <div style="color:var(--ink-700);"><b>المراجعة:</b> كبرى ${escapeHtml(formatRevPaceLabel(revPace))} • صغرى (${minWks === 2 ? 'آخر أسبوعين' : 'الأسبوع الأخير'})</div>
+    <div style="color:var(--ink-700);"><b>المراجعة:</b> كبرى ${escapeHtml(revPaceDisplayLbl)} • صغرى (${minWks === 2 ? 'آخر أسبوعين' : 'الأسبوع الأخير'})</div>
   `;
 
   if (revHint) {
-    const rp = parseArabicNum(document.getElementById("stRevPageInput")?.value, 0);
-    const explicitSid = Number(document.getElementById("stRevSurahIdInput")?.value || 0);
-    const startS = (explicitSid && SURAH_MAP[explicitSid]) ? SURAH_MAP[explicitSid] : (rp >= 1 && rp <= 604 ? getSurahAtPage(rp) : null);
-    if (startS) {
-      const fullMushafBounds = {
-        startSurahId: 2, startAyah: 1, endSurahId: 114, endAyah: 6,
-        startPage: 2, endPage: 604,
-        segments: [{ startSurahId: 2, startAyah: 1, endSurahId: 114, endAyah: 6, startPage: 2, endPage: 604 }],
-        revSpec
-      };
-      const previewRng = buildMajorReviewFromPoint(startS.id, 1, revPace, fullMushafBounds, null, revSpec);
-      const s1 = SURAH_MAP[Number(previewRng.startSurahId)] || startS;
-      const s2 = SURAH_MAP[Number(previewRng.endSurahId)] || startS;
-      const spanTxt = s1.id === s2.id
-        ? `سورة <b>${escapeHtml(s1.n)}</b> (${previewRng.startAyah}–${previewRng.endAyah})`
-        : `من <b>${escapeHtml(s1.n)}</b> إلى <b>${escapeHtml(s2.n)}</b>`;
-      revHint.innerHTML = `بداية الكبرى: ${spanTxt} (${escapeHtml(formatRevPaceLabel(revPace))}) • <span style="color:var(--blue);">${escapeHtml(revSpec.resolvedLabel)}</span>`;
+    if (effScopeVal === "half" || effScopeVal === "full") {
+      const editIdPrev = (document.getElementById("stEditId")?.value || "").trim();
+      const exStPrev = editIdPrev ? h?.students.find(x => x.id === editIdPrev) : null;
+      const extraMemPrev = parseExtraMemJuzStr(document.getElementById("stExtraMemJuzInput")?.value);
+      const tempPrevSt = { ...(exStPrev || {}), direction: dir, juzOrder: jo, revMode: document.getElementById("stRevModeSelect")?.value || "inherit", revScope: effScopeVal, startSurahId: sid, startFromAyah: fromA, extraMemJuzIds: extraMemPrev };
+      const bPrev = getStudentRevCycleBounds(tempPrevSt, h);
+      const sysLbl = bPrev.isSeniorsSystem ? "نظام الكبار — المسبور فقط" : "نظام الصغار — كل المحفوظ";
+      if (!bPrev.hasAnyMemorized || (bPrev.isSeniorsSystem && !bPrev.hasMajorRange)) {
+        revHint.innerHTML = `${escapeHtml(revPaceDisplayLbl)} (${sysLbl}): <span style="color:var(--orange);">سيُحتسب تلقائياً فور توفر محفوظ ${bPrev.isSeniorsSystem ? 'مسبور' : 'مسجّل'} للطالب.</span>`;
+      } else if (effScopeVal === "full") {
+        const fullRng = buildScopeMajorReview(bPrev, revSpec, "full", 0, null);
+        revHint.innerHTML = `🌕 <b>كامل المحفوظ</b> (${sysLbl}): <b>${escapeHtml(fullRng?.inlineLabel || "")}</b> (${formatNum(fullRng?.pages || 0)} ص)`;
+      } else {
+        const r1 = buildScopeMajorReview(bPrev, revSpec, "half", 0, null);
+        const r2 = buildScopeMajorReview(bPrev, revSpec, "half", 1, null);
+        revHint.innerHTML = `🌗 <b>نصف المحفوظ</b> (${sysLbl}):<br>النصف 1: <b>${escapeHtml(r1?.inlineLabel || "")}</b> (${formatNum(r1?.pages || 0)} ص) • النصف 2: <b>${escapeHtml(r2?.inlineLabel || "")}</b> (${formatNum(r2?.pages || 0)} ص)`;
+      }
     } else {
-      revHint.innerHTML = `تلقائي (${escapeHtml(revSpec.resolvedLabel)}): تدور المراجعة الكبرى (${escapeHtml(formatRevPaceLabel(revPace))}) على جميع محفوظ الطالب فقط.`;
+      const rp = parseArabicNum(document.getElementById("stRevPageInput")?.value, 0);
+      const explicitSid = Number(document.getElementById("stRevSurahIdInput")?.value || 0);
+      const startS = (explicitSid && SURAH_MAP[explicitSid]) ? SURAH_MAP[explicitSid] : (rp >= 1 && rp <= 604 ? getSurahAtPage(rp) : null);
+      if (startS) {
+        const fullMushafBounds = {
+          startSurahId: 2, startAyah: 1, endSurahId: 114, endAyah: 6,
+          startPage: 2, endPage: 604,
+          segments: [{ startSurahId: 2, startAyah: 1, endSurahId: 114, endAyah: 6, startPage: 2, endPage: 604 }],
+          revSpec
+        };
+        const previewRng = buildMajorReviewFromPoint(startS.id, 1, revPace, fullMushafBounds, null, revSpec);
+        const s1 = SURAH_MAP[Number(previewRng.startSurahId)] || startS;
+        const s2 = SURAH_MAP[Number(previewRng.endSurahId)] || startS;
+        const spanTxt = s1.id === s2.id
+          ? `سورة <b>${escapeHtml(s1.n)}</b> (${previewRng.startAyah}–${previewRng.endAyah})`
+          : `من <b>${escapeHtml(s1.n)}</b> إلى <b>${escapeHtml(s2.n)}</b>`;
+        revHint.innerHTML = `بداية الكبرى: ${spanTxt} (${escapeHtml(formatRevPaceLabel(revPace))}) • <span style="color:var(--blue);">${escapeHtml(revSpec.resolvedLabel)}</span>`;
+      } else {
+        revHint.innerHTML = `تلقائي (${escapeHtml(revSpec.resolvedLabel)}): تدور المراجعة الكبرى (${escapeHtml(formatRevPaceLabel(revPace))}) على جميع محفوظ الطالب فقط.`;
+      }
     }
   }
 }
@@ -19452,6 +19728,7 @@ function openAddStudentModal() {
   document.getElementById("stJuzOrderInput").value = (dir === "asc" ? "juz_asc" : "juz_desc");
   document.getElementById("stPaceInput").value = "0.5";
   document.getElementById("stRevPaceInput").value = String(h.defaultRevPace || 2);
+  if (document.getElementById("stRevScopeInput")) document.getElementById("stRevScopeInput").value = "inherit";
   document.getElementById("stMinorWeeksInput").value = "1";
   document.getElementById("stTrackInput").value = "quran";
   if (document.getElementById("stRashidiPageInput")) document.getElementById("stRashidiPageInput").value = "1";
@@ -19515,6 +19792,7 @@ function openEditStudentModal(id, initialTab = "info", planMonth = "") {
   document.getElementById("stJuzOrderInput").value = jo;
   document.getElementById("stPaceInput").value = String(st.pace || 0.5);
   document.getElementById("stRevPaceInput").value = String(st.revPace || h.defaultRevPace || 2);
+  if (document.getElementById("stRevScopeInput")) document.getElementById("stRevScopeInput").value = st.revScope || "inherit";
   document.getElementById("stMinorWeeksInput").value = String(Number(st.minorLookbackWeeks) === 2 ? 2 : 1);
   document.getElementById("stTrackInput").value = st.track || "quran";
   if (document.getElementById("stRashidiPageInput")) document.getElementById("stRashidiPageInput").value = String(st.rashidiPage || 1);
@@ -19588,6 +19866,7 @@ function saveStudentModal() {
     const schedule = "regular";
     const pace = Number(document.getElementById("stPaceInput")?.value) || 0.5;
     const revPace = Number(document.getElementById("stRevPaceInput")?.value) || h.defaultRevPace || 2;
+    const revScope = document.getElementById("stRevScopeInput")?.value || "inherit";
     const minorLookbackWeeks = Number(document.getElementById("stMinorWeeksInput")?.value) === 2 ? 2 : 1;
     const track = document.getElementById("stTrackInput")?.value || "quran";
     const rashidiPage = Math.max(1, Math.min(85, Math.round(parseArabicNum(document.getElementById("stRashidiPageInput")?.value, 1))));
@@ -19622,13 +19901,13 @@ function saveStudentModal() {
         const wasTathbitSame = Boolean(_prevTathbitMode && _prevTathbitJuzId === tathbitJuzId);
         const tathbitMonth = tathbitMode ? (wasTathbitSame && _prevTathbitMonth ? _prevTathbitMonth : _curHijriM) : "";
         const tathbitSinceDate = tathbitMode ? (wasTathbitSame && _prevTathbitSinceDate ? _prevTathbitSinceDate : (_curActiveS?.date || todayISO())) : "";
-        Object.assign(savedSt, { name, age, schoolGrade, parentName, bioNotes, track, rashidiPage, rashidiPace, direction, juzOrder, schedule, pace, revPace, minorLookbackWeeks, startSurahId, startFromAyah, revPage, revStartSurahId, revMode, memorizedJuz, extraMemJuzIds, phone, tathbitMode, tathbitJuzId, tathbitMonth, tathbitSinceDate });
+        Object.assign(savedSt, { name, age, schoolGrade, parentName, bioNotes, track, rashidiPage, rashidiPace, direction, juzOrder, schedule, pace, revPace, revScope, minorLookbackWeeks, startSurahId, startFromAyah, revPage, revStartSurahId, revMode, memorizedJuz, extraMemJuzIds, phone, tathbitMode, tathbitJuzId, tathbitMonth, tathbitSinceDate });
       }
     }
     if (!savedSt) {
       const tathbitMonth = tathbitMode ? _curHijriM : "";
       const tathbitSinceDate = tathbitMode ? (_curActiveS?.date || todayISO()) : "";
-      savedSt = { id: uid("st"), name, age, schoolGrade, parentName, bioNotes, track, rashidiPage, rashidiPace, direction, juzOrder, schedule, pace, revPace, minorLookbackWeeks, startSurahId, startFromAyah, revPage, revStartSurahId, revMode, memorizedJuz, extraMemJuzIds, phone, tathbitMode, tathbitJuzId, tathbitMonth, tathbitSinceDate };
+      savedSt = { id: uid("st"), name, age, schoolGrade, parentName, bioNotes, track, rashidiPage, rashidiPace, direction, juzOrder, schedule, pace, revPace, revScope, minorLookbackWeeks, startSurahId, startFromAyah, revPage, revStartSurahId, revMode, memorizedJuz, extraMemJuzIds, phone, tathbitMode, tathbitJuzId, tathbitMonth, tathbitSinceDate };
       h.students.push(savedSt);
     }
     if (h.autoSortStudentsAlpha) sortHalaqaStudentsAlphabetically(h);
@@ -19841,23 +20120,42 @@ function saveStudentModal() {
       } else if (curS.type === "saturday" && !r.majEval && !(r.attendance && String(r.attendance || "").includes("غياب"))) {
         const cyc = getStudentActiveMajorCycle(savedSt, h, curS);
         const _rs = resolveStudentMajorRevSpec(savedSt, h);
-        const _ord = getOrderedRevSegments(cyc.bounds, _rs, cyc.sabrJuz);
-        const _defPt = getRevSegmentEntryPoint(_ord[0], _rs);
-        let stSid = Number(revStartSurahId || 0);
-        let stA = 1;
-        if (!stSid && revPage) {
-          const pi = getPageStartInfo(Number(revPage));
-          stSid = pi.surah.id;
-          stA = _rs.surahDir === "desc" ? 1 : pi.ayah;
+        const _effScSave = resolveStudentMajorRevScope(savedSt, h);
+        const canAutoSatSave = cyc.bounds.hasAnyMemorized && (!cyc.bounds.isSeniorsSystem || cyc.bounds.hasMajorRange);
+        let rng = null;
+        if (_effScSave !== "fixed") {
+          const smartPlan = computeSmartMajorReviewForDate(h, curS.date, savedSt, getSessionReportMonth(curS));
+          if (smartPlan && smartPlan.kind === "range" && smartPlan.rng) {
+            rng = smartPlan.rng;
+          } else if (canAutoSatSave) {
+            rng = buildScopeMajorReview(cyc.bounds, _rs, _effScSave, 0, cyc.sabrJuz);
+          }
+        } else {
+          const _ord = getOrderedRevSegments(cyc.bounds, _rs, cyc.sabrJuz);
+          const _defPt = getRevSegmentEntryPoint(_ord[0], _rs);
+          let stSid = Number(revStartSurahId || 0);
+          let stA = 1;
+          if (!stSid && revPage) {
+            const pi = getPageStartInfo(Number(revPage));
+            stSid = pi.surah.id;
+            stA = _rs.surahDir === "desc" ? 1 : pi.ayah;
+          }
+          if (!stSid || !SURAH_MAP[stSid]) { stSid = _defPt.surahId; stA = _defPt.ayah; }
+          rng = buildMajorReviewFromPoint(stSid, stA, revPace, cyc.bounds, cyc.sabrJuz, _rs);
         }
-        if (!stSid || !SURAH_MAP[stSid]) { stSid = _defPt.surahId; stA = _defPt.ayah; }
-        const rng = buildMajorReviewFromPoint(stSid, stA, revPace, cyc.bounds, cyc.sabrJuz, _rs);
-        r.majExtras = []; r.majIsPages = false; r.majSardJuzIds = []; r.majSardLabel = "";
-        r.majStartSurahId = rng.startSurahId; r.majStartAyah = rng.startAyah;
-        r.majEndSurahId = rng.endSurahId; r.majEndAyah = rng.endAyah;
-        r.majStartPage = rng.startPage; r.majEndPage = rng.endPage;
-        r.majFrom = rng.fromLabel; r.majTo = rng.toLabel;
-        r.majPages = rng.pages;
+        if (rng) {
+          r.majExtras = Array.isArray(rng.explicitSegs) ? rng.explicitSegs.map(x => ({ ...x })) : [];
+          r.majIsPages = false; r.majSardJuzIds = []; r.majSardLabel = "";
+          r.majStartSurahId = rng.startSurahId; r.majStartAyah = rng.startAyah;
+          r.majEndSurahId = rng.endSurahId; r.majEndAyah = rng.endAyah;
+          r.majStartPage = rng.startPage; r.majEndPage = rng.endPage;
+          r.majFrom = rng.fromLabel; r.majTo = rng.toLabel;
+          r.majPages = rng.pages;
+        } else if (!canAutoSatSave) {
+          r.majExtras = []; r.majIsPages = false; r.majSardJuzIds = []; r.majSardLabel = "";
+          r.majStartSurahId = ""; r.majStartAyah = ""; r.majEndSurahId = ""; r.majEndAyah = "";
+          r.majStartPage = ""; r.majEndPage = ""; r.majFrom = ""; r.majTo = ""; r.majPages = 0;
+        }
         if (!r.minEval) { const mRes = computeStudentMinorFromPrevDaily(h, curS, savedSt.id); if (mRes) applyStudentMinorAuto(r, mRes); }
       }
     }
@@ -19889,10 +20187,13 @@ function openBulkAddModal() {
 function saveBulkStudents() {
   const h = getActiveHalaqa();
   const dir = document.getElementById("bulkDir").value;
-  const revPace = Number(document.getElementById("bulkRevPace").value) || 2;
+  const rawBulkRev = document.getElementById("bulkRevPace").value;
+  const isScopeBulk = rawBulkRev === "half" || rawBulkRev === "full";
+  const revScope = isScopeBulk ? rawBulkRev : "inherit";
+  const revPace = isScopeBulk ? (h.defaultRevPace || 2) : (Number(rawBulkRev) || 2);
   const lines = document.getElementById("bulkText").value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
   if (!lines.length) { showToast("أدخل اسماً واحداً على الأقل"); return; }
-  lines.forEach(name => h.students.push({ id: uid("st"), name, direction: dir, schedule: "regular", pace: 0.5, revPace, startSurahId: "", revPage: "" }));
+  lines.forEach(name => h.students.push({ id: uid("st"), name, direction: dir, schedule: "regular", pace: 0.5, revPace, revScope, startSurahId: "", revPage: "" }));
   if (h.autoSortStudentsAlpha) sortHalaqaStudentsAlphabetically(h);
   saveState(); closeModal("bulkModal"); renderStudentsTab(); renderSessionView();
   showToast(`تمت إضافة ${lines.length} طالب بنجاح`);
@@ -20099,7 +20400,7 @@ function buildStudentTransferCardHtml(st, h, data, reasonTxt = "", customNote = 
   const dirTxt = isRashidi ? "القاعدة الرشيدية" : getStudentPathLabel(st, h);
   const paceTxt = isRashidi
     ? `${formatNum(st.rashidiPace || 1)} ص يومياً`
-    : `حفظ ${formatNum(st.pace || 0.5)} ص • كبرى ${formatRevPaceLabel(st.revPace || 2)}`;
+    : `حفظ ${formatNum(st.pace || 0.5)} ص • كبرى ${formatStudentRevPaceBadge(st, h)}`;
   const juzListLbl = data.completedJuzIds.length
     ? data.completedJuzIds.map(id => {
         const j = JUZ_PAGE_MAP[id];
@@ -25156,8 +25457,13 @@ function renderCardBody(s, st, r, idx) {
     if (effStartPg < cycStart || effStartPg > cycEnd) effStartPg = _satRevSpec.surahDir === "desc" ? cycEnd : cycStart;
     const effMajPages = parseArabicNum(r.majPages, 0) || revPace;
     const _fbSid = Number(r.majStartSurahId || st.revStartSurahId || 0) || (parseArabicNum(r.majStartPage, 0) ? getPageStartInfo(effStartPg).surah.id : _satDefEntry.surahId);
+    const _satRevScope = resolveStudentMajorRevScope(st, h);
     const canAutoMaj = bounds.hasAnyMemorized && (!bounds.isSeniorsSystem || bounds.hasMajorRange);
-    const autoMajRng = canAutoMaj ? buildMajorReviewFromPoint(_fbSid, _satRevSpec.surahDir === "desc" ? 1 : _satDefEntry.ayah, effMajPages, bounds, sabrProg ? sabrProg.juz : null, _satRevSpec) : null;
+    const autoMajRng = canAutoMaj
+      ? (_satRevScope !== "fixed"
+        ? buildScopeMajorReview(bounds, _satRevSpec, _satRevScope, 0, sabrProg ? sabrProg.juz : null)
+        : buildMajorReviewFromPoint(_fbSid, _satRevSpec.surahDir === "desc" ? 1 : _satDefEntry.ayah, effMajPages, bounds, sabrProg ? sabrProg.juz : null, _satRevSpec))
+      : null;
     const displayMajFrom = (r.majSardLabel || r.majIsPages)
       ? (r.majFrom || "")
       : (r.majFrom ? r.majFrom.replace(/\n/g, " + ") : (autoMajRng ? autoMajRng.fromLabel : ""));
@@ -25298,7 +25604,7 @@ function renderCardBody(s, st, r, idx) {
       </div>
 
       <div class="es-card es-sec-maj">
-        <div class="es-sec-pill">📘 المراجعة الكبرى</div>
+        <div class="es-sec-pill">📘 المراجعة الكبرى${_satRevScope === "half" ? " • 🌗 نصف المحفوظ" : (_satRevScope === "full" ? " • 🌕 كامل المحفوظ" : "")}</div>
         ${sabrInlineChip}
         ${r.majSkipped ? `
           <div class="live-mushaf-strip rev-gold" style="opacity:0.86;">
@@ -25913,10 +26219,12 @@ function applyNextMajorReviewCore(st, r, passed, h, s) {
   const revPace = Number(st?.revPace || (cyc.sabrJuz ? 5 : (h.defaultRevPace || 2)));
 
   const assignNextRange = (rng, sabrCarryName = "") => {
+    if (!rng) return;
     r.nextMajSabrJuz = sabrCarryName || "";
     r.nextMajIsPages = false;
     r.nextMajSardJuzIds = [];
     r.nextMajSardLabel = "";
+    r.nextMajExtras = Array.isArray(rng.explicitSegs) ? rng.explicitSegs.map(x => ({ ...x })) : [];
     r.manualNextMaj = false;
     r.nextMajStartSurahId = rng.startSurahId;
     r.nextMajStartAyah = rng.startAyah;
@@ -25987,7 +26295,14 @@ function applyNextMajorReviewCore(st, r, passed, h, s) {
       r.nextMajTo = r.majTo || "";
       return;
     }
-    // 4) Repeat Standard Surah/Ayah Major Review
+    // 4) Repeat Standard (or Multi-Block) Surah/Ayah Major Review
+    const curMajSegs = getSegments(r, "maj");
+    const revSpecRep = resolveStudentMajorRevSpec(st, h);
+    if (curMajSegs.length && compactAndGroupSegments(curMajSegs, revSpecRep.surahDir).length > 1) {
+      const repPcs = curMajSegs.map(x => ({ surahId: String(x.surahId), from: parseArabicNum(x.from, 1), to: parseArabicNum(x.to, SURAH_MAP[Number(x.surahId)]?.a || 1), pages: calcRawRangePages(x.surahId, x.from, x.to) }));
+      assignNextRange(buildMajorRangeFromPieces(repPcs, bounds, revSpecRep, false), "");
+      return;
+    }
     const s1 = SURAH_MAP[curPts.startSurahId], s2 = SURAH_MAP[curPts.endSurahId];
     if (s1 && s2) {
       const p1 = getPageForSurahAyah(s1.id, curPts.startAyah), p2 = getPageForSurahAyah(s2.id, curPts.endAyah);
@@ -25998,9 +26313,20 @@ function applyNextMajorReviewCore(st, r, passed, h, s) {
   }
 
   const revSpec = resolveStudentMajorRevSpec(st, h);
+  const revScope = resolveStudentMajorRevScope(st, h);
+  const canAutoBoundsNext = bounds.hasAnyMemorized && (!bounds.isSeniorsSystem || bounds.hasMajorRange);
   if (r.sabrJuz) {
     const juz = getJuzByName(r.sabrJuz);
     const normalPace = Number(st?.revPace || h.defaultRevPace || 2);
+    if (revScope !== "fixed" && canAutoBoundsNext) {
+      const sabrEndArg = juz
+        ? (revSpec.surahDir === "desc"
+            ? { endSurahId: juz.startSurah, endAyah: SURAH_MAP[juz.startSurah]?.a || 1 }
+            : { endSurahId: juz.endSurah, endAyah: juz.endAyah })
+        : 0;
+      const scRng = buildScopeMajorReview(bounds, revSpec, revScope, sabrEndArg, null);
+      if (scRng) { assignNextRange(scRng, ""); return; }
+    }
     if (juz) {
       const endPt = revSpec.surahDir === "desc"
         ? { surahId: juz.startSurah, ayah: SURAH_MAP[juz.startSurah]?.a || 1 }
@@ -26013,6 +26339,10 @@ function applyNextMajorReviewCore(st, r, passed, h, s) {
     return;
   }
 
+  if (revScope !== "fixed" && canAutoBoundsNext) {
+    const scRng = buildScopeMajorReview(bounds, revSpec, revScope, curPts, cyc.sabrJuz);
+    if (scRng) { assignNextRange(scRng, ""); return; }
+  }
   assignNextRange(advanceMajorRangeFromEndPoint(curPts.endSurahId, curPts.endAyah, revPace, bounds, cyc.sabrJuz, revSpec), "");
 }
 
@@ -27202,6 +27532,13 @@ function buildCarryPlanFromSatRecord(pr, st, h, ps, bounds) {
     };
   }
   if (pr.majStartSurahId || pr.majFrom || (Array.isArray(pr.majExtras) && pr.majExtras.length)) {
+    const revSpecSatCarry = resolveStudentMajorRevSpec(st, h);
+    const satMajSegs = getSegments(pr, "maj");
+    if (satMajSegs.length && compactAndGroupSegments(satMajSegs, revSpecSatCarry.surahDir).length > 1) {
+      const pcs = satMajSegs.map(x => ({ surahId: String(x.surahId), from: parseArabicNum(x.from, 1), to: parseArabicNum(x.to, SURAH_MAP[Number(x.surahId)]?.a || 1), pages: calcRawRangePages(x.surahId, x.from, x.to) }));
+      const rng = buildMajorRangeFromPieces(pcs, bounds, revSpecSatCarry, false);
+      if (rng) return { kind: "range", rng, source: "prevSat" };
+    }
     const prevPts = getMajorReviewStartEndPoints(pr, st, h, ps);
     const s1 = SURAH_MAP[prevPts.startSurahId], s2 = SURAH_MAP[prevPts.endSurahId];
     if (s1 && s2) {
@@ -27242,6 +27579,11 @@ function buildCarryPlanFromDailyRecord(dr, bounds) {
   }
   const segs = getSegments(dr, "dRev");
   if (segs.length) {
+    if (compactAndGroupSegments(segs, bounds?.revSpec?.surahDir || "").length > 1) {
+      const pcs = segs.map(x => ({ surahId: String(x.surahId), from: parseArabicNum(x.from, 1), to: parseArabicNum(x.to, SURAH_MAP[Number(x.surahId)]?.a || 1), pages: calcRawRangePages(x.surahId, x.from, x.to) }));
+      const rng = buildMajorRangeFromPieces(pcs, bounds, bounds?.revSpec || { surahDir: "desc" }, false);
+      if (rng) return { kind: "range", rng, source: "prevDaily" };
+    }
     const first = segs[0], last = segs[segs.length - 1];
     const s1 = SURAH_MAP[Number(first.surahId)], s2 = SURAH_MAP[Number(last.surahId)] || s1;
     if (s1 && s2) {
@@ -27263,6 +27605,7 @@ function computeSmartMajorReviewForDate(h, targetIso, st, targetMonthOverride = 
   const sabrJuzId = getStudentMonthlySabrJuzId(st, h, targetMonth);
   const sabrJuz = sabrJuzId ? JUZ_PAGE_MAP[sabrJuzId] : null;
   const revPace = Number(st.revPace || (sabrJuz ? 5 : (h.defaultRevPace || 2)));
+  const revScope = resolveStudentMajorRevScope(st, h);
 
   // Walk ALL previous non-holiday class sessions (Saturday + Daily) newest-first!
   const prevAll = (h.sessions || [])
@@ -27328,15 +27671,19 @@ function computeSmartMajorReviewForDate(h, targetIso, st, targetMonthOverride = 
           const jObj = getJuzByName(pr.dRevSabrJuz);
           if (jObj) {
             const jEnd = _revSpec.surahDir === "desc"
-              ? { surahId: jObj.startSurah, ayah: SURAH_MAP[jObj.startSurah]?.a || 1 }
-              : { surahId: jObj.endSurah, ayah: jObj.endAyah };
-            const rng = advanceMajorRangeFromEndPoint(jEnd.surahId, jEnd.ayah, Number(st.revPace || h.defaultRevPace || 2), bounds, null, _revSpec);
-            return { kind: "range", rng, source: "dailyRev", sourceDayName: ps.dayName || "" };
+              ? { endSurahId: jObj.startSurah, endAyah: SURAH_MAP[jObj.startSurah]?.a || 1 }
+              : { endSurahId: jObj.endSurah, endAyah: jObj.endAyah };
+            const rng = (revScope !== "fixed" && canUseInitFallback)
+              ? buildScopeMajorReview(bounds, _revSpec, revScope, jEnd, null)
+              : advanceMajorRangeFromEndPoint(jEnd.endSurahId, jEnd.endAyah, Number(st.revPace || h.defaultRevPace || 2), bounds, null, _revSpec);
+            if (rng) return { kind: "range", rng, source: "dailyRev", sourceDayName: ps.dayName || "" };
           }
         }
         const endPt = getDailyReviewEndPoint(pr, _revSpec);
         if (endPt) {
-          const rng = advanceMajorRangeFromEndPoint(endPt.endSurahId, endPt.endAyah, revPace, bounds, sabrJuz, _revSpec);
+          const rng = (revScope !== "fixed" && canUseInitFallback)
+            ? buildScopeMajorReview(bounds, _revSpec, revScope, endPt, sabrJuz)
+            : advanceMajorRangeFromEndPoint(endPt.endSurahId, endPt.endAyah, revPace, bounds, sabrJuz, _revSpec);
           if (rng) return { kind: "range", rng, source: "dailyRev", sourceDayName: ps.dayName || "" };
         }
         continue;
@@ -27413,19 +27760,24 @@ function computeSmartMajorReviewForDate(h, targetIso, st, targetMonthOverride = 
           source: "prevSat"
         };
       }
-      if (pr.nextMajStartSurahId && pr.nextMajEndSurahId && SURAH_MAP[Number(pr.nextMajStartSurahId)] && SURAH_MAP[Number(pr.nextMajEndSurahId)]) {
-        const s1 = SURAH_MAP[Number(pr.nextMajStartSurahId)], s2 = SURAH_MAP[Number(pr.nextMajEndSurahId)];
-        const a1 = parseArabicNum(pr.nextMajStartAyah, 1), a2 = parseArabicNum(pr.nextMajEndAyah, s2.a);
-        const p1 = getPageForSurahAyah(s1.id, a1), p2 = getPageForSurahAyah(s2.id, a2);
-        const pgs = Math.max(0.25, calcRangePages(s1.id, a1, a2, s2.id));
-        const rng = formatMajorRangeObject(s1, a1, s2, a2, p1, p2, pgs, Math.min(bounds.endPage, p2 + 1), false, bounds.startPage, bounds.endPage);
-        const candPlan = { kind: "range", rng, source: "prevSat" };
-        if (pr.manualNextMaj || pr.manualMaj || isPlanInsideRevBounds(candPlan, bounds) || !canUseInitFallback) return candPlan;
+      if (revScope === "fixed" || pr.manualNextMaj) {
+        if (pr.nextMajStartSurahId && pr.nextMajEndSurahId && SURAH_MAP[Number(pr.nextMajStartSurahId)] && SURAH_MAP[Number(pr.nextMajEndSurahId)]) {
+          const s1 = SURAH_MAP[Number(pr.nextMajStartSurahId)], s2 = SURAH_MAP[Number(pr.nextMajEndSurahId)];
+          const a1 = parseArabicNum(pr.nextMajStartAyah, 1), a2 = parseArabicNum(pr.nextMajEndAyah, s2.a);
+          const p1 = getPageForSurahAyah(s1.id, a1), p2 = getPageForSurahAyah(s2.id, a2);
+          const pgs = Math.max(0.25, calcRangePages(s1.id, a1, a2, s2.id));
+          const rng = formatMajorRangeObject(s1, a1, s2, a2, p1, p2, pgs, Math.min(bounds.endPage, p2 + 1), false, bounds.startPage, bounds.endPage);
+          const candPlan = { kind: "range", rng, source: "prevSat" };
+          if (pr.manualNextMaj || pr.manualMaj || isPlanInsideRevBounds(candPlan, bounds) || !canUseInitFallback) return candPlan;
+        }
       }
       const prevPts = getMajorReviewStartEndPoints(pr, st, h, ps);
       const _revSpecSat = resolveStudentMajorRevSpec(st, h);
-      const rng = advanceMajorRangeFromEndPoint(prevPts.endSurahId, prevPts.endAyah, revPace, bounds, sabrJuz, _revSpecSat);
-      return { kind: "range", rng, source: "prevSat" };
+      const rng = (revScope !== "fixed" && canUseInitFallback)
+        ? buildScopeMajorReview(bounds, _revSpecSat, revScope, prevPts, sabrJuz)
+        : advanceMajorRangeFromEndPoint(prevPts.endSurahId, prevPts.endAyah, revPace, bounds, sabrJuz, _revSpecSat);
+      if (rng) return { kind: "range", rng, source: "prevSat" };
+      continue;
     }
   }
 
@@ -27439,8 +27791,12 @@ function computeSmartMajorReviewForDate(h, targetIso, st, targetMonthOverride = 
   if (fallbackSatPlan && !fallbackAlreadyPassed && (isPlanInsideRevBounds(fallbackSatPlan, bounds) || !canUseInitFallback)) return fallbackSatPlan;
   if (!canUseInitFallback) return null;
 
-  // Initial Major Review fallback: respects Halaqa/Student revSpec AND explicit start Surah/Page in ALL directions!
+  // Initial Major Review fallback: respects Halaqa/Student revScope (half/full/fixed), revSpec & explicit start Surah/Page!
   const revSpec = resolveStudentMajorRevSpec(st, h);
+  if (revScope !== "fixed") {
+    const scRng = buildScopeMajorReview(bounds, revSpec, revScope, 0, sabrJuz);
+    if (scRng) return { kind: "range", rng: scRng, source: "init" };
+  }
   const orderedSegs = getOrderedRevSegments(bounds, revSpec, sabrJuz);
   const defaultEntry = getRevSegmentEntryPoint(orderedSegs[0], revSpec);
   let initSurahId = defaultEntry.surahId;
@@ -27503,7 +27859,9 @@ function applySmartMajorPlanToDailyRecord(rec, plan) {
   }
   if (plan.kind === "range" && plan.rng) {
     const rng = plan.rng;
-    const segs = expandContiguousRangeToSegments(rng.startSurahId, rng.startAyah, rng.endSurahId, rng.endAyah);
+    const segs = (Array.isArray(rng.explicitSegs) && rng.explicitSegs.length)
+      ? rng.explicitSegs.map(x => ({ ...x }))
+      : expandContiguousRangeToSegments(rng.startSurahId, rng.startAyah, rng.endSurahId, rng.endAyah);
     if (segs.length) {
       rec.dRevSurahId = segs[0].surahId;
       rec.dRevFromAyah = segs[0].from;
@@ -27558,6 +27916,7 @@ function applySmartMajorPlanToSatRecord(rec, plan) {
   if (plan.kind === "range" && plan.rng) {
     const rng = plan.rng;
     clearRecordSabrFields(rec); rec.majIsPages = false; rec.majSardJuzIds = []; rec.majSardLabel = "";
+    rec.majExtras = Array.isArray(rng.explicitSegs) ? rng.explicitSegs.map(x => ({ ...x })) : [];
     rec.majStartSurahId = rng.startSurahId; rec.majStartAyah = rng.startAyah;
     rec.majEndSurahId = rng.endSurahId; rec.majEndAyah = rng.endAyah;
     rec.majStartPage = rng.startPage; rec.majEndPage = rng.endPage;
@@ -28085,7 +28444,12 @@ function formatUnifiedReviewCell(pairCols, isHtml = true) {
   const sep = isHtml ? ` <span class="rep-arrow-sep">←</span> ` : ` ← `;
   const dash = isHtml ? `<span class="ayah-sep">–</span>` : `–`;
 
-  if (fPlain && !tPlain) return styleSurahAyahToken(fPlain, isHtml);
+  if (fPlain && !tPlain) {
+    if (fPlain.includes("←") || fPlain.includes("+")) {
+      return isHtml ? formatInlineReviewHwHtml(fPlain) : fPlain;
+    }
+    return styleSurahAyahToken(fPlain, isHtml);
+  }
   if (!fPlain && tPlain) return styleSurahAyahToken(tPlain, isHtml);
   if (fPlain === tPlain) return styleSurahAyahToken(fPlain, isHtml);
   if (fPlain === "جزء") return esc(`جزء ${tPlain}`);
@@ -42591,9 +42955,40 @@ function updateHalaqaRuleSetting(key, value) {
     h.overallEvalMode = value === "auto_editable" ? "auto_editable" : "auto_only";
   } else if (key === "perPageAutoEnabled") {
     h.perPageAutoEnabled = Boolean(value);
-  } else if (key === "majorRevSystem") {
-    h.majorRevSystem = value === "seniors" ? "seniors" : "juniors";
-    if (document.getElementById("setMajorRevSystem")) document.getElementById("setMajorRevSystem").value = h.majorRevSystem;
+  } else if (key === "majorRevSystem" || key === "majorRevScope") {
+    if (key === "majorRevSystem") {
+      h.majorRevSystem = value === "seniors" ? "seniors" : "juniors";
+      if (document.getElementById("setMajorRevSystem")) document.getElementById("setMajorRevSystem").value = h.majorRevSystem;
+    } else {
+      h.majorRevScope = (value === "half" || value === "full") ? value : "fixed";
+    }
+    const curS = getCurrentSession();
+    if (curS && !curS.noClass) {
+      (h.students || []).forEach(st => {
+        if (!st || st.track === "rashidi") return;
+        if (key === "majorRevScope" && st.revScope && st.revScope !== "inherit") return;
+        const rec = curS.records?.[st.id];
+        if (!rec) return;
+        const isAbs = Boolean(rec.attendance && String(rec.attendance).includes("غياب"));
+        if (isAbs) return;
+        if (curS.type === "saturday" && !rec.majEval && !rec.manualMaj) {
+          const plan = computeSmartMajorReviewForDate(h, curS.date, st, getSessionReportMonth(curS));
+          if (plan) applySmartMajorPlanToSatRecord(rec, plan);
+          else {
+            rec.majExtras = []; rec.majIsPages = false; rec.majSardJuzIds = []; rec.majSardLabel = "";
+            rec.majStartSurahId = ""; rec.majStartAyah = ""; rec.majEndSurahId = ""; rec.majEndAyah = "";
+            rec.majStartPage = ""; rec.majEndPage = ""; rec.majFrom = ""; rec.majTo = ""; rec.majPages = 0;
+          }
+        } else if (curS.type === "daily" && !rec.dRevEval && !rec.manualDRev && rec.dRevAuto) {
+          const plan = computeSmartMajorReviewForDate(h, curS.date, st, getSessionReportMonth(curS));
+          if (plan) applySmartMajorPlanToDailyRecord(rec, plan);
+          else clearAutoDailyRevFields(rec);
+        }
+      });
+    }
+    if (key === "majorRevScope") {
+      showToast(`✓ الافتراضي للمراجعة الكبرى: ${getMajorRevScopeLabel(h.majorRevScope)}`);
+    }
   } else if (key === "majorRevMode") {
     const validKeys = MAJOR_REV_MODE_LIST.map(x => x.key);
     h.majorRevMode = validKeys.includes(value) ? value : "follow_mem";
@@ -42674,6 +43069,7 @@ function renderHalaqaSettingsModal() {
   const ovMode = getHalaqaOverallEvalMode(h);
   const ppAuto = h.perPageAutoEnabled !== false;
   const majSys = h.majorRevSystem === "seniors" ? "seniors" : "juniors";
+  const majScope = (h.majorRevScope === "half" || h.majorRevScope === "full") ? h.majorRevScope : "fixed";
   const majRevMode = h.majorRevMode || "follow_mem";
   const goodAsRep = h.majorGoodAsRepeat !== false;
   const postJuzMode = isSardRequiredAfterJuz(h) ? "sard_sabr" : "sabr_only";
@@ -42853,6 +43249,22 @@ function renderHalaqaSettingsModal() {
           <button type="button" class="hs-choice-card ${majSys === 'seniors' ? 'on' : ''}" onclick="updateHalaqaRuleSetting('majorRevSystem', 'seniors')">
             <b>نظام الكبار</b>
             <span>الكبرى للأجزاء المسبورة فقط بعد إتمام سردها وسبرها</span>
+          </button>
+        </div>
+
+        <div class="hr-sub-lbl">الافتراضي لمقدار المراجعة الكبرى (ويمكن تخصيصه لكل طالب منفرداً من بطاقته)</div>
+        <div class="hs-choice-2" style="grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-bottom:9px;">
+          <button type="button" class="hs-choice-card ${majScope === 'fixed' ? 'on' : ''}" onclick="updateHalaqaRuleSetting('majorRevScope', 'fixed')">
+            <b>📄 مقدار محدّد</b>
+            <span>حسب عدد الصفحات المحدّد لكل طالب</span>
+          </button>
+          <button type="button" class="hs-choice-card ${majScope === 'half' ? 'on' : ''}" onclick="updateHalaqaRuleSetting('majorRevScope', 'half')">
+            <b>🌗 نصف المحفوظ</b>
+            <span>النصف الأول ثم الثاني (${majSys === "seniors" ? "المسبور فقط" : "كل المحفوظ"})</span>
+          </button>
+          <button type="button" class="hs-choice-card ${majScope === 'full' ? 'on' : ''}" onclick="updateHalaqaRuleSetting('majorRevScope', 'full')">
+            <b>🌕 كامل المحفوظ</b>
+            <span>تسميع كامل المحفوظ (${majSys === "seniors" ? "المسبور فقط" : "كل المحفوظ"})</span>
           </button>
         </div>
 
@@ -43760,7 +44172,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v228";
+const TIBYAN_APP_VERSION = "v229";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -51267,4 +51679,4 @@ window.addEventListener("DOMContentLoaded", initApp);
 
 <!-- Makin App v188 -->
 </html>
-<!-- MAKIN v228 READY -->
+<!-- MAKIN v229 READY -->
