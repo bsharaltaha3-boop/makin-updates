@@ -4671,6 +4671,78 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
 .tj-sheet-footer .btn{padding:10px 12px;border-radius:11px;font-size:13px;font-weight:800}
 /* Clean crisp grade button accents */
 .es-eval-btn,.pp-pe-btn{border-radius:10px!important}
+
+/* MAKIN v233: EXECUTIVE UNIFIED SURAH PICKER (ZERO DELETION + 1-TAP SURAH + MEMORIZED FILTER) */
+#surahPickerModal .sp-exec-hdr.v233-sp-hdr{padding:7px 13px 10px!important}
+#surahPickerModal .sp-exec-hdr-titles h3{font-size:14.5px!important}
+#surahPickerModal .sp-sheet-body.v233-sp-body{padding:9px 11px 10px!important}
+#surahPickerModal .sp-mode-tabs.v233-sp-tabs{display:grid;gap:4px!important;padding:3.5px!important;border-radius:12px!important;margin-bottom:8px!important;background:var(--white);border:1px solid var(--line)}
+#surahPickerModal .sp-mode-tabs.v233-sp-tabs.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+#surahPickerModal .sp-mode-tabs.v233-sp-tabs.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+#surahPickerModal .sp-mode-tabs.v233-sp-tabs.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+#surahPickerModal .sp-mode-tabs.v233-sp-tabs .sp-mode-tab{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:4px!important;padding:7px 3px!important;border-radius:9px!important;font-size:11.5px!important;line-height:1.2!important;min-width:0}
+#surahPickerModal .sp-mode-tabs.v233-sp-tabs .sp-mt-ico .mk-ico{width:13.5px;height:13.5px}
+#surahPickerModal .sp-mode-tabs.v233-sp-tabs .sp-mt-lbl{font-size:11.2px!important;font-weight:800!important;white-space:nowrap}
+@media (max-width: 390px){
+#surahPickerModal .sp-mode-tabs.v233-sp-tabs.cols-4 .sp-mode-tab{flex-direction:column!important;gap:1.5px!important;padding:5.5px 2px!important}
+#surahPickerModal .sp-mode-tabs.v233-sp-tabs.cols-4 .sp-mt-lbl{font-size:10.2px!important}
+}
+/* Unified From/To Range Card */
+.sp-unified-range-card{background:var(--white);border:1px solid var(--line);border-radius:13px;overflow:hidden;margin-bottom:8px;box-shadow:0 1px 6px rgba(15,35,64,0.045)}
+.sp-ur-sec{padding:9px 10px}
+.sp-ur-sec.is-from{border-right:3.5px solid #142a46}
+.sp-ur-sec.is-to{border-right:3.5px solid #16794c}
+.sp-unified-range-card.is-pages .sp-ur-sec.is-from{border-right-color:#15629a}
+[data-theme="dark"] .sp-ur-sec.is-from{border-right-color:#60a5fa}
+[data-theme="dark"] .sp-ur-sec.is-to{border-right-color:#34d399}
+.sp-ur-divider{height:1px;background:var(--line);margin:0 10px}
+.sp-ur-tag{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:24px;padding:0 7px;border-radius:7px;font-size:11px;font-weight:800;flex-shrink:0}
+.sp-ur-tag.from{background:#e8f0fb;color:#142a46}
+.sp-ur-tag.to{background:var(--green-bg);color:var(--green)}
+[data-theme="dark"] .sp-ur-tag.from{background:rgba(96,165,250,0.18);color:#93c5fd}
+/* Quick 1-Tap Full Surah Strip inside Pages Tab */
+.sp-quick-surah-wrap{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:7px 9px 8px;margin-bottom:8px}
+.sp-qs-hdr{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;font-size:11.2px;font-weight:800;color:var(--brand-slate)}
+[data-theme="dark"] .sp-qs-hdr{color:#dce7f2}
+.sp-qs-search-btn{border:1px solid var(--line-strong);background:var(--bg);color:var(--brand-slate);border-radius:8px;padding:3px 8px;font-size:10.8px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.sp-qs-search-btn.on{background:#15629a;border-color:#15629a;color:#ffffff}
+.sp-qs-strip{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sp-qs-strip::-webkit-scrollbar{display:none}
+.sp-qs-chip{border:1.2px solid var(--line-strong);background:var(--bg);color:var(--ink-900);border-radius:9px;padding:5px 9px;font-size:11.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0;transition:all 0.12s ease}
+.sp-qs-chip small{font-size:10px;font-weight:700;color:var(--ink-500)}
+.sp-qs-chip:active{transform:scale(0.96)}
+.sp-qs-chip.on{background:#15629a;border-color:#15629a;color:#ffffff;box-shadow:0 2px 7px rgba(21,98,154,0.24)}
+.sp-qs-chip.on small{color:#dbeafe}
+.sp-qs-search-drawer{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line);animation:obStepIn 0.14s ease}
+.sp-qs-results{display:flex;flex-wrap:wrap;gap:5px;max-height:112px;overflow-y:auto}
+/* Slim Hint & Memorized/All Filter Bar for Sard & Sabr */
+.sp-slim-hint{font-size:11px;font-weight:700;color:var(--ink-700);background:var(--white);border:1px solid var(--line);border-right:3.5px solid #5b21b6;border-radius:9px;padding:5.5px 9px;margin-bottom:7px;line-height:1.45}
+.sp-slim-hint.is-sabr{border-right-color:var(--green)}
+.sp-juz-filter-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px}
+.sp-jf-seg{display:inline-flex;background:var(--white);border:1px solid var(--line);border-radius:9px;padding:2.5px;gap:2.5px}
+.sp-jf-btn{border:none;background:transparent;color:var(--ink-700);border-radius:7px;padding:4.5px 9px;font-size:11.2px;font-weight:800;cursor:pointer;white-space:nowrap}
+.sp-jf-btn.on-sard{background:#5b21b6;color:#ffffff}
+.sp-jf-btn.on-sabr{background:var(--green);color:#ffffff}
+.sp-jf-acts{display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
+.sp-jf-mini{border:1px solid var(--line-strong);background:var(--white);color:var(--brand-slate);border-radius:8px;padding:4.5px 8px;font-size:10.8px;font-weight:800;cursor:pointer;white-space:nowrap}
+.sp-jf-mini.on-sard{background:#ede9fe;border-color:#5b21b6;color:#5b21b6}
+[data-theme="dark"] .sp-jf-mini.on-sard{background:#2d1e54;border-color:#a78bfa;color:#ddd6fe}
+.sp-sabr-grid.v233-juz-grid{max-height:295px!important}
+.sp-multi-sabr-row.v233-sabr-card{border-radius:11px;padding:8px 9px}
+/* Compact Unified Footer */
+#surahPickerModal .sp-sheet-footer.v233-sp-footer{padding:8px 11px calc(env(safe-area-inset-bottom,4px) + 9px)!important}
+#surahPickerModal .sp-preview-strip.v233-preview{padding:6px 9px!important;margin-bottom:6px!important;border-radius:10px!important;font-size:12px!important}
+.sp-prev-txt{display:inline-flex;align-items:center;gap:5px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.sp-quick-eval-wrap.v233-qe-wrap{margin-bottom:7px!important}
+.v233-qe-row{display:flex;align-items:center;gap:6px}
+.v233-qe-lbl{font-size:10.8px;font-weight:800;color:var(--ink-500);white-space:nowrap;flex-shrink:0}
+.v233-qe-row .sp-quick-eval-4{flex:1;gap:4.5px}
+.v233-qe-row .sp-qe-btn{padding:6px 2px!important;font-size:11.5px!important;border-radius:8px!important}
+.v233-clear-btn{height:38px!important;padding:0 12px!important;border-radius:10px!important;gap:4px!important}
+.sp-apply-btn.v233-apply-btn{height:38px!important;padding:0 14px!important;border-radius:10px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important}
+.sp-apply-btn.v233-apply-btn.is-pages{background:linear-gradient(135deg,#15629a 0%,#1d4ed8 100%)!important}
+.sp-apply-btn.v233-apply-btn.is-sard{background:linear-gradient(135deg,#4c1d95 0%,#5b21b6 100%)!important}
+.sp-apply-btn.v233-apply-btn.is-sabr{background:linear-gradient(135deg,#115e46 0%,#16794c 100%)!important}
 </style>
 </head>
 <body>
@@ -5269,7 +5341,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       </div>
       <button type="button" class="dr-ver-btn" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
         <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-refresh"/></svg><span>فحص تحديثات التطبيق</span></span>
-        <span class="badge b-blue" id="drawerAppVerBadge">v232</span>
+        <span class="badge b-blue" id="drawerAppVerBadge">v233</span>
       </button>
     </div>
   </aside>
@@ -6667,7 +6739,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     </div>
     <div class="exec-modal-body" id="quickGuideSupportBody"></div>
     <div class="exec-modal-footer">
-      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v232</span>
+      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v233</span>
       <button type="button" class="el-btn el-btn-navy el-btn-sm" style="min-width:90px;" onclick="closeModal('quickGuideSupportModal')">إغلاق</button>
     </div>
   </div>
@@ -7245,21 +7317,21 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
 
 <!-- ===== MODAL: MODERN PRO SURAH, AYAH & SABR JUZ SHEET (v35) ===== -->
 <div class="modal-backdrop" id="surahPickerModal" onclick="if(event.target===this) closeModal('surahPickerModal')">
-  <div class="sp-sheet-box">
-    <div class="sp-exec-hdr">
+  <div class="sp-sheet-box v233-sp-box">
+    <div class="sp-exec-hdr v233-sp-hdr">
       <div class="sp-sheet-handle"></div>
       <div class="sp-exec-hdr-row">
         <div class="sp-exec-hdr-titles">
-          <h3 id="spModalTitle">📖 اختيار السورة والآيات</h3>
+          <h3 id="spModalTitle">اختيار السورة والآيات</h3>
           <div class="sp-exec-hdr-sub" id="spModalSub">اضبط الآيات أو غيّر السورة بسهولة</div>
         </div>
-        <button type="button" class="sp-exec-close" onclick="closeModal('surahPickerModal')" aria-label="إغلاق">×</button>
+        <button type="button" class="sp-exec-close" onclick="closeModal('surahPickerModal')" aria-label="إغلاق"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-x"/></svg></button>
       </div>
     </div>
 
-    <div class="sp-sheet-body">
-      <!-- v132: ONE Single Clean Top Bar (ZERO Stacked Sub-Tabs!) -->
-      <div id="spModeTabs" class="sp-mode-tabs">
+    <div class="sp-sheet-body v233-sp-body">
+      <!-- v233: Unified Segmented Pill Rail (Consistent across 2, 3, and 4 modes!) -->
+      <div id="spModeTabs" class="sp-mode-tabs v233-sp-tabs">
         <button type="button" class="sp-mode-tab on" id="spTabSurah" onclick="spPickTopTab('ayah')"><span class="sp-mt-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-hash"/></svg></span><span class="sp-mt-lbl" id="spTabSurahLbl">بالآيات</span></button>
         <button type="button" class="sp-mode-tab" id="spTabPages" style="display:none;" onclick="spPickTopTab('page')"><span class="sp-mt-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-file"/></svg></span><span class="sp-mt-lbl">بالصفحات</span></button>
         <button type="button" class="sp-mode-tab" id="spTabSard" style="display:none;" onclick="spPickTopTab('sard')"><span class="sp-mt-ico"><svg class="mk-ico" aria-hidden="true"><use href="#ico-layers"/></svg></span><span class="sp-mt-lbl">سرد جزء</span></button>
@@ -7275,11 +7347,11 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
         <div id="spBrowserDrawer" class="sp-browser-drawer" style="display:none;">
           <div class="sp-search-row">
             <div class="sp-browser-search-wrap">
-              <span class="sp-s-ico">🔍</span>
+              <span class="sp-s-ico"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-search"/></svg></span>
               <input type="text" id="spSearchInput" autocomplete="off" placeholder="ابحث باسم السورة..." oninput="onSpSearchInput(this.value)">
               <button type="button" id="spSearchClearBtn" class="sp-s-clr" style="display:none;" onclick="clearSpSearch()" aria-label="مسح البحث">×</button>
             </div>
-            <button type="button" class="sp-tool-btn" id="spDirToggleBtn" onclick="spToggleDirection()" title="تبديل ترتيب السور">⬆️ عمّ</button>
+            <button type="button" class="sp-tool-btn" id="spDirToggleBtn" onclick="spToggleDirection()" title="تبديل ترتيب السور">عمّ ⇅</button>
           </div>
           <div id="spJuzStrip" class="sp-juz-strip"></div>
           <div id="spSurahGrid" class="sp-surah-grid" style="margin-bottom:0;"></div>
@@ -7292,32 +7364,36 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
 
       <!-- Panel C: Full Juz Sard Selection (سرد جزء مراجعة — غير السبر) -->
       <div id="spSardModePanel" style="display:none;">
-        <div class="sp-sard-hint">📚 <b>سرد مراجعة (غير السبر):</b> اختر جزءاً كاملاً أو أكثر — تُحتسب صفحاته في المراجعة فقط ولا يُسجّل سبر اختبار رسمي ولا يدخل الأجزاء المسبورة بالشهري.</div>
-        <div id="spSardGrid" class="sp-sabr-grid"></div>
+        <div class="sp-slim-hint is-sard">سرد مراجعة: تُحتسب صفحاته في المراجعة فقط (لا يُسجّل سبر اختبار رسمي).</div>
+        <div id="spSardFilterBar" class="sp-juz-filter-bar"></div>
+        <div id="spSardGrid" class="sp-sabr-grid v233-juz-grid"></div>
       </div>
 
       <!-- Panel D: Full Juz Sabr Selection -->
       <div id="spSabrModePanel" style="display:none;">
-        <div id="spSabrHint" class="sp-sabr-hint"></div>
+        <div id="spSabrHint" class="sp-slim-hint is-sabr"></div>
+        <div id="spSabrFilterBar" class="sp-juz-filter-bar"></div>
         <div id="spSabrScoreWrap" style="display:none; margin-bottom:8px;"></div>
-        <div id="spSabrGrid" class="sp-sabr-grid"></div>
+        <div id="spSabrGrid" class="sp-sabr-grid v233-juz-grid"></div>
       </div>
     </div>
 
-    <div class="sp-sheet-footer">
-      <div id="spPreviewStrip" class="sp-preview-strip"></div>
-      <div id="spQuickEvalWrap" class="sp-quick-eval-wrap" style="display:none;">
-        <div class="sp-quick-eval-lbl">⚡ حفظ وتقييم فوري بضغطة واحدة:</div>
-        <div class="sp-quick-eval-4">
-          <button type="button" class="sp-qe-btn qe-ex" onclick="applySurahPicker('ممتاز')">ممتاز</button>
-          <button type="button" class="sp-qe-btn qe-vg" onclick="applySurahPicker('جيد جداً')">جيد جداً</button>
-          <button type="button" class="sp-qe-btn qe-gd" onclick="applySurahPicker('جيد')">جيد</button>
-          <button type="button" class="sp-qe-btn qe-rp" onclick="applySurahPicker('إعادة')">إعادة</button>
+    <div class="sp-sheet-footer v233-sp-footer">
+      <div id="spPreviewStrip" class="sp-preview-strip v233-preview"></div>
+      <div id="spQuickEvalWrap" class="sp-quick-eval-wrap v233-qe-wrap" style="display:none;">
+        <div class="v233-qe-row">
+          <span class="v233-qe-lbl">تقييم فوري:</span>
+          <div class="sp-quick-eval-4">
+            <button type="button" class="sp-qe-btn qe-ex" onclick="applySurahPicker('ممتاز')">ممتاز</button>
+            <button type="button" class="sp-qe-btn qe-vg" onclick="applySurahPicker('جيد جداً')">جيد جداً</button>
+            <button type="button" class="sp-qe-btn qe-gd" onclick="applySurahPicker('جيد')">جيد</button>
+            <button type="button" class="sp-qe-btn qe-rp" onclick="applySurahPicker('إعادة')">إعادة</button>
+          </div>
         </div>
       </div>
       <div class="sp-footer-actions">
-        <button type="button" class="btn btn-danger btn-sm" id="spClearBtn" style="height:40px; padding:0 13px; border-radius:11px;" onclick="clearSurahPickerSelection()">🗑️ مسح</button>
-        <button type="button" class="sp-apply-btn" onclick="applySurahPicker()">✓ اعتماد وتطبيق</button>
+        <button type="button" class="btn btn-danger btn-sm v233-clear-btn" id="spClearBtn" onclick="clearSurahPickerSelection()"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-trash"/></svg><span>مسح</span></button>
+        <button type="button" class="sp-apply-btn v233-apply-btn" id="spApplyBtn" onclick="applySurahPicker()"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-check"/></svg><span>اعتماد وتطبيق</span></button>
       </div>
     </div>
   </div>
@@ -15913,20 +15989,25 @@ function openSurahPicker(studentId, kind, forceMode = "") {
   const sClr = document.getElementById("spSearchClearBtn");
   if (sClr) sClr.style.display = "none";
 
+  const _spCompJuzIds = st ? getStudentCompletedJuzIds(st, h) : [];
+  spState.juzListFilter = _spCompJuzIds.length ? "mem" : "all";
+  spState.pageQuickSearchOpen = false;
+  spState.pageQuickSearchVal = "";
+
   const titles = {
-    rec: "📖 التسميع الجديد",
-    recAdd: "➕ إضافة تسميع فوق الواجب",
-    satRec: "📖 تسميع جديد (بيوم المراجعة)",
-    satRecAdd: "➕ إضافة تسميع آخر (بيوم المراجعة)",
-    extraSard: "📚 إضافة سرد فوق الواجب والمراجعة",
-    sabrAdd: "🎓 إضافة سبر (مع الحفاظ على التسميع)",
-    hw: (s.type === "saturday" ? `📝 واجب تسميع ${getNextClassDayContext(s, h).nextDayName}` : "📝 الواجب المنزلي"),
-    min: "📗 المراجعة الصغرى",
-    maj: "📘 المراجعة الكبرى",
-    nextMaj: "📝 واجب الكبرى القادم",
-    dRev: "🔄 مراجعة اليوم"
+    rec: "التسميع الجديد",
+    recAdd: "إضافة مقطع تسميع فوق الواجب",
+    satRec: "تسميع جديد (بيوم المراجعة)",
+    satRecAdd: "إضافة مقطع تسميع آخر (بيوم المراجعة)",
+    extraSard: "إضافة سرد فوق الواجب والمراجعة",
+    sabrAdd: "إضافة سبر (مع الحفاظ على التسميع)",
+    hw: (s.type === "saturday" ? `واجب تسميع ${getNextClassDayContext(s, h).nextDayName}` : "الواجب المنزلي"),
+    min: "المراجعة الصغرى",
+    maj: "المراجعة الكبرى",
+    nextMaj: "واجب الكبرى القادم",
+    dRev: "مراجعة اليوم"
   };
-  document.getElementById("spModalTitle").textContent = titles[kind] || "📖 اختيار السورة والآيات";
+  document.getElementById("spModalTitle").textContent = titles[kind] || "اختيار السورة والآيات";
   const subEl = document.getElementById("spModalSub");
   if (subEl) subEl.textContent = `${st.name} • اضبط الآيات أو غيّر السورة`;
   document.getElementById("spClearBtn").style.display = "inline-flex";
@@ -15957,7 +16038,7 @@ function openSurahPickerForStudentModal() {
   if (sInp) sInp.value = "";
   const sClr = document.getElementById("spSearchClearBtn");
   if (sClr) sClr.style.display = "none";
-  document.getElementById("spModalTitle").textContent = "🎯 سورة وآية البداية";
+  document.getElementById("spModalTitle").textContent = "سورة وآية البداية";
   const subEl = document.getElementById("spModalSub");
   if (subEl) subEl.textContent = "اختر السورة التي يبدأ الطالب الحفظ منها";
   document.getElementById("spClearBtn").style.display = "none";
@@ -16103,8 +16184,14 @@ function renderSurahPickerUI() {
   const visibleTabCount = (isSardOnly || isSabrOnly) ? 1 : (1 + (canPages ? 1 : 0) + (isRev ? 1 : 0) + (canSabr ? 1 : 0));
   if (modeTabs) {
     modeTabs.style.display = (!isStartOnly && !isSardOnly && !isSabrOnly && visibleTabCount >= 2) ? "grid" : "none";
+    modeTabs.classList.toggle("cols-2", visibleTabCount === 2);
     modeTabs.classList.toggle("cols-3", visibleTabCount === 3);
     modeTabs.classList.toggle("cols-4", visibleTabCount === 4);
+  }
+  const applyBtn = document.getElementById("spApplyBtn");
+  if (applyBtn) {
+    applyBtn.className = "sp-apply-btn v233-apply-btn"
+      + (isPageUnit ? " is-pages" : (spState.mode === "sard" ? " is-sard" : (spState.mode === "sabr" ? " is-sabr" : "")));
   }
   if (tabPages) tabPages.style.display = (!isSardOnly && !isSabrOnly && canPages) ? "flex" : "none";
   if (tabSard) tabSard.style.display = (isRev || isSardOnly) ? "flex" : "none";
@@ -16154,14 +16241,58 @@ function renderSurahPickerUI() {
   renderSpPreview();
 }
 
+function spSetJuzListFilter(val) {
+  spState.juzListFilter = val === "mem" ? "mem" : "all";
+  if (spState.mode === "sard") renderSpSardGrid();
+  else if (spState.mode === "sabr") renderSpSabrGrid();
+}
+
+function spToggleJuzListDir() {
+  spState.dir = spState.dir === "desc" ? "asc" : "desc";
+  if (spState.mode === "sard") renderSpSardGrid();
+  else if (spState.mode === "sabr") renderSpSabrGrid();
+}
+
+function spSelectAllMemorizedSard() {
+  const h = getActiveHalaqa();
+  const st = spState.studentId ? h?.students.find(x => x.id === spState.studentId) : null;
+  const completedIds = st ? getStudentCompletedJuzIds(st, h) : [];
+  if (!completedIds.length) { showToast("لا توجد أجزاء محفوظة مكتملة بعد"); return; }
+  const curSel = Array.isArray(spState.sardJuzIds) ? spState.sardJuzIds : [];
+  const allAlreadySel = completedIds.every(id => curSel.includes(id));
+  spState.sardJuzIds = allAlreadySel ? [] : [...completedIds];
+  renderSpSardGrid();
+  renderSpPreview();
+}
+
 function renderSpSardGrid() {
   const h = getActiveHalaqa();
   const st = spState.studentId ? h?.students.find(x => x.id === spState.studentId) : null;
   const completedIds = st ? getStudentCompletedJuzIds(st, h) : [];
+  const filterBar = document.getElementById("spSardFilterBar");
   const grid = document.getElementById("spSardGrid");
   if (!grid) return;
   const selIds = Array.isArray(spState.sardJuzIds) ? spState.sardJuzIds : [];
-  const orderedJuz = spState.dir === "desc" ? [...JUZ_PAGES].reverse() : JUZ_PAGES;
+  const hasMem = completedIds.length > 0;
+  const curFilt = (hasMem && spState.juzListFilter === "mem") ? "mem" : "all";
+  const allMemSelected = hasMem && completedIds.every(id => selIds.includes(id));
+
+  if (filterBar) {
+    filterBar.innerHTML = `
+      <div class="sp-jf-seg">
+        ${hasMem ? `<button type="button" class="sp-jf-btn ${curFilt === 'mem' ? 'on-sard' : ''}" onclick="spSetJuzListFilter('mem')">المحفوظة (${completedIds.length})</button>` : ''}
+        <button type="button" class="sp-jf-btn ${curFilt === 'all' ? 'on-sard' : ''}" onclick="spSetJuzListFilter('all')">الكل (30)</button>
+      </div>
+      <div class="sp-jf-acts">
+        ${hasMem ? `<button type="button" class="sp-jf-mini ${allMemSelected ? 'on-sard' : ''}" onclick="spSelectAllMemorizedSard()" title="تحديد جميع الأجزاء المحفوظة بضغطة واحدة">${allMemSelected ? '✓ كل المحفوظ' : 'كل المحفوظ'}</button>` : ''}
+        <button type="button" class="sp-jf-mini" onclick="spToggleJuzListDir()" title="عكس ترتيب الأجزاء">${spState.dir === 'desc' ? 'عمّ ⇅' : 'البقرة ⇅'}</button>
+      </div>`;
+  }
+
+  let orderedJuz = spState.dir === "desc" ? [...JUZ_PAGES].reverse() : JUZ_PAGES;
+  if (curFilt === "mem") {
+    orderedJuz = orderedJuz.filter(j => completedIds.includes(j.id) || selIds.includes(j.id));
+  }
   grid.innerHTML = orderedJuz.map(j => {
     const isSel = selIds.includes(j.id);
     const isMem = completedIds.includes(j.id);
@@ -16362,34 +16493,34 @@ function syncSpPageInputsOnly() {
 
   const fHint = document.getElementById("spPageFromSurahHint");
   const tHint = document.getElementById("spPageToSurahHint");
-  if (fHint) fHint.textContent = `صفحات السورة: ${sum.sp1.start}–${sum.sp1.end} (${sum.sp1.count} ص)`;
-  if (tHint) tHint.textContent = `صفحات السورة: ${sum.sp2.start}–${sum.sp2.end} (${sum.sp2.count} ص)`;
+  if (fHint) fHint.textContent = sum.sp1.count <= 1 ? `صفحة المصحف: ${sum.p1} (1 ص)` : `${sum.sp1.count} ص`;
+  if (tHint) tHint.textContent = sum.sp2.count <= 1 ? `صفحة المصحف: ${sum.p2} (1 ص)` : `${sum.sp2.count} ص`;
   renderSpPreview();
 }
 
 function renderSpPageControlRow(which, relVal, sp, mushafPg) {
+  const idPrefix = which === "from" ? "spPageFrom" : "spPageTo";
   if (sp.count <= 1) {
     return `<div class="sp-rev-pg-bar">
-      <span class="sp-mushaf-muted" id="spPage${which === "from" ? "From" : "To"}SurahHint">المصحف ص ${mushafPg} (صفحة واحدة)</span>
+      <span class="sp-mushaf-muted" id="${idPrefix}SurahHint">صفحة المصحف: <b>${mushafPg}</b> (1 ص)</span>
     </div>`;
   }
-  if (sp.count <= 6) {
+  if (sp.count <= 4) {
     const pills = [];
     for (let p = sp.start; p <= sp.end; p++) {
       pills.push(`<button type="button" class="sp-pg-pill ${p === mushafPg ? "on" : ""}" data-pg="${p}" onclick="spSetPageVal('${which}', ${p})">${p}</button>`);
     }
     return `<div class="sp-rev-pg-bar">
       <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-        <span style="font-size:11.5px; font-weight:800; color:var(--ink-700);">صفحة المصحف:</span>
+        <span style="font-size:11px; font-weight:800; color:var(--ink-500);">الصفحة:</span>
         <div class="sp-pg-pills-row" id="sp${which === "from" ? "From" : "To"}Pills">${pills.join("")}</div>
       </div>
-      <span class="sp-mushaf-muted" id="spPage${which === "from" ? "From" : "To"}SurahHint">ص ${sp.start}–${sp.end}</span>
+      <span class="sp-mushaf-muted" id="${idPrefix}SurahHint">${sp.count} ص</span>
     </div>`;
   }
-  const idPrefix = which === "from" ? "spPageFrom" : "spPageTo";
-  return `<div class="sp-rev-pg-bar" style="margin-bottom:5px;">
+  return `<div class="sp-rev-pg-bar" style="margin-bottom:4px;">
     <div style="display:flex; align-items:center; gap:6px;">
-      <span style="font-size:11.5px; font-weight:800; color:var(--ink-700);">صفحة المصحف (${sp.start}–${sp.end}):</span>
+      <span style="font-size:11px; font-weight:800; color:var(--ink-500);">صفحة (${sp.start}–${sp.end}):</span>
       <div class="sp-mini-step">
         <button type="button" onclick="spStepPageVal('${which}',-1)">−</button>
         <input type="number" id="${idPrefix}Num" inputmode="numeric" min="${sp.start}" max="${sp.end}" value="${mushafPg}" oninput="spSetPageVal('${which}',this.value)">
@@ -16519,6 +16650,60 @@ function spRangeSurahOptsHtml(selectedId) {
   return list.map(s => `<option value="${s.id}" ${String(selectedId) === String(s.id) ? "selected" : ""}>${s.n} (${s.a} آية)</option>`).join("");
 }
 
+function getSpQuickNearbySurahs(anchorSurahId, dir) {
+  const curId = Number(anchorSurahId) || (dir === "asc" ? 2 : 114);
+  const step = dir === "asc" ? 1 : -1;
+  const ids = [curId];
+  for (let d = 1; d <= 5 && ids.length < 6; d++) {
+    const nextId = curId + step * d;
+    if (nextId >= 1 && nextId <= 114 && SURAH_MAP[nextId] && !ids.includes(nextId)) ids.push(nextId);
+  }
+  for (let d = 1; d <= 3 && ids.length < 6; d++) {
+    const prevId = curId - step * d;
+    if (prevId >= 1 && prevId <= 114 && SURAH_MAP[prevId] && !ids.includes(prevId)) ids.push(prevId);
+  }
+  return ids.map(id => SURAH_MAP[id]).filter(Boolean);
+}
+
+function spPickQuickFullSurahInPages(surahId) {
+  const s = SURAH_MAP[Number(surahId)];
+  if (!s) return;
+  const sp = getSurahPageSpan(s.id);
+  spState.pageFromSurahId = String(s.id);
+  spState.pageToSurahId = String(s.id);
+  spState.pageFrom = sp.start;
+  spState.pageTo = sp.end;
+  spState.pageQuickSearchOpen = false;
+  spState.pageQuickSearchVal = "";
+  renderSpPagesBox();
+}
+
+function spTogglePageQuickSearch() {
+  spState.pageQuickSearchOpen = !spState.pageQuickSearchOpen;
+  if (!spState.pageQuickSearchOpen) spState.pageQuickSearchVal = "";
+  renderSpPagesBox();
+  if (spState.pageQuickSearchOpen) {
+    requestAnimationFrame(() => document.getElementById("spPageQuickSearchInp")?.focus());
+  }
+}
+
+function spOnPageQuickSearchInput(val) {
+  spState.pageQuickSearchVal = String(val || "");
+  const resEl = document.getElementById("spPageQuickSearchResults");
+  if (!resEl) return;
+  const q = normalizeArabicForSearch(spState.pageQuickSearchVal).trim();
+  const list = (spState.dir === "desc" ? [...SURAHS].reverse() : SURAHS).filter(s => {
+    if (!q) return true;
+    return normalizeArabicForSearch(s.n).includes(q) || String(s.id) === q;
+  }).slice(0, 12);
+  resEl.innerHTML = list.length
+    ? list.map(s => {
+        const sp = getSurahPageSpan(s.id);
+        return `<button type="button" class="sp-qs-chip" onclick="spPickQuickFullSurahInPages(${s.id})"><span>${escapeHtml(s.n)}</span><small>${sp.count} ص</small></button>`;
+      }).join("")
+    : `<span style="font-size:11px; color:var(--ink-500); font-weight:700;">لا توجد سورة مطابقة</span>`;
+}
+
 function renderSpRangeSurahBox() {
   const box = document.getElementById("spRangeSurahBox");
   if (!box) return;
@@ -16526,39 +16711,43 @@ function renderSpRangeSurahBox() {
   const s1 = SURAH_MAP[Number(spState.rangeFromSurahId)];
   const s2 = SURAH_MAP[Number(spState.rangeToSurahId)] || s1;
   box.innerHTML = `
-    <div class="sp-rev-card">
-      <div class="sp-rev-row1">
-        <span class="sp-rev-lbl">▶️ من السورة:</span>
-        <select id="spRangeFromSurahSel" aria-label="من السورة" class="sp-rev-sel" onchange="spOnRangeSurahPick('from', this.value)">${spRangeSurahOptsHtml(s1.id)}</select>
-      </div>
-      <div class="sp-rev-pg-bar">
-        <div style="display:flex; align-items:center; gap:6px;">
-          <span style="font-size:11.5px; font-weight:800; color:var(--ink-700);">من الآية (1–${s1.a}):</span>
-          <div class="sp-mini-step">
-            <button type="button" onclick="spStepRangeAyah('from',-1)">−</button>
-            <input type="number" id="spRangeFromAyahInp" inputmode="numeric" min="1" max="${s1.a}" value="${spState.rangeFromAyah}" oninput="spSetRangeAyah('from',this.value)">
-            <button type="button" onclick="spStepRangeAyah('from',1)">+</button>
-          </div>
+    <div class="sp-unified-range-card">
+      <div class="sp-ur-sec is-from">
+        <div class="sp-rev-row1">
+          <span class="sp-ur-tag from">من</span>
+          <select id="spRangeFromSurahSel" aria-label="من السورة" class="sp-rev-sel" onchange="spOnRangeSurahPick('from', this.value)">${spRangeSurahOptsHtml(s1.id)}</select>
         </div>
-        <button type="button" class="lms-btn" onclick="spSetRangeAyah('from',1)">البداية (1)</button>
+        <div class="sp-rev-pg-bar">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span style="font-size:11.2px; font-weight:800; color:var(--ink-500);">الآية (1–${s1.a}):</span>
+            <div class="sp-mini-step">
+              <button type="button" onclick="spStepRangeAyah('from',-1)">−</button>
+              <input type="number" id="spRangeFromAyahInp" inputmode="numeric" min="1" max="${s1.a}" value="${spState.rangeFromAyah}" oninput="spSetRangeAyah('from',this.value)">
+              <button type="button" onclick="spStepRangeAyah('from',1)">+</button>
+            </div>
+          </div>
+          <button type="button" class="lms-btn" onclick="spSetRangeAyah('from',1)">البداية (1)</button>
+        </div>
       </div>
-    </div>
 
-    <div class="sp-rev-card is-end">
-      <div class="sp-rev-row1">
-        <span class="sp-rev-lbl">⏹️ إلى السورة:</span>
-        <select id="spRangeToSurahSel" aria-label="إلى السورة" class="sp-rev-sel" onchange="spOnRangeSurahPick('to', this.value)">${spRangeSurahOptsHtml(s2.id)}</select>
-      </div>
-      <div class="sp-rev-pg-bar">
-        <div style="display:flex; align-items:center; gap:6px;">
-          <span style="font-size:11.5px; font-weight:800; color:var(--ink-700);">إلى الآية (1–${s2.a}):</span>
-          <div class="sp-mini-step">
-            <button type="button" onclick="spStepRangeAyah('to',-1)">−</button>
-            <input type="number" id="spRangeToAyahInp" inputmode="numeric" min="1" max="${s2.a}" value="${spState.rangeToAyah}" oninput="spSetRangeAyah('to',this.value)">
-            <button type="button" onclick="spStepRangeAyah('to',1)">+</button>
-          </div>
+      <div class="sp-ur-divider"></div>
+
+      <div class="sp-ur-sec is-to">
+        <div class="sp-rev-row1">
+          <span class="sp-ur-tag to">إلى</span>
+          <select id="spRangeToSurahSel" aria-label="إلى السورة" class="sp-rev-sel" onchange="spOnRangeSurahPick('to', this.value)">${spRangeSurahOptsHtml(s2.id)}</select>
         </div>
-        <button type="button" class="lms-btn" onclick="spSetRangeAyah('to',${s2.a})">النهاية (${s2.a})</button>
+        <div class="sp-rev-pg-bar">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span style="font-size:11.2px; font-weight:800; color:var(--ink-500);">الآية (1–${s2.a}):</span>
+            <div class="sp-mini-step">
+              <button type="button" onclick="spStepRangeAyah('to',-1)">−</button>
+              <input type="number" id="spRangeToAyahInp" inputmode="numeric" min="1" max="${s2.a}" value="${spState.rangeToAyah}" oninput="spSetRangeAyah('to',this.value)">
+              <button type="button" onclick="spStepRangeAyah('to',1)">+</button>
+            </div>
+          </div>
+          <button type="button" class="lms-btn" onclick="spSetRangeAyah('to',${s2.a})">النهاية (${s2.a})</button>
+        </div>
       </div>
     </div>
 
@@ -16576,22 +16765,53 @@ function renderSpPagesBox() {
   if (!box) return;
   spState.pageNumMode = "surah";
   const sum = getSpSurahPageSummary();
+  const quickSurahs = getSpQuickNearbySurahs(spState.pageFromSurahId, spState.dir);
+  const isFullSameNow = Boolean(sum.sameS && sum.p1 === sum.sp1.start && sum.p2 === sum.sp1.end);
+
+  const quickChipsHtml = quickSurahs.map(s => {
+    const sp = getSurahPageSpan(s.id);
+    const isOn = isFullSameNow && String(s.id) === String(spState.pageFromSurahId);
+    return `<button type="button" class="sp-qs-chip ${isOn ? 'on' : ''}" onclick="spPickQuickFullSurahInPages(${s.id})">${isOn ? '✓ ' : ''}<span>${escapeHtml(s.n)}</span><small>${sp.count} ص</small></button>`;
+  }).join("");
+
+  const searchDrawerHtml = spState.pageQuickSearchOpen ? `
+    <div class="sp-qs-search-drawer">
+      <div class="sp-browser-search-wrap" style="margin-bottom:6px;">
+        <span class="sp-s-ico">${mkIcon("search", "sm")}</span>
+        <input type="text" id="spPageQuickSearchInp" autocomplete="off" value="${escapeHtml(spState.pageQuickSearchVal || '')}" placeholder="اكتب اسم السورة لاختيارها كاملة فوراً..." oninput="spOnPageQuickSearchInput(this.value)">
+        <button type="button" class="sp-s-clr" onclick="spTogglePageQuickSearch()" aria-label="إغلاق">×</button>
+      </div>
+      <div id="spPageQuickSearchResults" class="sp-qs-results"></div>
+    </div>` : "";
 
   box.innerHTML = `
-    <div class="sp-rev-card">
-      <div class="sp-rev-row1">
-        <span class="sp-rev-lbl">▶️ من:</span>
-        <select id="spPageFromSurahSel" aria-label="سورة البداية (من)" class="sp-rev-sel" onchange="spOnPageSurahPick('from', this.value)">${spPageSurahOptsHtml(spState.pageFromSurahId)}</select>
+    <div class="sp-quick-surah-wrap">
+      <div class="sp-qs-hdr">
+        <span>اختر سورة كاملة فوراً:</span>
+        <button type="button" class="sp-qs-search-btn ${spState.pageQuickSearchOpen ? 'on' : ''}" onclick="spTogglePageQuickSearch()">${mkIcon("search", "sm")} <span>بحث سورة</span></button>
       </div>
-      ${renderSpPageControlRow("from", sum.rel1, sum.sp1, sum.p1)}
+      <div class="sp-qs-strip">${quickChipsHtml}</div>
+      ${searchDrawerHtml}
     </div>
 
-    <div class="sp-rev-card is-end">
-      <div class="sp-rev-row1">
-        <span class="sp-rev-lbl">⏹️ إلى:</span>
-        <select id="spPageToSurahSel" aria-label="سورة النهاية (إلى)" class="sp-rev-sel" onchange="spOnPageSurahPick('to', this.value)">${spPageSurahOptsHtml(spState.pageToSurahId)}</select>
+    <div class="sp-unified-range-card is-pages">
+      <div class="sp-ur-sec is-from">
+        <div class="sp-rev-row1">
+          <span class="sp-ur-tag from">من</span>
+          <select id="spPageFromSurahSel" aria-label="سورة البداية (من)" class="sp-rev-sel" onchange="spOnPageSurahPick('from', this.value)">${spPageSurahOptsHtml(spState.pageFromSurahId)}</select>
+        </div>
+        ${renderSpPageControlRow("from", sum.rel1, sum.sp1, sum.p1)}
       </div>
-      ${renderSpPageControlRow("to", sum.rel2, sum.sp2, sum.p2)}
+
+      <div class="sp-ur-divider"></div>
+
+      <div class="sp-ur-sec is-to">
+        <div class="sp-rev-row1">
+          <span class="sp-ur-tag to">إلى</span>
+          <select id="spPageToSurahSel" aria-label="سورة النهاية (إلى)" class="sp-rev-sel" onchange="spOnPageSurahPick('to', this.value)">${spPageSurahOptsHtml(spState.pageToSurahId)}</select>
+        </div>
+        ${renderSpPageControlRow("to", sum.rel2, sum.sp2, sum.p2)}
+      </div>
     </div>
 
     <div class="sp-quick-span-row">
@@ -16610,6 +16830,7 @@ function renderSpPagesBox() {
       `}
     </div>`;
   if (typeof enhanceAllVisibleSelects === "function") enhanceAllVisibleSelects(box);
+  if (spState.pageQuickSearchOpen) spOnPageQuickSearchInput(spState.pageQuickSearchVal || "");
   syncSpPageInputsOnly();
 }
 
@@ -16667,6 +16888,7 @@ function renderSpSabrGrid() {
   const st = spState.studentId ? h?.students.find(x => x.id === spState.studentId) : null;
   const completedIds = st ? getStudentCompletedJuzIds(st, h) : [];
   const hintEl = document.getElementById("spSabrHint");
+  const filterBar = document.getElementById("spSabrFilterBar");
   const scoreWrap = document.getElementById("spSabrScoreWrap");
   const grid = document.getElementById("spSabrGrid");
   if (!grid) return;
@@ -16677,8 +16899,21 @@ function renderSpSabrGrid() {
   }
   if (hintEl) {
     hintEl.innerHTML = isSingleOnly
-      ? "🎓 اختر الجزء لتعيينه <b>واجب سبر للجلسة القادمة</b> (يُلغي واجب السور العادي تلقائياً)."
-      : "🎓 يمكنك اختيار <b>جزء واحد أو جزئين أو أكثر</b>، وإعطاء كل جزء علامة سبر مستقلة (من 100).";
+      ? "اختر الجزء لتعيينه <b>واجب سبر للجلسة القادمة</b> (يُلغي واجب السور العادي تلقائياً)."
+      : "اختر <b>جزءاً أو أكثر</b> وأدخل درجة كل جزء مستقلة (من 100).";
+  }
+
+  const hasMem = completedIds.length > 0;
+  const curFilt = (hasMem && spState.juzListFilter === "mem") ? "mem" : "all";
+  if (filterBar) {
+    filterBar.innerHTML = `
+      <div class="sp-jf-seg">
+        ${hasMem ? `<button type="button" class="sp-jf-btn ${curFilt === 'mem' ? 'on-sabr' : ''}" onclick="spSetJuzListFilter('mem')">المحفوظة (${completedIds.length})</button>` : ''}
+        <button type="button" class="sp-jf-btn ${curFilt === 'all' ? 'on-sabr' : ''}" onclick="spSetJuzListFilter('all')">الكل (30)</button>
+      </div>
+      <div class="sp-jf-acts">
+        <button type="button" class="sp-jf-mini" onclick="spToggleJuzListDir()" title="عكس ترتيب الأجزاء">${spState.dir === 'desc' ? 'عمّ ⇅' : 'البقرة ⇅'}</button>
+      </div>`;
   }
 
   if (scoreWrap) {
@@ -16690,12 +16925,12 @@ function renderSpSabrGrid() {
         const scVal = hasSc ? Math.round(Number(ent.score)) : "";
         const autoEv = hasSc ? evalFromSabrScore(scVal) : "";
         const lbl = jObj ? `جزء ${jObj.shortName} (الجزء ${jObj.id})` : formatJuzClean(ent.juzName);
-        return `<div class="sp-multi-sabr-row">
+        return `<div class="sp-multi-sabr-row v233-sabr-card">
           <div class="sabr-score-hdr" style="margin-bottom:5px;">
-            <span>🎯 ${escapeHtml(lbl)}</span>
+            <span style="display:inline-flex; align-items:center; gap:5px;">${mkIcon("grad", "sm")} ${escapeHtml(lbl)}</span>
             <div style="display:flex; align-items:center; gap:5px;">
               <span id="spSabrScoreBadge_${eIdx}" class="badge ${autoEv==='ممتاز'?'b-green':(autoEv==='إعادة'?'b-red':(autoEv?'b-blue':'b-muted'))}">${hasSc ? `${scVal}% • ${autoEv}` : 'أدخل الدرجة'}</span>
-              <button type="button" class="lms-btn" style="padding:1px 6px; font-size:11px; color:var(--red);" onclick="spPickSabrJuz(${jObj?.id || 0})">×</button>
+              <button type="button" class="lms-btn" style="padding:1px 6px; font-size:11px; color:var(--red);" onclick="spPickSabrJuz(${jObj?.id || 0})" title="إزالة الجزء">×</button>
             </div>
           </div>
           <div class="sabr-score-grid" style="margin-bottom:5px;">
@@ -16718,7 +16953,15 @@ function renderSpSabrGrid() {
     }
   }
 
-  const orderedJuz = spState.dir === "desc" ? [...JUZ_PAGES].reverse() : JUZ_PAGES;
+  let orderedJuz = spState.dir === "desc" ? [...JUZ_PAGES].reverse() : JUZ_PAGES;
+  if (curFilt === "mem") {
+    orderedJuz = orderedJuz.filter(j => {
+      const isSelected = isSingleOnly
+        ? spState.sabrJuzName === j.name
+        : spState.sabrEntries.some(e => e.juzName === j.name);
+      return completedIds.includes(j.id) || isSelected;
+    });
+  }
   grid.innerHTML = orderedJuz.map(j => {
     const isSel = isSingleOnly
       ? spState.sabrJuzName === j.name
@@ -17089,17 +17332,17 @@ function renderSpPreview() {
       const convSegs = convertSpPageSelectionToSegments(sum);
       const segTxt = formatSegmentsInline(convSegs) || sum.fullLabel;
       const segPg = calcSegmentsPages(convSegs) || sum.pCount;
-      el.innerHTML = `<span>📄 <b>${escapeHtml(segTxt)}</b></span><span class="badge b-green">${formatNum(segPg)} صفحة</span>`;
+      el.innerHTML = `<span class="sp-prev-txt">${mkIcon("file", "sm")} <b>${escapeHtml(segTxt)}</b></span><span class="badge b-green">${formatNum(segPg)} صفحة</span>`;
       return;
     }
-    el.innerHTML = `<span>📄 <b>${escapeHtml(sum.fullLabel)}</b></span><span class="badge b-blue">${sum.pCount} صفحة</span>`;
+    el.innerHTML = `<span class="sp-prev-txt">${mkIcon("file", "sm")} <b>${escapeHtml(sum.fullLabel)}</b></span><span class="badge b-blue">${sum.pCount} صفحة</span>`;
     return;
   }
   if (spState.mode === "sard") {
     const info = formatSardJuzInfo(spState.sardJuzIds);
     el.innerHTML = info.ids.length
-      ? `<span>📚 <b>${escapeHtml(info.label)}</b> (مراجعة)</span><span class="badge b-blue">${info.totalPages} صفحة</span>`
-      : `<span style="color:var(--ink-500);">اختر جزءاً أو أكثر لاعتماد السرد</span><span class="badge b-muted">لم يُختر</span>`;
+      ? `<span class="sp-prev-txt">${mkIcon("layers", "sm")} <b>${escapeHtml(info.label)}</b></span><span class="badge b-blue">${info.totalPages} صفحة</span>`
+      : `<span class="sp-prev-txt" style="color:var(--ink-500);">اختر جزءاً أو أكثر لاعتماد السرد</span><span class="badge b-muted">لم يُختر</span>`;
     return;
   }
   if (spState.mode === "sabr") {
@@ -17107,7 +17350,7 @@ function renderSpPreview() {
       ? spState.sabrEntries
       : (spState.sabrJuzName ? [{ juzName: spState.sabrJuzName, score: spState.sabrScore ?? "" }] : []);
     if (!ents.length) {
-      el.innerHTML = `<span style="color:var(--ink-500);">اختر جزءاً أو أكثر من الأعلى لاعتماد السبر</span><span class="badge b-muted">لم يُختر</span>`;
+      el.innerHTML = `<span class="sp-prev-txt" style="color:var(--ink-500);">اختر جزءاً أو أكثر لاعتماد السبر</span><span class="badge b-muted">لم يُختر</span>`;
       return;
     }
     const totPg = ents.reduce((sum, e) => sum + (getJuzByName(e.juzName)?.pages || 20), 0);
@@ -17115,22 +17358,20 @@ function renderSpPreview() {
       const hasSc = e.score !== "" && e.score !== null && e.score !== undefined && !isNaN(Number(e.score));
       return `${formatJuzClean(e.juzName)}${hasSc ? ` (${Math.round(Number(e.score))}%)` : ""}`;
     }).join(" + ");
-    el.innerHTML = `<span>🎓 <b>سبر ${escapeHtml(lbls)}</b></span><span class="badge b-green">${totPg} صفحة</span>`;
+    el.innerHTML = `<span class="sp-prev-txt">${mkIcon("grad", "sm")} <b>سبر ${escapeHtml(lbls)}</b></span><span class="badge b-green">${totPg} صفحة</span>`;
     return;
   }
   if (spState.kind === "studentStart") {
     const seg = spState.segs[0];
     const info = SURAH_MAP[Number(seg?.surahId)];
     el.innerHTML = info
-      ? `<span>🎯 يبدأ من: <b>${escapeHtml(info.n)}</b>${info.a >= 8 && seg.from > 1 ? ` (آية ${seg.from})` : ''}</span><span class="badge b-slate">ص ${info.p}</span>`
-      : `<span>اختر سورة</span>`;
+      ? `<span class="sp-prev-txt">${mkIcon("target", "sm")} يبدأ من: <b>${escapeHtml(info.n)}</b>${info.a >= 8 && seg.from > 1 ? ` (آية ${seg.from})` : ''}</span><span class="badge b-slate">ص ${info.p}</span>`
+      : `<span class="sp-prev-txt">اختر سورة</span>`;
     return;
   }
   const txt = formatSegmentsInline(spState.segs) || "—";
   const pgs = calcSegmentsPages(spState.segs);
-  const firstSeg = spState.segs[0];
-  const firstPg = firstSeg?.surahId ? getPageForSurahAyah(firstSeg.surahId, firstSeg.from) : "";
-  el.innerHTML = `<span>📌 <b>${escapeHtml(txt)}</b></span><span class="badge b-green">${formatNum(pgs)} صفحة</span>`;
+  el.innerHTML = `<span class="sp-prev-txt">${mkIcon("book-open", "sm")} <b>${escapeHtml(txt)}</b></span><span class="badge b-green">${formatNum(pgs)} صفحة</span>`;
 }
 
 function clearSurahPickerSelection() {
@@ -26049,6 +26290,7 @@ function renderCardBody(s, st, r, idx) {
               <div class="lms-sub" style="margin-top:2px;">${dRevVisLbl ? `${r.dRevSabrJuz ? 'سبر (لا يُحتسب صفحات)' : `${formatNum(dRevVisPg)} ص`} • ${dRevVisEv ? (isMajorPassEval(dRevVisEv) ? 'مُنجزة ← مقرر جديد للقادم' : 'تُرحّل تلقائياً للقادم') : 'اضغط للتعديل • فارغة بالتقرير حتى التقييم'}` : 'اضغط هنا لتحديد مقطع مراجعة أو سرد اختياري'}</div>
             </div>
             <div class="lms-btns" onclick="event.stopPropagation();">
+              ${!dRevVisLbl ? `<button type="button" class="lms-btn accent" style="padding:4px 9px; font-size:11px;" onclick="openSurahPicker('${st.id}','dRev')">+ تحديد</button>` : ''}
               ${dRevVisLbl && !r.dRevSabrJuz ? `<span class="badge b-blue" style="font-size:10.5px;">${formatNum(dRevVisPg)} ص</span>` : ''}
               ${hasRevClearable ? `<button type="button" class="lms-btn" style="padding:3px 7px; font-size:11px; color:var(--red);" onclick="clearDailyRev('${st.id}')" title="مسح مراجعة اليوم">✕</button>` : ''}
             </div>
@@ -45083,7 +45325,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v232";
+const TIBYAN_APP_VERSION = "v233";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -52616,4 +52858,4 @@ if (document.readyState === "loading") window.addEventListener("DOMContentLoaded
 
 <!-- Makin App v188 -->
 </html>
-<!-- MAKIN v232 READY -->
+<!-- MAKIN v233 READY -->
