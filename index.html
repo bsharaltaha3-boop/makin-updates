@@ -5342,7 +5342,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       </div>
       <button type="button" class="dr-ver-btn" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
         <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-refresh"/></svg><span>فحص تحديثات التطبيق</span></span>
-        <span class="badge b-blue" id="drawerAppVerBadge">v234</span>
+        <span class="badge b-blue" id="drawerAppVerBadge">v235</span>
       </button>
     </div>
   </aside>
@@ -6740,7 +6740,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     </div>
     <div class="exec-modal-body" id="quickGuideSupportBody"></div>
     <div class="exec-modal-footer">
-      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v234</span>
+      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v235</span>
       <button type="button" class="el-btn el-btn-navy el-btn-sm" style="min-width:90px;" onclick="closeModal('quickGuideSupportModal')">إغلاق</button>
     </div>
   </div>
@@ -8515,7 +8515,9 @@ function openTajweedQuickSheet(studentId = null) {
   _evalTajweedOpen = true;
   renderTajweedQuickSheet();
   const sh = document.getElementById("tajweedQuickSheet");
+  const wasShown = Boolean(sh && sh.classList.contains("show"));
   if (sh) sh.classList.add("show");
+  if (!wasShown && typeof pushMakinBackStep === "function") pushMakinBackStep("tajweed");
   if (typeof syncBodyScrollLock === "function") syncBodyScrollLock();
 }
 
@@ -15994,6 +15996,11 @@ function openSurahPicker(studentId, kind, forceMode = "") {
   spState.juzListFilter = _spCompJuzIds.length ? "mem" : "all";
   spState.pageQuickSearchOpen = false;
   spState.pageQuickSearchVal = "";
+  spState.pageQuickAnchorSurahId = String(pageFromSurahId || (dir === "asc" ? 2 : 114));
+  spState.pageQuickPinnedIds = [];
+  spState.pageQuickPickedId = "";
+  spState.pageQuickMuted = false;
+  spState.pageOriginalRange = { fromId: String(pageFromSurahId), toId: String(pageToSurahId), fromPg: pageFrom, toPg: pageTo };
 
   const titles = {
     rec: "التسميع الجديد",
@@ -16340,6 +16347,8 @@ function spSetPageNumMode(mode) {
 function spOnPageSurahPick(which, surahId) {
   const s = SURAH_MAP[Number(surahId)];
   if (!s) return;
+  spState.pageQuickPickedId = "";
+  spState.pageQuickMuted = false;
   const sp = getSurahPageSpan(s.id);
   if (which === "from") {
     spState.pageFromSurahId = String(s.id);
@@ -16376,6 +16385,8 @@ function spSelectFullStartSurah() {
 
 // v130: ALWAYS use real Madinah Mushaf page numbers (1–604), NEVER invented relative numbers!
 function spSetPageVal(field, val) {
+  spState.pageQuickPickedId = "";
+  spState.pageQuickMuted = false;
   const sid = field === "from" ? spState.pageFromSurahId : spState.pageToSurahId;
   const sp = getSurahPageSpan(sid);
   const mushafPg = Math.max(sp.start, Math.min(sp.end, Math.round(parseArabicNum(val, sp.start))));
@@ -16398,6 +16409,8 @@ function spStepPageVal(field, delta) {
 }
 
 function spApplyPageSpanPreset(spanPages) {
+  spState.pageQuickPickedId = "";
+  spState.pageQuickMuted = false;
   const p1 = Math.max(1, Math.min(604, spState.pageFrom || 1));
   const step = Math.max(1, spanPages) - 1;
   const p2 = spState.dir === "desc" ? Math.max(1, p1 - step) : Math.min(604, p1 + step);
@@ -16651,29 +16664,90 @@ function spRangeSurahOptsHtml(selectedId) {
   return list.map(s => `<option value="${s.id}" ${String(selectedId) === String(s.id) ? "selected" : ""}>${s.n} (${s.a} آية)</option>`).join("");
 }
 
-function getSpQuickNearbySurahs(anchorSurahId, dir) {
+function getSpQuickNearbySurahs(anchorSurahId, dir, pinnedIds = []) {
   const curId = Number(anchorSurahId) || (dir === "asc" ? 2 : 114);
   const step = dir === "asc" ? 1 : -1;
-  const ids = [curId];
-  for (let d = 1; d <= 5 && ids.length < 6; d++) {
+  const ids = [];
+  if (Array.isArray(pinnedIds)) {
+    pinnedIds.forEach(pid => {
+      const n = Number(pid);
+      if (n >= 1 && n <= 114 && SURAH_MAP[n] && !ids.includes(n)) ids.push(n);
+    });
+  }
+  // Keep 2 surahs before the fixed anchor, the anchor itself, and 7 surahs ahead — NEVER disappears on tap!
+  for (let d = 2; d >= 1; d--) {
+    const prevId = curId - step * d;
+    if (prevId >= 1 && prevId <= 114 && SURAH_MAP[prevId] && !ids.includes(prevId)) ids.push(prevId);
+  }
+  if (SURAH_MAP[curId] && !ids.includes(curId)) ids.push(curId);
+  for (let d = 1; d <= 7 && ids.length < 10; d++) {
     const nextId = curId + step * d;
     if (nextId >= 1 && nextId <= 114 && SURAH_MAP[nextId] && !ids.includes(nextId)) ids.push(nextId);
   }
-  for (let d = 1; d <= 3 && ids.length < 6; d++) {
+  for (let d = 3; d <= 6 && ids.length < 10; d++) {
     const prevId = curId - step * d;
     if (prevId >= 1 && prevId <= 114 && SURAH_MAP[prevId] && !ids.includes(prevId)) ids.push(prevId);
   }
   return ids.map(id => SURAH_MAP[id]).filter(Boolean);
 }
 
-function spPickQuickFullSurahInPages(surahId) {
+function spPickQuickFullSurahInPages(surahId, fromSearch = false) {
   const s = SURAH_MAP[Number(surahId)];
   if (!s) return;
   const sp = getSurahPageSpan(s.id);
+  const sum = getSpSurahPageSummary();
+  const isFullSameThis = !spState.pageQuickMuted && sum.sameS && sum.p1 === sp.start && sum.p2 === sp.end && String(spState.pageFromSurahId) === String(s.id);
+
+  // Tapping an already-selected quick Surah unselects it and restores the previous range!
+  if (isFullSameThis && !fromSearch) {
+    const orig = spState.pageOriginalRange;
+    const origDiffers = orig && (
+      String(orig.fromId) !== String(s.id) ||
+      String(orig.toId) !== String(s.id) ||
+      Number(orig.fromPg) !== sp.start ||
+      Number(orig.toPg) !== sp.end
+    );
+    spState.pageQuickPickedId = "";
+    if (origDiffers) {
+      spState.pageFromSurahId = String(orig.fromId);
+      spState.pageToSurahId = String(orig.toId);
+      spState.pageFrom = Number(orig.fromPg);
+      spState.pageTo = Number(orig.toPg);
+      spState.pageQuickMuted = false;
+      renderSpPagesBox();
+      showToast("تم إلغاء تحديد السورة والعودة للنطاق السابق ↺");
+    } else {
+      spState.pageQuickMuted = true;
+      renderSpPagesBox();
+    }
+    return;
+  }
+
+  // Snapshot original range before first quick-surah pick so toggling off restores it cleanly
+  if (!spState.pageQuickPickedId) {
+    spState.pageOriginalRange = {
+      fromId: String(spState.pageFromSurahId || s.id),
+      toId: String(spState.pageToSurahId || s.id),
+      fromPg: Number(spState.pageFrom || sp.start),
+      toPg: Number(spState.pageTo || sp.end)
+    };
+  }
+  if (!spState.pageQuickAnchorSurahId) {
+    spState.pageQuickAnchorSurahId = String(spState.pageFromSurahId || s.id);
+  }
+  if (fromSearch) {
+    if (!Array.isArray(spState.pageQuickPinnedIds)) spState.pageQuickPinnedIds = [];
+    const curNearby = getSpQuickNearbySurahs(spState.pageQuickAnchorSurahId, spState.dir, spState.pageQuickPinnedIds);
+    if (!curNearby.some(x => x.id === s.id)) {
+      spState.pageQuickPinnedIds = [s.id, ...spState.pageQuickPinnedIds.filter(x => x !== s.id)].slice(0, 3);
+    }
+  }
   spState.pageFromSurahId = String(s.id);
   spState.pageToSurahId = String(s.id);
   spState.pageFrom = sp.start;
   spState.pageTo = sp.end;
+  spState.pageQuickPickedId = String(s.id);
+  spState.pageQuickMuted = false;
   spState.pageQuickSearchOpen = false;
   spState.pageQuickSearchVal = "";
   renderSpPagesBox();
@@ -16700,7 +16774,7 @@ function spOnPageQuickSearchInput(val) {
   resEl.innerHTML = list.length
     ? list.map(s => {
         const sp = getSurahPageSpan(s.id);
-        return `<button type="button" class="sp-qs-chip" onclick="spPickQuickFullSurahInPages(${s.id})"><span>${escapeHtml(s.n)}</span><small>${sp.count} ص</small></button>`;
+        return `<button type="button" class="sp-qs-chip" onclick="spPickQuickFullSurahInPages(${s.id}, true)"><span>${escapeHtml(s.n)}</span><small>${sp.count} ص</small></button>`;
       }).join("")
     : `<span style="font-size:11px; color:var(--ink-500); font-weight:700;">لا توجد سورة مطابقة</span>`;
 }
@@ -16764,15 +16838,20 @@ function renderSpRangeSurahBox() {
 function renderSpPagesBox() {
   const box = document.getElementById("spPagesBox");
   if (!box) return;
+  const prevStripEl = box.querySelector(".sp-qs-strip");
+  const prevStripScroll = prevStripEl ? prevStripEl.scrollLeft : null;
   spState.pageNumMode = "surah";
   const sum = getSpSurahPageSummary();
-  const quickSurahs = getSpQuickNearbySurahs(spState.pageFromSurahId, spState.dir);
+  if (!spState.pageQuickAnchorSurahId) {
+    spState.pageQuickAnchorSurahId = String(spState.pageFromSurahId || (spState.dir === "asc" ? 2 : 114));
+  }
+  const quickSurahs = getSpQuickNearbySurahs(spState.pageQuickAnchorSurahId, spState.dir, spState.pageQuickPinnedIds || []);
   const isFullSameNow = Boolean(sum.sameS && sum.p1 === sum.sp1.start && sum.p2 === sum.sp1.end);
 
   const quickChipsHtml = quickSurahs.map(s => {
     const sp = getSurahPageSpan(s.id);
-    const isOn = isFullSameNow && String(s.id) === String(spState.pageFromSurahId);
-    return `<button type="button" class="sp-qs-chip ${isOn ? 'on' : ''}" onclick="spPickQuickFullSurahInPages(${s.id})">${isOn ? '✓ ' : ''}<span>${escapeHtml(s.n)}</span><small>${sp.count} ص</small></button>`;
+    const isOn = !spState.pageQuickMuted && isFullSameNow && String(s.id) === String(spState.pageFromSurahId);
+    return `<button type="button" class="sp-qs-chip ${isOn ? 'on' : ''}" onclick="spPickQuickFullSurahInPages(${s.id}, false)" title="${isOn ? 'اضغط مرة أخرى لإلغاء التحديد' : 'اضغط لتحديد السورة كاملة'}">${isOn ? '✓ ' : ''}<span>${escapeHtml(s.n)}</span><small>${sp.count} ص</small></button>`;
   }).join("");
 
   const searchDrawerHtml = spState.pageQuickSearchOpen ? `
@@ -16832,6 +16911,10 @@ function renderSpPagesBox() {
     </div>`;
   if (typeof enhanceAllVisibleSelects === "function") enhanceAllVisibleSelects(box);
   if (spState.pageQuickSearchOpen) spOnPageQuickSearchInput(spState.pageQuickSearchVal || "");
+  if (prevStripScroll !== null) {
+    const nextStripEl = box.querySelector(".sp-qs-strip");
+    if (nextStripEl) nextStripEl.scrollLeft = prevStripScroll;
+  }
   syncSpPageInputsOnly();
 }
 
@@ -18265,20 +18348,16 @@ function removeSheikhAvatar() {
 }
 
 function openRightDrawer() {
+  const wasOpen = Boolean(document.getElementById("rightDrawer")?.classList.contains("open"));
   updateDrawerQuickStates();
   document.getElementById("rightDrawerBackdrop")?.classList.add("open");
   document.getElementById("rightDrawer")?.classList.add("open");
   if (typeof syncBodyScrollLock === "function") syncBodyScrollLock();
-  openRightDrawer_pushGuard();
+  if (!wasOpen) openRightDrawer_pushGuard();
 }
 
 function openRightDrawer_pushGuard() {
-  try {
-    if (!window._makinBackPushed) {
-      history.pushState({ makinOverlay: true }, "");
-      window._makinBackPushed = true;
-    }
-  } catch {}
+  if (typeof pushMakinBackStep === "function") pushMakinBackStep("drawer");
 }
 
 function closeRightDrawer() {
@@ -25901,7 +25980,9 @@ function syncStudentEvalSheet() {
     </div>
   `;
 
+  const wasEvalShown = sheet.classList.contains("show");
   sheet.classList.add("show");
+  if (!wasEvalShown && typeof pushMakinBackStep === "function") pushMakinBackStep("evalSheet");
   if (typeof syncBodyScrollLock === "function") syncBodyScrollLock();
   requestAnimationFrame(() => {
     bodyEl.scrollTop = sameStudent ? prevBodyScroll : 0;
@@ -37752,14 +37833,40 @@ function getEffectiveModalZ(el) {
   return (!isNaN(stZ) && stZ > 0) ? stZ : 100;
 }
 
-// ==================== MAKIN v137: UNIVERSAL STEP-BACK NAVIGATION ENGINE ====================
+// ==================== MAKIN v235: ANDROID/PWA-PROOF STEP-BACK NAVIGATION ENGINE ====================
 let _navIsRestoringBack = false;
 let _lastDrawerClosedAt = 0;
 let _lastModalClosed = null;
+let _makinHistSeq = 0;
+let _makinInPopstate = false;
+let _makinLastExitTapAt = 0;
 const _modalReturnMap = {};
 const _appTabHistory = [];
 const _supTabHistory = [];
 const _ownerTabHistory = [];
+
+function pushMakinBackStep(reason = "") {
+  if (_navIsRestoringBack || _makinInPopstate) return;
+  try {
+    _makinHistSeq++;
+    history.pushState({ makinStep: _makinHistSeq, reason }, "");
+    window._makinBackPushed = true;
+  } catch {}
+}
+
+function hasAnyMakinBackStep() {
+  if (document.querySelector(".modal-backdrop.show")) return true;
+  if (document.getElementById("rightDrawer")?.classList.contains("open")) return true;
+  if (document.getElementById("appShell")?.style.display !== "none") {
+    const curTab = document.querySelector("#appShell .nav-tab.active")?.dataset.tab || "session";
+    if (_appTabHistory.length > 0 || curTab !== "session" || (curTab === "reports" && currentReportSubtab !== "daily")) return true;
+  } else if (document.getElementById("supervisorShell")?.style.display !== "none") {
+    if (_supTabHistory.length > 0 || (typeof _activeSupTab !== "undefined" && _activeSupTab !== "overview")) return true;
+  } else if (document.getElementById("ownerShell")?.style.display !== "none") {
+    if (_ownerTabHistory.length > 0 || (typeof _activeOwnerTab !== "undefined" && _activeOwnerTab !== "dashboard")) return true;
+  }
+  return false;
+}
 
 function pushNavTabHistory(shell, entry) {
   const arr = shell === "sup" ? _supTabHistory : (shell === "owner" ? _ownerTabHistory : _appTabHistory);
@@ -37767,12 +37874,7 @@ function pushNavTabHistory(shell, entry) {
   if (last && JSON.stringify(last) === JSON.stringify(entry)) return;
   arr.push(entry);
   if (arr.length > 25) arr.shift();
-  try {
-    if (!window._makinBackPushed) {
-      history.pushState({ makinOverlay: true }, "");
-      window._makinBackPushed = true;
-    }
-  } catch {}
+  pushMakinBackStep("tab:" + shell);
 }
 
 function captureModalNavMeta(id) {
@@ -37825,6 +37927,7 @@ function goBackFromModal(id) {
   _navIsRestoringBack = true;
   try {
     if (id === "studentEvalSheet") closeStudentEvalSheet();
+    else if (id === "tajweedQuickSheet") closeTajweedQuickSheet();
     else if (id === "supInspectModal") closeSupInspectModal();
     else closeModal(id);
 
@@ -37998,14 +38101,10 @@ function openModal(id) {
     _modalZCounter = Math.min(200, Math.max(162, topZ + 2));
     el.style.zIndex = String(_modalZCounter);
   }
+  const wasAlreadyOpen = el.classList.contains("show");
   el.classList.add("show");
   syncBodyScrollLock();
-  try {
-    if (!window._makinBackPushed) {
-      history.pushState({ makinOverlay: true }, "");
-      window._makinBackPushed = true;
-    }
-  } catch {}
+  if (!wasAlreadyOpen) pushMakinBackStep("modal:" + id);
 }
 
 function closeModal(id) {
@@ -38039,16 +38138,48 @@ function closeModal(id) {
     if (e.key !== "Escape") return;
     handleUniversalStepBack();
   });
-  window.addEventListener("popstate", () => {
-    window._makinBackPushed = false;
-    handleUniversalStepBack();
-    const hasMore = document.querySelector(".modal-backdrop.show")
-      || document.getElementById("rightDrawer")?.classList.contains("open")
-      || _appTabHistory.length > 0
-      || _supTabHistory.length > 0
-      || _ownerTabHistory.length > 0;
-    if (hasMore) {
-      try { history.pushState({ makinOverlay: true }, ""); window._makinBackPushed = true; } catch {}
+  try {
+    if (!history.state || (!history.state.makinRoot && !history.state.makinStep && !history.state.makinBaseGuard)) {
+      history.replaceState({ makinRoot: true }, "");
+    }
+  } catch {}
+  const _armBaseBackGuard = () => {
+    if (_makinHistSeq === 0 && !history.state?.makinBaseGuard && !history.state?.makinStep) {
+      try { history.pushState({ makinBaseGuard: true }, ""); } catch {}
+    }
+  };
+  document.addEventListener("pointerdown", _armBaseBackGuard, { once: true, capture: true, passive: true });
+  document.addEventListener("keydown", _armBaseBackGuard, { once: true, capture: true, passive: true });
+
+  window.addEventListener("popstate", (ev) => {
+    _makinInPopstate = true;
+    try {
+      const handled = handleUniversalStepBack();
+      if (handled) {
+        // Only push a safety guard if browser popped all the way down to root while steps remain
+        if ((!ev.state || ev.state.makinRoot) && hasAnyMakinBackStep()) {
+          try {
+            _makinHistSeq++;
+            history.pushState({ makinStep: _makinHistSeq, reason: "guard" }, "");
+          } catch {}
+        }
+        return;
+      }
+      // Already on home screen with no open overlays:
+      // If this popstate simply consumed an extra leftover step (e.g. from a modal closed via X), stay silently!
+      if (ev.state && ev.state.makinStep) {
+        return;
+      }
+      // Reached base root: require double back within 2.4s before allowing app exit/reload
+      const now = Date.now();
+      if (now - _makinLastExitTapAt < 2400) {
+        return;
+      }
+      _makinLastExitTapAt = now;
+      try { history.pushState({ makinBaseGuard: true }, ""); } catch {}
+      if (typeof showToast === "function") showToast("اضغط رجوع مرة أخرى للخروج من التطبيق");
+    } finally {
+      _makinInPopstate = false;
     }
   });
 })();
@@ -45326,7 +45457,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v234";
+const TIBYAN_APP_VERSION = "v235";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -49628,7 +49759,23 @@ async function _elitePersistActiveRoom(toastMsg = "") {
 }
 
 // ===== MAIN MODAL RENDERER (v166 EXECUTIVE DESIGN) =====
+let _elLastNavDepth = 0;
+function getEliteNavDepth() {
+  if (_elScreen === "room") {
+    if (_elSubView === "prog_poster") return 3;
+    if (_elSubView && _elSubView !== "list") return 2;
+    return 1;
+  }
+  if (_elScreen === "create" || _elScreen === "join" || _elScreen === "all_owner") return 1;
+  return 0;
+}
+
 function renderEliteModal() {
+  const _elCurDepth = getEliteNavDepth();
+  if (_elCurDepth > _elLastNavDepth && typeof pushMakinBackStep === "function") {
+    pushMakinBackStep("elite:" + _elScreen + ":" + _elSubView);
+  }
+  _elLastNavDepth = _elCurDepth;
   const u = getCurrentAccountUser();
   const titleEl = document.getElementById("elModalTitle");
   const subEl = document.getElementById("elModalSub");
@@ -52859,4 +53006,4 @@ if (document.readyState === "loading") window.addEventListener("DOMContentLoaded
 
 <!-- Makin App v188 -->
 </html>
-<!-- MAKIN v234 READY -->
+<!-- MAKIN v235 READY -->
