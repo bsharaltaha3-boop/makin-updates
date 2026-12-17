@@ -4680,10 +4680,11 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
 #surahPickerModal .sp-mode-tabs.v233-sp-tabs.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 #surahPickerModal .sp-mode-tabs.v233-sp-tabs.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 #surahPickerModal .sp-mode-tabs.v233-sp-tabs.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
-#surahPickerModal .sp-mode-tabs.v233-sp-tabs .sp-mode-tab{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:4px!important;padding:7px 3px!important;border-radius:9px!important;font-size:11.5px!important;line-height:1.2!important;min-width:0}
+#surahPickerModal .sp-mode-tabs.v233-sp-tabs .sp-mode-tab{display:flex;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:4px!important;padding:7px 3px!important;border-radius:9px!important;font-size:11.5px!important;line-height:1.2!important;min-width:0}
+#surahPickerModal .sp-mode-tabs.v233-sp-tabs .sp-mode-tab[style*="display: none"],#surahPickerModal .sp-mode-tabs.v233-sp-tabs .sp-mode-tab[style*="display:none"]{display:none!important}
 #surahPickerModal .sp-mode-tabs.v233-sp-tabs .sp-mt-ico .mk-ico{width:13.5px;height:13.5px}
 #surahPickerModal .sp-mode-tabs.v233-sp-tabs .sp-mt-lbl{font-size:11.2px!important;font-weight:800!important;white-space:nowrap}
-@media (max-width: 390px){
+@media (max-width: 420px){
 #surahPickerModal .sp-mode-tabs.v233-sp-tabs.cols-4 .sp-mode-tab{flex-direction:column!important;gap:1.5px!important;padding:5.5px 2px!important}
 #surahPickerModal .sp-mode-tabs.v233-sp-tabs.cols-4 .sp-mt-lbl{font-size:10.2px!important}
 }
@@ -5341,7 +5342,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       </div>
       <button type="button" class="dr-ver-btn" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
         <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-refresh"/></svg><span>فحص تحديثات التطبيق</span></span>
-        <span class="badge b-blue" id="drawerAppVerBadge">v233</span>
+        <span class="badge b-blue" id="drawerAppVerBadge">v234</span>
       </button>
     </div>
   </aside>
@@ -6739,7 +6740,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     </div>
     <div class="exec-modal-body" id="quickGuideSupportBody"></div>
     <div class="exec-modal-footer">
-      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v233</span>
+      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v234</span>
       <button type="button" class="el-btn el-btn-navy el-btn-sm" style="min-width:90px;" onclick="closeModal('quickGuideSupportModal')">إغلاق</button>
     </div>
   </div>
@@ -45325,7 +45326,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v233";
+const TIBYAN_APP_VERSION = "v234";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -52858,4 +52859,4 @@ if (document.readyState === "loading") window.addEventListener("DOMContentLoaded
 
 <!-- Makin App v188 -->
 </html>
-<!-- MAKIN v233 READY -->
+<!-- MAKIN v234 READY -->
