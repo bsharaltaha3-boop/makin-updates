@@ -5342,7 +5342,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       </div>
       <button type="button" class="dr-ver-btn" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
         <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-refresh"/></svg><span>فحص تحديثات التطبيق</span></span>
-        <span class="badge b-blue" id="drawerAppVerBadge">v237</span>
+        <span class="badge b-blue" id="drawerAppVerBadge">v238</span>
       </button>
     </div>
   </aside>
@@ -6740,7 +6740,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     </div>
     <div class="exec-modal-body" id="quickGuideSupportBody"></div>
     <div class="exec-modal-footer">
-      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v237</span>
+      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v238</span>
       <button type="button" class="el-btn el-btn-navy el-btn-sm" style="min-width:90px;" onclick="closeModal('quickGuideSupportModal')">إغلاق</button>
     </div>
   </div>
@@ -23186,8 +23186,12 @@ function computeHomeworkFromSatRecord(h, satSession, st, prSat, latestDailyRecor
     ? getSegments(prSat, "min")
     : [];
   if (minSegs.length && prSat.minEval) {
-    // v237: If student got "إعادة" on Minor Review (المراجعة الصغرى), carry over the SAME Minor Review as next recitation day's homework!
+    // v238: Respect Halaqa setting `minorRepeatMode` ("repeat_minor" vs "continue_mem")
     if (prSat.minEval === "إعادة") {
+      if (!isMinorRepeatCarryOver(h)) {
+        // Continue new memorization from previous recitation day's homework — do NOT override with Minor Review!
+        return null;
+      }
       if (Array.isArray(prSat.minPageEvals) && prSat.minPageEvals.length >= 2) {
         const failedMinPgs = prSat.minPageEvals.filter(p => p && p.eval === "إعادة" && p.surahId);
         if (failedMinPgs.length && failedMinPgs.length < prSat.minPageEvals.length) {
@@ -23297,6 +23301,42 @@ function applyHomeworkResultToDailyRecord(rec, hwRes) {
   return false;
 }
 
+function isMinorRepeatCarryOver(hOverride = null) {
+  const h = hOverride || (typeof getActiveHalaqa === "function" ? getActiveHalaqa() : null);
+  return h?.minorRepeatMode !== "continue_mem";
+}
+
+function buildDailyHomeworkResFromPrevDaily(pr, st, h) {
+  if (!pr || !st || !h || st.track === "rashidi") return null;
+  const isAbs = Boolean(pr.attendance && String(pr.attendance || "").includes("غياب"));
+  const isNoRec = isPresentNoRecite(pr.attendance);
+  const hwSegs = getSegments(pr, "hw");
+  const prevRecSegs = getSegments(pr, "rec");
+  if (isAbs || isNoRec || pr.recEval === "إعادة") {
+    if (pr.sardSabrAutoAdvanced && hwSegs.length && !pr.hwSardJuz && !pr.hwSabrJuz) {
+      return { kind: "segs", segs: hwSegs.map(x => ({ ...x })), source: "prevDaily" };
+    }
+    const carrySard = (pr.recIsSard && pr.sardJuz) ? pr.sardJuz : (pr.hwSardJuz || "");
+    if (carrySard) return { kind: "sard", juzName: carrySard, source: "prevDaily" };
+    const carrySabr = (pr.recIsSabr && pr.sabrJuz) ? pr.sabrJuz : (pr.hwSabrJuz || "");
+    if (carrySabr) return { kind: "sabr", juzName: carrySabr, source: "prevDaily" };
+    const keepSegs = hwSegs.length ? hwSegs : prevRecSegs;
+    if (keepSegs.length) return { kind: "segs", segs: keepSegs.map(x => ({ ...x })), source: "prevDaily" };
+    return null;
+  }
+  if (pr.hwSardJuz) return { kind: "sard", juzName: pr.hwSardJuz, source: "prevDaily" };
+  if (pr.hwSabrJuz) return { kind: "sabr", juzName: pr.hwSabrJuz, source: "prevDaily" };
+  if (hwSegs.length) return { kind: "segs", segs: hwSegs.map(x => ({ ...x })), source: "prevDaily" };
+  if (prevRecSegs.length) {
+    const last = prevRecSegs[prevRecSegs.length - 1];
+    const nxt = computeNextHomework(last.surahId, last.from, last.to, "", st.direction || h.defaultDir || "desc", st.pace || 0.5);
+    if (nxt?.hwSurahId) {
+      return { kind: "segs", segs: [{ surahId: String(nxt.hwSurahId), from: nxt.hwFrom, to: nxt.hwTo }, ...(nxt.hwExtras || [])], source: "prevDaily" };
+    }
+  }
+  return null;
+}
+
 function syncSatAutoHwToNextDaily(h, s, st, r) {
   if (!h || !s || s.type !== "saturday" || !st || !r || st.track === "rashidi") return;
   const nextCtx = getNextClassDayContext(s, h);
@@ -23308,12 +23348,20 @@ function syncSatAutoHwToNextDaily(h, s, st, r) {
     const pds = (h.sessions || []).filter(x => x && x.type === "daily" && !x.noClass && x.date && x.date < s.date).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
     for (const ds of pds) {
       const dr = ds.records?.[st.id];
-      if (dr && (dr.recEval || String(dr.attendance || "").includes("غياب") || isPresentNoRecite(dr.attendance))) return dr;
+      if (!dr) continue;
+      const drAbs = Boolean(dr.attendance && String(dr.attendance || "").includes("غياب"));
+      if (dr.recEval || drAbs || isPresentNoRecite(dr.attendance) || (!drAbs && getHighestPassedOfficialSabrJuzInRecord(dr, st, h))) return dr;
     }
     return null;
   })();
   const hwRes = computeHomeworkFromSatRecord(h, s, st, r, prevDailyRec);
-  if (hwRes) applyHomeworkResultToDailyRecord(exRec, hwRes);
+  if (hwRes) {
+    applyHomeworkResultToDailyRecord(exRec, hwRes);
+  } else if (prevDailyRec) {
+    // v238: When absent, no-recite, unevaluated, or minorRepeatMode="continue_mem", restore next day's homework from previous recitation day!
+    const fbRes = buildDailyHomeworkResFromPrevDaily(prevDailyRec, st, h);
+    if (fbRes) applyHomeworkResultToDailyRecord(exRec, fbRes);
+  }
 }
 
 function hasStudentPassedOfficialSabrForJuz(h, studentId, juzId, maxDateIso = "") {
@@ -24231,7 +24279,11 @@ function applyAbsenceCarryOver(s, st, r, status) {
   } else {
     r.notes = getAbsenceAutoNote(status);
   }
-  if (st?.id) syncUpcomingSaturdayMajorForStudent(getActiveHalaqa(), s, st.id);
+  if (st?.id) {
+    const _ah = getActiveHalaqa();
+    syncUpcomingSaturdayMajorForStudent(_ah, s, st.id);
+    if (s.type === "saturday") syncSatAutoHwToNextDaily(_ah, s, st, r);
+  }
 }
 
 function openAutoAbsentModal() {
@@ -27609,6 +27661,7 @@ function setAttendance(studentId, status) {
     }
     r.points = computeRecordPoints(s, r, st);
     syncUpcomingSaturdayMajorForStudent(h, s, studentId);
+    if (s.type === "saturday") syncSatAutoHwToNextDaily(h, s, st, r);
     saveState(); renderSessionPreservingScroll();
     showToast(`تم إلغاء حالة «${status}» ↩️`, { undo: true });
     return;
@@ -44382,6 +44435,20 @@ function updateHalaqaRuleSetting(key, value) {
       });
     });
     reconcileAllMajorReviewChains(h, false);
+  } else if (key === "minorRepeatMode") {
+    h.minorRepeatMode = value === "continue_mem" ? "continue_mem" : "repeat_minor";
+    (h.sessions || []).forEach(sx => {
+      if (!sx || sx.noClass || sx.type !== "saturday" || !sx.records) return;
+      (h.students || []).forEach(st => {
+        const rec = sx.records[st.id];
+        if (rec && rec.minEval === "إعادة") {
+          syncSatAutoHwToNextDaily(h, sx, st, rec);
+        }
+      });
+    });
+    showToast(h.minorRepeatMode === "continue_mem"
+      ? "✓ إعادة الصغرى: متابعة الحفظ الجديد بدون تعطيل الواجب"
+      : "✓ إعادة الصغرى: يترحّل نفس مقطع الصغرى كواجب ليوم التسميع القادم");
   } else if (key === "postJuzMode") {
     h.postJuzMode = value === "sabr_only" ? "sabr_only" : "sard_sabr";
     showToast(h.postJuzMode === "sabr_only"
@@ -44430,6 +44497,7 @@ function renderHalaqaSettingsModal() {
   const majScope = (h.majorRevScope === "half" || h.majorRevScope === "full") ? h.majorRevScope : "fixed";
   const majRevMode = h.majorRevMode || "follow_mem";
   const goodAsRep = h.majorGoodAsRepeat !== false;
+  const minorRepCarry = isMinorRepeatCarryOver(h);
   const postJuzMode = isSardRequiredAfterJuz(h) ? "sard_sabr" : "sabr_only";
   const autoAdvJuz = Boolean(h.sardSabrAutoAdvance);
   const maxFails = Number(h.sardSabrMaxFails) || 3;
@@ -44777,6 +44845,27 @@ function renderHalaqaSettingsModal() {
             <b>ناجح وينتقل</b>
             <span>ينقله للمقطع التالي وتُحتسب صفحاته</span>
           </button>
+        </div>
+      </div>
+
+      <div class="hr-sec-card">
+        <div class="hr-sec-hdr">
+          <span class="hr-sec-ttl"><span class="hr-sec-ico">${mkIcon("book-open")}</span><span>المراجعة الصغرى (يوم المراجعة)</span></span>
+          <span class="badge b-blue">${minorRepCarry ? "إعادة نفس الصغرى" : "متابعة الحفظ الجديد"}</span>
+        </div>
+        <div class="hr-sub-lbl" style="margin-top:0;">حكم تقدير «إعادة» في المراجعة الصغرى</div>
+        <div class="hs-choice-2" style="margin-bottom:7px;">
+          <button type="button" class="hs-choice-card ${minorRepCarry ? 'on' : ''}" onclick="updateHalaqaRuleSetting('minorRepeatMode', 'repeat_minor')">
+            <b>إعادة نفس مقطع الصغرى</b>
+            <span>ينتقل نفس مقطع الصغرى كواجب ليوم التسميع القادم</span>
+          </button>
+          <button type="button" class="hs-choice-card ${!minorRepCarry ? 'on' : ''}" onclick="updateHalaqaRuleSetting('minorRepeatMode', 'continue_mem')">
+            <b>متابعة الحفظ الجديد</b>
+            <span>لا تتأثر مسيرة الحفظ الجديد ويتابع الطالب بواجبه الجديد</span>
+          </button>
+        </div>
+        <div style="font-size:11px; color:var(--ink-500); font-weight:700; line-height:1.5;">
+          • عند الغياب أو «لم يُسمّع» يوم المراجعة، يتابع الطالب بواجبه من يوم التسميع السابق تلقائياً دون استبداله بمقطع الصغرى.
         </div>
       </div>
 
@@ -45665,7 +45754,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v237";
+const TIBYAN_APP_VERSION = "v238";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -53214,4 +53303,4 @@ if (document.readyState === "loading") window.addEventListener("DOMContentLoaded
 
 <!-- Makin App v188 -->
 </html>
-<!-- MAKIN v237 READY -->
+<!-- MAKIN v238 READY -->
