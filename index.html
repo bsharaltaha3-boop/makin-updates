@@ -2337,8 +2337,8 @@ table.t-daily th.th-sub-ochre{background:#c5a147!important;color:#ffffff!importa
 table.t-daily tbody tr:nth-child(even){background:#f8fafc!important}
 table.t-daily td.td-idx{font-size:11.8px!important}
 table.t-daily td.td-name-col{padding-right:9px!important;white-space:nowrap!important}
-table.t-daily td.td-range-unified{white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;line-height:1.32!important}
-.rep-seg-tok{display:inline-block;white-space:nowrap}
+table.t-daily td.td-range-unified{white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;line-height:1.32!important;overflow:hidden!important;word-spacing:0.03em!important}
+.rep-seg-tok{display:inline;white-space:normal}
 table.t-daily td.td-eval-slim{font-weight:800!important}
 table.t-daily td.td-pts{background:#f8fafc!important;color:#142a46!important;font-weight:800!important}
 .pts-zero-dash{color:#94a3b8;font-weight:600}
@@ -2353,7 +2353,7 @@ table.t-daily tfoot td{background:#eef2f6!important;color:#0f172a!important;font
 #hdExportStage table.t-daily th.th-sub,#hdExportStage table.t-daily th.th-sub-slate,#hdExportStage table.t-daily th.th-sub-ochre{font-size:12.6px!important;padding:5px 5px!important}
 #hdExportStage table.t-daily td{padding:5.5px 8px!important;font-size:13.8px!important;line-height:1.3!important}
 #hdExportStage table.t-daily td.td-name-col{font-size:14.2px!important}
-#hdExportStage table.t-daily td.td-range-unified{font-weight:600!important;white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;line-height:1.3!important}
+#hdExportStage table.t-daily td.td-range-unified{font-weight:600!important;white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;line-height:1.32!important;overflow:hidden!important;word-spacing:0.03em!important}
 #hdExportStage table.t-daily td.td-eval-slim,#hdExportStage table.t-daily td.td-pts{font-weight:700!important}
 #hdExportStage table.t-daily td.td-note{font-size:12.8px!important;padding:5px 10px!important}
 #hdExportStage table.t-daily tfoot td{font-size:14px!important;padding:7px 12px!important}
@@ -5342,7 +5342,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       </div>
       <button type="button" class="dr-ver-btn" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
         <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-refresh"/></svg><span>فحص تحديثات التطبيق</span></span>
-        <span class="badge b-blue" id="drawerAppVerBadge">v236</span>
+        <span class="badge b-blue" id="drawerAppVerBadge">v237</span>
       </button>
     </div>
   </aside>
@@ -6740,7 +6740,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     </div>
     <div class="exec-modal-body" id="quickGuideSupportBody"></div>
     <div class="exec-modal-footer">
-      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v236</span>
+      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v237</span>
       <button type="button" class="el-btn el-btn-navy el-btn-sm" style="min-width:90px;" onclick="closeModal('quickGuideSupportModal')">إغلاق</button>
     </div>
   </div>
@@ -7533,9 +7533,11 @@ function getBrandMeta(h) {
 // Unified Evaluation Badge/Cell Styling (HTML + PNG + PDF + ExcelJS)
 function getEvalCellStyle(val, isAbsent = false) {
   const txt = String(val || "").trim();
-  if (isAbsent || txt === "غائب" || txt.includes("غياب")) {
+  if (isAbsent || txt === "غائب" || txt === "غائبة" || txt.startsWith("غائب") || txt.includes("غياب")) {
+    const isExc = txt.includes("مبرر") || txt.includes("(م)") || /\s+م$/.test(txt);
+    const baseAbsLbl = txt.includes("غائبة") ? "غائبة" : "غائب";
     return {
-      text: "غائب",
+      text: isExc ? `${baseAbsLbl} (م)` : baseAbsLbl,
       cls: "td-absent",
       xlFill: "FFDC2626", // Strong Red
       xlFont: "FFFFFFFF", // Crisp White bold on Red
@@ -15302,6 +15304,7 @@ function applyPerPageAutoEval(studentId, kind, overrideOverallEv = null, trigger
     if (!(Number(r.minPages) > 0)) r.minPages = calcRecordMinPages(r) || pages.length;
     const baseSat = buildSaturdayAutoNote(st, r, null, null, false);
     r.notes = applyTajweedToNote(baseSat, r);
+    syncSatAutoHwToNextDaily(h, s, st, r);
     if (isStudentFullyDone(s, st, r)) removeStudentFromQueue(s, studentId);
   } else if (kind === "maj") {
     r.majErrors = totalErrs; r.majAlerts = totalAlrts; r.majEval = overallEv;
@@ -23183,6 +23186,20 @@ function computeHomeworkFromSatRecord(h, satSession, st, prSat, latestDailyRecor
     ? getSegments(prSat, "min")
     : [];
   if (minSegs.length && prSat.minEval) {
+    // v237: If student got "إعادة" on Minor Review (المراجعة الصغرى), carry over the SAME Minor Review as next recitation day's homework!
+    if (prSat.minEval === "إعادة") {
+      if (Array.isArray(prSat.minPageEvals) && prSat.minPageEvals.length >= 2) {
+        const failedMinPgs = prSat.minPageEvals.filter(p => p && p.eval === "إعادة" && p.surahId);
+        if (failedMinPgs.length && failedMinPgs.length < prSat.minPageEvals.length) {
+          return {
+            kind: "segs",
+            segs: failedMinPgs.map(p => ({ surahId: String(p.surahId), from: p.from, to: p.to })),
+            source: "satMinRepeat"
+          };
+        }
+      }
+      return { kind: "segs", segs: minSegs.map(x => ({ ...x })), source: "satMinRepeat" };
+    }
     const compMinJuz = detectCompletedJuz(minSegs, dir);
     if (compMinJuz) {
       // v194: Never skip Sard/Sabr on Saturday! Check Sabr/Sard status explicitly.
@@ -28346,6 +28363,7 @@ function setSatMinEval(studentId, ev, errCount = null) {
       r.notes = buildSaturdayAutoNote(st, r, null, r.majErrors || null, false);
     }
     r.points = computeRecordPoints(s, r, st);
+    syncSatAutoHwToNextDaily(h, s, st, r);
     openCardId = studentId;
     saveState(); renderSessionView();
     showToast(`تم إلغاء تقييم الصغرى (${st.name}) ↩️`, { undo: true });
@@ -29724,9 +29742,12 @@ function formatUnifiedReviewCell(pairCols, isHtml = true) {
     return esc(fPlain);
   }
 
-  return isHtml
-    ? `<span class="rep-seg-tok">${styleSurahAyahToken(fPlain, true)}</span>${sep}<span class="rep-seg-tok">${styleSurahAyahToken(tPlain, true)}</span>`
-    : `${styleSurahAyahToken(fPlain, false)}${sep}${styleSurahAyahToken(tPlain, false)}`;
+  if (isHtml) {
+    const breakTwoLines = (fPlain.length + tPlain.length) >= 15;
+    const htmlSep = breakTwoLines ? ` <span class="rep-arrow-sep">←</span><br>` : sep;
+    return `<span class="rep-seg-tok">${styleSurahAyahToken(fPlain, true)}</span>${htmlSep}<span class="rep-seg-tok">${styleSurahAyahToken(tPlain, true)}</span>`;
+  }
+  return `${styleSurahAyahToken(fPlain, false)}${sep}${styleSurahAyahToken(tPlain, false)}`;
 }
 
 function formatInlineReviewHwHtml(text) {
@@ -29753,9 +29774,13 @@ function formatInlineReviewHwHtml(text) {
     }
     return `<span class="rep-seg-tok">${styleSurahAyahToken(p, true)}</span>`;
   };
-  return txt.split(/\s*\+\s*/).map(group =>
-    group.split(/\s*←\s*/).map(formatPart).join(` <span class="rep-arrow-sep">←</span> `)
-  ).join(` <span class="rep-arrow-sep">+</span> `);
+  return txt.split(/\s*\+\s*/).map(group => {
+    const parts = group.split(/\s*←\s*/);
+    if (parts.length >= 2 && group.trim().length >= 16) {
+      return parts.map(formatPart).join(` <span class="rep-arrow-sep">←</span><br>`);
+    }
+    return parts.map(formatPart).join(` <span class="rep-arrow-sep">←</span> `);
+  }).join(`<br><span class="rep-arrow-sep">+</span> `);
 }
 
 function getDailyReportPointsDisplay(s, r, st, isAbs, isNoRec) {
@@ -30013,7 +30038,8 @@ function renderDailyReport() {
           if (hl > maxHwLen) maxHwLen = hl;
         }
 
-        const evalRaw = isAbs ? _gtRep.absent : ((isNoRec || !r.recEval) ? "لم يُسمّع" : ((r.recEval || "") + (_recSabrObj ? scTag : "") + (!isRashidiRow && r.rabt ? " ✓" : "")));
+        const absRepTxt = r.attendance === "غياب مبرر" ? `${_gtRep.absent} (م)` : _gtRep.absent;
+        const evalRaw = isAbs ? absRepTxt : ((isNoRec || !r.recEval) ? "لم يُسمّع" : ((r.recEval || "") + (_recSabrObj ? scTag : "") + (!isRashidiRow && r.rabt ? " ✓" : "")));
         const evalSt = getEvalCellStyle(evalRaw, isAbs);
         const cleanDRevEval = hasIndepRev ? (r.dRevEval === "بانتظار التقييم" ? "" : (r.dRevEval || "")) : "";
         const revSt = getEvalCellStyle(cleanDRevEval, false);
@@ -30079,8 +30105,8 @@ function renderDailyReport() {
     const revW = Math.min(16.5, Math.max(10.5, +(8.2 + maxRevLen * 0.34).toFixed(1)));
     let colWeights;
     if (dailyNextIsReview) {
-      const hwMinW = Math.min(15.5, Math.max(9.5, +(7.5 + maxHwMinLen * 0.34).toFixed(1)));
-      const hwMajW = Math.min(15.5, Math.max(9.5, +(7.5 + maxHwMajLen * 0.34).toFixed(1)));
+      const hwMinW = Math.min(16.0, Math.max(10.5, +(8.2 + maxHwMinLen * 0.30).toFixed(1)));
+      const hwMajW = Math.min(16.5, Math.max(11.0, +(8.6 + maxHwMajLen * 0.30).toFixed(1)));
       colWeights = ptsOn
         ? [2.8, nameW, recW, 6.8, 4.6, revW, 6.6, hwMinW, hwMajW, noteW]
         : [2.8, nameW + 0.8, recW, 7.0, revW, 6.8, hwMinW, hwMajW, noteW];
@@ -30194,10 +30220,11 @@ function renderDailyReport() {
         const hwL = stripHtmlSimple(hwHtml).length;
         if (hwL > maxSatHwLen) maxSatHwLen = hwL;
 
-        const minRaw = isAbs ? _gtRep.absent : ((r.minSkipped || isNoRec) ? "لم يُسمّع" : ((isRashidiRow ? (r.recEval || "") : (r.minEval || "")) || "لم يُسمّع"));
+        const absSatTxt = r.attendance === "غياب مبرر" ? `${_gtRep.absent} (م)` : _gtRep.absent;
+        const minRaw = isAbs ? absSatTxt : ((r.minSkipped || isNoRec) ? "لم يُسمّع" : ((isRashidiRow ? (r.recEval || "") : (r.minEval || "")) || "لم يُسمّع"));
         const minSt = getEvalCellStyle(minRaw, isAbs);
         const isSatSabrPending = Boolean(r.sabrJuz && !r.majEval && !isAbs);
-        const majRaw = isRashidiRow ? "" : (isAbs ? _gtRep.absent : ((r.majSkipped || isNoRec || isSatSabrPending) ? "لم يُسمّع" : (r.sabrJuz ? (r.sabrAtSheikh ? "سبر عند الشيخ" : getCompactSabrCellText(r.sabrJuz, scTag, r.majEval === "إعادة")) : (r.majEval || "لم يُسمّع"))));
+        const majRaw = isRashidiRow ? "" : (isAbs ? absSatTxt : ((r.majSkipped || isNoRec || isSatSabrPending) ? "لم يُسمّع" : (r.sabrJuz ? (r.sabrAtSheikh ? "سبر عند الشيخ" : getCompactSabrCellText(r.sabrJuz, scTag, r.majEval === "إعادة")) : (r.majEval || "لم يُسمّع"))));
         const majSt = getEvalCellStyle(majRaw, !isRashidiRow && isAbs);
         const satRecNote = (!isRashidiRow && !isAbs && !isNoRec) ? buildSatExtraRecNoteBadge(r, true) : { hasBadge: false, html: "", plain: "" };
         const satExtraSardNote = (!isRashidiRow && !isAbs && !isNoRec) ? buildExtraSardNoteBadge(r, true) : { hasBadge: false, html: "", plain: "" };
@@ -32947,7 +32974,7 @@ async function renderReportToHDCanvas(paperId) {
             }
             activeFillRatio = bestCloned.ratio;
             const fixStyle = clonedDoc.createElement("style");
-            fixStyle.textContent = `#hdExportStage, #hdExportStage * { font-family: ${clonedFont} !important; letter-spacing: 0 !important; font-kerning: none !important; word-spacing: 0.12em !important; }`;
+            fixStyle.textContent = `#hdExportStage, #hdExportStage * { font-family: ${clonedFont} !important; letter-spacing: 0 !important; font-kerning: none !important; word-spacing: 0.12em !important; } #hdExportStage table.t-daily td { overflow: hidden !important; } #hdExportStage table.t-daily td.td-range-unified, #hdExportStage table.t-daily td.td-range-unified * { word-spacing: 0.03em !important; }`;
             clonedDoc.head.appendChild(fixStyle);
             // Activate exact Arabic fillText width guard ONLY for wide report tables if Canvas renders wider than DOM (>4%)
             if (activeFillRatio > 1.04 && activeFillRatio < 1.8 && !patchedFillText) {
@@ -34315,7 +34342,8 @@ function renderIndivReportPaper() {
 
     if (isAbs) {
       portionTxt = r.attendance;
-      evalHtml = `<td class="td-absent">غائب</td>`;
+      const irAbsLbl = r.attendance === "غياب مبرر" ? `${getGenderTerms(h).absent} (م)` : getGenderTerms(h).absent;
+      evalHtml = `<td class="td-absent">${escapeHtml(irAbsLbl)}</td>`;
     } else if (isPresentNoRecite(r.attendance)) {
       portionTxt = "حضر الجلسة بدون تسميع";
       evalHtml = `<td class="td-norecite">لم يُسمّع</td>`;
@@ -35425,7 +35453,8 @@ async function exportDailyExcelStyled() {
           : null;
         const hwTxtStd = hwColsStd ? formatUnifiedRangeCell(hwColsStd, false) : "";
 
-        const evalSt = getEvalCellStyle(isAbs ? getGenderTerms(h).absent : ((isNoRecXl || !r.recEval) ? "لم يُسمّع" : ((r.recEval || "") + (_xlSabrObj ? scTag : "") + (!isRashidiRow && r.rabt ? " ✓" : ""))), isAbs);
+        const absXlDaily = r.attendance === "غياب مبرر" ? `${getGenderTerms(h).absent} (م)` : getGenderTerms(h).absent;
+        const evalSt = getEvalCellStyle(isAbs ? absXlDaily : ((isNoRecXl || !r.recEval) ? "لم يُسمّع" : ((r.recEval || "") + (_xlSabrObj ? scTag : "") + (!isRashidiRow && r.rabt ? " ✓" : ""))), isAbs);
         const cleanXlRev = hasIndepRevXl ? (r.dRevEval === "بانتظار التقييم" ? "" : (r.dRevEval || "")) : "";
         const revSt = getEvalCellStyle(cleanXlRev, false);
         const hasHwSabr = Boolean(r.hwSabrJuz);
@@ -35566,9 +35595,10 @@ async function exportDailyExcelStyled() {
         const hwTxt = formatUnifiedRangeCell(hwCols, false);
 
         const isSatSabrPending = Boolean(r.sabrJuz && !r.majEval && !isAbs);
-        const minRawXl = isAbs ? getGenderTerms(h).absent : ((r.minSkipped || isNoRecXl) ? "لم يُسمّع" : ((isRashidiRow ? (r.recEval || "") : (r.minEval || "")) || "لم يُسمّع"));
+        const absXlSat = r.attendance === "غياب مبرر" ? `${getGenderTerms(h).absent} (م)` : getGenderTerms(h).absent;
+        const minRawXl = isAbs ? absXlSat : ((r.minSkipped || isNoRecXl) ? "لم يُسمّع" : ((isRashidiRow ? (r.recEval || "") : (r.minEval || "")) || "لم يُسمّع"));
         const minSt = getEvalCellStyle(minRawXl, isAbs);
-        const majRawXl = isRashidiRow ? "" : (isAbs ? getGenderTerms(h).absent : ((r.majSkipped || isNoRecXl || isSatSabrPending) ? "لم يُسمّع" : (r.sabrJuz ? (r.sabrAtSheikh ? "سبر عند الشيخ" : getCompactSabrCellText(r.sabrJuz, scTag, r.majEval === "إعادة")) : (r.majEval || "لم يُسمّع"))));
+        const majRawXl = isRashidiRow ? "" : (isAbs ? absXlSat : ((r.majSkipped || isNoRecXl || isSatSabrPending) ? "لم يُسمّع" : (r.sabrJuz ? (r.sabrAtSheikh ? "سبر عند الشيخ" : getCompactSabrCellText(r.sabrJuz, scTag, r.majEval === "إعادة")) : (r.majEval || "لم يُسمّع"))));
         const majSt = getEvalCellStyle(majRawXl, !isRashidiRow && isAbs);
         const hasHwSabr = xlSatNextIsDaily
           ? Boolean(hwCols.isSabr)
@@ -45635,7 +45665,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v236";
+const TIBYAN_APP_VERSION = "v237";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -53184,4 +53214,4 @@ if (document.readyState === "loading") window.addEventListener("DOMContentLoaded
 
 <!-- Makin App v188 -->
 </html>
-<!-- MAKIN v236 READY -->
+<!-- MAKIN v237 READY -->
