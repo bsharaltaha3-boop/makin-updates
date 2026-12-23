@@ -5344,7 +5344,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       </div>
       <button type="button" class="dr-ver-btn" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
         <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-refresh"/></svg><span>فحص تحديثات التطبيق</span></span>
-        <span class="badge b-blue" id="drawerAppVerBadge">v239</span>
+        <span class="badge b-blue" id="drawerAppVerBadge">v240</span>
       </button>
     </div>
   </aside>
@@ -6742,7 +6742,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     </div>
     <div class="exec-modal-body" id="quickGuideSupportBody"></div>
     <div class="exec-modal-footer">
-      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v239</span>
+      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v240</span>
       <button type="button" class="el-btn el-btn-navy el-btn-sm" style="min-width:90px;" onclick="closeModal('quickGuideSupportModal')">إغلاق</button>
     </div>
   </div>
@@ -10226,7 +10226,7 @@ function isSardRequiredAfterJuz(h) {
 }
 
 function hasRecordPassedOfficialSabrForJuz(r, juzId) {
-  if (!r || !juzId || r.sabrAtSheikh) return false;
+  if (!r || !juzId || r.sabrAtSheikh || r.sabrIsReview) return false;
   const targetId = Number(juzId);
   const entries = getRecordSabrEntries(r);
   for (const ent of entries) {
@@ -10239,9 +10239,9 @@ function hasRecordPassedOfficialSabrForJuz(r, juzId) {
   return false;
 }
 
-// v236: Find the furthest passed Official Sabr Juz (with score / passing eval at Supervisor, NOT sabrAtSheikh) in a record
+// v240: Find the furthest passed Official New-Mem Sabr Juz (NOT sabrAtSheikh, NOT sabrIsReview) in a record
 function getHighestPassedOfficialSabrJuzInRecord(r, st, h) {
-  if (!r || r.sabrAtSheikh) return null;
+  if (!r || r.sabrAtSheikh || r.sabrIsReview) return null;
   const entries = getRecordSabrEntries(r);
   if (!entries.length) return null;
   const passedObjs = [];
@@ -10261,7 +10261,7 @@ function getHighestPassedOfficialSabrJuzInRecord(r, st, h) {
 }
 
 function applyPassedOfficialSabrNextHwToDailyRecord(h, s, st, r, passedJuzObj) {
-  if (!h || !st || !r || !passedJuzObj || st.track === "rashidi" || r.sabrAtSheikh) return false;
+  if (!h || !st || !r || !passedJuzObj || st.track === "rashidi" || r.sabrAtSheikh || r.sabrIsReview) return false;
   const dir = st.direction || h.defaultDir || "desc";
   const pace = Number(st.pace) || 0.5;
   const curSaved = getStudentExtraEndJuzIds(st);
@@ -13020,7 +13020,7 @@ function setMultiSabrScore(studentId, juzName, rawVal) {
       r.attendance = "حاضر";
       ensureRecordBonuses(r);
     }
-    if (target.juzObj && target.eval !== "إعادة") {
+    if (!r.sabrIsReview && target.juzObj && target.eval !== "إعادة") {
       const curSaved = getStudentExtraEndJuzIds(st);
       if (!curSaved.includes(target.juzObj.id)) st.extraMemJuzIds = [...curSaved, target.juzObj.id].sort((a, b) => a - b);
       clearStudentPendingJuz(st, target.juzObj.id);
@@ -13141,22 +13141,22 @@ function setSabrScore(studentId, rawVal) {
     }
     if (r.recIsSabr) {
       r.recEval = ev;
-    } else if (juz && ev !== "إعادة" && st) {
+    } else if (!r.sabrIsReview && juz && ev !== "إعادة" && st) {
       const curSaved = getStudentExtraEndJuzIds(st);
       if (!curSaved.includes(juz.id)) st.extraMemJuzIds = [...curSaved, juz.id].sort((a, b) => a - b);
       clearStudentPendingJuz(st, juz.id);
     }
-    if (juz && ev !== "إعادة" && st) clearStudentPendingJuz(st, juz.id);
+    if (!r.sabrIsReview && juz && ev !== "إعادة" && st) clearStudentPendingJuz(st, juz.id);
     // Strip any stale "استعداداً لاختبار السبر" prep note while preserving Tajweed tags!
-    r.notes = applyTajweedToNote(stripStaleHwSabrPrepText(r.notes || ""), r);
+    if (!r.sabrIsReview) r.notes = applyTajweedToNote(stripStaleHwSabrPrepText(r.notes || ""), r);
     // If homework was empty or pointed to Sabr/Sard of the same Juz just passed (or day was Sard of same Juz), auto-recompute cleanly!
     const hwMissing = !r.hwSurahId && !r.hwSabrJuz && !r.hwSardJuz;
-    const hwSamePassedSabr = Boolean(juz && ev !== "إعادة" && r.hwSabrJuz && getJuzByName(r.hwSabrJuz)?.id === juz.id);
-    const hwSamePassedSard = Boolean(juz && ev !== "إعادة" && r.hwSardJuz && getJuzByName(r.hwSardJuz)?.id === juz.id);
-    const sameRecSardJuz = Boolean(juz && r.recIsSard && r.sardJuz && getJuzByName(r.sardJuz)?.id === juz.id);
-    if (r.recIsSabr && ev === "إعادة" && juz && checkSardSabrAutoAdvanceOnRepeat(h, s, st, r, juz)) {
+    const hwSamePassedSabr = Boolean(!r.sabrIsReview && juz && ev !== "إعادة" && r.hwSabrJuz && getJuzByName(r.hwSabrJuz)?.id === juz.id);
+    const hwSamePassedSard = Boolean(!r.sabrIsReview && juz && ev !== "إعادة" && r.hwSardJuz && getJuzByName(r.hwSardJuz)?.id === juz.id);
+    const sameRecSardJuz = Boolean(!r.sabrIsReview && juz && r.recIsSard && r.sardJuz && getJuzByName(r.sardJuz)?.id === juz.id);
+    if (r.recIsSabr && !r.sabrIsReview && ev === "إعادة" && juz && checkSardSabrAutoAdvanceOnRepeat(h, s, st, r, juz)) {
       // Auto-advanced after repeated Sabr fails with persistent pending-Juz reminder!
-    } else if (juz && ev !== "إعادة") {
+    } else if (!r.sabrIsReview && juz && ev !== "إعادة") {
       // v236: Passed Official Sabr with score at Supervisor -> ALWAYS advance homework to NEW Juz even without Sard!
       const advancedDirect = applyPassedOfficialSabrNextHwToDailyRecord(h, s, st, r, juz);
       if (!advancedDirect && (r.recIsSabr || sameRecSardJuz || hwMissing || hwSamePassedSabr || hwSamePassedSard)) {
@@ -13180,7 +13180,7 @@ function setSabrScore(studentId, rawVal) {
     if (Array.isArray(r.majPageEvals)) r.majPageEvals = null;
     if (juz) {
       r.majPages = juz.pages;
-      if (ev !== "إعادة" && st) {
+      if (!r.sabrIsReview && ev !== "إعادة" && st) {
         const curSaved = getStudentExtraEndJuzIds(st);
         if (!curSaved.includes(juz.id)) st.extraMemJuzIds = [...curSaved, juz.id].sort((a, b) => a - b);
         clearStudentPendingJuz(st, juz.id);
@@ -13280,6 +13280,56 @@ function toggleSabrAtSheikh(studentId) {
   }
 }
 
+function reconcileStudentSabrKindSideEffects(h, s, st, r) {
+  if (!h || !s || !st || !r || !r.sabrJuz || st.track === "rashidi") return;
+  const entries = getRecordSabrEntries(r);
+  if (r.sabrIsReview) {
+    // Switching TO "سبر مراجعة": remove Juz from extraMemJuzIds ONLY if it wasn't passed as a new-mem Sabr elsewhere or auto-inferred!
+    if (Array.isArray(st.extraMemJuzIds) && st.extraMemJuzIds.length) {
+      const autoPrior = st.startSurahId ? inferPriorJuzIdsForStart(st.startSurahId, st.startFromAyah || 1, st.direction || h.defaultDir || "desc", getStudentJuzOrder(st, h)) : [];
+      entries.forEach(ent => {
+        const jObj = ent.juzObj || getJuzByName(ent.juzName);
+        if (!jObj || autoPrior.includes(jObj.id)) return;
+        const stillNewElsewhere = (h.sessions || []).some(sx =>
+          sx && !sx.noClass && sx.records?.[st.id] && !sx.records[st.id].sabrIsReview &&
+          getRecordSabrEntries(sx.records[st.id]).some(e => e.juzObj?.id === jObj.id && isSabrEntryPassed(sx, sx.records[st.id], e))
+        );
+        if (!stillNewElsewhere) {
+          st.extraMemJuzIds = st.extraMemJuzIds.filter(id => Number(id) !== jObj.id);
+        }
+      });
+    }
+    if (s.type === "saturday") {
+      syncSatAutoHwToNextDaily(h, s, st, r);
+    } else if (s.type === "daily" && !r.manualHw && !r.recIsSabr) {
+      recomputeAutoDailyHomework(st, r, h);
+      syncDailyManualHwToNextDaily(h, s, st, r);
+    }
+  } else {
+    // Switching TO "سبر جديد": if already passed officially (not at Sheikh), record in extraMemJuzIds & advance homework!
+    if (!r.sabrAtSheikh) {
+      entries.forEach(ent => {
+        const jObj = ent.juzObj || getJuzByName(ent.juzName);
+        if (!jObj || !isSabrEntryPassed(s, r, ent)) return;
+        const curSaved = getStudentExtraEndJuzIds(st);
+        if (!curSaved.includes(jObj.id)) st.extraMemJuzIds = [...curSaved, jObj.id].sort((a, b) => a - b);
+        clearStudentPendingJuz(st, jObj.id);
+      });
+      if (s.type === "saturday") {
+        const topSat = getHighestPassedOfficialSabrJuzInRecord(r, st, h);
+        if (topSat) {
+          if (r.hwSabrJuz && getJuzByName(r.hwSabrJuz)?.id === topSat.id) { r.hwSabrJuz = ""; r.manualSatHw = false; }
+          if (r.hwSardJuz && getJuzByName(r.hwSardJuz)?.id === topSat.id) { r.hwSardJuz = ""; r.manualSatHw = false; }
+        }
+        syncSatAutoHwToNextDaily(h, s, st, r);
+      } else if (s.type === "daily") {
+        const topDaily = getHighestPassedOfficialSabrJuzInRecord(r, st, h);
+        if (topDaily) applyPassedOfficialSabrNextHwToDailyRecord(h, s, st, r, topDaily);
+      }
+    }
+  }
+}
+
 function setSabrKind(studentId, isReview) {
   const h = getActiveHalaqa(), s = getCurrentSession();
   const st = h?.students?.find(x => x.id === studentId);
@@ -13287,10 +13337,11 @@ function setSabrKind(studentId, isReview) {
   const r = getStudentRecord(s, studentId);
   if (!r || !r.sabrJuz) return;
   r.sabrIsReview = Boolean(isReview);
+  reconcileStudentSabrKindSideEffects(h, s, st, r);
   saveState();
   renderSessionPreservingScroll();
   showToast(r.sabrIsReview
-    ? "🔄 تم تحديد السبر كـ «سبر مراجعة» (لا يُضاف للتقرير الشهري)"
+    ? "🔄 تم تحديد السبر كـ «سبر مراجعة» (للمراجعة فقط — لا يُضاف للشهري ولا يغيّر واجب الحفظ)"
     : "📖 تم تحديد السبر كـ «سبر جديد» (يُضاف للتقرير الشهري ✓)");
 }
 
@@ -17756,7 +17807,7 @@ function applySurahPicker(quickEval = null) {
     if (quickEval) {
       chosenEnts.forEach(e => {
         if (!e.eval) e.eval = quickEval;
-        if (quickEval !== "إعادة") {
+        if (!r.sabrIsReview && quickEval !== "إعادة") {
           const jO = getJuzByName(e.juzName);
           if (jO && st) {
             const curS = getStudentExtraEndJuzIds(st);
@@ -17773,7 +17824,9 @@ function applySurahPicker(quickEval = null) {
       } else if (k === "sabrAdd" || (k === "rec" && !r.recIsSabr)) {
         r.sabrEval = quickEval;
         r.points = computeRecordPoints(s, r, st);
-        if (r.recEval) recomputeAutoDailyHomework(st, r, h);
+        const topPassedAdd = getHighestPassedOfficialSabrJuzInRecord(r, st, h);
+        if (topPassedAdd) applyPassedOfficialSabrNextHwToDailyRecord(h, s, st, r, topPassedAdd);
+        else if (r.recEval) recomputeAutoDailyHomework(st, r, h);
         saveState(); renderSessionPreservingScroll();
       } else if (k === "maj") {
         if (r.majEval === quickEval) r.majEval = "";
@@ -17781,6 +17834,8 @@ function applySurahPicker(quickEval = null) {
       } else if (k === "dRev") {
         r.sabrEval = quickEval;
         r.points = computeRecordPoints(s, r, st);
+        const topPassedDRev = getHighestPassedOfficialSabrJuzInRecord(r, st, h);
+        if (topPassedDRev) applyPassedOfficialSabrNextHwToDailyRecord(h, s, st, r, topPassedDRev);
         saveState(); renderSessionPreservingScroll();
       }
     } else {
@@ -18950,9 +19005,11 @@ let _activeProfileStudentId = null;
 function toggleProfileSabrKind(studentId, sessionId) {
   const h = getActiveHalaqa();
   const s = h?.sessions?.find(x => x && x.id === sessionId);
+  const st = h?.students?.find(x => x.id === studentId);
   const r = s?.records?.[studentId];
   if (!h || !s || !r || !r.sabrJuz) return;
   r.sabrIsReview = !Boolean(r.sabrIsReview);
+  if (st) reconcileStudentSabrKindSideEffects(h, s, st, r);
   saveState();
   if (document.getElementById("view-reports")?.classList.contains("active")) renderMonthlyReport();
   if (document.getElementById("view-stats")?.classList.contains("active")) renderStats();
@@ -21394,7 +21451,7 @@ function computeStudentTransferReportData(st, h, scope = "2m") {
   const completedJuzIds = new Set(getStudentExtraEndJuzIds(st));
   allSess.forEach(s => {
     const r = s.records?.[st.id];
-    if (!r) return;
+    if (!r || r.sabrIsReview) return;
     getRecordSabrEntries(r).forEach(ent => {
       if (isSabrEntryPassed(s, r, ent)) {
         const jObj = getJuzByName(ent.juzName);
@@ -23141,7 +23198,7 @@ function computeHomeworkFromSatRecord(h, satSession, st, prSat, latestDailyRecor
     }
     const compJuz = detectCompletedJuz(satRecSegs, dir);
     if (compJuz) {
-      const passedOfficialSabrSat = Boolean(prSat.sabrJuz && getJuzByName(prSat.sabrJuz)?.id === compJuz.id && !prSat.sabrAtSheikh && prSat.majEval && prSat.majEval !== "إعادة");
+      const passedOfficialSabrSat = Boolean(prSat.sabrJuz && getJuzByName(prSat.sabrJuz)?.id === compJuz.id && !prSat.sabrAtSheikh && !prSat.sabrIsReview && prSat.majEval && prSat.majEval !== "إعادة");
       if (passedOfficialSabrSat || hasStudentPassedOfficialSabrForJuz(h, st.id, compJuz.id, satSession.date || "")) {
         const nxtAfter = computeFirstHwAfterJuz(compJuz, dir, pace, getStudentJuzOrder(st, h), getStudentExtraEndJuzIds(st));
         if (nxtAfter?.hwSurahId) {
@@ -23210,7 +23267,7 @@ function computeHomeworkFromSatRecord(h, satSession, st, prSat, latestDailyRecor
     if (compMinJuz) {
       // v194: Never skip Sard/Sabr on Saturday! Check Sabr/Sard status explicitly.
       const passedExtraSardNow = Array.isArray(prSat.extraSardJuzIds) && prSat.extraSardJuzIds.includes(compMinJuz.id) && isMajorPassEval(prSat.extraSardEval, h);
-      const passedOfficialSabrNow = Boolean(prSat.sabrJuz && getJuzByName(prSat.sabrJuz)?.id === compMinJuz.id && !prSat.sabrAtSheikh && prSat.majEval && prSat.majEval !== "إعادة");
+      const passedOfficialSabrNow = Boolean(prSat.sabrJuz && getJuzByName(prSat.sabrJuz)?.id === compMinJuz.id && !prSat.sabrAtSheikh && !prSat.sabrIsReview && prSat.majEval && prSat.majEval !== "إعادة");
       if (passedOfficialSabrNow) {
         const nxtAfter = computeFirstHwAfterJuz(compMinJuz, dir, pace, getStudentJuzOrder(st, h), getStudentExtraEndJuzIds(st));
         if (nxtAfter?.hwSurahId) {
@@ -23231,7 +23288,7 @@ function computeHomeworkFromSatRecord(h, satSession, st, prSat, latestDailyRecor
       const alreadyPassedSabrHist = (h.sessions || []).some(sx => {
         if (!sx || sx.noClass) return false;
         const rx = sx.records?.[st.id];
-        if (!rx || !rx.sabrJuz || rx.sabrAtSheikh) return false;
+        if (!rx || !rx.sabrJuz || rx.sabrAtSheikh || rx.sabrIsReview) return false;
         if (getJuzByName(rx.sabrJuz)?.id !== compMinJuz.id) return false;
         if (sx.type === "daily") {
           const sev = getDailySabrEval(rx);
@@ -23372,7 +23429,7 @@ function hasStudentPassedOfficialSabrForJuz(h, studentId, juzId, maxDateIso = ""
     if (!sx || sx.noClass) return false;
     if (maxDateIso && sx.date && sx.date > maxDateIso) return false;
     const rx = sx.records?.[studentId];
-    if (!rx || !rx.sabrJuz || rx.sabrAtSheikh) return false;
+    if (!rx || !rx.sabrJuz || rx.sabrAtSheikh || rx.sabrIsReview) return false;
     if (getJuzByName(rx.sabrJuz)?.id !== Number(juzId)) return false;
     if (sx.type === "daily") {
       const sev = getDailySabrEval(rx);
@@ -28480,6 +28537,7 @@ function setSatMajEval(studentId, ev, errCount = null) {
     }
     r.points = computeRecordPoints(s, r, st);
     syncUpcomingSaturdayMajorForStudent(h, s, studentId);
+    if (r.sabrJuz && !r.sabrIsReview) syncSatAutoHwToNextDaily(h, s, st, r);
     openCardId = studentId;
     saveState(); renderSessionView();
     showToast(`تم إلغاء تقييم الكبرى (${st.name}) ↩️`, { undo: true });
@@ -28501,8 +28559,20 @@ function setSatMajEval(studentId, ev, errCount = null) {
     r.majPages = majSegs.length ? calcSegmentsPages(majSegs) : (calcMajorPagesFallback(r, st, h) || revPace);
   }
   if (!r.majStartPage) r.majStartPage = st?.revPage || cyc.cycleStart;
+  if (r.sabrJuz && !r.sabrIsReview && ev !== "إعادة" && st) {
+    getRecordSabrEntries(r).forEach(ent => {
+      const jObj = ent.juzObj || getJuzByName(ent.juzName);
+      if (!jObj) return;
+      const curSaved = getStudentExtraEndJuzIds(st);
+      if (!curSaved.includes(jObj.id)) st.extraMemJuzIds = [...curSaved, jObj.id].sort((a, b) => a - b);
+      clearStudentPendingJuz(st, jObj.id);
+      if (r.hwSabrJuz && getJuzByName(r.hwSabrJuz)?.id === jObj.id) { r.hwSabrJuz = ""; r.manualSatHw = false; }
+      if (r.hwSardJuz && getJuzByName(r.hwSardJuz)?.id === jObj.id) { r.hwSardJuz = ""; r.manualSatHw = false; }
+    });
+  }
   r.points = computeRecordPoints(s, r, st);
   applyNextMajorReview(st, r, isMajorPassEval(ev));
+  if (r.sabrJuz && !r.sabrIsReview) syncSatAutoHwToNextDaily(h, s, st, r);
   const errTag = (errCount !== null && errCount > 0) ? ` (${errorCountArabicText(errCount)})` : "";
   const curRng = buildMajorReviewRange(r.majStartPage, r.majPages || revPace, cyc.cycleStart, cyc.cycleEnd);
   const isWrapped = ev !== "إعادة" && curRng.wrapped && !cyc.sabrJuz;
@@ -45764,7 +45834,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v239";
+const TIBYAN_APP_VERSION = "v240";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -53313,4 +53383,4 @@ if (document.readyState === "loading") window.addEventListener("DOMContentLoaded
 
 <!-- Makin App v188 -->
 </html>
-<!-- MAKIN v239 READY -->
+<!-- MAKIN v240 READY -->
