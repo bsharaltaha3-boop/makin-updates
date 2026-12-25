@@ -2617,6 +2617,48 @@ html,body{background:#fff!important;padding:0!important;margin:0!important;color
 .official-daily-hdr,.official-daily-wrap,.official-daily-hdr-v20,.official-monthly-wrap,table.t-daily,table.t-monthly{min-width:0!important;width:100%!important}
 *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 }
+/* MAKIN v241: Per-Section No-Recite Button + 4-Col Attendance + Royal Khatm Certificate */
+.es-att-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:0!important}
+.es-att-shell .es-att-4 .pill{border-color:transparent;background:transparent;padding:7px 2px;border-radius:9px;font-size:12px;font-weight:800;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background 0.14s ease,color 0.14s ease}
+.es-att-shell .es-att-4 .pill.on-green{background:var(--green);color:#fff;box-shadow:0 2px 6px rgba(22,121,76,0.24)}
+.es-att-shell .es-att-4 .pill.on-orange{background:var(--orange);color:#fff;box-shadow:0 2px 6px rgba(184,86,16,0.24)}
+.es-att-shell .es-att-4 .pill.on-slate{background:var(--brand-slate);color:#fff}
+.es-att-shell .es-att-4 .pill.on-red{background:var(--red);color:#fff;box-shadow:0 2px 6px rgba(185,34,34,0.24)}
+.es-norec-btn{width:100%;border:1.5px dashed var(--line-strong);background:var(--white);color:var(--ink-700);border-radius:10px;padding:6.5px 10px;margin-bottom:7px;font-size:11.8px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.14s ease}
+.es-norec-btn:active{transform:scale(0.985)}
+.es-norec-btn.on{border-style:solid;border-color:#475569;background:#475569;color:#ffffff;box-shadow:0 2px 8px rgba(71,85,105,0.26)}
+[data-theme="dark"] .es-norec-btn{background:rgba(255,255,255,0.03)}
+[data-theme="dark"] .es-norec-btn.on{background:#64748b;border-color:#94a3b8;color:#ffffff}
+.es-tab-chk.is-nr{background:#64748b!important;color:#ffffff!important}
+.cert-mode-tabs-v46{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important}
+.cert-mode-btn-v46 .cm-lbl{font-size:11px!important}
+.cert-mode-btn-v46.on-khatm{background:linear-gradient(135deg,#102a4c 0%,#1d4675 100%)!important;color:#f6dc93!important;border:1px solid rgba(200,161,75,0.6)!important;box-shadow:0 3px 10px rgba(16,42,76,0.28)!important}
+.cert-khatm-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:7px}
+.cert-khatm-grid-3{display:grid;grid-template-columns:1.25fr 0.85fr 0.9fr;gap:6px;margin-bottom:8px}
+.cert-paper.sm-official.is-khatm .smo-content{padding:36px 62px 44px 62px!important}
+.cert-paper.sm-official.is-khatm .smo-top{min-height:148px!important}
+.cert-paper.sm-official.is-khatm .smo-title-col{padding-top:28px!important}
+.cert-paper.sm-official.is-khatm .smo-title{font-size:54px!important;color:#142f54!important}
+.cert-paper.sm-official.is-khatm .smo-khatm-sub{display:inline-block;margin-top:4px;padding:2px 16px;border-radius:99px;background:#f8f3e6;border:1.2px solid #c7a46a;color:#8a641b;font-size:13.5px;font-weight:800;font-family:'Tajawal','MakinFallbackUI',sans-serif}
+.cert-paper.sm-official.is-khatm .smo-body{padding:2px 20px 6px 26px!important;gap:12px!important}
+.cert-paper.sm-official.is-khatm .smo-line{font-size:20.5px!important}
+.cert-paper.sm-official.is-khatm .smo-line-val{font-size:21.5px!important;min-height:30px!important}
+.cert-paper.sm-official.is-khatm .smo-line-val.is-name{font-size:28px!important;color:#102a4c!important}
+.cert-paper.sm-official.is-khatm .smo-line-pair{display:flex;align-items:flex-end;gap:14px;width:100%}
+.cert-paper.sm-official.is-khatm .smo-line-pair .smo-line{flex:1.45;min-width:0}
+.cert-paper.sm-official.is-khatm .smo-line-pair .smo-line.is-grade{flex:0.85}
+.cert-paper.sm-official.is-khatm .smo-duaa{background:linear-gradient(135deg,#faf6eb 0%,#eef3f9 100%)!important;border:1.5px solid #d4b982!important;color:#142f54!important;font-size:16.5px!important;padding:11px 24px!important;margin-top:6px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-content{padding:50px 86px 62px 86px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-top{min-height:208px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-title-col{padding-top:40px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-title{font-size:76px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-sub{margin-top:6px!important;padding:3px 22px!important;font-size:19px!important;border-width:1.6px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-body{padding:4px 28px 9px 36px!important;gap:17px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-line{font-size:28.5px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-line-val{font-size:30px!important;min-height:42px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-line-val.is-name{font-size:39px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-line-pair{gap:20px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-duaa{font-size:23px!important;padding:15px 34px!important;border-width:2px!important;margin-top:9px!important}
 /* MAKIN v152: Distinct Calm Color Coding Inside Student Eval Sheet Only (Reports Untouched) */
 .es-sec-pill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;margin-bottom:6px;line-height:1.35}
 /* Daily: New Recitation (Executive Navy Blue) */
@@ -5344,7 +5386,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       </div>
       <button type="button" class="dr-ver-btn" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
         <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-refresh"/></svg><span>فحص تحديثات التطبيق</span></span>
-        <span class="badge b-blue" id="drawerAppVerBadge">v240</span>
+        <span class="badge b-blue" id="drawerAppVerBadge">v241</span>
       </button>
     </div>
   </aside>
@@ -6742,7 +6784,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     </div>
     <div class="exec-modal-body" id="quickGuideSupportBody"></div>
     <div class="exec-modal-footer">
-      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v240</span>
+      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v241</span>
       <button type="button" class="el-btn el-btn-navy el-btn-sm" style="min-width:90px;" onclick="closeModal('quickGuideSupportModal')">إغلاق</button>
     </div>
   </div>
@@ -7096,11 +7138,15 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       <button class="close-x" onclick="closeModal('certModal')">×</button>
     </div>
 
-    <!-- 3 Clean Non-Overflowing Stacked Tabs -->
+    <!-- 4 Clean Non-Overflowing Stacked Tabs (v241: Added Full Quran Khatm) -->
     <div class="cert-mode-tabs-v46">
       <button type="button" class="cert-mode-btn-v46 on-hifz" id="certModeHifzBtn" onclick="setCertMode('hifz')">
         <span class="cm-ico">🎓</span>
-        <span class="cm-lbl">حفظ وإتقان</span>
+        <span class="cm-lbl">حفظ جزء</span>
+      </button>
+      <button type="button" class="cert-mode-btn-v46" id="certModeKhatmBtn" onclick="setCertMode('khatm')">
+        <span class="cm-ico">👑</span>
+        <span class="cm-lbl">ختم القرآن</span>
       </button>
       <button type="button" class="cert-mode-btn-v46" id="certModeExcelBtn" onclick="setCertMode('excel')">
         <span class="cm-ico">🏆</span>
@@ -7159,6 +7205,34 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
           <option value="جيد جداً">جيد جداً</option>
           <option value="جيد">جيد</option>
         </select>
+      </div>
+    </div>
+
+    <!-- Row 3b (Khatm Mode Only): Sheikh + Riwaya + Score + Grade -->
+    <div id="certKhatmFieldsRow" style="display:none;">
+      <div class="cert-khatm-grid-2">
+        <div class="field">
+          <label id="certKhatmSheikhLbl">على يد الشيخ</label>
+          <input type="text" id="certKhatmSheikhInput" placeholder="اسم الشيخ" oninput="renderCertificatePaper()">
+        </div>
+        <div class="field">
+          <label>الرواية</label>
+          <input type="text" id="certKhatmRiwayaInput" value="برواية حفص عن عاصم" placeholder="برواية حفص عن عاصم" oninput="onCertKhatmMetaChange(false)">
+        </div>
+      </div>
+      <div class="cert-khatm-grid-2">
+        <div class="field">
+          <label>الدرجة % (اختياري)</label>
+          <input type="number" id="certKhatmScoreInput" min="0" max="100" placeholder="مثال: 98" oninput="onCertKhatmScoreTyped(this.value)" style="text-align:center;">
+        </div>
+        <div class="field">
+          <label>التقدير</label>
+          <select id="certKhatmEvalSelect" onchange="renderCertificatePaper()">
+            <option value="ممتاز">ممتاز</option>
+            <option value="جيد جداً">جيد جداً</option>
+            <option value="جيد">جيد</option>
+          </select>
+        </div>
       </div>
     </div>
 
@@ -9395,8 +9469,8 @@ function computeRecordPoints(s, r, st) {
   const isRashidi = st?.track === "rashidi";
   const isNoRec = isPresentNoRecite(r.attendance);
   const hasAnyEval = !isNoRec && ((s.type === "daily" || isRashidi)
-    ? Boolean(r.recEval || r.sabrJuz || (Array.isArray(r.extraSardJuzIds) && r.extraSardJuzIds.length && r.extraSardEval) || (r.dRevEval && r.dRevEval !== "تثبيت" && r.dRevEval !== "تثبيت حفظ"))
-    : Boolean(r.minEval || r.majEval || r.sabrJuz || r.satRecEval || (Array.isArray(r.extraSardJuzIds) && r.extraSardJuzIds.length && r.extraSardEval)));
+    ? Boolean(r.recEval || r.recNoRecite || r.dRevNoRecite || r.sabrJuz || (Array.isArray(r.extraSardJuzIds) && r.extraSardJuzIds.length && r.extraSardEval) || (r.dRevEval && r.dRevEval !== "تثبيت" && r.dRevEval !== "تثبيت حفظ"))
+    : Boolean(r.minEval || r.minNoRecite || r.majEval || r.majNoRecite || r.sabrJuz || r.satRecEval || (Array.isArray(r.extraSardJuzIds) && r.extraSardJuzIds.length && r.extraSardEval)));
   const isPresent = isCountedPresent(r.attendance);
   if (!isPresent && !hasAnyEval) return 0;
 
@@ -10883,7 +10957,7 @@ function getRecordExactRevPagesRaw(s, st, r, h) {
   }
   // Saturday / Review session (v188: Firebase-safe Sard extraction + unified majorGoodAsRepeat rule)
   let total = 0;
-  if (!r.minSkipped && isMajorPassEval(r.minEval, h)) {
+  if (!r.minSkipped && !r.minNoRecite && isMajorPassEval(r.minEval, h)) {
     const minSardIds = extractSardJuzIds(r.minSardJuzIds, r.minText, r.minFrom, r.minTo);
     if (minSardIds.length) {
       total += formatSardJuzInfo(minSardIds).totalPages;
@@ -10895,7 +10969,7 @@ function getRecordExactRevPagesRaw(s, st, r, h) {
       total += mSegs.length ? calcRawSegmentsPages(mSegs) : (parseArabicNum(r.minPages, 0) || calcRecordMinPages(r));
     }
   }
-  if (!r.majSkipped && isMajorPassEval(r.majEval, h)) {
+  if (!r.majSkipped && !r.majNoRecite && isMajorPassEval(r.majEval, h)) {
     // v188: Check Sard FIRST so a stale sabrJuz can NEVER zero out Sard pages; pure Sabr remains 0 pages!
     const sardIds = extractSardJuzIds(r.majSardJuzIds, r.majSardLabel, r.majFrom, r.majTo);
     if (sardIds.length) {
@@ -13134,6 +13208,7 @@ function setSabrScore(studentId, rawVal) {
   }
 
   if (s.type === "daily") {
+    if (r.recIsSabr) r.recNoRecite = false;
     r.sabrEval = ev;
     // Clean only legacy Sabr-in-dRev strings, NEVER overwrite an independent Daily Review / Sard!
     if (!hasIndependentDailyReview(r) && (String(r.dRevEval || "").includes("سبر") || r.dRevEval === "بانتظار التقييم")) {
@@ -13176,6 +13251,7 @@ function setSabrScore(studentId, rawVal) {
     clearDuplicateAutoDailyRevIfNeeded(r);
   } else {
     // Saturday Major Review Sabr
+    r.majNoRecite = false; r.majSkipped = false;
     r.majEval = ev;
     if (Array.isArray(r.majPageEvals)) r.majPageEvals = null;
     if (juz) {
@@ -15297,6 +15373,7 @@ function applyPerPageAutoEval(studentId, kind, overrideOverallEv = null, trigger
     const segs = getSegments(r, "rec");
     const actualTotalPg = calcSegmentsPages(segs) || Math.round(pages.reduce((a, p) => a + (Number(p.pages) || 0), 0) * 100) / 100;
     const actualPassedPg = Math.round(passed.reduce((a, p) => a + (Number(p.pages) || 0), 0) * 100) / 100;
+    r.recNoRecite = false;
     r.recErrors = totalErrs;
     r.recAlerts = totalAlrts;
     r.recEval = overallEv;
@@ -15353,6 +15430,7 @@ function applyPerPageAutoEval(studentId, kind, overrideOverallEv = null, trigger
     if (_ppTathbit) r.recTathbitJuzId = getRecordTathbitJuzId(s, st, r, "rec");
     if (triggerAdvance) removeStudentFromQueue(s, studentId);
   } else if (kind === "min") {
+    r.minNoRecite = false; r.minSkipped = false;
     r.minErrors = totalErrs; r.minAlerts = totalAlrts; r.minEval = overallEv;
     if (!(Number(r.minPages) > 0)) r.minPages = calcRecordMinPages(r) || pages.length;
     const baseSat = buildSaturdayAutoNote(st, r, null, null, false);
@@ -15360,6 +15438,7 @@ function applyPerPageAutoEval(studentId, kind, overrideOverallEv = null, trigger
     syncSatAutoHwToNextDaily(h, s, st, r);
     if (isStudentFullyDone(s, st, r)) removeStudentFromQueue(s, studentId);
   } else if (kind === "maj") {
+    r.majNoRecite = false; r.majSkipped = false;
     r.majErrors = totalErrs; r.majAlerts = totalAlrts; r.majEval = overallEv;
     if (!(Number(r.majPages) > 0)) r.majPages = pages.length;
     applyNextMajorReview(st, r, isMajorPassEval(overallEv));
@@ -19405,15 +19484,15 @@ function buildStudentTodaySummaryWAText(st, s, h) {
       hwTxt = rHw.combinedText || "—";
     }
     txt += `📖 *تسميع اليوم:* ${recTxt}\n`;
-    txt += `✅ *التقييم:* ${r.recEval || "لم يُقيّم"}\n`;
-    if (r.dRevEval) txt += `🔄 *المراجعة:* ${r.dRevFrom || ""}${r.dRevTo ? " ← " + r.dRevTo : ""} (${r.dRevEval})\n`;
+    txt += `✅ *التقييم:* ${r.recNoRecite ? "لم يُسمّع" : (r.recEval || "لم يُقيّم")}\n`;
+    if (r.dRevEval || r.dRevNoRecite) txt += `🔄 *المراجعة:* ${r.dRevFrom || ""}${r.dRevTo ? " ← " + r.dRevTo : ""} (${r.dRevNoRecite ? "لم يُسمّع" : r.dRevEval})\n`;
     txt += `📝 *${hwLabel}:* ${hwTxt}\n`;
     if (ptsOn) txt += `⭐ *النقاط:* ${r.points || 0}\n`;
   } else {
     const minTxt = formatSegmentsInline(getSegments(r, "min")) || stripMushafPageTokens(r.minText || "");
     const majTxt = r.sabrJuz ? `سبر ${formatJuzClean(r.sabrJuz)}` : formatMajStripDisplay(r.majFrom, r.majTo);
-    if (minTxt) txt += `📗 *المراجعة الصغرى:* ${minTxt} (${r.minEval || "—"})\n`;
-    if (majTxt && majTxt !== "—") txt += `📘 *المراجعة الكبرى:* ${majTxt} (${r.majEval || "—"})\n`;
+    if (minTxt) txt += `📗 *المراجعة الصغرى:* ${minTxt} (${r.minNoRecite ? "لم يُسمّع" : (r.minEval || "—")})\n`;
+    if (majTxt && majTxt !== "—") txt += `📘 *المراجعة الكبرى:* ${majTxt} (${r.majNoRecite ? "لم يُسمّع" : (r.majEval || "—")})\n`;
     const nCtx = getNextClassDayContext(s, h);
     if (nCtx.nextType === "daily") {
       const dHw = computeUpcomingDailyHomeworkCols(h, s, st, r, nCtx, false);
@@ -19522,8 +19601,8 @@ function buildStudentDailyCardHtml(st, s, h) {
   } else {
     satMinVal = formatSegmentsInline(getSegments(r, "min")) || stripMushafPageTokens(r.minText || "") || "—";
     satMajVal = r.sabrJuz ? `سبر ${formatJuzCompactLabel(r.sabrJuz)}` : (formatMajStripDisplay(r.majFrom, r.majTo) || "—");
-    satMinEv = r.minSkipped ? "لم يُسمّع" : (r.minEval || "لم يُسمّع");
-    satMajEv = r.majSkipped ? "لم يُسمّع" : (r.majEval || "لم يُسمّع");
+    satMinEv = (r.minSkipped || r.minNoRecite) ? "لم يُسمّع" : (r.minEval || "لم يُسمّع");
+    satMajEv = (r.majSkipped || r.majNoRecite) ? "لم يُسمّع" : (r.majEval || "لم يُسمّع");
     const nCtx = s ? getNextClassDayContext(s, h) : null;
     if (nCtx && nCtx.nextType === "daily") {
       hwVal = computeUpcomingDailyHomeworkCols(h, s, st, r, nCtx, false).plainText || "—";
@@ -23048,26 +23127,28 @@ function getStudentRecord(session, studentId) {
 
 function isStudentPending(s, r, st = null) {
   if (r.attendance === "غياب مبرر" || r.attendance === "غياب غير مبرر" || r.attendance === "حضر ولم يُسمّع") return false;
-  if (st?.track === "rashidi") return !r.recEval;
+  if (st?.track === "rashidi") return !r.recEval && !r.recNoRecite;
   const hasExSard = Boolean(extractSardJuzIds(r.extraSardJuzIds).length && r.extraSardEval);
-  const hasGradedDRev = Boolean(hasIndependentDailyReview(r) && r.dRevEval && r.dRevEval !== "بانتظار التقييم" && r.dRevEval !== "تثبيت" && r.dRevEval !== "تثبيت حفظ");
-  if (s.type === "daily") return !r.recEval && !hasExSard && !hasGradedDRev;
-  return !r.minEval && !r.majEval && !r.satRecEval && !hasExSard;
+  const hasGradedDRev = Boolean(hasIndependentDailyReview(r) && ((r.dRevEval && r.dRevEval !== "بانتظار التقييم" && r.dRevEval !== "تثبيت" && r.dRevEval !== "تثبيت حفظ") || r.dRevNoRecite));
+  if (s.type === "daily") return !r.recEval && !r.recNoRecite && !hasExSard && !hasGradedDRev;
+  return !r.minEval && !r.minNoRecite && !r.majEval && !r.majNoRecite && !r.satRecEval && !hasExSard;
 }
 
 // Fully completed check (used for Auto-Sink & Auto-Advance):
-// On Saturday, a student with Minor Review is NOT finished until BOTH Minor & Major reviews are evaluated!
+// On Saturday, a student with Minor Review is NOT finished until BOTH Minor & Major reviews are evaluated (or marked لم يُسمّع)!
 function isStudentFullyDone(s, st, r) {
   if (!s || !r) return false;
   if (r.attendance === "غياب مبرر" || r.attendance === "غياب غير مبرر" || r.attendance === "حضر ولم يُسمّع") return true;
-  if (st?.track === "rashidi") return Boolean(r.recEval);
-  if (s.type === "daily") return Boolean(r.recEval || (!r.recSurahId && !r.recIsSabr && !r.recIsSard && Array.isArray(r.extraSardJuzIds) && r.extraSardJuzIds.length && r.extraSardEval));
+  if (st?.track === "rashidi") return Boolean(r.recEval || r.recNoRecite);
+  if (s.type === "daily") return Boolean(r.recEval || r.recNoRecite || (!r.recSurahId && !r.recIsSabr && !r.recIsSard && Array.isArray(r.extraSardJuzIds) && r.extraSardJuzIds.length && r.extraSardEval));
   const hasMinorTask = !r.minSkipped && Boolean(r.minSurahId || r.minSurah || r.minText);
   const hasMajorTask = !r.majSkipped && Boolean(r.majFrom || r.majSardLabel || r.sabrJuz || r.majStartSurahId || r.majStartPage);
-  if (hasMinorTask && hasMajorTask) return Boolean(r.minEval && r.majEval);
-  if (hasMinorTask) return Boolean(r.minEval);
-  if (hasMajorTask) return Boolean(r.majEval);
-  return Boolean(r.minEval || r.majEval || r.satRecEval || r.majSkipped || r.minSkipped);
+  const minDone = Boolean(r.minEval || r.minNoRecite || r.minSkipped);
+  const majDone = Boolean(r.majEval || r.majNoRecite || r.majSkipped);
+  if (hasMinorTask && hasMajorTask) return minDone && majDone;
+  if (hasMinorTask) return minDone;
+  if (hasMajorTask) return majDone;
+  return Boolean(minDone || majDone || r.satRecEval);
 }
 
 function createNewSession() {
@@ -23368,7 +23449,7 @@ function isMinorRepeatCarryOver(hOverride = null) {
 function buildDailyHomeworkResFromPrevDaily(pr, st, h) {
   if (!pr || !st || !h || st.track === "rashidi") return null;
   const isAbs = Boolean(pr.attendance && String(pr.attendance || "").includes("غياب"));
-  const isNoRec = isPresentNoRecite(pr.attendance);
+  const isNoRec = isPresentNoRecite(pr.attendance) || Boolean(pr.recNoRecite);
   const hwSegs = getSegments(pr, "hw");
   const prevRecSegs = getSegments(pr, "rec");
   if (isAbs || isNoRec || pr.recEval === "إعادة") {
@@ -23409,7 +23490,7 @@ function syncSatAutoHwToNextDaily(h, s, st, r) {
       const dr = ds.records?.[st.id];
       if (!dr) continue;
       const drAbs = Boolean(dr.attendance && String(dr.attendance || "").includes("غياب"));
-      if (dr.recEval || drAbs || isPresentNoRecite(dr.attendance) || (!drAbs && getHighestPassedOfficialSabrJuzInRecord(dr, st, h))) return dr;
+      if (dr.recEval || dr.recNoRecite || drAbs || isPresentNoRecite(dr.attendance) || (!drAbs && getHighestPassedOfficialSabrJuzInRecord(dr, st, h))) return dr;
     }
     return null;
   })();
@@ -23916,7 +23997,7 @@ function prefillDailyRecitation(notify = true, forceRefresh = false) {
     const rec = getStudentRecord(cur, st.id);
     const curIsAbsent = Boolean(rec.attendance && String(rec.attendance || "").includes("غياب"));
     const curIsNoRec = isPresentNoRecite(rec.attendance);
-    const curHasEval = Boolean(rec.recEval && String(rec.recEval).trim());
+    const curHasEval = Boolean((rec.recEval && String(rec.recEval).trim()) || rec.recNoRecite);
 
     // v227: Helper to auto-prefill Continuous Major Review into Daily Review (dRev) AFTER rec is populated,
     // preventing duplicate Sard/Sabr of the same Juz appearing in both التسميع الجديد and المراجعة!
@@ -23984,7 +24065,7 @@ function prefillDailyRecitation(notify = true, forceRefresh = false) {
         const pr = ps.records?.[st.id];
         if (!pr) continue;
         const isA = Boolean(pr.attendance && String(pr.attendance || "").includes("غياب"));
-        const isNR = isPresentNoRecite(pr.attendance);
+        const isNR = isPresentNoRecite(pr.attendance) || Boolean(pr.recNoRecite);
         const hasE = Boolean((pr.recEval && String(pr.recEval).trim()) || (!isA && getHighestPassedOfficialSabrJuzInRecord(pr, st, h)));
         if (hasE || isA || isNR) return { date: ps.date || "", rec: pr };
       }
@@ -24009,7 +24090,7 @@ function prefillDailyRecitation(notify = true, forceRefresh = false) {
       const prevRecSegs = getSegments(pr, "rec");
       const hwSegs = getSegments(pr, "hw");
       const isAbsent = Boolean(pr.attendance && String(pr.attendance || "").includes("غياب"));
-      const isNoRecPrev = isPresentNoRecite(pr.attendance);
+      const isNoRecPrev = isPresentNoRecite(pr.attendance) || Boolean(pr.recNoRecite);
       const passedSabrPrevJuz = !isAbsent ? getHighestPassedOfficialSabrJuzInRecord(pr, st, h) : null;
       const hasEval = Boolean((pr.recEval && String(pr.recEval).trim()) || passedSabrPrevJuz);
 
@@ -24284,6 +24365,7 @@ function applyAbsenceCarryOver(s, st, r, status) {
   }
   const _prevSabr = r.sabrJuz || "";
   const _wasRecSabr = Boolean(r.recIsSabr && _prevSabr);
+  r.recNoRecite = false; r.dRevNoRecite = false; r.minNoRecite = false; r.majNoRecite = false;
   r.recEval = ""; r.minEval = ""; r.majEval = ""; r.satRecEval = ""; r.extraSardEval = "";
   r.recErrors = 0; r.dRevErrors = 0; r.minErrors = 0; r.majErrors = 0; r.satRecErrors = 0;
   r.recAlerts = 0; r.dRevAlerts = 0; r.minAlerts = 0; r.majAlerts = 0; r.satRecAlerts = 0;
@@ -25107,16 +25189,25 @@ function buildSingleStudentCardHtml(h, s, item, _prePrevCandidates, _preRelevant
   else if (isNoRec) statusBadge = `<span class="badge b-slate">لم يُسمّع</span>`;
   else if (isPend) statusBadge = "";
   else if (s.type === "daily" || isRashidi) {
-    const ec = r.recEval === "ممتاز" ? "b-green" : r.recEval === "إعادة" ? "b-red" : (r.recEval === "جيد" ? "b-amber" : "b-blue");
-    statusBadge = `<span class="badge ${ec}">${r.recEval}</span>`;
+    if (r.recNoRecite) {
+      statusBadge = `<span class="badge b-slate">لم يُسمّع</span>`;
+    } else if (r.recEval) {
+      const ec = r.recEval === "ممتاز" ? "b-green" : r.recEval === "إعادة" ? "b-red" : (r.recEval === "جيد" ? "b-amber" : "b-blue");
+      statusBadge = `<span class="badge ${ec}">${r.recEval}</span>`;
+    } else if (r.dRevEval) {
+      const dec = r.dRevEval === "ممتاز" ? "b-green" : r.dRevEval === "إعادة" ? "b-red" : (r.dRevEval === "جيد" ? "b-amber" : "b-blue");
+      statusBadge = `<span class="badge ${dec}">مراجعة: ${escapeHtml(r.dRevEval)}</span>`;
+    } else if (r.dRevNoRecite) {
+      statusBadge = `<span class="badge b-slate">مراجعة: لم يُسمّع</span>`;
+    }
   } else if (!isDone) {
-    statusBadge = r.minEval && !r.majEval
+    statusBadge = (r.minEval || r.minNoRecite || r.minSkipped) && !r.majEval && !r.majNoRecite
       ? `<span class="badge b-orange">بقي الكبرى</span>`
       : `<span class="badge b-orange">بقي الصغرى</span>`;
   } else {
-    const satEv = r.majEval || r.minEval || "";
-    const secCls = satEv === "ممتاز" ? "b-green" : satEv === "إعادة" ? "b-red" : (satEv === "جيد" ? "b-amber" : "b-blue");
-    statusBadge = `<span class="badge ${secCls}">${escapeHtml(satEv)}</span>`;
+    const satEv = r.majEval || r.minEval || ((r.minNoRecite || r.majNoRecite) ? "لم يُسمّع" : "");
+    const secCls = satEv === "ممتاز" ? "b-green" : satEv === "إعادة" ? "b-red" : (satEv === "جيد" ? "b-amber" : (satEv === "لم يُسمّع" ? "b-slate" : "b-blue"));
+    statusBadge = satEv ? `<span class="badge ${secCls}">${escapeHtml(satEv)}</span>` : "";
   }
   const lateTag = r.attendance === "متأخر" ? `<span class="badge b-orange">متأخر</span>` : "";
 
@@ -25137,7 +25228,7 @@ function buildSingleStudentCardHtml(h, s, item, _prePrevCandidates, _preRelevant
           <button class="pill pill-sm ${r.recEval==='جيد جداً'?'on-blue':''}" onclick="setRashidiEval('${st.id}','جيد جداً')">جيد جداً</button>
           <button class="pill pill-sm ${r.recEval==='جيد'?'on-blue':''}" onclick="setRashidiEval('${st.id}','جيد')">جيد</button>
           <button class="pill pill-sm ${r.recEval==='إعادة'?'on-red':''}" onclick="setRashidiEval('${st.id}','إعادة')">إعادة</button>
-          <button class="pill pill-sm ${isNoRec?'on-norecite':''}" onclick="setAttendance('${st.id}','حضر ولم يُسمّع')" title="حضر ولم يُسمّع">لم يُسمّع</button>
+          <button class="pill pill-sm ${(isNoRec || r.recNoRecite)?'on-norecite':''}" onclick="toggleRecNoRecite('${st.id}')" title="لم يُسمّع اليوم">لم يُسمّع</button>
         </div>
       </div>`;
     } else if (s.type === "daily" && (r.recSurahId || (r.recIsSabr && r.sabrJuz) || (r.recIsSard && r.sardJuz))) {
@@ -25147,7 +25238,7 @@ function buildSingleStudentCardHtml(h, s, item, _prePrevCandidates, _preRelevant
           <button class="pill pill-sm ${r.recEval==='جيد جداً'?'on-blue':''}" onclick="setRecEval('${st.id}','جيد جداً')">جيد جداً</button>
           <button class="pill pill-sm ${r.recEval==='جيد'?'on-blue':''}" onclick="setRecEval('${st.id}','جيد')">جيد</button>
           <button class="pill pill-sm ${r.recEval==='إعادة'?'on-red':''}" onclick="setRecEval('${st.id}','إعادة')">إعادة</button>
-          <button class="pill pill-sm ${isNoRec?'on-norecite':''}" onclick="setAttendance('${st.id}','حضر ولم يُسمّع')" title="حضر ولم يُسمّع">لم يُسمّع</button>
+          <button class="pill pill-sm ${(isNoRec || r.recNoRecite)?'on-norecite':''}" onclick="toggleRecNoRecite('${st.id}')" title="لم يُسمّع الحفظ (بدون التأثير على المراجعة)">لم يُسمّع</button>
           ${!(r.hwSabrJuz || r.hwSardJuz || r.recIsSard) ? `<button type="button" class="quick-step-btn" onclick="quickNextAyahStep('${st.id}')" title="إضافة نصف صفحة على الواجب الحالي"><span dir="ltr">+½</span> ص</button>` : ""}
         </div>
       </div>`;
@@ -26194,7 +26285,7 @@ function syncStudentEvalSheet() {
     _evalTajweedOpen = false;
     _evalTajweedSubGroup = "";
     _evalDailyTab = "rec";
-    _evalSatTab = (s.type === "saturday" && (r.minSkipped || (r.minEval && !r.majEval && !r.majSkipped))) ? "maj" : "min";
+    _evalSatTab = (s.type === "saturday" && (r.minSkipped || ((r.minEval || r.minNoRecite) && !r.majEval && !r.majNoRecite && !r.majSkipped))) ? "maj" : "min";
     _lastEvalSheetStudentId = st.id;
   }
 
@@ -26204,7 +26295,7 @@ function syncStudentEvalSheet() {
     : (s.type === "saturday" ? `${mkIcon("refresh", "sm")} مراجعة` : `${mkIcon("book-open", "sm")} تسميع`);
   const isAbsHdr = String(r.attendance || "").includes("غياب");
   const isNoRecHdr = isPresentNoRecite(r.attendance);
-  const curEvalBadgeTxt = isAbsHdr ? r.attendance : (isNoRecHdr ? "لم يُسمّع" : ((s.type === "daily" || isRashidi) ? (r.recEval || "") : (r.majEval || r.minEval || "")));
+  const curEvalBadgeTxt = isAbsHdr ? r.attendance : (isNoRecHdr ? "لم يُسمّع" : ((s.type === "daily" || isRashidi) ? (r.recEval || (r.recNoRecite ? "لم يُسمّع" : (r.dRevEval ? `مراجعة: ${r.dRevEval}` : ""))) : (r.majEval || r.minEval || ((r.minNoRecite || r.majNoRecite) ? "لم يُسمّع" : ""))));
   const stChipCls = isAbsHdr || curEvalBadgeTxt === "إعادة" ? "bad" : (curEvalBadgeTxt ? "ok" : "warn");
   const statusChipHtml = `<span class="es-status-chip ${stChipCls}">${escapeHtml(curEvalBadgeTxt || "بانتظار")}</span>`;
   const ptsPill = (isPointsEnabled(h) && isAbsHdr)
@@ -26289,7 +26380,6 @@ function renderCardBody(s, st, r, idx) {
   const attBtns = [
     { val: "حاضر", lbl: _gt.present, cls: "on-green" },
     { val: "متأخر", lbl: _gt.late, cls: "on-orange" },
-    { val: "حضر ولم يُسمّع", lbl: "لم يُسمّع", cls: "on-norecite" },
     { val: "غياب مبرر", lbl: "مبرر", cls: "on-slate" },
     { val: "غياب غير مبرر", lbl: _gt.absent, cls: "on-red" }
   ].map(b => `<button type="button" class="pill ${r.attendance===b.val?b.cls:''}" onclick="setAttendance('${st.id}','${b.val}')">${b.lbl}</button>`).join("");
@@ -26384,6 +26474,7 @@ function renderCardBody(s, st, r, idx) {
         </div>
         ${renderErrorCounterBar(st.id, "rec", r.recErrors, r.recAlerts)}
         <div class="es-eval-4" id="esEvalRow_rec">${makeSmartEvalBtns(r.recEval, "setRashidiEval", r.recErrors, r.recAlerts)}</div>
+        <button type="button" class="es-norec-btn ${r.recNoRecite ? 'on' : ''}" onclick="toggleRecNoRecite('${st.id}')">${mkIcon("clipboard", "sm")} <span>${r.recNoRecite ? '✓ لم يُسمّع الرشيدي اليوم (اضغط للإلغاء)' : 'لم يُسمّع الرشيدي اليوم'}</span></button>
         <div class="hw-clean-head" style="padding-top:6px; border-top:1px dashed var(--line); font-size:12px;">
           <span>📝 <b>الواجب القادم:</b> ${escapeHtml(hwR)}</span>
           <button type="button" class="lms-btn ${evalSheetTool==='notes'?'accent':''}" onclick="toggleEvalSheetTool('${st.id}','notes')">💬 ملاحظة${hasNotes ? ' •' : ''}</button>
@@ -26614,10 +26705,10 @@ function renderCardBody(s, st, r, idx) {
     const _dailyTab = _evalDailyTab === "dRev" ? "dRev" : "rec";
     const _recDoneDot = r.recEval
       ? `<span class="es-tab-chk ${r.recEval === 'إعادة' ? 'is-rep' : ''}">${r.recEval === 'إعادة' ? '!' : '✓'}</span>`
-      : `<span class="es-tab-dot is-pend"></span>`;
+      : (r.recNoRecite ? `<span class="es-tab-chk is-nr">—</span>` : `<span class="es-tab-dot is-pend"></span>`);
     const _dRevDoneDot = dRevVisEv
       ? `<span class="es-tab-chk ${dRevVisEv === 'إعادة' ? 'is-rep' : ''}">${dRevVisEv === 'إعادة' ? '!' : '✓'}</span>`
-      : (dRevVisLbl ? `<span class="es-tab-dot is-pend"></span>` : (r.rabt ? `<span class="es-tab-dot is-ok"></span>` : ''));
+      : (r.dRevNoRecite ? `<span class="es-tab-chk is-nr">—</span>` : (dRevVisLbl ? `<span class="es-tab-dot is-pend"></span>` : (r.rabt ? `<span class="es-tab-dot is-ok"></span>` : '')));
 
     const dailyRecPaneHtml = `
       <div class="es-card v232-flat-card es-sec-rec${_esIsTathbit ? ' is-tathbit' : ''}">
@@ -26626,6 +26717,7 @@ function renderCardBody(s, st, r, idx) {
         ${r.sabrJuz ? renderSabrScoreBox(st.id, r, false) : ''}
         ${!_isPureRecSabr ? renderErrorCounterBar(st.id, "rec", r.recErrors, r.recAlerts) : ''}
         ${!shouldUsePerPageMode(r, st, "rec", h) ? `<div class="es-eval-4" id="esEvalRow_rec">${makeSmartEvalBtns(r.recEval, "setRecEval", r.recErrors, r.recAlerts)}</div>` : ''}
+        <button type="button" class="es-norec-btn ${r.recNoRecite ? 'on' : ''}" onclick="toggleRecNoRecite('${st.id}')">${mkIcon("clipboard", "sm")} <span>${r.recNoRecite ? '✓ لم يُسمّع الحفظ اليوم — المراجعة مستقلّة (اضغط للإلغاء)' : 'لم يُسمّع الحفظ اليوم (بدون التأثير على المراجعة)'}</span></button>
         ${renderTajweedTagsBar(st.id, r)}
         <div class="es-hw-slim-bar">
           <div class="es-hw-slim-top">
@@ -26674,6 +26766,7 @@ function renderCardBody(s, st, r, idx) {
         ${dRevVisLbl ? `
           ${renderErrorCounterBar(st.id, "dRev", r.dRevErrors, r.dRevAlerts)}
           <div class="es-eval-4" id="esEvalRow_dRev" style="margin-bottom:7px;">${makeSmartEvalBtns(r.dRevEval, "setDailyRevEval", r.dRevErrors, r.dRevAlerts)}</div>
+          <button type="button" class="es-norec-btn ${r.dRevNoRecite ? 'on' : ''}" onclick="toggleDailyRevNoRecite('${st.id}')">${mkIcon("clipboard", "sm")} <span>${r.dRevNoRecite ? '✓ لم يُسمّع المراجعة اليوم — يُرحّل المقرر (اضغط للإلغاء)' : 'لم يُسمّع المراجعة اليوم (بدون التأثير على الحفظ)'}</span></button>
         ` : ''}
         <button type="button" class="es-rabt-toggle-card ${r.rabt ? 'on' : ''}" onclick="updateRecField('${st.id}','rabt',${!r.rabt},true)">
           <span style="display:inline-flex; align-items:center; gap:6px;">${mkIcon("refresh", "sm")} <span>الربط مع المحفوظ السابق</span></span>
@@ -26920,10 +27013,10 @@ function renderCardBody(s, st, r, idx) {
     const _satTab = (_evalSatTab === "maj" || _evalSatTab === "satRec") ? _evalSatTab : "min";
     const _minTabBadge = r.minEval
       ? `<span class="es-tab-chk ${r.minEval === 'إعادة' ? 'is-rep' : ''}">${r.minEval === 'إعادة' ? '!' : '✓'}</span>`
-      : (r.minSkipped ? `<span class="es-tab-dot is-muted"></span>` : `<span class="es-tab-dot is-pend"></span>`);
+      : (r.minNoRecite ? `<span class="es-tab-chk is-nr">—</span>` : (r.minSkipped ? `<span class="es-tab-dot is-muted"></span>` : `<span class="es-tab-dot is-pend"></span>`));
     const _majTabBadge = r.majEval
       ? `<span class="es-tab-chk ${r.majEval === 'إعادة' ? 'is-rep' : ''}">${r.majEval === 'إعادة' ? '!' : '✓'}</span>`
-      : (r.majSkipped ? `<span class="es-tab-dot is-muted"></span>` : `<span class="es-tab-dot is-pend"></span>`);
+      : (r.majNoRecite ? `<span class="es-tab-chk is-nr">—</span>` : (r.majSkipped ? `<span class="es-tab-dot is-muted"></span>` : `<span class="es-tab-dot is-pend"></span>`));
     const _satRecTabBadge = r.satRecEval
       ? `<span class="es-tab-chk ${r.satRecEval === 'إعادة' ? 'is-rep' : ''}">${r.satRecEval === 'إعادة' ? '!' : '✓'}</span>`
       : (hasSatRec ? `<span class="es-tab-dot is-pend"></span>` : '');
@@ -26944,6 +27037,7 @@ function renderCardBody(s, st, r, idx) {
         </div>
         ${renderErrorCounterBar(st.id, "min", r.minErrors, r.minAlerts)}
         ${!shouldUsePerPageMode(r, st, "min", h) ? `<div class="es-eval-4" id="esEvalRow_min" style="margin-bottom:6px;">${makeSmartEvalBtns(r.minEval, "setSatMinEval", r.minErrors, r.minAlerts)}</div>` : ''}
+        <button type="button" class="es-norec-btn ${r.minNoRecite ? 'on' : ''}" onclick="toggleSatMinNoRecite('${st.id}')">${mkIcon("clipboard", "sm")} <span>${r.minNoRecite ? '✓ لم يُسمّع الصغرى اليوم — الكبرى مستقلّة (اضغط للإلغاء)' : 'لم يُسمّع الصغرى اليوم (بدون التأثير على الكبرى)'}</span></button>
         ${renderTajweedTagsBar(st.id, r)}
       </div>`;
 
@@ -26974,6 +27068,7 @@ function renderCardBody(s, st, r, idx) {
           </div>
           ${renderSabrScoreBox(st.id, r, true)}
           <div class="es-eval-4" id="esEvalRow_maj" style="margin-bottom:6px;">${makeSmartEvalBtns(r.majEval, "setSatMajEval", r.majErrors, r.majAlerts)}</div>
+          <button type="button" class="es-norec-btn ${r.majNoRecite ? 'on' : ''}" onclick="toggleSatMajNoRecite('${st.id}')">${mkIcon("clipboard", "sm")} <span>${r.majNoRecite ? '✓ لم يُسمّع الكبرى اليوم — يُرحّل للقادم (اضغط للإلغاء)' : 'لم يُسمّع الكبرى اليوم (بدون التأثير على الصغرى)'}</span></button>
         ` : `
           <div class="es-rec-flat-head">
             <div class="es-rec-top" style="margin-bottom:0 !important;" onclick="openSurahPicker('${st.id}','maj')" title="اضغط لتعديل الكبرى أو السرد أو السبر">
@@ -26988,6 +27083,7 @@ function renderCardBody(s, st, r, idx) {
           </div>
           ${renderErrorCounterBar(st.id, "maj", r.majErrors, r.majAlerts)}
           <div class="es-eval-4" id="esEvalRow_maj" style="margin-bottom:6px;">${makeSmartEvalBtns(r.majEval, "setSatMajEval", r.majErrors, r.majAlerts)}</div>
+          <button type="button" class="es-norec-btn ${r.majNoRecite ? 'on' : ''}" onclick="toggleSatMajNoRecite('${st.id}')">${mkIcon("clipboard", "sm")} <span>${r.majNoRecite ? '✓ لم يُسمّع الكبرى اليوم — يُرحّل للقادم (اضغط للإلغاء)' : 'لم يُسمّع الكبرى اليوم (بدون التأثير على الصغرى)'}</span></button>
         `)}
         ${renderTajweedTagsBar(st.id, r)}
       </div>`;
@@ -27087,7 +27183,7 @@ function renderCardBody(s, st, r, idx) {
       <span>⚠️ لم يُتمّ الجزء السابق: <b>${escapeHtml(formatPendingJuzLabel(jid))}</b></span>
       <button type="button" class="btn btn-success btn-sm" style="padding:3px 9px; font-size:11px;" onclick="openPendingJuzSabrNow('${st.id}',${jid})">🎓 سبره الآن</button>
     </div>`).join("") : "";
-  return `${_attnBannerHtml}${_pendJuzBannerHtml}<div class="es-att-shell"><div class="es-att-5">${attBtns}</div></div>${absNoticeHtml}${bonusSectionHtml}${bodyCore}`;
+  return `${_attnBannerHtml}${_pendJuzBannerHtml}<div class="es-att-shell"><div class="es-att-4">${attBtns}</div></div>${absNoticeHtml}${bonusSectionHtml}${bodyCore}`;
 }
 
 // ==================== RECORD MUTATIONS ====================
@@ -27809,6 +27905,7 @@ function setRecEval(studentId, ev, errCount = null) {
 
   if (r.attendance === "لم يُسمّع" || r.attendance === "حضر ولم يُسمّع" || String(r.attendance || "").includes("غياب")) r.attendance = "حاضر";
   ensureRecordBonuses(r);
+  r.recNoRecite = false;
   r.recEval = ev;
   // If per-page evaluations exist, adopt this button as the OVERALL grade while preserving repeated page(s) in notes!
   if (shouldUsePerPageMode(r, st, "rec", h)) {
@@ -28224,6 +28321,7 @@ function setDailyRevEval(studentId, ev, errCount = null) {
     r.attendance = "حاضر";
     ensureRecordBonuses(r);
   }
+  r.dRevNoRecite = false;
   r.dRevEval = ev;
   if (ev !== "تثبيت حفظ" && ev !== "تثبيت" && !(Number(r.dRevPages) > 0)) {
     const pg = calcDailyReviewAssignedPages(r);
@@ -28240,7 +28338,7 @@ function clearDailyRev(studentId) {
   r.dRevSurahId = ""; r.dRevFromAyah = ""; r.dRevToAyah = ""; r.dRevExtras = [];
   r.dRevIsPages = false; r.dRevPageFrom = ""; r.dRevPageTo = ""; r.dRevSardJuzIds = []; r.dRevSardLabel = "";
   r.dRevSabrJuz = ""; r.dRevAuto = false; r.manualDRev = false;
-  r.dRevFrom = ""; r.dRevTo = ""; r.dRevEval = ""; r.dRevPages = 0;
+  r.dRevFrom = ""; r.dRevTo = ""; r.dRevEval = ""; r.dRevNoRecite = false; r.dRevPages = 0;
   r.dRevErrors = 0; r.dRevAlerts = 0;
   if (st) r.points = computeRecordPoints(s, r, st);
   syncUpcomingSaturdayMajorForStudent(h, s, studentId);
@@ -28253,7 +28351,7 @@ function clearSatMaj(studentId) {
   captureUndoSnapshot(studentId);
   const h = getActiveHalaqa(), s = getCurrentSession(), st = h?.students.find(x => x.id === studentId), r = getStudentRecord(s, studentId);
   if (!h || !s || !st || !r) return;
-  r.majSkipped = true;
+  r.majSkipped = true; r.majNoRecite = false;
   r.majEval = ""; r.majErrors = 0; r.majAlerts = 0; r.majPageEvals = null; r.majOverallOverride = "";
   r.majExtras = []; r.majIsPages = false; r.majSardJuzIds = []; r.majSardLabel = "";
   clearRecordSabrFields(r);
@@ -28279,7 +28377,7 @@ function clearSatMaj(studentId) {
 function restoreSatMaj(studentId) {
   const h = getActiveHalaqa(), s = getCurrentSession(), st = h?.students.find(x => x.id === studentId), r = getStudentRecord(s, studentId);
   if (!h || !s || !st || !r) return;
-  r.majSkipped = false;
+  r.majSkipped = false; r.majNoRecite = false;
   const plan = computeSmartMajorReviewForDate(h, s.date, st, getSessionReportMonth(s));
   if (plan) applySmartMajorPlanToSatRecord(r, plan);
   openCardId = studentId;
@@ -28291,7 +28389,7 @@ function clearSatMin(studentId) {
   captureUndoSnapshot(studentId);
   const h = getActiveHalaqa(), s = getCurrentSession(), st = h?.students.find(x => x.id === studentId), r = getStudentRecord(s, studentId);
   if (!h || !s || !st || !r) return;
-  r.minSkipped = true;
+  r.minSkipped = true; r.minNoRecite = false;
   r.minEval = ""; r.minErrors = 0; r.minAlerts = 0; r.minPageEvals = null; r.minOverallOverride = "";
   r.minSurahId = ""; r.minFrom = ""; r.minTo = ""; r.minEndSurahId = ""; r.minExtras = [];
   r.minSurah = ""; r.minText = ""; r.minPages = 0; r.minIsPages = false; r.minSardJuzIds = [];
@@ -28303,6 +28401,165 @@ function clearSatMin(studentId) {
   openCardId = studentId;
   saveState(); renderSessionPreservingScroll();
   showToast("تم مسح الصغرى لليوم (فارغة بالتقرير) ✓", { undo: true });
+}
+
+// ==================== MAKIN v241: PER-SECTION INDEPENDENT "لم يُسمّع" ENGINE ====================
+function toggleRecNoRecite(studentId) {
+  captureUndoSnapshot(studentId);
+  const h = getActiveHalaqa(), s = getCurrentSession();
+  const st = h?.students?.find(x => x.id === studentId);
+  if (!h || !s || !st) return;
+  const r = getStudentRecord(s, studentId);
+  if (r.recNoRecite) {
+    r.recNoRecite = false;
+    if (st.track === "rashidi" && !r.recEval) { r.hwRashidiFrom = ""; r.hwRashidiTo = ""; }
+    else if (s.type === "daily" && !r.recEval && !r.manualHw) {
+      r.hwSurahId = ""; r.hwEndSurahId = ""; r.hwFrom = ""; r.hwTo = ""; r.hwExtras = []; r.hwSabrJuz = ""; r.hwSardJuz = "";
+    }
+    if (!r.recEval && !r.dRevEval && !r.dRevNoRecite && r.attendance === "حاضر") {
+      r.attendance = "لم يُسمّع";
+      r.ptsAdab = undefined; r.ptsParticip = undefined; r.ptsEarly = undefined; r.ptsForgotSheet = false;
+    }
+    r.points = computeRecordPoints(s, r, st);
+    saveState(); renderSessionPreservingScroll();
+    showToast(`تم إلغاء «لم يُسمّع الحفظ» (${st.name}) ↩️`, { undo: true });
+    return;
+  }
+  r.recNoRecite = true;
+  r.recEval = ""; r.recErrors = 0; r.recAlerts = 0; r.recPageEvals = null; r.recOverallOverride = "";
+  if (r.attendance === "لم يُسمّع" || r.attendance === "حضر ولم يُسمّع" || String(r.attendance || "").includes("غياب")) {
+    r.attendance = "حاضر";
+  }
+  ensureRecordBonuses(r);
+  mirrorDailyRecToHomework(st, r);
+  if (s.type === "daily" && typeof syncDailyManualHwToNextDaily === "function") {
+    syncDailyManualHwToNextDaily(h, s, st, r);
+  }
+  r.points = computeRecordPoints(s, r, st);
+  removeStudentFromQueue(s, studentId);
+  openCardId = studentId;
+  saveState(); renderSessionPreservingScroll();
+  const revPreserved = Boolean(r.dRevEval && r.dRevEval !== "بانتظار التقييم");
+  showToast(`📋 ${st.name}: لم يُسمّع الحفظ اليوم${revPreserved ? ' (المراجعة محفوظة ✓)' : ' — يُرحّل واجب الحفظ للقادم'}`, { undo: true });
+}
+
+function toggleDailyRevNoRecite(studentId) {
+  captureUndoSnapshot(studentId);
+  const h = getActiveHalaqa(), s = getCurrentSession();
+  const st = h?.students?.find(x => x.id === studentId);
+  if (!h || !s || !st) return;
+  const r = getStudentRecord(s, studentId);
+  if (r.dRevNoRecite) {
+    r.dRevNoRecite = false;
+    if (!r.recEval && !r.recNoRecite && !r.dRevEval && r.attendance === "حاضر") {
+      r.attendance = "لم يُسمّع";
+      r.ptsAdab = undefined; r.ptsParticip = undefined; r.ptsEarly = undefined; r.ptsForgotSheet = false;
+    }
+    r.points = computeRecordPoints(s, r, st);
+    syncUpcomingSaturdayMajorForStudent(h, s, studentId);
+    openCardId = studentId;
+    saveState(); renderSessionPreservingScroll();
+    showToast(`تم إلغاء «لم يُسمّع المراجعة» (${st.name}) ↩️`, { undo: true });
+    return;
+  }
+  r.dRevNoRecite = true;
+  r.dRevEval = ""; r.dRevErrors = 0; r.dRevAlerts = 0;
+  if (r.attendance === "لم يُسمّع" || r.attendance === "حضر ولم يُسمّع" || String(r.attendance || "").includes("غياب")) {
+    r.attendance = "حاضر";
+  }
+  ensureRecordBonuses(r);
+  r.points = computeRecordPoints(s, r, st);
+  syncUpcomingSaturdayMajorForStudent(h, s, studentId);
+  openCardId = studentId;
+  saveState(); renderSessionPreservingScroll();
+  showToast(`📋 ${st.name}: لم يُسمّع المراجعة اليوم — يُرحّل مقرر المراجعة للقادم`, { undo: true });
+}
+
+function toggleSatMinNoRecite(studentId) {
+  captureUndoSnapshot(studentId);
+  const h = getActiveHalaqa(), s = getCurrentSession();
+  const st = h?.students?.find(x => x.id === studentId);
+  if (!h || !s || !st) return;
+  const r = getStudentRecord(s, studentId);
+  if (r.minNoRecite) {
+    r.minNoRecite = false;
+    if (!r.minEval && !r.majEval && !r.majNoRecite && r.attendance === "حاضر") {
+      r.attendance = "لم يُسمّع";
+      r.ptsAdab = undefined; r.ptsParticip = undefined; r.ptsEarly = undefined; r.ptsForgotSheet = false;
+    }
+    r.points = computeRecordPoints(s, r, st);
+    syncSatAutoHwToNextDaily(h, s, st, r);
+    openCardId = studentId;
+    saveState(); renderSessionPreservingScroll();
+    showToast(`تم إلغاء «لم يُسمّع الصغرى» (${st.name}) ↩️`, { undo: true });
+    return;
+  }
+  r.minNoRecite = true; r.minSkipped = false;
+  r.minEval = ""; r.minErrors = 0; r.minAlerts = 0; r.minPageEvals = null; r.minOverallOverride = "";
+  if (r.attendance === "لم يُسمّع" || r.attendance === "حضر ولم يُسمّع" || String(r.attendance || "").includes("غياب")) {
+    r.attendance = "حاضر";
+  }
+  ensureRecordBonuses(r);
+  r.points = computeRecordPoints(s, r, st);
+  syncSatAutoHwToNextDaily(h, s, st, r);
+  const isComplete = isStudentFullyDone(s, st, r);
+  if (isComplete) removeStudentFromQueue(s, studentId);
+  saveState();
+  if (isComplete) {
+    advanceAfterEval(studentId, "لم يُسمّع");
+    showToast(`📋 ${st.name}: لم يُسمّع الصغرى (أُتمّت الجلسة ✓)`, { undo: true });
+  } else {
+    openCardId = studentId;
+    if (!r.majSkipped && !r.majEval && !r.majNoRecite) _evalSatTab = "maj";
+    renderSessionPreservingScroll();
+    showToast(`📋 ${st.name}: لم يُسمّع الصغرى — انتقلت للكبرى`, { undo: true });
+  }
+}
+
+function toggleSatMajNoRecite(studentId) {
+  captureUndoSnapshot(studentId);
+  const h = getActiveHalaqa(), s = getCurrentSession();
+  const st = h?.students?.find(x => x.id === studentId);
+  if (!h || !s || !st) return;
+  const r = getStudentRecord(s, studentId);
+  if (r.majNoRecite) {
+    r.majNoRecite = false;
+    if (!r.manualNextMaj) {
+      r.nextMajStartPage = ""; r.nextMajEndPage = ""; r.nextMajTitle = ""; r.nextMajFrom = ""; r.nextMajTo = "";
+      r.nextMajSabrJuz = ""; r.nextMajIsPages = false; r.nextMajSardJuzIds = []; r.nextMajSardLabel = "";
+      r.nextMajStartSurahId = ""; r.nextMajEndSurahId = "";
+    }
+    if (!r.minEval && !r.minNoRecite && !r.majEval && r.attendance === "حاضر") {
+      r.attendance = "لم يُسمّع";
+      r.ptsAdab = undefined; r.ptsParticip = undefined; r.ptsEarly = undefined; r.ptsForgotSheet = false;
+    }
+    r.points = computeRecordPoints(s, r, st);
+    syncUpcomingSaturdayMajorForStudent(h, s, studentId);
+    openCardId = studentId;
+    saveState(); renderSessionPreservingScroll();
+    showToast(`تم إلغاء «لم يُسمّع الكبرى» (${st.name}) ↩️`, { undo: true });
+    return;
+  }
+  r.majNoRecite = true; r.majSkipped = false;
+  r.majEval = ""; r.majErrors = 0; r.majAlerts = 0; r.majPageEvals = null; r.majOverallOverride = "";
+  if (r.attendance === "لم يُسمّع" || r.attendance === "حضر ولم يُسمّع" || String(r.attendance || "").includes("غياب")) {
+    r.attendance = "حاضر";
+  }
+  ensureRecordBonuses(r);
+  applyNextMajorReview(st, r, false);
+  r.points = computeRecordPoints(s, r, st);
+  const isComplete = isStudentFullyDone(s, st, r);
+  if (isComplete) removeStudentFromQueue(s, studentId);
+  saveState();
+  if (isComplete) {
+    advanceAfterEval(studentId, "لم يُسمّع");
+    showToast(`📋 ${st.name}: لم يُسمّع الكبرى (يُرحّل مقررها للقادم ✓)`, { undo: true });
+  } else {
+    openCardId = studentId;
+    if (!r.minSkipped && !r.minEval && !r.minNoRecite) _evalSatTab = "min";
+    renderSessionPreservingScroll();
+    showToast(`📋 ${st.name}: لم يُسمّع الكبرى — بقي الصغرى`, { undo: true });
+  }
 }
 
 function resetDailyNextMajToAuto(studentId) {
@@ -28467,7 +28724,7 @@ function setSatMinEval(studentId, ev, errCount = null) {
   if (errCount === null && r.minEval === ev) {
     r.minEval = "";
     r.minErrors = 0; r.minAlerts = 0;
-    if (!r.majEval) {
+    if (!r.majEval && !r.majNoRecite) {
       if (r.attendance === "حاضر") r.attendance = "لم يُسمّع";
       r.ptsAdab = undefined; r.ptsParticip = undefined; r.ptsEarly = undefined; r.ptsForgotSheet = false;
       r.notes = "";
@@ -28495,6 +28752,7 @@ function setSatMinEval(studentId, ev, errCount = null) {
     }
     if (Array.isArray(r.minPageEvals) && r.minPageEvals.length >= 2) { applyPerPageAutoEval(studentId, "min", ev, true); return; }
   }
+  r.minNoRecite = false; r.minSkipped = false;
   r.minEval = ev;
   if (!(Number(r.minPages) > 0)) r.minPages = calcRecordMinPages(r);
   r.points = computeRecordPoints(s, r, st);
@@ -28528,7 +28786,7 @@ function setSatMajEval(studentId, ev, errCount = null) {
     r.majEval = "";
     r.majErrors = 0; r.majAlerts = 0;
     r.nextMajStartPage = ""; r.nextMajEndPage = ""; r.nextMajTitle = ""; r.nextMajFrom = ""; r.nextMajTo = ""; r.nextMajSabrJuz = ""; r.nextMajIsPages = false; r.nextMajSardJuzIds = []; r.nextMajSardLabel = ""; r.manualNextMaj = false; r.nextMajStartSurahId = ""; r.nextMajEndSurahId = "";
-    if (!r.minEval) {
+    if (!r.minEval && !r.minNoRecite) {
       if (r.attendance === "حاضر") r.attendance = "لم يُسمّع";
       r.ptsAdab = undefined; r.ptsParticip = undefined; r.ptsEarly = undefined; r.ptsForgotSheet = false;
       r.notes = "";
@@ -28547,6 +28805,7 @@ function setSatMajEval(studentId, ev, errCount = null) {
   if (r.attendance === "لم يُسمّع" || r.attendance === "حضر ولم يُسمّع" || String(r.attendance || "").includes("غياب")) r.attendance = "حاضر";
   ensureRecordBonuses(r);
   if (Array.isArray(r.majPageEvals) && r.majPageEvals.length >= 2) { applyPerPageAutoEval(studentId, "maj", ev, true); return; }
+  r.majNoRecite = false; r.majSkipped = false;
   r.majEval = ev;
   if (r.sabrJuz) r.sabrAtSheikh = false;
   if (r.sabrJuz && r.sabrScore !== "" && r.sabrScore !== undefined && r.sabrScore !== null && evalFromSabrScore(r.sabrScore) !== ev) {
@@ -29514,7 +29773,7 @@ function computeUpcomingDailyHomeworkCols(h, s, st, r, nextCtx, isHtml = true) {
         const pr = ps.records?.[st.id];
         if (!pr) continue;
         const isAbs = Boolean(pr.attendance && String(pr.attendance || "").includes("غياب"));
-        const isNoRec = isPresentNoRecite(pr.attendance);
+        const isNoRec = isPresentNoRecite(pr.attendance) || Boolean(pr.recNoRecite);
         const hasEv = Boolean(pr.recEval && String(pr.recEval).trim());
         if (!isAbs && !isNoRec && !hasEv) continue;
         if (isAbs || isNoRec || pr.recEval === "إعادة") {
@@ -29543,7 +29802,7 @@ function computeUpcomingDailyHomeworkCols(h, s, st, r, nextCtx, isHtml = true) {
       const pds = (h.sessions || []).filter(x => x && x.type === "daily" && !x.noClass && x.date && x.date < s.date).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
       for (const ds of pds) {
         const dr = ds.records?.[st.id];
-        if (dr && (dr.recEval || String(dr.attendance || "").includes("غياب") || isPresentNoRecite(dr.attendance))) return dr;
+        if (dr && (dr.recEval || dr.recNoRecite || String(dr.attendance || "").includes("غياب") || isPresentNoRecite(dr.attendance))) return dr;
       }
       return null;
     })();
@@ -29591,7 +29850,7 @@ function computeUpcomingDailyHomeworkCols(h, s, st, r, nextCtx, isHtml = true) {
     const pr = ps.records?.[st.id];
     if (!pr) continue;
     const isAbs = Boolean(pr.attendance && String(pr.attendance || "").includes("غياب"));
-    const isNoRec = isPresentNoRecite(pr.attendance);
+    const isNoRec = isPresentNoRecite(pr.attendance) || Boolean(pr.recNoRecite);
     const hasPassedSabr = Boolean(!isAbs && getHighestPassedOfficialSabrJuzInRecord(pr, st, h));
     const hasEv = Boolean((pr.recEval && String(pr.recEval).trim()) || hasPassedSabr);
     if (!hasEv && !isAbs && !isNoRec) continue;
@@ -29922,6 +30181,7 @@ function getDailyReportPointsDisplay(s, r, st, isAbs, isNoRec) {
     (r?.minEval && String(r.minEval).trim()) ||
     (r?.majEval && String(r.majEval).trim()) ||
     (r?.dRevEval && String(r.dRevEval).trim()) ||
+    r?.recNoRecite || r?.dRevNoRecite || r?.minNoRecite || r?.majNoRecite ||
     (r?.attendance && r.attendance !== "لم يُسمّع" && r.attendance !== "حاضر")
   );
   if (!evaluated) return { html: "", xl: null };
@@ -30129,7 +30389,7 @@ function renderDailyReport() {
         const compactDRevFrom = r.dRevIsPages ? String(r.dRevFrom || "").replace(/^إعادة\s+/, "").trim() : String(r.dRevFrom || "").replace(/^إعادة\s+/, "").replace(/\s*ص\s*\d+/g, "").trim();
         const compactDRevTo = String(r.dRevTo || "").replace(/^\(|\)$/g, "").trim();
         const hasIndepRev = !isRashidiRow && !isAbs && !isNoRec && hasIndependentDailyReview(r);
-        const hasGradedDRevRep = Boolean(hasIndepRev && r.dRevEval && String(r.dRevEval).trim() && r.dRevEval !== "بانتظار التقييم");
+        const hasGradedDRevRep = Boolean(hasIndepRev && ((r.dRevEval && String(r.dRevEval).trim() && r.dRevEval !== "بانتظار التقييم") || r.dRevNoRecite));
         const dRevCols = !hasGradedDRevRep
           ? { from: "", to: "", lines: 1 }
           : (r.dRevIsPages
@@ -30171,9 +30431,9 @@ function renderDailyReport() {
         }
 
         const absRepTxt = r.attendance === "غياب مبرر" ? `${_gtRep.absent} (م)` : _gtRep.absent;
-        const evalRaw = isAbs ? absRepTxt : ((isNoRec || !r.recEval) ? "لم يُسمّع" : ((r.recEval || "") + (_recSabrObj ? scTag : "") + (!isRashidiRow && r.rabt ? " ✓" : "")));
+        const evalRaw = isAbs ? absRepTxt : ((isNoRec || r.recNoRecite || !r.recEval) ? "لم يُسمّع" : ((r.recEval || "") + (_recSabrObj ? scTag : "") + (!isRashidiRow && r.rabt ? " ✓" : "")));
         const evalSt = getEvalCellStyle(evalRaw, isAbs);
-        const cleanDRevEval = hasIndepRev ? (r.dRevEval === "بانتظار التقييم" ? "" : (r.dRevEval || "")) : "";
+        const cleanDRevEval = hasIndepRev ? (r.dRevNoRecite ? "لم يُسمّع" : (r.dRevEval === "بانتظار التقييم" ? "" : (r.dRevEval || ""))) : "";
         const revSt = getEvalCellStyle(cleanDRevEval, false);
 
         const sabrNoteInfo = (!isRashidiRow && !isAbs && !isNoRec && !isPendingSabrOnly)
@@ -30354,10 +30614,10 @@ function renderDailyReport() {
         if (hwL > maxSatHwLen) maxSatHwLen = hwL;
 
         const absSatTxt = r.attendance === "غياب مبرر" ? `${_gtRep.absent} (م)` : _gtRep.absent;
-        const minRaw = isAbs ? absSatTxt : ((r.minSkipped || isNoRec) ? "لم يُسمّع" : ((isRashidiRow ? (r.recEval || "") : (r.minEval || "")) || "لم يُسمّع"));
+        const minRaw = isAbs ? absSatTxt : ((r.minSkipped || r.minNoRecite || isNoRec) ? "لم يُسمّع" : ((isRashidiRow ? (r.recNoRecite ? "لم يُسمّع" : (r.recEval || "")) : (r.minEval || "")) || "لم يُسمّع"));
         const minSt = getEvalCellStyle(minRaw, isAbs);
         const isSatSabrPending = Boolean(r.sabrJuz && !r.majEval && !isAbs);
-        const majRaw = isRashidiRow ? "" : (isAbs ? absSatTxt : ((r.majSkipped || isNoRec || isSatSabrPending) ? "لم يُسمّع" : (r.sabrJuz ? (r.sabrAtSheikh ? "سبر عند الشيخ" : getCompactSabrCellText(r.sabrJuz, scTag, r.majEval === "إعادة")) : (r.majEval || "لم يُسمّع"))));
+        const majRaw = isRashidiRow ? "" : (isAbs ? absSatTxt : ((r.majSkipped || r.majNoRecite || isNoRec || isSatSabrPending) ? "لم يُسمّع" : (r.sabrJuz ? (r.sabrAtSheikh ? "سبر عند الشيخ" : getCompactSabrCellText(r.sabrJuz, scTag, r.majEval === "إعادة")) : (r.majEval || "لم يُسمّع"))));
         const majSt = getEvalCellStyle(majRaw, !isRashidiRow && isAbs);
         const satRecNote = (!isRashidiRow && !isAbs && !isNoRec) ? buildSatExtraRecNoteBadge(r, true) : { hasBadge: false, html: "", plain: "" };
         const satExtraSardNote = (!isRashidiRow && !isAbs && !isNoRec) ? buildExtraSardNoteBadge(r, true) : { hasBadge: false, html: "", plain: "" };
@@ -34467,7 +34727,7 @@ function renderIndivReportPaper() {
   periodSessions.forEach(s => {
     const r = s.records?.[st.id];
     if (!r) return;
-    if (r.attendance === "لم يُسمّع" && !r.recEval && !r.minEval && !r.majEval) return;
+    if (r.attendance === "لم يُسمّع" && !r.recEval && !r.recNoRecite && !r.dRevEval && !r.dRevNoRecite && !r.minEval && !r.minNoRecite && !r.majEval && !r.majNoRecite) return;
     rowNo++;
     const isAbs = String(r.attendance || "").includes("غياب");
     const typeTxt = s.type === "saturday" ? "مراجعة" : "تسميع";
@@ -34487,7 +34747,7 @@ function renderIndivReportPaper() {
     } else if (s.type === "daily") {
       const scTag = (r.sabrScore !== "" && r.sabrScore !== undefined && r.sabrScore !== null && !isNaN(Number(r.sabrScore))) ? ` (${Math.round(Number(r.sabrScore))}%)` : "";
       portionTxt = (r.recIsSabr && r.sabrJuz) ? `سبر ${r.sabrJuz}` : (formatSegmentsInline(getSegments(r, "rec")) || "—");
-      const evRaw = (r.recEval || "") + (r.recIsSabr ? scTag : "");
+      const evRaw = r.recNoRecite ? "لم يُسمّع" : ((r.recEval || "") + (r.recIsSabr ? scTag : ""));
       const evSt = getEvalCellStyle(evRaw, false);
       evalHtml = `<td class="${evSt.cls}">${escapeHtml(evSt.text || "—")}</td>`;
     } else {
@@ -34498,9 +34758,9 @@ function renderIndivReportPaper() {
       if (majTxt && majTxt !== "—") parts.push(`كبرى: ${majTxt}`);
       portionTxt = parts.join(" | ") || "—";
       const evParts = [];
-      if (r.minEval) evParts.push(`ص: ${r.minEval}`);
-      if (r.majEval) evParts.push(`ك: ${r.majEval}`);
-      const mainEvSt = getEvalCellStyle(r.majEval || r.minEval || "", false);
+      if (r.minEval || r.minNoRecite) evParts.push(`ص: ${r.minNoRecite ? 'لم يُسمّع' : r.minEval}`);
+      if (r.majEval || r.majNoRecite) evParts.push(`ك: ${r.majNoRecite ? 'لم يُسمّع' : r.majEval}`);
+      const mainEvSt = getEvalCellStyle(r.majEval || r.minEval || ((r.minNoRecite || r.majNoRecite) ? "لم يُسمّع" : ""), false);
       evalHtml = `<td class="${mainEvSt.cls}">${escapeHtml(evParts.join(" • ") || "—")}</td>`;
     }
 
@@ -34729,27 +34989,41 @@ function populateCertJuzOptions(selectedJuzName = "") {
 }
 
 function setCertMode(mode) {
-  _certMode = (mode === "hifz" || mode === "adab") ? mode : "excel";
+  _certMode = (mode === "hifz" || mode === "adab" || mode === "khatm") ? mode : "excel";
   document.getElementById("certModeHifzBtn")?.classList.toggle("on-hifz", _certMode === "hifz");
+  document.getElementById("certModeKhatmBtn")?.classList.toggle("on-khatm", _certMode === "khatm");
   document.getElementById("certModeExcelBtn")?.classList.toggle("on-excel", _certMode === "excel");
   document.getElementById("certModeAdabBtn")?.classList.toggle("on-adab", _certMode === "adab");
 
   const hifzRow = document.getElementById("certHifzFieldsRow");
+  const khatmRow = document.getElementById("certKhatmFieldsRow");
   const presetWrap = document.getElementById("certPresetWrap");
   const titleWrap = document.getElementById("certTitleWrap");
   const heading = document.getElementById("certModalHeading");
   if (hifzRow) hifzRow.style.display = _certMode === "hifz" ? "grid" : "none";
+  if (khatmRow) khatmRow.style.display = _certMode === "khatm" ? "block" : "none";
   if (presetWrap) presetWrap.style.display = _certMode === "excel" ? "block" : "none";
   if (titleWrap) titleWrap.style.gridColumn = _certMode === "excel" ? "" : "1 / -1";
 
   if (heading) {
-    heading.textContent = _certMode === "hifz"
-      ? "🎓 إصدار شهادة حفظ وإتقان"
-      : (_certMode === "adab" ? "🌿 إصدار شهادة حسن أدب والتزام" : "🏆 إصدار شهادة تميّز وتفوّق");
+    heading.textContent = _certMode === "khatm"
+      ? "👑 إصدار شهادة ختم القرآن الكريم"
+      : (_certMode === "hifz"
+        ? "🎓 إصدار شهادة حفظ وإتقان"
+        : (_certMode === "adab" ? "🌿 إصدار شهادة حسن أدب والتزام" : "🏆 إصدار شهادة تميّز وتفوّق"));
   }
 
   const sel = document.getElementById("certPresetSelect");
-  if (_certMode === "hifz") {
+  if (_certMode === "khatm") {
+    const h = getActiveHalaqa(), bm = getBrandMeta(h), gt = getGenderTerms(h);
+    const shLbl = document.getElementById("certKhatmSheikhLbl");
+    if (shLbl) shLbl.textContent = `على يد ${gt.teacher}`;
+    const shInp = document.getElementById("certKhatmSheikhInput");
+    if (shInp && !shInp.value.trim()) shInp.value = bm.sheikh || "";
+    const rwInp = document.getElementById("certKhatmRiwayaInput");
+    if (rwInp && !rwInp.value.trim()) rwInp.value = "برواية حفص عن عاصم";
+    onCertKhatmMetaChange(true);
+  } else if (_certMode === "hifz") {
     if (sel) sel.value = "hifz_sabr";
     onCertHifzMetaChange();
   } else if (_certMode === "adab") {
@@ -34761,6 +35035,32 @@ function setCertMode(mode) {
     }
     applyCertPreset();
   }
+}
+
+function onCertKhatmScoreTyped(val) {
+  const str = String(val ?? "").trim();
+  if (str !== "") {
+    const ev = evalFromSabrScore(str);
+    const evSel = document.getElementById("certKhatmEvalSelect");
+    if (evSel && ev && ev !== "إعادة") evSel.value = ev;
+  }
+  renderCertificatePaper();
+}
+
+function onCertKhatmMetaChange(applySaved = true) {
+  const h = getActiveHalaqa();
+  const rw = (document.getElementById("certKhatmRiwayaInput")?.value || "").trim() || "برواية حفص عن عاصم";
+  const defaultTxt = `حفظ القرآن الكريم كاملاً عن ظهر قلب، ${rw}، إتقاناً وتلاوةً وأداءً`;
+  const titleEl = document.getElementById("certTitleInput");
+  if (titleEl && (applySaved || !titleEl.value.trim())) titleEl.value = "شهادة خَتم القرآن الكريم";
+  const savedTxt = (applySaved && h?.customCertReasons && typeof h.customCertReasons === "object")
+    ? String(h.customCertReasons.khatm || "").trim() : "";
+  const reasonEl = document.getElementById("certReasonInput");
+  if (reasonEl) reasonEl.value = savedTxt || defaultTxt;
+  const rb = document.getElementById("certResetReasonBtn");
+  if (rb) rb.style.display = savedTxt ? "inline-flex" : "none";
+  renderCertPhraseChips();
+  renderCertificatePaper();
 }
 
 function openSabrHifzCertificate(studentId, juzName = "", scoreVal = "", evalGrade = "", hijriDate = "") {
@@ -34837,7 +35137,8 @@ function onCertStudentSelectChange(newStId) {
     document.getElementById("certScoreInput").value = sabrHist[0].score ?? "";
     document.getElementById("certEvalSelect").value = sabrHist[0].evalGrade || "ممتاز";
   }
-  if (_certMode === "hifz") onCertHifzMetaChange();
+  if (_certMode === "khatm") onCertKhatmMetaChange(true);
+  else if (_certMode === "hifz") onCertHifzMetaChange();
   else applyCertPreset();
 }
 
@@ -34848,7 +35149,12 @@ function renderCertPhraseChips() {
   const jObj = getJuzByName(jName);
   const jShort = jObj ? (jObj.id >= 26 ? `جزء ${jObj.shortName}` : `الجزء ${jObj.shortName}`) : jName;
 
-  const phrases = _certMode === "hifz" ? [
+  const _rw = (document.getElementById("certKhatmRiwayaInput")?.value || "").trim() || "برواية حفص عن عاصم";
+  const phrases = _certMode === "khatm" ? [
+    `حفظ القرآن الكريم كاملاً عن ظهر قلب، ${_rw}، إتقاناً وتلاوةً وأداءً`,
+    `ختم كتاب الله العزيز حفظاً وإتقاناً عن ظهر قلب، ${_rw}`,
+    `حفظ القرآن الكريم كاملاً عن ظهر قلب، ${_rw}، بأداءٍ متقنٍ وهمّةٍ عالية`
+  ] : _certMode === "hifz" ? [
     jShort,
     jName,
     `${jShort} كاملاً عن ظهر قلب`
@@ -34966,7 +35272,7 @@ function onCertReasonInput(val) {
   const h = getActiveHalaqa();
   if (h && _certMode !== "hifz") {
     const preset = document.getElementById("certPresetSelect")?.value || "excellence";
-    const key = _certMode === "adab" ? "adab" : String(preset);
+    const key = _certMode === "khatm" ? "khatm" : (_certMode === "adab" ? "adab" : String(preset));
     if (!h.customCertReasons || typeof h.customCertReasons !== "object") h.customCertReasons = {};
     const txt = String(val || "").trim();
     if (txt) h.customCertReasons[key] = txt;
@@ -34982,11 +35288,12 @@ function resetSavedCertReason() {
   const h = getActiveHalaqa();
   if (h && h.customCertReasons) {
     const preset = document.getElementById("certPresetSelect")?.value || "excellence";
-    const key = _certMode === "adab" ? "adab" : String(preset);
+    const key = _certMode === "khatm" ? "khatm" : (_certMode === "adab" ? "adab" : String(preset));
     delete h.customCertReasons[key];
     saveState();
   }
-  applyCertPreset();
+  if (_certMode === "khatm") onCertKhatmMetaChange(false);
+  else applyCertPreset();
   showToast("تمت استعادة نص الشهادة الافتراضي ↺");
 }
 
@@ -35004,9 +35311,32 @@ function fitCertPreviewToModal() {
 }
 
 function buildSorouhCertBgSvg(mode) {
-  // 100% Faithful Official Sorouh Makeen Certificate Vector Artwork (ZERO extra ornaments!)
+  // Official Sorouh Makeen Certificate Vector Artwork (+ Royal Khatm Double Gold Frame when mode === "khatm")
   const navy = "#183c66";
   const gold = "#c7a46a";
+  if (mode === "khatm") {
+    return `<svg class="smo-bg-svg" viewBox="0 0 1000 707" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <rect x="0" y="0" width="1000" height="707" fill="#ffffff"/>
+      <!-- Royal Double Matte-Gold & Navy Framing -->
+      <rect x="16" y="16" width="968" height="675" fill="none" stroke="${navy}" stroke-width="3.5"/>
+      <rect x="26" y="26" width="948" height="655" fill="none" stroke="${gold}" stroke-width="2.2"/>
+      <!-- Official Top-Left Deep Navy Diagonal Corner with Crisp White Interior Notch -->
+      <polygon points="0,0 286,0 0,288" fill="${navy}"/>
+      <rect x="48" y="46" width="318" height="308" fill="#ffffff"/>
+      <!-- Official Warm Matte Gold L-Accent Framing Top-Left Interior -->
+      <polygon points="48,46 342,46 326,59 61,59 61,322 48,338" fill="${gold}"/>
+      <!-- Subtle Matte-Gold Corner Accents (Top-Right & Bottom-Left) -->
+      <polyline points="948,44 962,44 962,58" fill="none" stroke="${navy}" stroke-width="3"/>
+      <polyline points="38,649 38,663 52,663" fill="none" stroke="${navy}" stroke-width="3"/>
+      <polygon points="500,152 507,159 500,166 493,159" fill="${gold}"/>
+      <line x1="340" y1="159" x2="484" y2="159" stroke="${gold}" stroke-width="1.6" opacity="0.8"/>
+      <line x1="516" y1="159" x2="660" y2="159" stroke="${gold}" stroke-width="1.6" opacity="0.8"/>
+      <!-- Official Bottom-Right Sorouh Interlocking Navy & Gold Arches -->
+      <path d="M 744 707 Q 814 636 884 707" fill="none" stroke="${navy}" stroke-width="13" stroke-linecap="round"/>
+      <path d="M 810 707 Q 890 626 970 707" fill="none" stroke="${gold}" stroke-width="11" stroke-linecap="round"/>
+      <path d="M 880 707 Q 942 646 1004 707" fill="none" stroke="${navy}" stroke-width="13" stroke-linecap="round"/>
+    </svg>`;
+  }
   return `<svg class="smo-bg-svg" viewBox="0 0 1000 707" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
     <rect x="0" y="0" width="1000" height="707" fill="#ffffff"/>
     <!-- Official Top-Left Deep Navy Diagonal Corner with Crisp White Interior Notch -->
@@ -35026,9 +35356,10 @@ function renderCertificatePaper() {
   const st = h?.students.find(x => x.id === _certStudentId);
   if (!st) return;
 
+  const isKhatm = _certMode === "khatm";
   const isHifz = _certMode === "hifz";
   const isAdab = _certMode === "adab";
-  const defaultTitle = isHifz ? "شهادة حِفظ" : (isAdab ? "شهادة حُسن أدب" : "شهادة تَميُّز");
+  const defaultTitle = isKhatm ? "شهادة خَتم القرآن الكريم" : (isHifz ? "شهادة حِفظ" : (isAdab ? "شهادة حُسن أدب" : "شهادة تَميُّز"));
   const title = document.getElementById("certTitleInput").value.trim() || defaultTitle;
   const reason = document.getElementById("certReasonInput").value.trim();
   const serialVal = (document.getElementById("certSerialInput")?.value || "").trim();
@@ -35037,11 +35368,15 @@ function renderCertificatePaper() {
 
   const _gtC = getGenderTerms(h);
   const isFem = h?.gender === "female";
-  const duaaText = isHifz
-    ? (isFem ? "سائلين الله تعالى أن يبارك فيها ويتقبّل منها، وأن يعينها على إتمام حفظ كتابه<br>وتدبّره والعمل بأحكامه، إنه سميع مجيب، والحمد لله رب العالمين" : "سائلين الله تعالى أن يبارك فيه ويتقبّل منه، وأن يعينه على إتمام حفظ كتابه<br>وتدبّره والعمل بأحكامه، إنه سميع مجيب، والحمد لله رب العالمين")
-    : (isAdab
-      ? (isFem ? "سائلين الله تعالى أن يبارك في أخلاقها وسمتها، وأن يثبّتها على طاعته ويزيدها أدباً وعلماً،<br>وينفع بها أهلها ومجتمعها، إنه سميع مجيب، والحمد لله رب العالمين" : "سائلين الله تعالى أن يبارك في أخلاقه وسمته، وأن يثبّته على طاعته ويزيده أدباً وعلماً،<br>وينفع به أهله ومجتمعه، إنه سميع مجيب، والحمد لله رب العالمين")
-      : (isFem ? "سائلين الله تعالى أن يبارك في همّتها واجتهادها، وأن يديم عليها التوفيق والتميّز،<br>ويجعل القرآن العظيم ربيع قلبها، إنه سميع مجيب، والحمد لله رب العالمين" : "سائلين الله تعالى أن يبارك في همّته واجتهاده، وأن يديم عليه التوفيق والتميّز،<br>ويجعل القرآن العظيم ربيع قلبه، إنه سميع مجيب، والحمد لله رب العالمين"));
+  const duaaText = isKhatm
+    ? (isFem
+      ? "سائلين الله تعالى أن يبارك فيها ويتقبّل منها، وأن يُلبس والديها تاج الوقار يوم القيامة،<br>ويجعل القرآن العظيم شفيعاً لها ونوراً لقلبها وعملاً في حياتها، والحمد لله رب العالمين"
+      : "سائلين الله تعالى أن يبارك فيه ويتقبّل منه، وأن يُلبس والديه تاج الوقار يوم القيامة،<br>ويجعل القرآن العظيم شفيعاً له ونوراً لقلبه وعملاً في حياته، والحمد لله رب العالمين")
+    : (isHifz
+      ? (isFem ? "سائلين الله تعالى أن يبارك فيها ويتقبّل منها، وأن يعينها على إتمام حفظ كتابه<br>وتدبّره والعمل بأحكامه، إنه سميع مجيب، والحمد لله رب العالمين" : "سائلين الله تعالى أن يبارك فيه ويتقبّل منه، وأن يعينه على إتمام حفظ كتابه<br>وتدبّره والعمل بأحكامه، إنه سميع مجيب، والحمد لله رب العالمين")
+      : (isAdab
+        ? (isFem ? "سائلين الله تعالى أن يبارك في أخلاقها وسمتها، وأن يثبّتها على طاعته ويزيدها أدباً وعلماً،<br>وينفع بها أهلها ومجتمعها، إنه سميع مجيب، والحمد لله رب العالمين" : "سائلين الله تعالى أن يبارك في أخلاقه وسمته، وأن يثبّته على طاعته ويزيده أدباً وعلماً،<br>وينفع به أهله ومجتمعه، إنه سميع مجيب، والحمد لله رب العالمين")
+        : (isFem ? "سائلين الله تعالى أن يبارك في همّتها واجتهادها، وأن يديم عليها التوفيق والتميّز،<br>ويجعل القرآن العظيم ربيع قلبها، إنه سميع مجيب، والحمد لله رب العالمين" : "سائلين الله تعالى أن يبارك في همّته واجتهاده، وأن يديم عليه التوفيق والتميّز،<br>ويجعل القرآن العظيم ربيع قلبه، إنه سميع مجيب، والحمد لله رب العالمين")));
 
   const mkLine = (lbl, val, extraCls = "") => `
       <div class="smo-line">
@@ -35050,7 +35385,25 @@ function renderCertificatePaper() {
       </div>`;
 
   let bodyLinesHtml = "";
-  if (isHifz) {
+  let footerSheikhName = bm.sheikh;
+  if (isKhatm) {
+    const kSheikh = (document.getElementById("certKhatmSheikhInput")?.value || "").trim() || bm.sheikh;
+    const kRiwaya = (document.getElementById("certKhatmRiwayaInput")?.value || "").trim() || "برواية حفص عن عاصم";
+    const kScRaw = (document.getElementById("certKhatmScoreInput")?.value || "").trim();
+    const kEvVal = document.getElementById("certKhatmEvalSelect")?.value || "ممتاز";
+    const kGradeDisp = kEvVal + (kScRaw !== "" && !isNaN(Number(kScRaw)) ? ` (${Math.round(Number(kScRaw))}%)` : "");
+    const kBodyTxt = reason || `حفظ القرآن الكريم كاملاً عن ظهر قلب، ${kRiwaya}، إتقاناً وتلاوةً وأداءً`;
+    footerSheikhName = kSheikh;
+
+    bodyLinesHtml =
+      mkLine(`تشهد إدارة ${escapeHtml(bm.org)}، صرح:`, `${branchClean} — حلقة ${bm.name}`) +
+      mkLine(`أنّ ${_gtC.student}:`, st.name, "is-name") +
+      mkLine(`قد ${_gtC.heShe} بحمد الله وتوفيقه:`, kBodyTxt, "is-reason") +
+      `<div class="smo-line-pair">
+        <div class="smo-line"><span class="smo-line-lbl">وذلك على يد ${_gtC.teacher}:</span><span class="smo-line-val"><span class="smo-val-txt">${escapeHtml(kSheikh)}</span><span class="smo-dot-rule"></span></span></div>
+        <div class="smo-line is-grade"><span class="smo-line-lbl">بتقدير:</span><span class="smo-line-val"><span class="smo-val-txt">${escapeHtml(kGradeDisp)}</span><span class="smo-dot-rule"></span></span></div>
+      </div>`;
+  } else if (isHifz) {
     const jName = document.getElementById("certJuzSelect")?.value || JUZ_NAMES[29];
     const jObj = getJuzByName(jName);
     const hifzPart = reason || (jObj ? (jObj.id >= 26 ? `جزء ${jObj.shortName}` : `الجزء ${jObj.shortName}`) : jName);
@@ -35108,7 +35461,7 @@ function renderCertificatePaper() {
   }
 
   document.getElementById("certPaperWrap").innerHTML = `
-    <div class="cert-paper sm-official" id="certPaperCanvas">
+    <div class="cert-paper sm-official${isKhatm ? ' is-khatm' : ''}" id="certPaperCanvas">
       ${buildSorouhCertBgSvg(_certMode)}
       <div class="smo-content">
         <div class="smo-top">
@@ -35117,6 +35470,7 @@ function renderCertificatePaper() {
           </div>
           <div class="smo-title-col">
             <div class="smo-title">${escapeHtml(title).replace(/([ادذرزوآأإؤ])(ة)/g, '$1<span class="smo-t-iso">$2</span>')}</div>
+            ${isKhatm ? '<div class="smo-khatm-sub">✦ إتمام حفظ كتاب الله العزيز كاملاً ✦</div>' : ''}
           </div>
           <div class="smo-serial-col">
             <div class="smo-serial">الرقم: ( ${serialVal ? escapeHtml(serialVal) : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'} )</div>
@@ -35129,7 +35483,7 @@ function renderCertificatePaper() {
         </div>
 
         <div class="smo-footer">
-          <div class="smo-foot-r"><span class="smo-f-lbl">${_gtC.supervisorTitle}:</span> <span class="smo-f-val"><span class="smo-val-txt">${escapeHtml(bm.sheikh)}</span><span class="smo-dot-rule"></span></span></div>
+          <div class="smo-foot-r"><span class="smo-f-lbl">${_gtC.supervisorTitle}:</span> <span class="smo-f-val"><span class="smo-val-txt">${escapeHtml(footerSheikhName)}</span><span class="smo-dot-rule"></span></span></div>
           <div class="smo-foot-c"><span class="smo-f-lbl">التاريخ:</span> <span class="smo-f-val"><span class="smo-val-txt">${escapeHtml(hjDate)}</span><span class="smo-dot-rule"></span></span></div>
           <div class="smo-foot-l">الإدارة</div>
         </div>
@@ -35142,7 +35496,7 @@ function renderCertificatePaper() {
 function getCertFileName() {
   const h = getActiveHalaqa();
   const st = h?.students.find(x => x.id === _certStudentId);
-  const prefix = _certMode === "hifz" ? "شهادة_حفظ" : "شهادة_تقدير";
+  const prefix = _certMode === "khatm" ? "شهادة_ختم_القرآن" : (_certMode === "hifz" ? "شهادة_حفظ" : "شهادة_تقدير");
   return `${prefix}_${cleanFilePart(st?.name || 'طالب')}_${todayISO()}`;
 }
 
@@ -35288,7 +35642,9 @@ async function shareCertificateToWhatsApp() {
   const st = h?.students.find(x => x.id === _certStudentId);
   if (!st || !h) return;
   const titleTxt = (document.getElementById("certTitleInput")?.value || "شهادة تقدير").trim();
-  const caption = `السلام عليكم ورحمة الله وبركاته 🌿\nمبارك ${getGenderTerms(h).forStudent} *${st.name}* — مرفق ${titleTxt} 🎓`;
+  const caption = _certMode === "khatm"
+    ? `السلام عليكم ورحمة الله وبركاته 🌿\nما شاء الله تبارك الله — نُبارك ${getGenderTerms(h).forStudent} *${st.name}* إتمام ختم القرآن الكريم كاملاً 👑\nمرفق ${titleTxt}، سائلين الله القبول والثبات وتاج الوقار.`
+    : `السلام عليكم ورحمة الله وبركاته 🌿\nمبارك ${getGenderTerms(h).forStudent} *${st.name}* — مرفق ${titleTxt} 🎓`;
   await shareReportImageToWhatsApp("certPaperCanvas", getCertFileName(), caption, getCleanStudentPhone(st));
 }
 
@@ -35568,7 +35924,7 @@ async function exportDailyExcelStyled() {
         const compactDRevFrom = r.dRevIsPages ? String(r.dRevFrom || "").replace(/^إعادة\s+/, "").trim() : String(r.dRevFrom || "").replace(/^إعادة\s+/, "").replace(/\s*ص\s*\d+/g, "").trim();
         const compactDRevTo = String(r.dRevTo || "").replace(/^\(|\)$/g, "").trim();
         const hasIndepRevXl = !isRashidiRow && !isAbs && !isNoRecXl && hasIndependentDailyReview(r);
-        const hasGradedDRevXl = Boolean(hasIndepRevXl && r.dRevEval && String(r.dRevEval).trim() && r.dRevEval !== "بانتظار التقييم");
+        const hasGradedDRevXl = Boolean(hasIndepRevXl && ((r.dRevEval && String(r.dRevEval).trim() && r.dRevEval !== "بانتظار التقييم") || r.dRevNoRecite));
         const dRevCols = !hasGradedDRevXl
           ? { from: "", to: "", lines: 1 }
           : (r.dRevIsPages
@@ -35587,8 +35943,8 @@ async function exportDailyExcelStyled() {
         const hwTxtStd = hwColsStd ? formatUnifiedRangeCell(hwColsStd, false) : "";
 
         const absXlDaily = r.attendance === "غياب مبرر" ? `${getGenderTerms(h).absent} (م)` : getGenderTerms(h).absent;
-        const evalSt = getEvalCellStyle(isAbs ? absXlDaily : ((isNoRecXl || !r.recEval) ? "لم يُسمّع" : ((r.recEval || "") + (_xlSabrObj ? scTag : "") + (!isRashidiRow && r.rabt ? " ✓" : ""))), isAbs);
-        const cleanXlRev = hasIndepRevXl ? (r.dRevEval === "بانتظار التقييم" ? "" : (r.dRevEval || "")) : "";
+        const evalSt = getEvalCellStyle(isAbs ? absXlDaily : ((isNoRecXl || r.recNoRecite || !r.recEval) ? "لم يُسمّع" : ((r.recEval || "") + (_xlSabrObj ? scTag : "") + (!isRashidiRow && r.rabt ? " ✓" : ""))), isAbs);
+        const cleanXlRev = hasIndepRevXl ? (r.dRevNoRecite ? "لم يُسمّع" : (r.dRevEval === "بانتظار التقييم" ? "" : (r.dRevEval || ""))) : "";
         const revSt = getEvalCellStyle(cleanXlRev, false);
         const hasHwSabr = Boolean(r.hwSabrJuz);
         const xlSabrNote = (!isRashidiRow && !isAbs && !isNoRecXl && !isPendingSabrOnly)
@@ -35729,9 +36085,9 @@ async function exportDailyExcelStyled() {
 
         const isSatSabrPending = Boolean(r.sabrJuz && !r.majEval && !isAbs);
         const absXlSat = r.attendance === "غياب مبرر" ? `${getGenderTerms(h).absent} (م)` : getGenderTerms(h).absent;
-        const minRawXl = isAbs ? absXlSat : ((r.minSkipped || isNoRecXl) ? "لم يُسمّع" : ((isRashidiRow ? (r.recEval || "") : (r.minEval || "")) || "لم يُسمّع"));
+        const minRawXl = isAbs ? absXlSat : ((r.minSkipped || r.minNoRecite || isNoRecXl) ? "لم يُسمّع" : ((isRashidiRow ? (r.recNoRecite ? "لم يُسمّع" : (r.recEval || "")) : (r.minEval || "")) || "لم يُسمّع"));
         const minSt = getEvalCellStyle(minRawXl, isAbs);
-        const majRawXl = isRashidiRow ? "" : (isAbs ? absXlSat : ((r.majSkipped || isNoRecXl || isSatSabrPending) ? "لم يُسمّع" : (r.sabrJuz ? (r.sabrAtSheikh ? "سبر عند الشيخ" : getCompactSabrCellText(r.sabrJuz, scTag, r.majEval === "إعادة")) : (r.majEval || "لم يُسمّع"))));
+        const majRawXl = isRashidiRow ? "" : (isAbs ? absXlSat : ((r.majSkipped || r.majNoRecite || isNoRecXl || isSatSabrPending) ? "لم يُسمّع" : (r.sabrJuz ? (r.sabrAtSheikh ? "سبر عند الشيخ" : getCompactSabrCellText(r.sabrJuz, scTag, r.majEval === "إعادة")) : (r.majEval || "لم يُسمّع"))));
         const majSt = getEvalCellStyle(majRawXl, !isRashidiRow && isAbs);
         const hasHwSabr = xlSatNextIsDaily
           ? Boolean(hwCols.isSabr)
@@ -40917,6 +41273,7 @@ function setRashidiEval(studentId, ev, errCount = null) {
 
   if (r.attendance === "لم يُسمّع" || r.attendance === "حضر ولم يُسمّع" || String(r.attendance || "").includes("غياب")) r.attendance = "حاضر";
   ensureRecordBonuses(r);
+  r.recNoRecite = false;
   r.recEval = ev;
   removeStudentFromQueue(s, studentId);
 
@@ -41572,7 +41929,7 @@ function analyzeStudentMonthlyPlan(st, h, monthLabel, monthSessions) {
     if (!r) return;
     if (r.attendance === "غياب غير مبرر") unexcusedAbs++;
     else if (r.attendance === "غياب مبرر") excusedAbs++;
-    else if (isPresentNoRecite(r.attendance)) noReciteDays++;
+    else if (isPresentNoRecite(r.attendance) || r.recNoRecite) noReciteDays++;
     else {
       if (r.attendance === "متأخر") lateDays++;
       if (r.recEval === "إعادة") repeatDays++;
@@ -45834,7 +46191,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v240";
+const TIBYAN_APP_VERSION = "v241";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -53383,4 +53740,4 @@ if (document.readyState === "loading") window.addEventListener("DOMContentLoaded
 
 <!-- Makin App v188 -->
 </html>
-<!-- MAKIN v240 READY -->
+<!-- MAKIN v241 READY -->
