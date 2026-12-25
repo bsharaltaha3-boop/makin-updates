@@ -2638,7 +2638,7 @@ html,body{background:#fff!important;padding:0!important;margin:0!important;color
 .cert-paper.sm-official.is-khatm .smo-content{padding:34px 62px 38px 62px!important}
 .cert-paper.sm-official.is-khatm .smo-top{min-height:118px!important}
 .cert-paper.sm-official.is-khatm .smo-title-col{padding-top:26px!important}
-.cert-paper.sm-official.is-khatm .smo-title{font-family:'Amiri','MakinFallbackTitle','Cairo',serif!important;font-size:50px!important;font-weight:700!important;color:#142f54!important;line-height:1.25!important}
+.cert-paper.sm-official.is-khatm .smo-title{font-family:'Aref Ruqaa','MakinFallbackTitle','Tajawal','MakinFallbackUI',serif!important;font-size:52px!important;font-weight:700!important;color:#142f54!important;line-height:1.28!important}
 .cert-paper.sm-official.is-khatm .smo-body{padding:0 20px 2px 26px!important;gap:10px!important}
 .cert-paper.sm-official.is-khatm .smo-line{font-size:20px!important}
 .cert-paper.sm-official.is-khatm .smo-line-val{font-size:21px!important;min-height:29px!important}
@@ -2655,7 +2655,7 @@ html,body{background:#fff!important;padding:0!important;margin:0!important;color
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-content{padding:48px 86px 52px 86px!important}
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-top{min-height:165px!important}
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-title-col{padding-top:36px!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-title{font-family:'Amiri','MakinFallbackTitle','Cairo',serif!important;font-size:70px!important;font-weight:700!important;line-height:1.25!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-title{font-family:'Aref Ruqaa','MakinFallbackTitle','Tajawal','MakinFallbackUI',serif!important;font-size:73px!important;font-weight:700!important;line-height:1.28!important}
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-body{padding:0 28px 3px 36px!important;gap:14px!important}
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-line{font-size:28px!important}
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-line-val{font-size:29.5px!important;min-height:41px!important}
@@ -5415,7 +5415,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       </div>
       <button type="button" class="dr-ver-btn" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
         <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-refresh"/></svg><span>فحص تحديثات التطبيق</span></span>
-        <span class="badge b-blue" id="drawerAppVerBadge">v242</span>
+        <span class="badge b-blue" id="drawerAppVerBadge">v243</span>
       </button>
     </div>
   </aside>
@@ -6825,7 +6825,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     </div>
     <div class="exec-modal-body" id="quickGuideSupportBody"></div>
     <div class="exec-modal-footer">
-      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v242</span>
+      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v243</span>
       <button type="button" class="el-btn el-btn-navy el-btn-sm" style="min-width:90px;" onclick="closeModal('quickGuideSupportModal')">إغلاق</button>
     </div>
   </div>
@@ -35549,7 +35549,7 @@ function renderCertificatePaper() {
             <img src="${bm.logoSrc}" alt="الشعار">
           </div>
           <div class="smo-title-col">
-            <div class="smo-title">${isKhatm ? escapeHtml(title.replace(/خَتم/g, "ختم")) : escapeHtml(title).replace(/([ادذرزوآأإؤ])(ة)/g, '$1<span class="smo-t-iso">$2</span>')}</div>
+            <div class="smo-title">${escapeHtml(isKhatm ? title.replace(/[\u064B-\u065F\u0670]/g, "") : title).replace(/([ادذرزوآأإؤ])(ة)/g, '$1<span class="smo-t-iso">$2</span>')}</div>
           </div>
           <div class="smo-serial-col">
             <div class="smo-serial">الرقم: ( ${serialVal ? escapeHtml(serialVal) : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'} )</div>
@@ -46277,7 +46277,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v242";
+const TIBYAN_APP_VERSION = "v243";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -53826,4 +53826,4 @@ if (document.readyState === "loading") window.addEventListener("DOMContentLoaded
 
 <!-- Makin App v188 -->
 </html>
-<!-- MAKIN v242 READY -->
+<!-- MAKIN v243 READY -->
