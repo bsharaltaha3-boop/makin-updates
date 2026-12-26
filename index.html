@@ -2642,7 +2642,7 @@ html,body{background:#fff!important;padding:0!important;margin:0!important;color
 .cert-paper.sm-official.is-khatm .smo-body{padding:0 20px 2px 26px!important;gap:10px!important}
 .cert-paper.sm-official.is-khatm .smo-line{font-size:20px!important}
 .cert-paper.sm-official.is-khatm .smo-line-val{font-size:21px!important;min-height:29px!important}
-.cert-paper.sm-official.is-khatm .smo-line-val.is-name{font-size:27px!important;color:#102a4c!important;min-height:34px!important}
+.cert-paper.sm-official.is-khatm .smo-line-val.is-name{font-size:22.5px!important;color:#102a4c!important;min-height:30px!important}
 .cert-paper.sm-official.is-khatm .smo-line-val.is-reason{font-size:20.5px!important;min-height:29px!important}
 .cert-paper.sm-official.is-khatm .smo-line-pair{display:flex;align-items:flex-end;gap:16px;width:100%}
 .cert-paper.sm-official.is-khatm .smo-line-pair .smo-line{flex:1.4;min-width:0}
@@ -2659,7 +2659,7 @@ html,body{background:#fff!important;padding:0!important;margin:0!important;color
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-body{padding:0 28px 3px 36px!important;gap:14px!important}
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-line{font-size:28px!important}
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-line-val{font-size:29.5px!important;min-height:41px!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-line-val.is-name{font-size:38px!important;min-height:48px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-line-val.is-name{font-size:31.5px!important;min-height:42px!important}
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-line-val.is-reason{font-size:28.5px!important;min-height:41px!important}
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-line-pair{gap:22px!important}
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-duaa{font-size:21.5px!important;padding:13px 32px!important;border-width:2px!important;margin-top:6px!important}
@@ -2667,6 +2667,46 @@ html,body{background:#fff!important;padding:0!important;margin:0!important;color
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-ayah .ayah-orn{font-size:27px!important}
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-ayah .ayah-rule{width:62px!important;height:2px!important}
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-footer{padding:11px 50px 4px 50px!important}
+/* MAKIN v244: Khatm Sub-Switcher (Official Certificate vs Congratulation Card Poster) */
+.cert-khatm-subtabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:3.5px;margin-bottom:8px}
+.cert-khatm-subbtn{border:none;background:transparent;color:var(--ink-700);padding:7px 6px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:all 0.14s ease}
+.cert-khatm-subbtn.on{background:#142a46;color:#f6dc93;box-shadow:0 2px 8px rgba(20,42,70,0.22)}
+[data-theme="dark"] .cert-khatm-subbtn.on{background:#c8a14b;color:#0f233c}
+/* Luxury Sorouh Makeen Khatm Congratulation Card (900x1030 Clean Navy & Matte-Gold) */
+.khatm-congrats-poster,.khatm-congrats-poster *{letter-spacing:0!important;font-kerning:none;box-sizing:border-box}
+.khatm-congrats-poster{width:900px;min-width:900px;min-height:1030px;background:linear-gradient(160deg,#0c223f 0%,#143359 54%,#0b1e38 100%);color:#ffffff;font-family:'Tajawal','Cairo','MakinFallbackUI',Arial,sans-serif;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:44px 48px 40px;box-shadow:0 10px 32px rgba(10,26,48,0.24)}
+.kcp-bg-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;display:block}
+.kcp-inner{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:20px}
+.kcp-top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:18px;border-bottom:1.5px solid rgba(200,161,75,0.34)}
+.kcp-logo-pill{background:#ffffff;padding:9px 18px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,0.22)}
+.kcp-logo-pill img{height:50px;width:auto;max-width:185px;object-fit:contain;display:block}
+.kcp-org-seal{text-align:left}
+.kcp-org-seal small{display:block;font-size:15px;font-weight:700;color:#c9dced;margin-bottom:2px}
+.kcp-org-seal b{display:block;font-size:20px;font-weight:800;color:#f4d98d;line-height:1.25}
+.kcp-hero{text-align:center;padding:4px 10px 0}
+.kcp-kicker{display:inline-block;padding:5px 24px;border-radius:99px;background:rgba(200,161,75,0.16);border:1.5px solid rgba(244,217,141,0.52);color:#f4d98d;font-size:18px;font-weight:800;margin-bottom:12px}
+.kcp-title{font-family:'Aref Ruqaa','MakinFallbackTitle','Cairo',serif;font-size:64px;font-weight:700;color:#ffffff;line-height:1.28;margin-bottom:12px}
+.kcp-orn-row{display:flex;align-items:center;justify-content:center;gap:14px}
+.kcp-orn-line{width:130px;height:2px;background:linear-gradient(90deg,transparent,#c8a14b,transparent)}
+.kcp-orn-dia{width:10px;height:10px;background:#c8a14b;transform:rotate(45deg)}
+.kcp-body-card{background:rgba(255,255,255,0.06);border:1.5px solid rgba(200,161,75,0.38);border-radius:22px;padding:26px 32px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.kcp-lead{font-size:21px;font-weight:700;color:#dce9f7;line-height:1.6}
+.kcp-lead b{color:#f4d98d}
+.kcp-name-plate{width:100%;max-width:670px;background:#ffffff;color:#0f2542;border-top:4px solid #c8a14b;border-bottom:4px solid #c8a14b;border-radius:14px;padding:16px 26px;font-family:'Cairo','Tajawal','MakinFallbackUI',sans-serif;font-size:36px;font-weight:900;line-height:1.3;box-shadow:0 10px 26px rgba(0,0,0,0.22)}
+.kcp-reason-txt{font-size:23px;font-weight:800;color:#ffffff;line-height:1.55;max-width:720px}
+.kcp-meta-grid{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}
+.kcp-meta-tile{background:rgba(8,22,42,0.55);border:1px solid rgba(200,161,75,0.35);border-top:3px solid #c8a14b;border-radius:13px;padding:11px 12px;text-align:center}
+.kcp-meta-tile small{display:block;font-size:13.5px;font-weight:700;color:#c9dced;margin-bottom:3px}
+.kcp-meta-tile b{display:block;font-size:18.5px;font-weight:800;color:#f4d98d;line-height:1.3}
+.kcp-verse-wrap{text-align:center;padding:4px 10px 0}
+.kcp-verse{font-family:'Amiri','MakinFallbackTitle','Cairo',serif;font-size:29px;font-weight:700;color:#f4d98d;line-height:1.5;margin-bottom:10px}
+.kcp-duaa{background:rgba(255,255,255,0.08);border:1.2px solid rgba(200,161,75,0.35);border-radius:14px;padding:14px 26px;font-size:18.5px;font-weight:700;color:#eaf2fa;line-height:1.68;text-align:center}
+.kcp-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:16px;border-top:1.5px solid rgba(200,161,75,0.34);font-size:17px;font-weight:800;color:#e2edf8}
+.kcp-foot-date{background:rgba(200,161,75,0.18);border:1px solid rgba(244,217,141,0.45);color:#f4d98d;padding:5px 18px;border-radius:99px;font-size:16px;font-weight:800}
+#hdExportStage.is-poster-stage .khatm-congrats-poster{width:900px!important;min-width:900px!important;box-shadow:none!important}
+@media print{
+body.printing-cert #certPrintPortal .khatm-congrats-poster{width:190mm!important;min-width:190mm!important;min-height:auto!important;height:auto!important;box-shadow:none!important}
+}
 /* MAKIN v242: Gold Highlight for Khatim (خاتم القرآن) in Daily Report ONLY (Never Monthly) */
 table.t-daily tbody tr.tr-khatim td{background:#fdf8ea!important}
 table.t-daily tbody tr.tr-khatim td.td-idx{background:#f5e4b8!important;color:#102540!important;font-weight:800!important;border-right:4px solid #c8a14b!important}
@@ -5415,7 +5455,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       </div>
       <button type="button" class="dr-ver-btn" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
         <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-refresh"/></svg><span>فحص تحديثات التطبيق</span></span>
-        <span class="badge b-blue" id="drawerAppVerBadge">v243</span>
+        <span class="badge b-blue" id="drawerAppVerBadge">v244</span>
       </button>
     </div>
   </aside>
@@ -6825,7 +6865,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     </div>
     <div class="exec-modal-body" id="quickGuideSupportBody"></div>
     <div class="exec-modal-footer">
-      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v243</span>
+      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v244</span>
       <button type="button" class="el-btn el-btn-navy el-btn-sm" style="min-width:90px;" onclick="closeModal('quickGuideSupportModal')">إغلاق</button>
     </div>
   </div>
@@ -7249,8 +7289,12 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       </div>
     </div>
 
-    <!-- Row 3b (Khatm Mode Only): Sheikh + Riwaya + Score + Grade -->
+    <!-- Row 3b (Khatm Mode Only): Sub-Switcher (Official Cert vs Congrats Card) + Sheikh + Riwaya + Score + Grade -->
     <div id="certKhatmFieldsRow" style="display:none;">
+      <div class="cert-khatm-subtabs">
+        <button type="button" class="cert-khatm-subbtn on" id="certKhatmKindCertBtn" onclick="setCertKhatmKind('cert')">📜 شهادة ختم القرآن</button>
+        <button type="button" class="cert-khatm-subbtn" id="certKhatmKindCardBtn" onclick="setCertKhatmKind('card')">🎉 بطاقة تهنئة بالختم</button>
+      </div>
       <div class="cert-khatm-grid-2">
         <div class="field">
           <label id="certKhatmSheikhLbl">على يد الشيخ</label>
@@ -7295,7 +7339,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     </div>
 
     <!-- Clean 2x2 Action Buttons Grid (Never Wraps Awkwardly!) -->
-    <button type="button" class="rep-wa-direct-btn" style="margin-bottom:8px;" onclick="shareCertificateToWhatsApp()">📲 إرسال الشهادة للواتساب مباشرة</button>
+    <button type="button" class="rep-wa-direct-btn" id="certWaShareBtn" style="margin-bottom:8px;" onclick="shareCertificateToWhatsApp()">📲 إرسال الشهادة للواتساب مباشرة</button>
     <div class="cert-actions-grid">
       <button type="button" class="btn btn-primary" onclick="exportCertificatePNG()">📸 حفظ صورة HD</button>
       <button type="button" class="btn btn-soft" onclick="exportCertificatePDF()">📑 حفظ PDF</button>
@@ -33092,9 +33136,10 @@ async function renderReportToHDCanvas(paperId) {
   if (typeof html2canvas === "undefined") throw new Error("html2canvas unavailable");
 
   const stage = document.getElementById("hdExportStage");
-  const isCert = paperId === "certPaperCanvas";
+  const isKhatmCongratsPoster = paperId === "certPaperCanvas" && source.classList.contains("khatm-congrats-poster");
+  const isCert = paperId === "certPaperCanvas" && !isKhatmCongratsPoster;
   const isMonthly = paperId === "monthlyReportPaper" || (paperId === "supInspectPaperHost" && Boolean(source.querySelector(".official-monthly-wrap")));
-  const isPoster = paperId === "supBranchPosterCanvas" || paperId === "pointsPodiumPaper";
+  const isPoster = paperId === "supBranchPosterCanvas" || paperId === "pointsPodiumPaper" || isKhatmCongratsPoster;
   const isCard = paperId === "parentAlertCardCanvas" || paperId === "waTempDailyCard" || paperId === "mpStudentCardCanvas" || paperId === "mpExportPaper" || paperId === "stTransferCardCanvas" || paperId === "eliteProgParticipantsPoster" || paperId === "eliteTop3Poster" || paperId === "eliteSingleStarPoster" || (paperId === "indivReportCanvas" && source.classList.contains("cmp-card-paper"));
   const isIndiv = !isCard && (paperId === "indivReportCanvas" || paperId === "supTeacherCardCanvas" || paperId === "pointsTablePaper" || paperId === "eliteMeetingReportPaper" || paperId === "eliteSummaryReportPaper" || paperId === "eliteOrgReportPaper" || paperId === "lessonsReportPaper");
   const preserveDesign = isCert || isPoster || isCard;
@@ -35054,6 +35099,7 @@ function shareIndivReportParentWA() {
 // ==================== CLEAN MINIMALIST APPRECIATION & HIFZ/SABR CERTIFICATE ENGINE (v37) ====================
 let _certRankNum = 1;
 let _certMode = "hifz"; // "hifz" | "apprec"
+let _certKhatmKind = "cert"; // "cert" | "card"
 let _certCustomHijriDate = "";
 
 function populateCertJuzOptions(selectedJuzName = "") {
@@ -35084,16 +35130,23 @@ function setCertMode(mode) {
   if (presetWrap) presetWrap.style.display = _certMode === "excel" ? "block" : "none";
   if (titleWrap) titleWrap.style.gridColumn = _certMode === "excel" ? "" : "1 / -1";
 
+  const isKhatmCard = _certMode === "khatm" && _certKhatmKind === "card";
   if (heading) {
     heading.textContent = _certMode === "khatm"
-      ? "👑 إصدار شهادة ختم القرآن الكريم"
+      ? (isKhatmCard ? "🎉 إصدار بطاقة تهنئة بختم القرآن" : "👑 إصدار شهادة ختم القرآن الكريم")
       : (_certMode === "hifz"
         ? "🎓 إصدار شهادة حفظ وإتقان"
         : (_certMode === "adab" ? "🌿 إصدار شهادة حسن أدب والتزام" : "🏆 إصدار شهادة تميّز وتفوّق"));
   }
+  const waBtn = document.getElementById("certWaShareBtn");
+  if (waBtn) {
+    waBtn.textContent = isKhatmCard ? "📲 إرسال بطاقة التهنئة للواتساب مباشرة" : "📲 إرسال الشهادة للواتساب مباشرة";
+  }
 
   const sel = document.getElementById("certPresetSelect");
   if (_certMode === "khatm") {
+    document.getElementById("certKhatmKindCertBtn")?.classList.toggle("on", _certKhatmKind !== "card");
+    document.getElementById("certKhatmKindCardBtn")?.classList.toggle("on", _certKhatmKind === "card");
     const h = getActiveHalaqa(), bm = getBrandMeta(h), gt = getGenderTerms(h);
     const shLbl = document.getElementById("certKhatmSheikhLbl");
     if (shLbl) shLbl.textContent = `على يد ${gt.teacher}`;
@@ -35126,15 +35179,35 @@ function onCertKhatmScoreTyped(val) {
   renderCertificatePaper();
 }
 
+function setCertKhatmKind(kind) {
+  _certKhatmKind = kind === "card" ? "card" : "cert";
+  document.getElementById("certKhatmKindCertBtn")?.classList.toggle("on", _certKhatmKind !== "card");
+  document.getElementById("certKhatmKindCardBtn")?.classList.toggle("on", _certKhatmKind === "card");
+  const heading = document.getElementById("certModalHeading");
+  if (heading && _certMode === "khatm") {
+    heading.textContent = _certKhatmKind === "card" ? "🎉 إصدار بطاقة تهنئة بختم القرآن" : "👑 إصدار شهادة ختم القرآن الكريم";
+  }
+  const waBtn = document.getElementById("certWaShareBtn");
+  if (waBtn && _certMode === "khatm") {
+    waBtn.textContent = _certKhatmKind === "card" ? "📲 إرسال بطاقة التهنئة للواتساب مباشرة" : "📲 إرسال الشهادة للواتساب مباشرة";
+  }
+  onCertKhatmMetaChange(true);
+}
+
 function onCertKhatmMetaChange(applySaved = true) {
   const h = getActiveHalaqa();
-  const defaultTxt = "حفظ القرآن الكريم كاملاً عن ظهر قلب";
+  const isCard = _certKhatmKind === "card";
+  const defaultTxt = isCard
+    ? "إتمام حفظ القرآن الكريم كاملاً عن ظهر قلب"
+    : "حفظ القرآن الكريم كاملاً عن ظهر قلب";
+  const defaultTtl = isCard ? "مبارك ختم القرآن الكريم" : "شهادة ختم القرآن الكريم";
   const titleEl = document.getElementById("certTitleInput");
   if (titleEl && (applySaved || !titleEl.value.trim() || titleEl.value.includes("خَتم"))) {
-    titleEl.value = "شهادة ختم القرآن الكريم";
+    titleEl.value = defaultTtl;
   }
+  const saveKey = isCard ? "khatm_card" : "khatm";
   const rawSaved = (applySaved && h?.customCertReasons && typeof h.customCertReasons === "object")
-    ? String(h.customCertReasons.khatm || "").trim() : "";
+    ? String(h.customCertReasons[saveKey] || "").trim() : "";
   const savedTxt = (rawSaved && !rawSaved.includes("برواية")) ? rawSaved : "";
   const reasonEl = document.getElementById("certReasonInput");
   if (reasonEl) reasonEl.value = savedTxt || defaultTxt;
@@ -35230,11 +35303,15 @@ function renderCertPhraseChips() {
   const jObj = getJuzByName(jName);
   const jShort = jObj ? (jObj.id >= 26 ? `جزء ${jObj.shortName}` : `الجزء ${jObj.shortName}`) : jName;
 
-  const phrases = _certMode === "khatm" ? [
+  const phrases = _certMode === "khatm" ? (_certKhatmKind === "card" ? [
+    "إتمام حفظ القرآن الكريم كاملاً عن ظهر قلب",
+    "ختم كتاب الله العزيز حفظاً وتلاوةً وإتقاناً",
+    "الظفر بشرف ختم القرآن الكريم كاملاً عن ظهر قلب"
+  ] : [
     "حفظ القرآن الكريم كاملاً عن ظهر قلب",
     "ختم كتاب الله العزيز حفظاً وإتقاناً عن ظهر قلب",
     "حفظ القرآن الكريم كاملاً بتلاوةٍ متقنةٍ وأداءٍ حسن"
-  ] : _certMode === "hifz" ? [
+  ]) : _certMode === "hifz" ? [
     jShort,
     jName,
     `${jShort} كاملاً عن ظهر قلب`
@@ -35352,7 +35429,7 @@ function onCertReasonInput(val) {
   const h = getActiveHalaqa();
   if (h && _certMode !== "hifz") {
     const preset = document.getElementById("certPresetSelect")?.value || "excellence";
-    const key = _certMode === "khatm" ? "khatm" : (_certMode === "adab" ? "adab" : String(preset));
+    const key = _certMode === "khatm" ? (_certKhatmKind === "card" ? "khatm_card" : "khatm") : (_certMode === "adab" ? "adab" : String(preset));
     if (!h.customCertReasons || typeof h.customCertReasons !== "object") h.customCertReasons = {};
     const txt = String(val || "").trim();
     if (txt) h.customCertReasons[key] = txt;
@@ -35368,7 +35445,7 @@ function resetSavedCertReason() {
   const h = getActiveHalaqa();
   if (h && h.customCertReasons) {
     const preset = document.getElementById("certPresetSelect")?.value || "excellence";
-    const key = _certMode === "khatm" ? "khatm" : (_certMode === "adab" ? "adab" : String(preset));
+    const key = _certMode === "khatm" ? (_certKhatmKind === "card" ? "khatm_card" : "khatm") : (_certMode === "adab" ? "adab" : String(preset));
     delete h.customCertReasons[key];
     saveState();
   }
@@ -35383,6 +35460,16 @@ function fitCertPreviewToModal() {
   const paper = document.getElementById("certPaperCanvas");
   if (!scroll || !host || !paper) return;
   const availW = Math.max(240, scroll.clientWidth - 14);
+  if (paper.classList.contains("khatm-congrats-poster")) {
+    const natW = 900;
+    const natH = paper.offsetHeight || 1030;
+    const scale = Math.min(1, availW / natW);
+    paper.style.transform = `scale(${scale})`;
+    paper.style.transformOrigin = "top right";
+    host.style.width = `${Math.round(natW * scale)}px`;
+    host.style.height = `${Math.round(natH * scale)}px`;
+    return;
+  }
   const scale = Math.min(1, availW / 1000);
   paper.style.transform = `scale(${scale})`;
   paper.style.transformOrigin = "top right";
@@ -35435,6 +35522,7 @@ function renderCertificatePaper() {
   if (!st) return;
 
   const isKhatm = _certMode === "khatm";
+  const isKhatmCard = isKhatm && _certKhatmKind === "card";
   const isHifz = _certMode === "hifz";
   const isAdab = _certMode === "adab";
   const defaultTitle = isKhatm ? "شهادة ختم القرآن الكريم" : (isHifz ? "شهادة حِفظ" : (isAdab ? "شهادة حُسن أدب" : "شهادة تَميُّز"));
@@ -35461,6 +35549,71 @@ function renderCertificatePaper() {
         <span class="smo-line-lbl">${lbl}</span>
         <span class="smo-line-val ${extraCls}"><span class="smo-val-txt">${escapeHtml(val)}</span><span class="smo-dot-rule"></span></span>
       </div>`;
+
+  if (isKhatmCard) {
+    const kSheikh = (document.getElementById("certKhatmSheikhInput")?.value || "").trim() || bm.sheikh;
+    const rawRw = (document.getElementById("certKhatmRiwayaInput")?.value || "").trim() || "حفص عن عاصم";
+    const kRiwayaClean = rawRw.replace(/^برواية\s+/u, "").trim() || "حفص عن عاصم";
+    const kScRaw = (document.getElementById("certKhatmScoreInput")?.value || "").trim();
+    const kEvVal = document.getElementById("certKhatmEvalSelect")?.value || "ممتاز";
+    const kGradeDisp = kEvVal + (kScRaw !== "" && !isNaN(Number(kScRaw)) ? ` (${Math.round(Number(kScRaw))}%)` : "");
+    const kCardTitle = (document.getElementById("certTitleInput")?.value || "").trim() || "مبارك ختم القرآن الكريم";
+    const kCardTitleClean = escapeHtml(kCardTitle.replace(/[\u064B-\u065F\u0670]/g, "")).replace(/([ادذرزوآأإؤ])(ة)/g, '$1<span class="smo-t-iso">$2</span>');
+    const kCardReason = reason || "إتمام حفظ القرآن الكريم كاملاً عن ظهر قلب";
+    const kRoleLbl = isFem ? "للطالبة الحافظة" : "للطالب الحافظ";
+    const kBgSvg = `<svg class="kcp-bg-svg" viewBox="0 0 900 1030" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <rect x="18" y="18" width="864" height="994" rx="14" fill="none" stroke="#c8a14b" stroke-width="3" opacity="0.88"/>
+      <rect x="28" y="28" width="844" height="974" rx="10" fill="none" stroke="#c8a14b" stroke-width="1.2" opacity="0.42"/>
+      <path d="M 650 1030 Q 722 958 794 1030" fill="none" stroke="#c8a14b" stroke-width="7" opacity="0.22" stroke-linecap="round"/>
+      <path d="M 716 1030 Q 796 948 876 1030" fill="none" stroke="#c8a14b" stroke-width="7" opacity="0.3" stroke-linecap="round"/>
+      <path d="M 786 1030 Q 848 968 910 1030" fill="none" stroke="#c8a14b" stroke-width="7" opacity="0.22" stroke-linecap="round"/>
+      <circle cx="88" cy="150" r="115" fill="#c8a14b" opacity="0.045"/>
+      <circle cx="818" cy="870" r="145" fill="#c8a14b" opacity="0.05"/>
+    </svg>`;
+
+    document.getElementById("certPaperWrap").innerHTML = `
+      <div class="khatm-congrats-poster" id="certPaperCanvas">
+        ${kBgSvg}
+        <div class="kcp-inner">
+          <div class="kcp-top">
+            <div class="kcp-logo-pill"><img src="${bm.logoSrc}" alt="الشعار"></div>
+            <div class="kcp-org-seal">
+              <small>${escapeHtml(bm.org)}</small>
+              <b>صرح ${escapeHtml(branchClean)} — حلقة ${escapeHtml(bm.name)}</b>
+            </div>
+          </div>
+
+          <div class="kcp-hero">
+            <div class="kcp-kicker">✦ تهنئة ومباركة ✦</div>
+            <div class="kcp-title">${kCardTitleClean}</div>
+            <div class="kcp-orn-row"><span class="kcp-orn-line"></span><span class="kcp-orn-dia"></span><span class="kcp-orn-line"></span></div>
+          </div>
+
+          <div class="kcp-body-card">
+            <div class="kcp-lead">تتقدّم إدارة <b>${escapeHtml(bm.org)}</b> وإدارة صرح <b>${escapeHtml(branchClean)}</b><br>بأسمى آيات التهاني والتبريكات ${kRoleLbl}</div>
+            <div class="kcp-name-plate">${escapeHtml(st.name)}</div>
+            <div class="kcp-reason-txt">بمناسبة ${escapeHtml(kCardReason)}</div>
+            <div class="kcp-meta-grid">
+              <div class="kcp-meta-tile"><small>الرواية</small><b>${escapeHtml(kRiwayaClean)}</b></div>
+              <div class="kcp-meta-tile"><small>على يد ${_gtC.teacher}</small><b>${escapeHtml(kSheikh)}</b></div>
+              <div class="kcp-meta-tile"><small>التقدير</small><b>${escapeHtml(kGradeDisp)}</b></div>
+            </div>
+          </div>
+
+          <div class="kcp-verse-wrap">
+            <div class="kcp-verse">﴿ بَلْ هُوَ آيَاتٌ بَيِّنَاتٌ فِي صُدُورِ الَّذِينَ أُوتُوا الْعِلْمَ ﴾</div>
+            <div class="kcp-duaa">${duaaText}</div>
+          </div>
+
+          <div class="kcp-footer">
+            <div>${escapeHtml(bm.org)} • صرح ${escapeHtml(branchClean)}</div>
+            <div class="kcp-foot-date">${escapeHtml(hjDate)}</div>
+          </div>
+        </div>
+      </div>`;
+    requestAnimationFrame(fitCertPreviewToModal);
+    return;
+  }
 
   let bodyLinesHtml = "";
   let footerSheikhName = bm.sheikh;
@@ -35576,7 +35729,7 @@ function renderCertificatePaper() {
 function getCertFileName() {
   const h = getActiveHalaqa();
   const st = h?.students.find(x => x.id === _certStudentId);
-  const prefix = _certMode === "khatm" ? "شهادة_ختم_القرآن" : (_certMode === "hifz" ? "شهادة_حفظ" : "شهادة_تقدير");
+  const prefix = _certMode === "khatm" ? (_certKhatmKind === "card" ? "بطاقة_تهنئة_ختم_القرآن" : "شهادة_ختم_القرآن") : (_certMode === "hifz" ? "شهادة_حفظ" : "شهادة_تقدير");
   return `${prefix}_${cleanFilePart(st?.name || 'طالب')}_${todayISO()}`;
 }
 
@@ -35722,8 +35875,11 @@ async function shareCertificateToWhatsApp() {
   const st = h?.students.find(x => x.id === _certStudentId);
   if (!st || !h) return;
   const titleTxt = (document.getElementById("certTitleInput")?.value || "شهادة تقدير").trim();
+  const isKhatmCardShare = _certMode === "khatm" && _certKhatmKind === "card";
   const caption = _certMode === "khatm"
-    ? `السلام عليكم ورحمة الله وبركاته 🌿\nما شاء الله تبارك الله — نُبارك ${getGenderTerms(h).forStudent} *${st.name}* إتمام ختم القرآن الكريم كاملاً 👑\nمرفق ${titleTxt}، سائلين الله القبول والثبات وتاج الوقار.`
+    ? (isKhatmCardShare
+      ? `السلام عليكم ورحمة الله وبركاته 🌿\nما شاء الله تبارك الله — نُبارك ${getGenderTerms(h).forStudent} *${st.name}* إتمام ختم القرآن الكريم كاملاً 👑\nمرفق بطاقة التهنئة بالختم، سائلين الله القبول والثبات وتاج الوقار.`
+      : `السلام عليكم ورحمة الله وبركاته 🌿\nما شاء الله تبارك الله — نُبارك ${getGenderTerms(h).forStudent} *${st.name}* إتمام ختم القرآن الكريم كاملاً 👑\nمرفق ${titleTxt}، سائلين الله القبول والثبات وتاج الوقار.`)
     : `السلام عليكم ورحمة الله وبركاته 🌿\nمبارك ${getGenderTerms(h).forStudent} *${st.name}* — مرفق ${titleTxt} 🎓`;
   await shareReportImageToWhatsApp("certPaperCanvas", getCertFileName(), caption, getCleanStudentPhone(st));
 }
@@ -35769,7 +35925,7 @@ async function exportHighResPDF(paperId, filename) {
     const imgRatio = canvas.width / Math.max(1, canvas.height);
 
     // Smart A4 Orientation: Wide Landscape for Daily, Weekly Review, Monthly & Certificates; Portrait for Individual Cards & Posters!
-    const usePortrait = paperId === "indivReportCanvas" || paperId === "supTeacherCardCanvas" || paperId === "supBranchPosterCanvas" || paperId === "pointsTablePaper" || paperId === "pointsPodiumPaper" || paperId === "mpExportPaper" || paperId === "mpStudentCardCanvas" || paperId === "stTransferCardCanvas" || paperId === "parentAlertCardCanvas" || paperId === "eliteMeetingReportPaper" || paperId === "eliteSummaryReportPaper" || paperId === "eliteOrgReportPaper" || paperId === "eliteProgParticipantsPoster" || paperId === "eliteTop3Poster" || paperId === "eliteSingleStarPoster" || paperId === "lessonsReportPaper" || (paperId === "supBranchTablePaper" && imgRatio < 1.0);
+    const usePortrait = (paperId === "certPaperCanvas" && Boolean(document.getElementById("certPaperCanvas")?.classList.contains("khatm-congrats-poster"))) || paperId === "indivReportCanvas" || paperId === "supTeacherCardCanvas" || paperId === "supBranchPosterCanvas" || paperId === "pointsTablePaper" || paperId === "pointsPodiumPaper" || paperId === "mpExportPaper" || paperId === "mpStudentCardCanvas" || paperId === "stTransferCardCanvas" || paperId === "parentAlertCardCanvas" || paperId === "eliteMeetingReportPaper" || paperId === "eliteSummaryReportPaper" || paperId === "eliteOrgReportPaper" || paperId === "eliteProgParticipantsPoster" || paperId === "eliteTop3Poster" || paperId === "eliteSingleStarPoster" || paperId === "lessonsReportPaper" || (paperId === "supBranchTablePaper" && imgRatio < 1.0);
     const { jsPDF } = window.jspdf;
     const pdf = new jsPDF({ orientation: usePortrait ? "portrait" : "landscape", unit: "mm", format: "a4", compress: true });
     const pageW = usePortrait ? 210 : 297;
@@ -46277,7 +46433,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v243";
+const TIBYAN_APP_VERSION = "v244";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -53826,4 +53982,4 @@ if (document.readyState === "loading") window.addEventListener("DOMContentLoaded
 
 <!-- Makin App v188 -->
 </html>
-<!-- MAKIN v243 READY -->
+<!-- MAKIN v244 READY -->
