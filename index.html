@@ -12,8 +12,8 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&amp;family=Aref+Ruqaa:wght@700&amp;family=Cairo:wght@600;700;800;900&amp;family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&amp;family=Aref+Ruqaa:wght@700&amp;family=Cairo:wght@600;700;800;900&amp;family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&amp;family=Aref+Ruqaa:wght@700&amp;family=Cairo:wght@600;700;800;900&amp;family=Gulzar&amp;family=Katibeh&amp;family=Mirza:wght@700&amp;family=Rakkas&amp;family=Reem+Kufi:wght@700&amp;family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&amp;family=Aref+Ruqaa:wght@700&amp;family=Cairo:wght@600;700;800;900&amp;family=Gulzar&amp;family=Katibeh&amp;family=Mirza:wght@700&amp;family=Rakkas&amp;family=Reem+Kufi:wght@700&amp;family=Tajawal:wght@400;500;700;800&amp;display=swap" rel="stylesheet"></noscript>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
@@ -816,7 +816,7 @@ table.t-indiv td.txt-right{text-align:right}
 .smo-logo-col{width:215px;display:flex;justify-content:flex-start;align-items:flex-start;padding-top:8px;flex-shrink:0}
 .smo-logo-col img{height:66px;width:auto;max-width:205px;object-fit:contain;display:block}
 .smo-title-col{flex:1;text-align:center;padding-top:42px}
-.smo-title{font-family:'Aref Ruqaa','MakinFallbackTitle','Tajawal','MakinFallbackUI',serif;font-size:64px;font-weight:700;color:#203354;line-height:1.28;box-sizing:border-box;letter-spacing:0!important;font-kerning:normal!important;font-feature-settings:"kern" 1,"liga" 1,"calt" 1!important;-webkit-font-feature-settings:"kern" 1,"liga" 1,"calt" 1!important;font-synthesis:none!important}
+.smo-title{font-family:var(--cert-title-font,'Aref Ruqaa','MakinFallbackTitle','Tajawal','MakinFallbackUI',serif);font-size:calc(64px * var(--cert-title-scale,1));font-weight:var(--cert-title-weight,700);color:#203354;line-height:1.28;box-sizing:border-box;letter-spacing:0!important;font-kerning:normal!important;font-feature-settings:"kern" 1,"liga" 1,"calt" 1!important;-webkit-font-feature-settings:"kern" 1,"liga" 1,"calt" 1!important;font-synthesis:none!important}
 .smo-t-iso{display:inline-block;font-kerning:none;font-feature-settings:"kern" 0;-webkit-font-feature-settings:"kern" 0}
 .smo-serial-col{width:210px;text-align:left;padding-top:44px;padding-left:24px;flex-shrink:0}
 .smo-serial{font-size:18px;font-weight:700;color:#203354;white-space:nowrap}
@@ -835,7 +835,7 @@ table.t-indiv td.txt-right{text-align:right}
 #hdExportStage.is-cert-stage .smo-logo-col{width:300px!important;padding-top:11px!important}
 #hdExportStage.is-cert-stage .smo-logo-col img{height:92px!important;width:auto!important;max-width:286px!important}
 #hdExportStage.is-cert-stage .smo-title-col{padding-top:58px!important}
-#hdExportStage.is-cert-stage .smo-title{font-family:'Aref Ruqaa','MakinFallbackTitle','Tajawal','MakinFallbackUI',serif!important;font-size:90px!important;font-weight:700!important;line-height:1.28!important;font-kerning:normal!important;font-feature-settings:"kern" 1,"liga" 1,"calt" 1!important;-webkit-font-feature-settings:"kern" 1,"liga" 1,"calt" 1!important;font-synthesis:none!important}
+#hdExportStage.is-cert-stage .smo-title{font-family:var(--cert-title-font,'Aref Ruqaa','MakinFallbackTitle','Tajawal','MakinFallbackUI',serif)!important;font-size:calc(90px * var(--cert-title-scale,1))!important;font-weight:var(--cert-title-weight,700)!important;line-height:1.28!important;font-kerning:normal!important;font-feature-settings:"kern" 1,"liga" 1,"calt" 1!important;-webkit-font-feature-settings:"kern" 1,"liga" 1,"calt" 1!important;font-synthesis:none!important}
 #hdExportStage.is-cert-stage .smo-serial-col{width:294px!important;padding-top:62px!important;padding-left:34px!important}
 #hdExportStage.is-cert-stage .smo-serial{font-size:25px!important}
 #hdExportStage.is-cert-stage .smo-line-val{border-bottom-width:2.5px!important}
@@ -1030,10 +1030,13 @@ html{scroll-behavior:auto}
 .smo-dot-rule{position:absolute;left:0;right:0;bottom:4.2px;height:0;border-bottom:2px dotted #7890a8;pointer-events:none;z-index:1}
 .smo-custom-reason-lined{font-size:20.5px;font-weight:700;color:#183c66;line-height:2.05;text-align:center;padding:0 6px}
 .smo-custom-reason-lined span{border-bottom:2px dotted #7890a8;padding-bottom:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.smo-footer{align-items:flex-end!important}
-.smo-foot-l{line-height:1.18!important;padding-bottom:5px!important}
-.smo-f-lbl{color:#203354;font-weight:700;display:inline-block;line-height:1.18;padding-bottom:5px}
-.smo-f-val{position:relative;display:inline-flex;align-items:flex-end;justify-content:center;min-width:118px;padding:0 8px 5px;color:#183c66;font-weight:800;line-height:1.18}
+.smo-footer{grid-template-columns:1.14fr 1.04fr 0.92fr!important;align-items:flex-end!important}
+.smo-foot-r{display:flex;align-items:flex-end;justify-content:flex-start;gap:7px;white-space:nowrap}
+.smo-foot-c{display:flex;align-items:flex-end;justify-content:center;gap:7px;white-space:nowrap}
+.smo-foot-l{display:flex;align-items:flex-end;justify-content:flex-end;gap:7px;white-space:nowrap;line-height:1.18!important;padding-bottom:0!important}
+.smo-f-lbl{color:#203354;font-weight:700;display:inline-block;line-height:1.18;padding-bottom:5px;white-space:nowrap;flex-shrink:0}
+.smo-f-val{position:relative;display:inline-flex;align-items:flex-end;justify-content:center;min-width:116px;padding:0 8px 5px;color:#183c66;font-weight:800;line-height:1.18}
+.smo-f-val.is-sig{min-width:116px}
 .smo-f-val .smo-val-txt{top:0;line-height:1.18}
 .smo-f-val .smo-dot-rule{bottom:5.5px;border-bottom-width:1.6px}
 #hdExportStage.is-cert-stage .smo-body{padding:6px 34px 11px 48px!important;gap:20px!important}
@@ -1046,10 +1049,12 @@ html{scroll-behavior:auto}
 #hdExportStage.is-cert-stage .smo-line-val.is-name .smo-val-txt{top:0!important}
 #hdExportStage.is-cert-stage .smo-dot-rule{bottom:5.8px!important;border-bottom-width:2.8px!important}
 #hdExportStage.is-cert-stage .smo-custom-reason-lined{font-size:28.7px!important;line-height:2.05!important}
-#hdExportStage.is-cert-stage .smo-footer{align-items:flex-end!important}
-#hdExportStage.is-cert-stage .smo-foot-l{line-height:1.18!important;padding-bottom:7px!important}
+#hdExportStage.is-cert-stage .smo-footer{grid-template-columns:1.14fr 1.04fr 0.92fr!important;align-items:flex-end!important}
+#hdExportStage.is-cert-stage .smo-foot-r,#hdExportStage.is-cert-stage .smo-foot-c,#hdExportStage.is-cert-stage .smo-foot-l{gap:10px!important}
+#hdExportStage.is-cert-stage .smo-foot-l{line-height:1.18!important;padding-bottom:0!important}
 #hdExportStage.is-cert-stage .smo-f-lbl{line-height:1.18!important;padding-bottom:7px!important}
-#hdExportStage.is-cert-stage .smo-f-val{min-width:165px!important;padding:0 11px 7px!important;line-height:1.18!important}
+#hdExportStage.is-cert-stage .smo-f-val{min-width:162px!important;padding:0 11px 7px!important;line-height:1.18!important}
+#hdExportStage.is-cert-stage .smo-f-val.is-sig{min-width:162px!important}
 #hdExportStage.is-cert-stage .smo-f-val .smo-val-txt{top:0!important;line-height:1.18!important}
 #hdExportStage.is-cert-stage .smo-f-val .smo-dot-rule{bottom:7.5px!important;border-bottom-width:2.2px!important}
 .app-header{background:#142a46;border-bottom:2px solid #c8a14b;box-shadow:0 2px 14px rgba(16,36,62,0.16)}
@@ -2640,18 +2645,25 @@ html,body{background:#fff!important;padding:0!important;margin:0!important;color
 .cert-khatm-opt-toggle:has(input:checked){border-color:#c49c52;background:rgba(200,161,75,0.14);color:var(--ink-900)}
 .cert-khatm-opt-toggle input[type="checkbox"]{width:16px;height:16px;accent-color:#142a46;cursor:pointer;flex-shrink:0}
 [data-theme="dark"] .cert-khatm-opt-toggle input[type="checkbox"]{accent-color:#c8a14b}
+.cert-font-strip{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cert-font-strip::-webkit-scrollbar{display:none}
+.cert-font-btn{flex-shrink:0;border:1.5px solid var(--line-strong);background:var(--white);color:var(--ink-900);border-radius:11px;padding:5px 11px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:86px;transition:all 0.14s ease}
+.cert-font-btn .cf-sample{font-size:17px;line-height:1.35;color:var(--brand-slate);white-space:nowrap}
+.cert-font-btn .cf-name{font-family:'Tajawal','MakinFallbackUI',sans-serif;font-size:10.5px;font-weight:700;color:var(--ink-500);white-space:nowrap}
+.cert-font-btn.on{border-color:#c49c52;background:linear-gradient(135deg,#102a4c 0%,#1b3e6b 100%);color:#f6dc93;box-shadow:0 3px 9px rgba(16,42,76,0.24)}
+.cert-font-btn.on .cf-sample{color:#ffffff}
+.cert-font-btn.on .cf-name{color:#f6dc93}
+[data-theme="dark"] .cert-font-btn .cf-sample{color:#e2edf8}
 .cert-paper.sm-official.is-khatm{background:#fffefb!important}
-.cert-paper.sm-official.is-khatm .smo-content{padding:32px 58px 40px 58px!important;justify-content:space-between!important}
-.cert-paper.sm-official.is-khatm .smo-top{min-height:76px!important;align-items:flex-start!important}
+.cert-paper.sm-official.is-khatm .smo-content{padding:32px 58px 36px 58px!important;justify-content:space-between!important}
+.cert-paper.sm-official.is-khatm .smo-top{min-height:68px!important;align-items:flex-start!important}
 .cert-paper.sm-official.is-khatm .smo-logo-col{width:225px!important;padding-top:6px!important}
 .cert-paper.sm-official.is-khatm .smo-logo-col img{height:60px!important;max-width:210px!important}
-.cert-paper.sm-official.is-khatm .smo-khatm-crest-col{flex:1;display:flex;align-items:center;justify-content:center;padding-top:8px}
-.cert-paper.sm-official.is-khatm .smo-khatm-emblem{width:84px;height:44px;display:block}
 .cert-paper.sm-official.is-khatm .smo-serial-col{width:225px!important;padding-top:38px!important;padding-left:26px!important}
 .cert-paper.sm-official.is-khatm .smo-serial{font-size:16.5px!important;color:#142f54!important}
-.cert-paper.sm-official.is-khatm .smo-khatm-title-wrap{width:100%;text-align:center;margin:0 0 4px;display:flex;flex-direction:column;align-items:center}
-.cert-paper.sm-official.is-khatm .smo-title{font-family:'Aref Ruqaa','MakinFallbackTitle','Tajawal','MakinFallbackUI',serif!important;font-size:58px!important;font-weight:700!important;color:#102a49!important;line-height:1.26!important;white-space:nowrap!important}
-.cert-paper.sm-official.is-khatm .smo-khatm-title-rule{display:flex;align-items:center;justify-content:center;gap:10px;width:440px;margin-top:3px}
+.cert-paper.sm-official.is-khatm .smo-khatm-title-wrap{width:100%;text-align:center;margin:-4px 0 6px;display:flex;flex-direction:column;align-items:center}
+.cert-paper.sm-official.is-khatm .smo-title{font-family:var(--cert-title-font,'Aref Ruqaa','MakinFallbackTitle','Tajawal','MakinFallbackUI',serif)!important;font-size:calc(58px * var(--cert-title-scale,1))!important;font-weight:var(--cert-title-weight,700)!important;color:#102a49!important;line-height:1.26!important;white-space:nowrap!important}
+.cert-paper.sm-official.is-khatm .smo-khatm-title-rule{display:flex;align-items:center;justify-content:center;gap:10px;width:440px;margin-top:4px}
 .cert-paper.sm-official.is-khatm .smo-khatm-title-rule .kr-bar{flex:1;height:1.8px;background:linear-gradient(90deg,transparent,#c49c52,#c49c52)}
 .cert-paper.sm-official.is-khatm .smo-khatm-title-rule .kr-bar.is-l{background:linear-gradient(270deg,transparent,#c49c52,#c49c52)}
 .cert-paper.sm-official.is-khatm .smo-khatm-title-rule .kr-dia{width:8px;height:8px;background:#c49c52;transform:rotate(45deg);flex-shrink:0}
@@ -2668,12 +2680,12 @@ html,body{background:#fff!important;padding:0!important;margin:0!important;color
 .cert-paper.sm-official.is-khatm .smo-khatm-ayah{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px!important;margin-bottom:2px!important;text-align:center;font-family:'Amiri','MakinFallbackTitle','Cairo',serif;font-size:22px;font-weight:700;color:#102a49;line-height:1.4}
 .cert-paper.sm-official.is-khatm .smo-khatm-ayah .ayah-orn{color:#b88e3d;font-size:21px}
 .cert-paper.sm-official.is-khatm .smo-khatm-ayah .ayah-rule{height:1.6px;width:58px;background:linear-gradient(90deg,transparent,#c49c52,transparent);flex-shrink:0}
-.cert-paper.sm-official.is-khatm .smo-footer{grid-template-columns:1.32fr 1.16fr 0.52fr!important;padding:4px 30px 6px 30px!important;font-size:17.5px!important;color:#102a49!important}
+.cert-paper.sm-official.is-khatm .smo-footer{grid-template-columns:1.15fr 1.05fr 0.92fr!important;padding:6px 30px 4px 30px!important;font-size:17.5px!important;color:#102a49!important}
 .cert-paper.sm-official.is-khatm .smo-foot-r{display:flex!important;align-items:flex-end!important;justify-content:flex-start!important;gap:8px!important;white-space:nowrap!important}
 .cert-paper.sm-official.is-khatm .smo-foot-c{display:flex!important;align-items:flex-end!important;justify-content:center!important;gap:8px!important;white-space:nowrap!important}
-.cert-paper.sm-official.is-khatm .smo-foot-l{text-align:left!important;white-space:nowrap!important}
+.cert-paper.sm-official.is-khatm .smo-foot-l{display:flex!important;align-items:flex-end!important;justify-content:flex-end!important;gap:8px!important;white-space:nowrap!important}
 .cert-paper.sm-official.is-khatm .smo-f-lbl{white-space:nowrap!important;flex-shrink:0!important}
-.cert-paper.sm-official.is-khatm.is-khatm-clean .smo-khatm-title-wrap{margin:4px 0 10px!important}
+.cert-paper.sm-official.is-khatm.is-khatm-clean .smo-khatm-title-wrap{margin:0 0 12px!important}
 .cert-paper.sm-official.is-khatm.is-khatm-clean .smo-body{padding:6px 18px 2px 22px!important;gap:15px!important}
 .cert-paper.sm-official.is-khatm.is-khatm-clean .smo-line{font-size:20.5px!important}
 .cert-paper.sm-official.is-khatm.is-khatm-clean .smo-line-val{font-size:22px!important;min-height:31px!important}
@@ -2681,17 +2693,15 @@ html,body{background:#fff!important;padding:0!important;margin:0!important;color
 .cert-paper.sm-official.is-khatm.is-khatm-clean .smo-line-val.is-reason{font-size:21px!important;min-height:31px!important}
 .cert-paper.sm-official.is-khatm.is-khatm-clean .smo-duaa{margin-top:12px!important;padding:11px 26px!important;font-size:16px!important}
 .cert-paper.sm-official.is-khatm.is-khatm-clean .smo-khatm-ayah{margin-top:16px!important;margin-bottom:4px!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-content{padding:45px 82px 56px 82px!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-top{min-height:106px!important;align-items:flex-start!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-content{padding:45px 82px 50px 82px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-top{min-height:95px!important;align-items:flex-start!important}
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-logo-col{width:315px!important;padding-top:8px!important}
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-logo-col img{height:84px!important;max-width:294px!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-crest-col{padding-top:11px!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-emblem{width:118px!important;height:62px!important}
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-serial-col{width:315px!important;padding-top:53px!important;padding-left:36px!important}
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-serial{font-size:23px!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-title-wrap{margin:0 0 6px!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-title{font-family:'Aref Ruqaa','MakinFallbackTitle','Tajawal','MakinFallbackUI',serif!important;font-size:81px!important;font-weight:700!important;color:#102a49!important;line-height:1.26!important;white-space:nowrap!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-title-rule{gap:14px!important;width:616px!important;margin-top:4px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-title-wrap{margin:-6px 0 8px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-title{font-family:var(--cert-title-font,'Aref Ruqaa','MakinFallbackTitle','Tajawal','MakinFallbackUI',serif)!important;font-size:calc(81px * var(--cert-title-scale,1))!important;font-weight:var(--cert-title-weight,700)!important;color:#102a49!important;line-height:1.26!important;white-space:nowrap!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-title-rule{gap:14px!important;width:616px!important;margin-top:5px!important}
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-title-rule .kr-bar{height:2.5px!important}
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-title-rule .kr-dia{width:11px!important;height:11px!important}
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-body{padding:3px 25px 0 31px!important;gap:13.5px!important}
@@ -2705,9 +2715,9 @@ html,body{background:#fff!important;padding:0!important;margin:0!important;color
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-ayah{margin-top:17px!important;margin-bottom:4px!important;gap:16px!important;font-size:31px!important}
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-ayah .ayah-orn{font-size:29px!important}
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-ayah .ayah-rule{width:82px!important;height:2.2px!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-footer{grid-template-columns:1.32fr 1.16fr 0.52fr!important;padding:6px 42px 8px 42px!important;font-size:24.5px!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-foot-r,#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-foot-c{gap:11px!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm.is-khatm-clean .smo-khatm-title-wrap{margin:6px 0 14px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-footer{grid-template-columns:1.15fr 1.05fr 0.92fr!important;padding:8px 42px 6px 42px!important;font-size:24.5px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-foot-r,#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-foot-c,#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-foot-l{gap:11px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm.is-khatm-clean .smo-khatm-title-wrap{margin:0 0 16px!important}
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm.is-khatm-clean .smo-body{padding:8px 25px 3px 31px!important;gap:21px!important}
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm.is-khatm-clean .smo-line{font-size:28.7px!important}
 #hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm.is-khatm-clean .smo-line-val{font-size:30.8px!important;min-height:43px!important}
@@ -2744,7 +2754,7 @@ html,body{background:#fff!important;padding:0!important;margin:0!important;color
 .kcp-org-seal b{display:block;font-size:19px;font-weight:800;color:#f6dc93;line-height:1.25}
 .kcp-emblem-wrap{margin:2px 0 8px;display:flex;align-items:center;justify-content:center}
 .kcp-kicker{display:inline-flex;align-items:center;gap:8px;padding:5px 24px;border-radius:99px;background:rgba(200,161,75,0.18);border:1.5px solid rgba(246,220,147,0.62);color:#f8e2a3;font-size:17.5px;font-weight:800;margin-bottom:8px}
-.kcp-title{font-family:'Aref Ruqaa','MakinFallbackTitle','Cairo',serif;font-size:62px;font-weight:700;color:#ffffff;line-height:1.28;margin-bottom:4px;text-shadow:0 3px 14px rgba(0,0,0,0.26)}
+.kcp-title{font-family:var(--cert-title-font,'Aref Ruqaa','MakinFallbackTitle','Cairo',serif);font-size:calc(62px * var(--cert-title-scale,1));font-weight:var(--cert-title-weight,700);color:#ffffff;line-height:1.28;margin-bottom:4px;text-shadow:0 3px 14px rgba(0,0,0,0.26)}
 /* Main Celebration Body Zone (Luminous Pearl Canvas) */
 .kcp-main-zone{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 16px 14px;gap:16px}
 .kcp-lead{font-size:21px;font-weight:700;color:#27405d;line-height:1.62}
@@ -5550,7 +5560,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       </div>
       <button type="button" class="dr-ver-btn" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
         <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-refresh"/></svg><span>فحص تحديثات التطبيق</span></span>
-        <span class="badge b-blue" id="drawerAppVerBadge">v250</span>
+        <span class="badge b-blue" id="drawerAppVerBadge">v251</span>
       </button>
     </div>
   </aside>
@@ -6960,7 +6970,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     </div>
     <div class="exec-modal-body" id="quickGuideSupportBody"></div>
     <div class="exec-modal-footer">
-      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v250</span>
+      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v251</span>
       <button type="button" class="el-btn el-btn-navy el-btn-sm" style="min-width:90px;" onclick="closeModal('quickGuideSupportModal')">إغلاق</button>
     </div>
   </div>
@@ -7362,6 +7372,12 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
         <label>عنوان الشهادة</label>
         <input type="text" id="certTitleInput" value="شهادة حِفظ" oninput="renderCertificatePaper()">
       </div>
+    </div>
+
+    <!-- Row 2b: Title Calligraphy / Ornate Font Picker -->
+    <div class="field" id="certTitleFontWrap" style="margin-bottom:8px;">
+      <label style="margin-bottom:4px;">خط عنوان الشهادة (عادي أو مزخرف)</label>
+      <div class="cert-font-strip" id="certTitleFontStrip"></div>
     </div>
 
     <!-- Row 3 (Hifz Mode Only): Juz + Score + Grade -->
@@ -33359,6 +33375,7 @@ async function renderReportToHDCanvas(paperId) {
           fl('800 24px "Cairo"', "بطاقة متابعة إشعار غياب"),
           fl('900 28px "Cairo"', "لوحة الشرف وأبطال النخبة"),
           fl('700 64px "Aref Ruqaa"', "شهادة حفظ تميز أدب التزام ختم القرآن الكريم مبارك"),
+          (() => { const _atf = typeof getActiveCertTitleFont === "function" ? getActiveCertTitleFont() : null; return _atf ? fl(`${_atf.weight} 80px "${_atf.family}"`, "شهادة حفظ تميز أدب التزام ختم القرآن الكريم مبارك") : Promise.resolve(); })(),
           fl('700 44px "Amiri"', "بسم الله الرحمن الرحيم مؤسسة صروح مكين بل هو آيات بينات في صدور الذين أوتوا العلم")
         ]),
         new Promise(r => setTimeout(r, preserveDesign ? 950 : 480))
@@ -33397,11 +33414,45 @@ async function renderReportToHDCanvas(paperId) {
         return matched;
       };
       const escXml = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const fetchSingleGoogleFontInline = async (gfontParam) => {
+        if (!gfontParam || !navigator.onLine) return "";
+        try {
+          const r = await fetch(`https://fonts.googleapis.com/css2?family=${gfontParam}&display=swap`, { mode: "cors" });
+          if (!r.ok) return "";
+          const raw = await r.text();
+          const urls = Array.from(new Set(raw.match(/https:\/\/fonts\.gstatic\.com\/[^)'"\s]+/g) || []));
+          if (!urls.length) return "";
+          let out = raw;
+          await Promise.all(urls.map(async u => {
+            try {
+              const fr = await fetch(u, { mode: "cors" });
+              if (!fr.ok) return;
+              const buf = await fr.arrayBuffer();
+              if (!buf || buf.byteLength < 400) return;
+              const mime = u.includes(".woff2") ? "font/woff2" : (u.includes(".woff") ? "font/woff" : "font/ttf");
+              const b64 = typeof _arrayBufferToBase64Chunked === "function" ? _arrayBufferToBase64Chunked(buf) : "";
+              if (b64) out = out.split(u).join(`data:${mime};base64,${b64}`);
+            } catch {}
+          }));
+          if (out.includes("data:font/")) {
+            allStyleTexts.unshift(out);
+            const exSt = document.getElementById("makinOfflineFontsStyle");
+            if (exSt && !exSt.textContent.includes(gfontParam.split(":")[0].replace(/\+/g, " "))) {
+              exSt.textContent = exSt.textContent + "\n" + out;
+            }
+          }
+          return out;
+        } catch { return ""; }
+      };
       const rasterizeArabicTextEl = async (el, familyName, opts = {}) => {
         if (!el) return;
         const rawTxt = (el.textContent || "").replace(/\s+/g, " ").trim();
         if (!rawTxt) return;
         let faces = getFontFaces(familyName);
+        if (!faces.length && opts.gfont && navigator.onLine) {
+          await fetchSingleGoogleFontInline(opts.gfont);
+          faces = getFontFaces(familyName);
+        }
         let usedFamily = familyName;
         const fbFamily = opts.fallbackFamily || "MakinFallbackTitle";
         if (!faces.length) {
@@ -33413,7 +33464,7 @@ async function renderReportToHDCanvas(paperId) {
         const cs = window.getComputedStyle(el);
         const fontSizePx = Math.max(16, +(parseFloat(cs.fontSize) || opts.defaultSize || 56).toFixed(1));
         const fillCol = cs.color || opts.defaultColor || "#203354";
-        const fontWt = cs.fontWeight || "700";
+        const fontWt = opts.fontWeight ? String(opts.fontWeight) : (cs.fontWeight || "700");
         const rect = el.getBoundingClientRect();
         const origH = Math.max(fontSizePx * 1.18, rect.height || (fontSizePx * 1.25));
         const parentW = Math.ceil(el.parentElement?.getBoundingClientRect().width || 0);
@@ -33424,8 +33475,8 @@ async function renderReportToHDCanvas(paperId) {
           svgH = Math.max(Math.ceil(origH) + 20, Math.ceil(fontSizePx * 1.85));
         } else {
           const maxW = opts.inlineWrap && parentW > 420 ? parentW - 190 : (parentW > 320 ? parentW : 1220);
-          svgW = Math.max(300, Math.min(maxW, Math.max(rawW + 44, Math.ceil(fontSizePx * rawTxt.length * 0.44))));
-          svgH = Math.max(Math.ceil(origH) + 34, Math.ceil(fontSizePx * 2.05));
+          svgW = Math.max(300, Math.min(maxW, Math.max(rawW + 52, Math.ceil(fontSizePx * rawTxt.length * 0.46))));
+          svgH = Math.max(Math.ceil(origH) + (opts.tall ? 48 : 34), Math.ceil(fontSizePx * (opts.tall ? 2.4 : 2.05)));
         }
         const baselineY = Math.round(svgH * (opts.baselineRatio || 0.63));
 
@@ -33489,19 +33540,26 @@ async function renderReportToHDCanvas(paperId) {
         });
       };
 
+      const activeTF = typeof getActiveCertTitleFont === "function" ? getActiveCertTitleFont() : { family: "Aref Ruqaa", weight: 700, isolateTaa: true, baseline: 0.63, tall: false, gfont: "Aref+Ruqaa:wght@700" };
       if (isCert) {
         const titleEl = clone.querySelector(".smo-title");
-        await rasterizeArabicTextEl(titleEl, "Aref Ruqaa", { defaultSize: 81, defaultColor: "#102a49", isolateTaa: true, baselineRatio: 0.63 });
+        await rasterizeArabicTextEl(titleEl, activeTF.family, {
+          defaultSize: 81,
+          defaultColor: "#102a49",
+          fontWeight: activeTF.weight,
+          isolateTaa: !!activeTF.isolateTaa,
+          baselineRatio: activeTF.baseline || 0.63,
+          tall: !!activeTF.tall,
+          gfont: activeTF.gfont
+        });
         const ayahTxtEl = clone.querySelector(".smo-khatm-ayah-txt");
         if (ayahTxtEl) {
-          await rasterizeArabicTextEl(ayahTxtEl, "Amiri", { defaultSize: 31, defaultColor: "#102a49", bracketColor: "#b88e3d", inlineWrap: true, baselineRatio: 0.64 });
+          await rasterizeArabicTextEl(ayahTxtEl, "Amiri", { defaultSize: 31, defaultColor: "#102a49", bracketColor: "#b88e3d", inlineWrap: true, baselineRatio: 0.64, gfont: "Amiri:wght@700" });
         }
-        // v250: Rasterize certificate footer Arabic labels & values via browser-native HarfBuzz SVG->PNG
-        // Prevents html2canvas Canvas2D kerning/glyph drift (e.g. detached م in مشرف الحلقة) on Android!
+        // v251: Rasterize certificate footer Arabic labels (مشرف الحلقة: / التاريخ: / الإدارة:) & non-empty values cleanly
         const footNodes = [
           ...Array.from(clone.querySelectorAll(".smo-footer .smo-f-lbl")).map(el => ({ el, inlineWrap: true, align: "center" })),
-          ...Array.from(clone.querySelectorAll(".smo-footer .smo-f-val .smo-val-txt")).map(el => ({ el, inlineWrap: true, align: "center" })),
-          ...Array.from(clone.querySelectorAll(".smo-footer .smo-foot-l")).map(el => ({ el, inlineWrap: false, align: "left" }))
+          ...Array.from(clone.querySelectorAll(".smo-footer .smo-f-val .smo-val-txt")).map(el => ({ el, inlineWrap: true, align: "center" }))
         ];
         for (const item of footNodes) {
           await rasterizeArabicTextEl(item.el, "Tajawal", {
@@ -33516,11 +33574,20 @@ async function renderReportToHDCanvas(paperId) {
         }
       } else if (isKhatmCongratsPoster) {
         const kTitleEl = clone.querySelector(".kcp-title");
-        await rasterizeArabicTextEl(kTitleEl, "Aref Ruqaa", { defaultSize: 62, defaultColor: "#ffffff", isolateTaa: true, shadow: true, baselineRatio: 0.63 });
+        await rasterizeArabicTextEl(kTitleEl, activeTF.family, {
+          defaultSize: 62,
+          defaultColor: "#ffffff",
+          fontWeight: activeTF.weight,
+          isolateTaa: !!activeTF.isolateTaa,
+          shadow: true,
+          baselineRatio: activeTF.baseline || 0.63,
+          tall: !!activeTF.tall,
+          gfont: activeTF.gfont
+        });
         const kVerseEl = clone.querySelector(".kcp-verse");
         if (kVerseEl) {
           const brCol = clone.classList.contains("theme-royal") ? "#f6dc93" : "#b88e35";
-          await rasterizeArabicTextEl(kVerseEl, "Amiri", { defaultSize: 30, defaultColor: "#102a49", bracketColor: brCol, baselineRatio: 0.64 });
+          await rasterizeArabicTextEl(kVerseEl, "Amiri", { defaultSize: 30, defaultColor: "#102a49", bracketColor: brCol, baselineRatio: 0.64, gfont: "Amiri:wght@700" });
         }
       }
     } catch {}
@@ -33674,6 +33741,7 @@ async function renderReportToHDCanvas(paperId) {
                   cfl('800 24px "Cairo"', "خطة الحفظ الشهرية بطاقة متابعة"),
                   cfl('900 28px "Cairo"', "خطة الحفظ الشهرية لوحة الشرف"),
                   cfl('700 90px "Aref Ruqaa"', "شهادة حفظ تميز أدب التزام ختم القرآن الكريم مبارك"),
+                  (() => { const _atf = typeof getActiveCertTitleFont === "function" ? getActiveCertTitleFont() : null; return _atf ? cfl(`${_atf.weight} 90px "${_atf.family}"`, "شهادة حفظ تميز أدب التزام ختم القرآن الكريم مبارك") : Promise.resolve(); })(),
                   cfl('700 44px "Amiri"', "بسم الله الرحمن الرحيم مؤسسة صروح مكين بل هو آيات بينات في صدور الذين أوتوا العلم")
                 ]),
                 new Promise(r => setTimeout(r, preserveDesign ? 850 : 420))
@@ -35307,6 +35375,44 @@ let _certKhatmKind = "cert"; // "cert" | "card"
 let _certKhatmCardTheme = "pearl"; // "pearl" | "emerald" | "royal"
 let _certKhatmShowSheikhRow = false;
 let _certCustomHijriDate = "";
+const CERT_TITLE_FONTS = [
+  { id: "aref",    label: "رقعة فخمة",     family: "Aref Ruqaa", weight: 700, scale: 1.00, baseline: 0.63, isolateTaa: true,  tall: false, gfont: "Aref+Ruqaa:wght@700" },
+  { id: "reem",    label: "كوفي مزخرف",    family: "Reem Kufi",  weight: 700, scale: 0.86, baseline: 0.62, isolateTaa: false, tall: false, gfont: "Reem+Kufi:wght@700" },
+  { id: "katibeh", label: "ديواني مزخرف",  family: "Katibeh",    weight: 400, scale: 1.12, baseline: 0.63, isolateTaa: false, tall: false, gfont: "Katibeh" },
+  { id: "rakkas",  label: "رقعة عريضة",    family: "Rakkas",     weight: 400, scale: 0.98, baseline: 0.64, isolateTaa: false, tall: false, gfont: "Rakkas" },
+  { id: "gulzar",  label: "نستعليق مزخرف", family: "Gulzar",     weight: 400, scale: 0.86, baseline: 0.67, isolateTaa: false, tall: true,  gfont: "Gulzar" },
+  { id: "amiri",   label: "نسخ ملكي",      family: "Amiri",      weight: 700, scale: 0.88, baseline: 0.64, isolateTaa: false, tall: false, gfont: "Amiri:wght@700" },
+  { id: "mirza",   label: "خط تراثي",      family: "Mirza",      weight: 700, scale: 0.96, baseline: 0.64, isolateTaa: false, tall: false, gfont: "Mirza:wght@700" }
+];
+let _certTitleFontId = (() => {
+  try { return localStorage.getItem("makin_cert_title_font_v1") || "aref"; } catch { return "aref"; }
+})();
+function getActiveCertTitleFont() {
+  return CERT_TITLE_FONTS.find(f => f.id === _certTitleFontId) || CERT_TITLE_FONTS[0];
+}
+function renderCertTitleFontStrip() {
+  const box = document.getElementById("certTitleFontStrip");
+  if (!box) return;
+  const active = getActiveCertTitleFont();
+  box.innerHTML = CERT_TITLE_FONTS.map(f => `
+    <button type="button" class="cert-font-btn${f.id === active.id ? " on" : ""}" onclick="setCertTitleFont('${f.id}')">
+      <span class="cf-sample" style="font-family:'${f.family}','MakinFallbackTitle',serif;font-weight:${f.weight};">شهادة ختم</span>
+      <span class="cf-name">${f.label}</span>
+    </button>
+  `).join("");
+}
+function setCertTitleFont(fontId) {
+  const found = CERT_TITLE_FONTS.find(f => f.id === fontId) || CERT_TITLE_FONTS[0];
+  _certTitleFontId = found.id;
+  try { localStorage.setItem("makin_cert_title_font_v1", found.id); } catch {}
+  renderCertTitleFontStrip();
+  renderCertificatePaper();
+  if (document.fonts && document.fonts.load) {
+    document.fonts.load(`${found.weight} 64px "${found.family}"`, "شهادة ختم القرآن الكريم حفظ تميز أدب مبارك").then(() => {
+      renderCertificatePaper();
+    }).catch(() => {});
+  }
+}
 
 function populateCertJuzOptions(selectedJuzName = "") {
   const sel = document.getElementById("certJuzSelect");
@@ -35547,6 +35653,7 @@ function openSabrHifzCertificate(studentId, juzName = "", scoreVal = "", evalGra
   if (topOpt) topOpt.style.display = isPointsEnabled(h) ? "" : "none";
 
   setCertMode("hifz");
+  renderCertTitleFontStrip();
   openModal("certModal");
   requestAnimationFrame(fitCertPreviewToModal);
 }
@@ -35648,6 +35755,7 @@ function openCertificateModal(studentId, monthLabel = "", preset = "", rankNum =
     if (sel) sel.value = (preset && !(preset === "top" && !isPointsEnabled(h))) ? preset : "excellence";
     setCertMode("excel");
   }
+  renderCertTitleFontStrip();
   openModal("certModal");
   requestAnimationFrame(fitCertPreviewToModal);
 }
@@ -35788,14 +35896,16 @@ function buildSorouhCertBgSvg(mode) {
       <rect x="13" y="13" width="974" height="681" fill="none" stroke="${deepNavy}" stroke-width="5.5"/>
       <rect x="23" y="23" width="954" height="661" fill="none" stroke="${matteGold}" stroke-width="2.2"/>
       <rect x="30" y="30" width="940" height="647" fill="none" stroke="${softGold}" stroke-width="0.95"/>
-      <!-- Refined Architectural Stepped Corner Brackets (All 4 Corners) -->
+      <!-- Refined Architectural Stepped Corner Brackets (Top-Right, Bottom-Left & Bottom-Right) -->
       <g fill="none" stroke="${deepNavy}" stroke-width="2.6">
         <polyline points="944,38 962,38 962,56"/>
         <polyline points="38,651 38,669 56,669"/>
+        <polyline points="944,669 962,669 962,651"/>
       </g>
       <g fill="${matteGold}">
         <polygon points="955,45 959,49 955,53 951,49"/>
         <polygon points="45,654 49,658 45,662 41,658"/>
+        <polygon points="955,654 959,658 955,662 951,658"/>
         <polygon points="500,19 505,23 500,27 495,23"/>
         <polygon points="500,680 505,684 500,688 495,684"/>
         <polygon points="23,353 27,358 23,363 19,358"/>
@@ -35806,10 +35916,6 @@ function buildSorouhCertBgSvg(mode) {
       <polygon points="0,0 202,0 0,204" fill="#183c66" opacity="0.55"/>
       <rect x="38" y="38" width="234" height="224" fill="#fffefb"/>
       <polygon points="38,38 256,38 242,49 49,49 49,244 38,258" fill="${matteGold}"/>
-      <!-- Signature Sorouh Makeen Bottom-Right Interlocking Navy & Gold Arches (Tucked cleanly below footer) -->
-      <path d="M 768 707 Q 830 655 892 707" fill="none" stroke="${deepNavy}" stroke-width="10.5" stroke-linecap="round"/>
-      <path d="M 826 707 Q 898 646 970 707" fill="none" stroke="${matteGold}" stroke-width="9" stroke-linecap="round"/>
-      <path d="M 888 707 Q 946 660 1004 707" fill="none" stroke="${deepNavy}" stroke-width="10.5" stroke-linecap="round"/>
     </svg>`;
   }
   return `<svg class="smo-bg-svg" viewBox="0 0 1000 707" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
@@ -35868,7 +35974,10 @@ function renderCertificatePaper() {
     const kEvVal = document.getElementById("certKhatmEvalSelect")?.value || "ممتاز";
     const kGradeDisp = kEvVal + (kScRaw !== "" && !isNaN(Number(kScRaw)) ? ` (${Math.round(Number(kScRaw))}%)` : "");
     const kCardTitle = (document.getElementById("certTitleInput")?.value || "").trim() || "مبارك ختم القرآن الكريم";
-    const kCardTitleClean = escapeHtml(kCardTitle.replace(/[\u064B-\u065F\u0670]/g, "")).replace(/([ادذرزوآأإؤ])(ة)/g, '$1<span class="smo-t-iso">$2</span>');
+    const _tfCard = getActiveCertTitleFont();
+    const kCardTitleClean = _tfCard.isolateTaa
+      ? escapeHtml(kCardTitle.replace(/[\u064B-\u065F\u0670]/g, "")).replace(/([ادذرزوآأإؤ])(ة)/g, '$1<span class="smo-t-iso">$2</span>')
+      : escapeHtml(kCardTitle.replace(/[\u064B-\u065F\u0670]/g, ""));
     const kCardReason = reason || "إتمام حفظ القرآن الكريم كاملاً عن ظهر قلب";
     const kRoleLbl = isFem ? "للطالبة الحافظة" : "للطالب الحافظ";
     const th = _certKhatmCardTheme || "pearl";
@@ -35971,7 +36080,7 @@ function renderCertificatePaper() {
     const icoAward = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`;
 
     document.getElementById("certPaperWrap").innerHTML = `
-      <div class="khatm-congrats-poster theme-${th}" id="certPaperCanvas">
+      <div class="khatm-congrats-poster theme-${th}" id="certPaperCanvas" style="--cert-title-font:'${_tfCard.family}','MakinFallbackTitle','Cairo',serif;--cert-title-weight:${_tfCard.weight};--cert-title-scale:${_tfCard.scale};">
         ${kBgSvg}
         <div class="kcp-inner">
           <div class="kcp-arch-zone">
@@ -36098,8 +36207,13 @@ function renderCertificatePaper() {
       reasonHtml;
   }
 
+  const _tf = getActiveCertTitleFont();
+  const _rawTitleStr = isKhatm ? title.replace(/[\u064B-\u065F\u0670]/g, "") : title;
+  const _titleHtml = _tf.isolateTaa
+    ? escapeHtml(_rawTitleStr).replace(/([ادذرزوآأإؤ])(ة)/g, '$1<span class="smo-t-iso">$2</span>')
+    : escapeHtml(_rawTitleStr);
   document.getElementById("certPaperWrap").innerHTML = `
-    <div class="cert-paper sm-official${isKhatm ? (' is-khatm' + (!_certKhatmShowSheikhRow ? ' is-khatm-clean' : '')) : ''}" id="certPaperCanvas">
+    <div class="cert-paper sm-official${isKhatm ? (' is-khatm' + (!_certKhatmShowSheikhRow ? ' is-khatm-clean' : '')) : ''}" id="certPaperCanvas" style="--cert-title-font:'${_tf.family}','MakinFallbackTitle','Tajawal','MakinFallbackUI',serif;--cert-title-weight:${_tf.weight};--cert-title-scale:${_tf.scale};">
       ${buildSorouhCertBgSvg(_certMode)}
       <div class="smo-content">
         ${isKhatm ? `
@@ -36107,24 +36221,12 @@ function renderCertificatePaper() {
           <div class="smo-logo-col">
             <img src="${bm.logoSrc}" alt="الشعار">
           </div>
-          <div class="smo-khatm-crest-col">
-            <svg class="smo-khatm-emblem" viewBox="0 0 88 46" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <g stroke="#c49c52" stroke-width="1.6" stroke-linecap="round" opacity="0.85">
-                <line x1="44" y1="2" x2="44" y2="9"/>
-                <line x1="30" y1="5" x2="34" y2="11"/>
-                <line x1="58" y1="5" x2="54" y2="11"/>
-              </g>
-              <path d="M 44,18 C 35,13 22,12 12,16 L 9,35 C 20,31 33,32 44,37 C 55,32 68,31 79,35 L 76,16 C 66,12 53,13 44,18 Z" fill="#f8ecd1" fill-opacity="0.55" stroke="#102a49" stroke-width="2" stroke-linejoin="round"/>
-              <line x1="44" y1="18" x2="44" y2="37" stroke="#c49c52" stroke-width="1.8"/>
-              <path d="M 28,39 L 44,44 L 60,39" stroke="#c49c52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
           <div class="smo-serial-col">
             <div class="smo-serial">الرقم: ( ${serialVal ? escapeHtml(serialVal) : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'} )</div>
           </div>
         </div>
         <div class="smo-khatm-title-wrap">
-          <div class="smo-title">${escapeHtml(title.replace(/[\u064B-\u065F\u0670]/g, "")).replace(/([ادذرزوآأإؤ])(ة)/g, '$1<span class="smo-t-iso">$2</span>')}</div>
+          <div class="smo-title">${_titleHtml}</div>
           <div class="smo-khatm-title-rule"><span class="kr-bar"></span><span class="kr-dia"></span><span class="kr-bar is-l"></span></div>
         </div>` : `
         <div class="smo-top">
@@ -36132,7 +36234,7 @@ function renderCertificatePaper() {
             <img src="${bm.logoSrc}" alt="الشعار">
           </div>
           <div class="smo-title-col">
-            <div class="smo-title">${escapeHtml(title).replace(/([ادذرزوآأإؤ])(ة)/g, '$1<span class="smo-t-iso">$2</span>')}</div>
+            <div class="smo-title">${_titleHtml}</div>
           </div>
           <div class="smo-serial-col">
             <div class="smo-serial">الرقم: ( ${serialVal ? escapeHtml(serialVal) : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'} )</div>
@@ -36148,7 +36250,7 @@ function renderCertificatePaper() {
         <div class="smo-footer">
           <div class="smo-foot-r"><span class="smo-f-lbl">${_gtC.supervisorTitle}:</span> <span class="smo-f-val"><span class="smo-val-txt">${escapeHtml(footerSheikhName)}</span><span class="smo-dot-rule"></span></span></div>
           <div class="smo-foot-c"><span class="smo-f-lbl">التاريخ:</span> <span class="smo-f-val"><span class="smo-val-txt">${escapeHtml(hjDate)}</span><span class="smo-dot-rule"></span></span></div>
-          <div class="smo-foot-l">الإدارة</div>
+          <div class="smo-foot-l"><span class="smo-f-lbl">الإدارة:</span> <span class="smo-f-val is-sig"><span class="smo-val-txt">&nbsp;</span><span class="smo-dot-rule"></span></span></div>
         </div>
       </div>
     </div>
@@ -44972,7 +45074,7 @@ function runSilentDataSanitizer() {
 }
 
 // ===== MAKIN v219: PERMANENT OFFLINE GOOGLE FONTS VAULT (IDB BASE64 + ALL ARABIC WEIGHTS + ZERO SYSTEM FONT DRIFT) =====
-const OFFLINE_FONTS_IDB_KEY = "googleFontsCss_v2";
+const OFFLINE_FONTS_IDB_KEY = "googleFontsCss_v3";
 let _offlineFontsCacheInFlight = null;
 
 function _arrayBufferToBase64Chunked(buf) {
@@ -45003,7 +45105,7 @@ function injectOfflineGoogleFontsStyle(cssText) {
 
 async function hydrateOfflineGoogleFontsFromIDB() {
   try {
-    const rec = await idbGet(IDB_STORE_LIBS, OFFLINE_FONTS_IDB_KEY);
+    const rec = (await idbGet(IDB_STORE_LIBS, OFFLINE_FONTS_IDB_KEY)) || (await idbGet(IDB_STORE_LIBS, "googleFontsCss_v2"));
     if (rec && typeof rec.code === "string" && rec.code.length > 5000) {
       return injectOfflineGoogleFontsStyle(rec.code);
     }
@@ -45047,7 +45149,7 @@ async function precacheOfflineGoogleFonts(forceRefresh = false) {
       if (!urls.length) return false;
 
       const urlMap = new Map();
-      const cacheObj = (typeof caches !== "undefined") ? await caches.open("makin-offline-fonts-v2").catch(() => null) : null;
+      const cacheObj = (typeof caches !== "undefined") ? await caches.open("makin-offline-fonts-v3").catch(() => null) : null;
       if (cacheObj) {
         try { await cacheObj.put(fontLink.href, new Response(rawCss, { headers: { "Content-Type": "text/css; charset=utf-8" } })); } catch {}
       }
@@ -46863,7 +46965,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v250";
+const TIBYAN_APP_VERSION = "v251";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -54412,4 +54514,4 @@ if (document.readyState === "loading") window.addEventListener("DOMContentLoaded
 
 <!-- Makin App v188 -->
 </html>
-<!-- MAKIN v250 READY -->
+<!-- MAKIN v251 READY -->
