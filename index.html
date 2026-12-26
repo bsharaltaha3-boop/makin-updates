@@ -2149,7 +2149,7 @@ table.t-daily{table-layout:fixed}
 #hdExportStage,#hdExportStage *{letter-spacing:0!important;font-kerning:none!important;font-variant-ligatures:normal!important;font-feature-settings:"kern" 0!important;-webkit-font-feature-settings:"kern" 0!important}
 #hdExportStage:not(.is-cert-stage):not(.is-poster-stage):not(.is-card-stage),#hdExportStage:not(.is-cert-stage):not(.is-poster-stage):not(.is-card-stage) *{word-spacing:0.12em!important}
 #hdExportStage.is-cert-stage,#hdExportStage.is-cert-stage *,#hdExportStage.is-poster-stage,#hdExportStage.is-poster-stage *,#hdExportStage.is-card-stage,#hdExportStage.is-card-stage *{word-spacing:normal!important}
-#hdExportStage.is-cert-stage .smo-khatm-ayah,#hdExportStage.is-cert-stage .smo-khatm-ayah *,#hdExportStage.is-poster-stage .kcp-title,#hdExportStage.is-poster-stage .kcp-verse,#hdExportStage.is-poster-stage .kcp-verse *{font-kerning:normal!important;font-feature-settings:"kern" 1,"liga" 1,"calt" 1,"mark" 1,"mkmk" 1!important;-webkit-font-feature-settings:"kern" 1,"liga" 1,"calt" 1,"mark" 1,"mkmk" 1!important}
+#hdExportStage.is-cert-stage .smo-khatm-basmalah,#hdExportStage.is-cert-stage .smo-khatm-ayah,#hdExportStage.is-cert-stage .smo-khatm-ayah *,#hdExportStage.is-poster-stage .kcp-title,#hdExportStage.is-poster-stage .kcp-verse,#hdExportStage.is-poster-stage .kcp-verse *{font-kerning:normal!important;font-feature-settings:"kern" 1,"liga" 1,"calt" 1,"mark" 1,"mkmk" 1!important;-webkit-font-feature-settings:"kern" 1,"liga" 1,"calt" 1,"mark" 1,"mkmk" 1!important}
 #hdExportStage.is-card-stage{padding:0!important;background:#ffffff!important}
 #hdExportStage.is-card-stage .pa-card-canvas,#hdExportStage.is-card-stage .st-daily-card-canvas,#hdExportStage.is-card-stage .mp-st-card-canvas,#hdExportStage.is-card-stage .st-transfer-card-canvas,#hdExportStage.is-card-stage .cmp-card-paper,#hdExportStage.is-card-stage .el-lux-poster,#hdExportStage.is-card-stage .pts-table-paper{width:100%!important;min-width:0!important;box-shadow:none!important}
 #hdExportStage .odh-title-col h2,#hdExportStage .odh-org-box,#hdExportStage table.t-daily th,#hdExportStage table.t-daily td,#hdExportStage table.t-daily td.td-name-col,#hdExportStage table.t-daily td.td-pts,#hdExportStage table.t-daily tfoot td,#hdExportStage table.t-monthly th,#hdExportStage table.t-monthly td{font-weight:700!important}
@@ -2636,38 +2636,62 @@ html,body{background:#fff!important;padding:0!important;margin:0!important;color
 .cert-mode-btn-v46.on-khatm{background:linear-gradient(135deg,#102a4c 0%,#1d4675 100%)!important;color:#f6dc93!important;border:1px solid rgba(200,161,75,0.6)!important;box-shadow:0 3px 10px rgba(16,42,76,0.28)!important}
 .cert-khatm-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:7px}
 .cert-khatm-grid-3{display:grid;grid-template-columns:1.25fr 0.85fr 0.9fr;gap:6px;margin-bottom:8px}
-.cert-paper.sm-official.is-khatm .smo-content{padding:34px 62px 34px 62px!important}
-.cert-paper.sm-official.is-khatm .smo-top{min-height:146px!important}
-.cert-paper.sm-official.is-khatm .smo-title-col{padding-top:56px!important}
-.cert-paper.sm-official.is-khatm .smo-title{font-family:'Aref Ruqaa','MakinFallbackTitle','Tajawal','MakinFallbackUI',serif!important;font-size:40px!important;font-weight:700!important;color:#142f54!important;line-height:1.28!important;white-space:nowrap!important}
-.cert-paper.sm-official.is-khatm .smo-body{padding:4px 20px 0 26px!important;gap:10px!important}
-.cert-paper.sm-official.is-khatm .smo-line{font-size:20px!important}
-.cert-paper.sm-official.is-khatm .smo-line-val{font-size:21px!important;min-height:29px!important}
-.cert-paper.sm-official.is-khatm .smo-line-val.is-name{font-size:22.5px!important;color:#102a4c!important;min-height:30px!important}
+.cert-paper.sm-official.is-khatm{background:#fffefb!important}
+.cert-paper.sm-official.is-khatm .smo-content{padding:32px 58px 34px 58px!important;justify-content:space-between!important}
+.cert-paper.sm-official.is-khatm .smo-top{min-height:66px!important;align-items:center!important}
+.cert-paper.sm-official.is-khatm .smo-logo-col{width:225px!important;padding-top:2px!important}
+.cert-paper.sm-official.is-khatm .smo-logo-col img{height:60px!important;max-width:210px!important}
+.cert-paper.sm-official.is-khatm .smo-khatm-crest-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding-top:2px}
+.cert-paper.sm-official.is-khatm .smo-khatm-emblem{width:66px;height:34px;display:block}
+.cert-paper.sm-official.is-khatm .smo-khatm-basmalah{font-family:'Amiri','MakinFallbackTitle','Cairo',serif;font-size:17.5px;font-weight:700;color:#9a742b;line-height:1.35;white-space:nowrap}
+.cert-paper.sm-official.is-khatm .smo-serial-col{width:225px!important;padding-top:4px!important;padding-left:20px!important}
+.cert-paper.sm-official.is-khatm .smo-serial{font-size:16.5px!important;color:#142f54!important}
+.cert-paper.sm-official.is-khatm .smo-khatm-title-wrap{width:100%;text-align:center;margin:2px 0 6px;display:flex;flex-direction:column;align-items:center}
+.cert-paper.sm-official.is-khatm .smo-title{font-family:'Aref Ruqaa','MakinFallbackTitle','Tajawal','MakinFallbackUI',serif!important;font-size:58px!important;font-weight:700!important;color:#102a49!important;line-height:1.26!important;white-space:nowrap!important}
+.cert-paper.sm-official.is-khatm .smo-khatm-title-rule{display:flex;align-items:center;justify-content:center;gap:10px;width:440px;margin-top:3px}
+.cert-paper.sm-official.is-khatm .smo-khatm-title-rule .kr-bar{flex:1;height:1.8px;background:linear-gradient(90deg,transparent,#c49c52,#c49c52)}
+.cert-paper.sm-official.is-khatm .smo-khatm-title-rule .kr-bar.is-l{background:linear-gradient(270deg,transparent,#c49c52,#c49c52)}
+.cert-paper.sm-official.is-khatm .smo-khatm-title-rule .kr-dia{width:8px;height:8px;background:#c49c52;transform:rotate(45deg);flex-shrink:0}
+.cert-paper.sm-official.is-khatm .smo-body{padding:2px 18px 0 22px!important;gap:9.5px!important}
+.cert-paper.sm-official.is-khatm .smo-line{font-size:19.5px!important;color:#142f54!important}
+.cert-paper.sm-official.is-khatm .smo-line-val{font-size:21px!important;min-height:29px!important;color:#102a49!important}
+.cert-paper.sm-official.is-khatm .smo-line-val.is-name{font-size:27px!important;color:#0c2340!important;min-height:35px!important;padding-bottom:2px!important}
 .cert-paper.sm-official.is-khatm .smo-line-val.is-reason{font-size:20.5px!important;min-height:29px!important}
-.cert-paper.sm-official.is-khatm .smo-line-pair{display:flex;align-items:flex-end;gap:16px;width:100%}
+.cert-paper.sm-official.is-khatm .smo-dot-rule{border-bottom:2px dotted #bfa065!important}
+.cert-paper.sm-official.is-khatm .smo-line-pair{display:flex;align-items:flex-end;gap:18px;width:100%}
 .cert-paper.sm-official.is-khatm .smo-line-pair .smo-line{flex:1.4;min-width:0}
 .cert-paper.sm-official.is-khatm .smo-line-pair .smo-line.is-grade{flex:0.85}
-.cert-paper.sm-official.is-khatm .smo-duaa{background:linear-gradient(135deg,#faf6eb 0%,#eef3f9 100%)!important;border:1.5px solid #d4b982!important;color:#142f54!important;font-size:15.5px!important;line-height:1.58!important;padding:9px 22px!important;margin-top:8px!important}
-.cert-paper.sm-official.is-khatm .smo-khatm-ayah{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px!important;margin-bottom:4px!important;text-align:center;font-family:'Amiri','MakinFallbackTitle','Cairo',serif;font-size:21.5px;font-weight:700;color:#142f54;line-height:1.4}
-.cert-paper.sm-official.is-khatm .smo-khatm-ayah .ayah-orn{color:#b88e3d;font-size:20px}
-.cert-paper.sm-official.is-khatm .smo-khatm-ayah .ayah-rule{height:1.5px;width:48px;background:linear-gradient(90deg,transparent,#c7a46a,transparent);flex-shrink:0}
-.cert-paper.sm-official.is-khatm .smo-footer{padding:6px 36px 2px 36px!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-content{padding:48px 86px 48px 86px!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-top{min-height:204px!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-title-col{padding-top:78px!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-title{font-family:'Aref Ruqaa','MakinFallbackTitle','Tajawal','MakinFallbackUI',serif!important;font-size:56px!important;font-weight:700!important;line-height:1.28!important;white-space:nowrap!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-body{padding:6px 28px 0 36px!important;gap:14px!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-line{font-size:28px!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-line-val{font-size:29.5px!important;min-height:41px!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-line-val.is-name{font-size:31.5px!important;min-height:42px!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-line-val.is-reason{font-size:28.5px!important;min-height:41px!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-line-pair{gap:22px!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-duaa{font-size:21.5px!important;padding:13px 32px!important;border-width:2px!important;margin-top:11px!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-ayah{margin-top:31px!important;margin-bottom:6px!important;gap:16px!important;font-size:30px!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-ayah .ayah-orn{font-size:28px!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-ayah .ayah-rule{width:68px!important;height:2px!important}
-#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-footer{padding:9px 50px 4px 50px!important}
+.cert-paper.sm-official.is-khatm .smo-duaa{background:linear-gradient(135deg,#fcf8ee 0%,#f5efe0 100%)!important;border:1.5px solid #cfa962!important;border-right:4.5px solid #c49c52!important;border-left:4.5px solid #c49c52!important;border-radius:12px!important;color:#102a49!important;font-size:15.5px!important;line-height:1.58!important;padding:9px 24px!important;margin-top:8px!important}
+.cert-paper.sm-official.is-khatm .smo-khatm-ayah{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px!important;margin-bottom:2px!important;text-align:center;font-family:'Amiri','MakinFallbackTitle','Cairo',serif;font-size:22px;font-weight:700;color:#102a49;line-height:1.4}
+.cert-paper.sm-official.is-khatm .smo-khatm-ayah .ayah-orn{color:#b88e3d;font-size:21px}
+.cert-paper.sm-official.is-khatm .smo-khatm-ayah .ayah-rule{height:1.6px;width:58px;background:linear-gradient(90deg,transparent,#c49c52,transparent);flex-shrink:0}
+.cert-paper.sm-official.is-khatm .smo-footer{padding:6px 32px 2px 32px!important;font-size:17.5px!important;color:#102a49!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-content{padding:45px 82px 48px 82px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-top{min-height:92px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-logo-col{width:315px!important;padding-top:3px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-logo-col img{height:84px!important;max-width:294px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-crest-col{gap:3px!important;padding-top:3px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-emblem{width:92px!important;height:48px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-basmalah{font-size:24.5px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-serial-col{width:315px!important;padding-top:6px!important;padding-left:28px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-serial{font-size:23px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-title-wrap{margin:3px 0 9px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-title{font-family:'Aref Ruqaa','MakinFallbackTitle','Tajawal','MakinFallbackUI',serif!important;font-size:81px!important;font-weight:700!important;color:#102a49!important;line-height:1.26!important;white-space:nowrap!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-title-rule{gap:14px!important;width:616px!important;margin-top:4px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-title-rule .kr-bar{height:2.5px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-title-rule .kr-dia{width:11px!important;height:11px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-body{padding:3px 25px 0 31px!important;gap:13.5px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-line{font-size:27.3px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-line-val{font-size:29.4px!important;min-height:41px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-line-val.is-name{font-size:37.8px!important;min-height:49px!important;padding-bottom:3px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-line-val.is-reason{font-size:28.7px!important;min-height:41px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-dot-rule{border-bottom:2.6px dotted #bfa065!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-line-pair{gap:25px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-duaa{font-size:21.5px!important;padding:13px 34px!important;border-width:2px!important;border-right-width:6px!important;border-left-width:6px!important;border-radius:17px!important;margin-top:11px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-ayah{margin-top:17px!important;margin-bottom:4px!important;gap:16px!important;font-size:31px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-ayah .ayah-orn{font-size:29px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-khatm-ayah .ayah-rule{width:82px!important;height:2.2px!important}
+#hdExportStage.is-cert-stage .cert-paper.sm-official.is-khatm .smo-footer{padding:8px 45px 3px 45px!important;font-size:24.5px!important}
 /* MAKIN v245: Khatm Sub-Switcher + 3-Palette Luminous Islamic Arch Congratulation Card */
 .cert-khatm-subtabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:3.5px;margin-bottom:7px}
 .cert-khatm-subbtn{border:none;background:transparent;color:var(--ink-700);padding:7px 6px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:all 0.14s ease}
@@ -5503,7 +5527,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       </div>
       <button type="button" class="dr-ver-btn" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
         <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-refresh"/></svg><span>فحص تحديثات التطبيق</span></span>
-        <span class="badge b-blue" id="drawerAppVerBadge">v247</span>
+        <span class="badge b-blue" id="drawerAppVerBadge">v248</span>
       </button>
     </div>
   </aside>
@@ -6913,7 +6937,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     </div>
     <div class="exec-modal-body" id="quickGuideSupportBody"></div>
     <div class="exec-modal-footer">
-      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v247</span>
+      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v248</span>
       <button type="button" class="el-btn el-btn-navy el-btn-sm" style="min-width:90px;" onclick="closeModal('quickGuideSupportModal')">إغلاق</button>
     </div>
   </div>
@@ -33306,7 +33330,7 @@ async function renderReportToHDCanvas(paperId) {
           fl('800 24px "Cairo"', "بطاقة متابعة إشعار غياب"),
           fl('900 28px "Cairo"', "لوحة الشرف وأبطال النخبة"),
           fl('700 64px "Aref Ruqaa"', "شهادة حفظ تميز أدب التزام ختم القرآن الكريم مبارك"),
-          fl('700 44px "Amiri"', "مؤسسة صروح مكين بل هو آيات بينات في صدور الذين أوتوا العلم")
+          fl('700 44px "Amiri"', "بسم الله الرحمن الرحيم مؤسسة صروح مكين بل هو آيات بينات في صدور الذين أوتوا العلم")
         ]),
         new Promise(r => setTimeout(r, preserveDesign ? 950 : 480))
       ]);
@@ -33363,7 +33387,8 @@ async function renderReportToHDCanvas(paperId) {
         const origH = Math.max(fontSizePx * 1.25, rect.height || (fontSizePx * 1.3));
         const parentW = Math.ceil(el.parentElement?.getBoundingClientRect().width || 0);
         const rawW = Math.ceil(Math.max(rect.width || 0, el.scrollWidth || 0));
-        const svgW = Math.max(320, Math.min(parentW > 320 ? parentW : 1200, Math.max(rawW + 36, Math.ceil(fontSizePx * rawTxt.length * 0.42))));
+        const maxW = opts.inlineWrap && parentW > 420 ? parentW - 190 : (parentW > 320 ? parentW : 1220);
+        const svgW = Math.max(300, Math.min(maxW, Math.max(rawW + 44, Math.ceil(fontSizePx * rawTxt.length * 0.44))));
         const svgH = Math.max(Math.ceil(origH) + 34, Math.ceil(fontSizePx * 2.05));
         const baselineY = Math.round(svgH * (opts.baselineRatio || 0.63));
 
@@ -33426,11 +33451,15 @@ async function renderReportToHDCanvas(paperId) {
       };
 
       if (isCert) {
+        const basmalahEl = clone.querySelector(".smo-khatm-basmalah");
+        if (basmalahEl) {
+          await rasterizeArabicTextEl(basmalahEl, "Amiri", { defaultSize: 24.5, defaultColor: "#9a742b", baselineRatio: 0.65 });
+        }
         const titleEl = clone.querySelector(".smo-title");
-        await rasterizeArabicTextEl(titleEl, "Aref Ruqaa", { defaultSize: 90, defaultColor: "#203354", isolateTaa: true, baselineRatio: 0.63 });
+        await rasterizeArabicTextEl(titleEl, "Aref Ruqaa", { defaultSize: 81, defaultColor: "#102a49", isolateTaa: true, baselineRatio: 0.63 });
         const ayahTxtEl = clone.querySelector(".smo-khatm-ayah-txt");
         if (ayahTxtEl) {
-          await rasterizeArabicTextEl(ayahTxtEl, "Amiri", { defaultSize: 30, defaultColor: "#142f54", bracketColor: "#b88e3d", inlineWrap: true, baselineRatio: 0.64 });
+          await rasterizeArabicTextEl(ayahTxtEl, "Amiri", { defaultSize: 31, defaultColor: "#102a49", bracketColor: "#b88e3d", inlineWrap: true, baselineRatio: 0.64 });
         }
       } else if (isKhatmCongratsPoster) {
         const kTitleEl = clone.querySelector(".kcp-title");
@@ -33592,7 +33621,7 @@ async function renderReportToHDCanvas(paperId) {
                   cfl('800 24px "Cairo"', "خطة الحفظ الشهرية بطاقة متابعة"),
                   cfl('900 28px "Cairo"', "خطة الحفظ الشهرية لوحة الشرف"),
                   cfl('700 90px "Aref Ruqaa"', "شهادة حفظ تميز أدب التزام ختم القرآن الكريم مبارك"),
-                  cfl('700 44px "Amiri"', "مؤسسة صروح مكين بل هو آيات بينات في صدور الذين أوتوا العلم")
+                  cfl('700 44px "Amiri"', "بسم الله الرحمن الرحيم مؤسسة صروح مكين بل هو آيات بينات في صدور الذين أوتوا العلم")
                 ]),
                 new Promise(r => setTimeout(r, preserveDesign ? 850 : 420))
               ]);
@@ -35665,24 +35694,48 @@ function buildSorouhCertBgSvg(mode) {
   const navy = "#183c66";
   const gold = "#c7a46a";
   if (mode === "khatm") {
+    const deepNavy = "#102a49";
+    const matteGold = "#c49c52";
+    const softGold = "#dcc493";
     return `<svg class="smo-bg-svg" viewBox="0 0 1000 707" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-      <rect x="0" y="0" width="1000" height="707" fill="#ffffff"/>
-      <!-- Royal Double Matte-Gold & Navy Framing -->
-      <rect x="16" y="16" width="968" height="675" fill="none" stroke="${navy}" stroke-width="3.5"/>
-      <rect x="26" y="26" width="948" height="655" fill="none" stroke="${gold}" stroke-width="2.2"/>
-      <!-- Official Top-Left Deep Navy Diagonal Corner with Crisp White Interior Notch -->
-      <polygon points="0,0 286,0 0,288" fill="${navy}"/>
-      <rect x="48" y="46" width="318" height="308" fill="#ffffff"/>
-      <!-- Official Warm Matte Gold L-Accent Framing Top-Left Interior -->
-      <polygon points="48,46 342,46 326,59 61,59 61,322 48,338" fill="${gold}"/>
-      <!-- Subtle Matte-Gold Corner Accents (Top-Right & Bottom-Left) -->
-      <polyline points="948,44 962,44 962,58" fill="none" stroke="${navy}" stroke-width="3"/>
-      <polyline points="38,649 38,663 52,663" fill="none" stroke="${navy}" stroke-width="3"/>
-
-      <!-- Official Bottom-Right Sorouh Interlocking Navy & Gold Arches -->
-      <path d="M 744 707 Q 814 636 884 707" fill="none" stroke="${navy}" stroke-width="13" stroke-linecap="round"/>
-      <path d="M 810 707 Q 890 626 970 707" fill="none" stroke="${gold}" stroke-width="11" stroke-linecap="round"/>
-      <path d="M 880 707 Q 942 646 1004 707" fill="none" stroke="${navy}" stroke-width="13" stroke-linecap="round"/>
+      <rect x="0" y="0" width="1000" height="707" fill="#fffefb"/>
+      <!-- Subtle Center Royal Islamic 8-Point Star Watermark -->
+      <g transform="translate(500,368)" fill="none" stroke="${matteGold}" opacity="0.065">
+        <circle r="172" stroke-width="1.6"/>
+        <circle r="154" stroke-width="1"/>
+        <rect x="-112" y="-112" width="224" height="224" stroke-width="1.5"/>
+        <rect x="-112" y="-112" width="224" height="224" transform="rotate(45)" stroke-width="1.5"/>
+        <rect x="-78" y="-78" width="156" height="156" stroke-width="1"/>
+        <rect x="-78" y="-78" width="156" height="156" transform="rotate(45)" stroke-width="1"/>
+        <circle r="54" stroke-width="1.1"/>
+      </g>
+      <!-- Museum-Grade Triple Architectural Navy & Matte-Gold Border -->
+      <rect x="13" y="13" width="974" height="681" fill="none" stroke="${deepNavy}" stroke-width="5.5"/>
+      <rect x="23" y="23" width="954" height="661" fill="none" stroke="${matteGold}" stroke-width="2.2"/>
+      <rect x="30" y="30" width="940" height="647" fill="none" stroke="${softGold}" stroke-width="0.95"/>
+      <!-- Refined Architectural Stepped Corner Brackets (All 4 Corners) -->
+      <g fill="none" stroke="${deepNavy}" stroke-width="2.6">
+        <polyline points="944,38 962,38 962,56"/>
+        <polyline points="38,651 38,669 56,669"/>
+      </g>
+      <g fill="${matteGold}">
+        <polygon points="955,45 959,49 955,53 951,49"/>
+        <polygon points="45,654 49,658 45,662 41,658"/>
+        <polygon points="500,19 505,23 500,27 495,23"/>
+        <polygon points="500,680 505,684 500,688 495,684"/>
+        <polygon points="23,353 27,358 23,363 19,358"/>
+        <polygon points="977,353 981,358 977,363 973,358"/>
+      </g>
+      <!-- Signature Sorouh Makeen Top-Left Royal Navy & Matte-Gold Architectural Corner -->
+      <polygon points="0,0 226,0 0,228" fill="${deepNavy}"/>
+      <polygon points="0,0 202,0 0,204" fill="#183c66" opacity="0.55"/>
+      <rect x="38" y="38" width="234" height="224" fill="#fffefb"/>
+      <polygon points="38,38 256,38 242,49 49,49 49,244 38,258" fill="${matteGold}"/>
+      <polygon points="56,56 172,56 164,61 61,61 61,164 56,172" fill="${deepNavy}" opacity="0.18"/>
+      <!-- Signature Sorouh Makeen Bottom-Right Interlocking Navy & Gold Arches -->
+      <path d="M 756 707 Q 822 642 888 707" fill="none" stroke="${deepNavy}" stroke-width="11.5" stroke-linecap="round"/>
+      <path d="M 818 707 Q 894 632 970 707" fill="none" stroke="${matteGold}" stroke-width="9.5" stroke-linecap="round"/>
+      <path d="M 884 707 Q 944 648 1004 707" fill="none" stroke="${deepNavy}" stroke-width="11.5" stroke-linecap="round"/>
     </svg>`;
   }
   return `<svg class="smo-bg-svg" viewBox="0 0 1000 707" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
@@ -35975,17 +36028,43 @@ function renderCertificatePaper() {
     <div class="cert-paper sm-official${isKhatm ? ' is-khatm' : ''}" id="certPaperCanvas">
       ${buildSorouhCertBgSvg(_certMode)}
       <div class="smo-content">
+        ${isKhatm ? `
         <div class="smo-top">
           <div class="smo-logo-col">
             <img src="${bm.logoSrc}" alt="الشعار">
           </div>
-          <div class="smo-title-col">
-            <div class="smo-title">${escapeHtml(isKhatm ? title.replace(/[\u064B-\u065F\u0670]/g, "") : title).replace(/([ادذرزوآأإؤ])(ة)/g, '$1<span class="smo-t-iso">$2</span>')}</div>
+          <div class="smo-khatm-crest-col">
+            <svg class="smo-khatm-emblem" viewBox="0 0 88 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g stroke="#c49c52" stroke-width="1.6" stroke-linecap="round" opacity="0.85">
+                <line x1="44" y1="2" x2="44" y2="9"/>
+                <line x1="30" y1="5" x2="34" y2="11"/>
+                <line x1="58" y1="5" x2="54" y2="11"/>
+              </g>
+              <path d="M 44,18 C 35,13 22,12 12,16 L 9,35 C 20,31 33,32 44,37 C 55,32 68,31 79,35 L 76,16 C 66,12 53,13 44,18 Z" fill="#f8ecd1" fill-opacity="0.55" stroke="#102a49" stroke-width="2" stroke-linejoin="round"/>
+              <line x1="44" y1="18" x2="44" y2="37" stroke="#c49c52" stroke-width="1.8"/>
+              <path d="M 28,39 L 44,44 L 60,39" stroke="#c49c52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="smo-khatm-basmalah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
           </div>
           <div class="smo-serial-col">
             <div class="smo-serial">الرقم: ( ${serialVal ? escapeHtml(serialVal) : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'} )</div>
           </div>
         </div>
+        <div class="smo-khatm-title-wrap">
+          <div class="smo-title">${escapeHtml(title.replace(/[\u064B-\u065F\u0670]/g, "")).replace(/([ادذرزوآأإؤ])(ة)/g, '$1<span class="smo-t-iso">$2</span>')}</div>
+          <div class="smo-khatm-title-rule"><span class="kr-bar"></span><span class="kr-dia"></span><span class="kr-bar is-l"></span></div>
+        </div>` : `
+        <div class="smo-top">
+          <div class="smo-logo-col">
+            <img src="${bm.logoSrc}" alt="الشعار">
+          </div>
+          <div class="smo-title-col">
+            <div class="smo-title">${escapeHtml(title).replace(/([ادذرزوآأإؤ])(ة)/g, '$1<span class="smo-t-iso">$2</span>')}</div>
+          </div>
+          <div class="smo-serial-col">
+            <div class="smo-serial">الرقم: ( ${serialVal ? escapeHtml(serialVal) : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'} )</div>
+          </div>
+        </div>`}
 
         <div class="smo-body">
           ${bodyLinesHtml}
@@ -46711,7 +46790,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v247";
+const TIBYAN_APP_VERSION = "v248";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -54260,4 +54339,4 @@ if (document.readyState === "loading") window.addEventListener("DOMContentLoaded
 
 <!-- Makin App v188 -->
 </html>
-<!-- MAKIN v247 READY -->
+<!-- MAKIN v248 READY -->
