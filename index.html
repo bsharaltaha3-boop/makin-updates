@@ -2812,27 +2812,6 @@ html,body{background:#fff!important;padding:0!important;margin:0!important;color
 @media print{
 body.printing-cert #certPrintPortal .khatm-congrats-poster{width:190mm!important;min-width:190mm!important;min-height:auto!important;height:auto!important;box-shadow:none!important}
 }
-/* MAKIN v242: Gold Highlight for Khatim (خاتم القرآن) in Daily Report ONLY (Never Monthly) */
-table.t-daily tbody tr.tr-khatim td{background:#fdf8ea!important}
-table.t-daily tbody tr.tr-khatim td.td-idx{background:#f5e4b8!important;color:#102540!important;font-weight:800!important;border-right:4px solid #c8a14b!important}
-table.t-daily tbody tr.tr-khatim td.td-name-col{background:#f5e4b8!important;color:#102540!important;font-weight:800!important}
-#hdExportStage table.t-daily tbody tr.tr-khatim td{background:#fdf8ea!important}
-#hdExportStage table.t-daily tbody tr.tr-khatim td.td-idx{background:#f5e4b8!important;color:#102540!important;border-right:4.5px solid #c8a14b!important}
-#hdExportStage table.t-daily tbody tr.tr-khatim td.td-name-col{background:#f5e4b8!important;color:#102540!important}
-/* Preserve evaluation & special status cell colors cleanly on top of tr-khatim */
-.report-paper table.t-daily tbody tr.tr-khatim td.td-absent,#hdExportStage table.t-daily tbody tr.tr-khatim td.td-absent{background:#dc2626!important;color:#ffffff!important}
-.report-paper table.t-daily tbody tr.tr-khatim td.td-excellent,#hdExportStage table.t-daily tbody tr.tr-khatim td.td-excellent{background:#d1fae5!important;color:#064e3b!important}
-.report-paper table.t-daily tbody tr.tr-khatim td.td-vgood,#hdExportStage table.t-daily tbody tr.tr-khatim td.td-vgood{background:#dbeafe!important;color:#1e3a8a!important}
-.report-paper table.t-daily tbody tr.tr-khatim td.td-good,#hdExportStage table.t-daily tbody tr.tr-khatim td.td-good{background:#fef3c7!important;color:#78350f!important}
-.report-paper table.t-daily tbody tr.tr-khatim td.td-repeat,#hdExportStage table.t-daily tbody tr.tr-khatim td.td-repeat{background:#fed7aa!important;color:#7c2d12!important}
-.report-paper table.t-daily tbody tr.tr-khatim td.td-sabr,#hdExportStage table.t-daily tbody tr.tr-khatim td.td-sabr{background:#ccefdc!important;color:#064e3b!important}
-.report-paper table.t-daily tbody tr.tr-khatim td.td-sard,#hdExportStage table.t-daily tbody tr.tr-khatim td.td-sard{background:#e0e7ff!important;color:#1e1b4b!important}
-.report-paper table.t-daily tbody tr.tr-khatim td.td-norecite,#hdExportStage table.t-daily tbody tr.tr-khatim td.td-norecite{background:#e2e8f0!important;color:#1e293b!important}
-.report-paper table.t-daily tbody tr.tr-khatim td.td-tathbit,#hdExportStage table.t-daily tbody tr.tr-khatim td.td-tathbit{background:#ede9fe!important;color:#000000!important}
-.rep-khatim-badge{display:inline-block;background:#142a46;color:#f6dc93;border:1px solid #c8a14b;border-radius:4px;padding:0.5px 5px;font-size:9.8px;font-weight:800;margin-right:5px;vertical-align:middle;line-height:1.35}
-#hdExportStage .rep-khatim-badge{font-size:10.8px!important;padding:1px 6px!important;margin-right:6px!important}
-.stm-khatim-card{background:linear-gradient(135deg,#fdf9ec 0%,var(--white) 100%);border:1.5px solid #d4b263;border-right:4px solid #c8a14b;border-radius:12px;padding:8px 10px;margin-bottom:9px}
-[data-theme="dark"] .stm-khatim-card{background:linear-gradient(135deg,#262011 0%,var(--white) 100%);border-color:#7d6221}
 /* MAKIN v152: Distinct Calm Color Coding Inside Student Eval Sheet Only (Reports Untouched) */
 .es-sec-pill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;margin-bottom:6px;line-height:1.35}
 /* Daily: New Recitation (Executive Navy Blue) */
@@ -5560,7 +5539,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
       </div>
       <button type="button" class="dr-ver-btn" onclick="closeRightDrawer(); triggerAppUpdateCheck();">
         <span style="display:inline-flex; align-items:center; gap:6px;"><svg class="mk-ico sm" aria-hidden="true"><use href="#ico-refresh"/></svg><span>فحص تحديثات التطبيق</span></span>
-        <span class="badge b-blue" id="drawerAppVerBadge">v251</span>
+        <span class="badge b-blue" id="drawerAppVerBadge">v252</span>
       </button>
     </div>
   </aside>
@@ -6471,18 +6450,6 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
             </div>
           </div>
 
-          <!-- v242: Khatim Quran Toggle (Gold highlight in Daily Report ONLY) -->
-          <div class="stm-khatim-card" id="stmKhatimCard">
-            <input type="hidden" id="stKhatimInput" value="0">
-            <button type="button" class="stm-tathbit-head" style="padding:0; background:transparent; border:none;" onclick="toggleStModalKhatim()">
-              <div style="min-width:0; flex:1; text-align:right;">
-                <div class="stm-tathbit-ttl" style="color:#8a6012;">👑 خاتم القرآن الكريم</div>
-                <div class="stm-tathbit-sub" id="stmKhatimSub">يُميّز صفّ الطالب باللون الذهبي وشارة «خاتم» في التقرير اليومي فقط (يُفعّل تلقائياً عند 30 جزءاً)</div>
-              </div>
-              <span class="m-switch" id="stmKhatimSwitch" aria-hidden="true"></span>
-            </button>
-          </div>
-
           <div class="stm-step-hdr"><span class="stm-step-hdr-l"><span class="stm-step-badge">2</span><span>اتجاه الحفظ المعتمد</span></span></div>
           <div class="stm-path-list">
             <button type="button" class="stm-path-item on" id="stmPath_desc_desc" onclick="selectStPathPreset('desc','juz_desc')">
@@ -6970,7 +6937,7 @@ table.t-transfer td.txt-right{text-align:right;font-weight:800}
     </div>
     <div class="exec-modal-body" id="quickGuideSupportBody"></div>
     <div class="exec-modal-footer">
-      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v251</span>
+      <span style="font-size:11.2px; font-weight:700; color:var(--ink-500);">صروح مكين • الإصدار v252</span>
       <button type="button" class="el-btn el-btn-navy el-btn-sm" style="min-width:90px;" onclick="closeModal('quickGuideSupportModal')">إغلاق</button>
     </div>
   </div>
@@ -12457,35 +12424,6 @@ function getStudentCompletedJuzIds(st, h) {
     }
   });
   return Array.from(ids).sort((a, b) => a - b);
-}
-
-function isStudentKhatim(st, h) {
-  if (!st || st.track === "rashidi") return false;
-  if (st.isKhatim === true) return true;
-  if (parseArabicNum(st.memorizedJuz, 0) >= 30) return true;
-  if (getStudentExtraEndJuzIds(st).length >= 30) return true;
-  try {
-    if (h && getStudentCompletedJuzIds(st, h).length >= 30) return true;
-  } catch {}
-  return false;
-}
-
-function toggleStModalKhatim() {
-  const inp = document.getElementById("stKhatimInput");
-  if (!inp) return;
-  inp.value = inp.value === "1" ? "0" : "1";
-  syncStModalKhatimUI();
-}
-
-function syncStModalKhatimUI() {
-  const isOn = document.getElementById("stKhatimInput")?.value === "1";
-  document.getElementById("stmKhatimSwitch")?.classList.toggle("on", isOn);
-  const sub = document.getElementById("stmKhatimSub");
-  if (sub) {
-    sub.textContent = isOn
-      ? "✓ مُفعّل — سيظهر صفّ الطالب باللون الذهبي وشارة «خاتم» في التقرير اليومي فقط"
-      : "يُميّز صفّ الطالب باللون الذهبي وشارة «خاتم» في التقرير اليومي فقط (يُفعّل تلقائياً عند 30 جزءاً)";
-  }
 }
 
 function isStudentOverTwoJuz(st, h) {
@@ -21159,8 +21097,6 @@ function openAddStudentModal() {
   if (document.getElementById("stTathbitModeInput")) document.getElementById("stTathbitModeInput").value = "0";
   populateStModalTathbitJuzSelect(dir === "asc" ? 1 : 30);
   syncStModalTathbitUI();
-  if (document.getElementById("stKhatimInput")) document.getElementById("stKhatimInput").value = "0";
-  syncStModalKhatimUI();
   document.getElementById("stPhoneInput").value = "";
   document.getElementById("stStartSurahInput").innerHTML = surahOptionsHtml("", "-- اختر السورة التي يبدأ بها --", dir);
   populateRevSurahPicker("");
@@ -21230,8 +21166,6 @@ function openEditStudentModal(id, initialTab = "info", planMonth = "") {
   if (document.getElementById("stTathbitModeInput")) document.getElementById("stTathbitModeInput").value = isStudentInTathbitMode(st) ? "1" : "0";
   populateStModalTathbitJuzSelect(inferDefaultTathbitJuzForStudent(st, h));
   syncStModalTathbitUI();
-  if (document.getElementById("stKhatimInput")) document.getElementById("stKhatimInput").value = st.isKhatim ? "1" : "0";
-  syncStModalKhatimUI();
   document.getElementById("stPhoneInput").value = st.phone || "";
   document.getElementById("stStartSurahInput").innerHTML = surahOptionsHtml(suggestedSid, "-- اختر السورة التي يبدأ بها --", dir);
   populateRevSurahPicker(revPg, revSid);
@@ -21301,7 +21235,6 @@ function saveStudentModal() {
     const extraMemJuzIds = (typeof parseExtraMemJuzStr === "function") ? parseExtraMemJuzStr(document.getElementById("stExtraMemJuzInput")?.value) : [];
     const tathbitMode = track !== "rashidi" && document.getElementById("stTathbitModeInput")?.value === "1";
     const tathbitJuzId = tathbitMode ? Math.max(1, Math.min(30, Number(document.getElementById("stTathbitJuzSelect")?.value) || 30)) : 0;
-    const isKhatim = track !== "rashidi" && document.getElementById("stKhatimInput")?.value === "1";
     const phone = toAsciiDigits(document.getElementById("stPhoneInput")?.value || "").replace(/[^0-9+]/g, "");
     const age = document.getElementById("stAgeInput")?.value ? Math.max(4, Math.min(80, Math.round(parseArabicNum(document.getElementById("stAgeInput").value, 0)))) : "";
     const schoolGrade = (document.getElementById("stGradeInput")?.value || "").trim();
@@ -21323,13 +21256,13 @@ function saveStudentModal() {
         const wasTathbitSame = Boolean(_prevTathbitMode && _prevTathbitJuzId === tathbitJuzId);
         const tathbitMonth = tathbitMode ? (wasTathbitSame && _prevTathbitMonth ? _prevTathbitMonth : _curHijriM) : "";
         const tathbitSinceDate = tathbitMode ? (wasTathbitSame && _prevTathbitSinceDate ? _prevTathbitSinceDate : (_curActiveS?.date || todayISO())) : "";
-        Object.assign(savedSt, { name, age, schoolGrade, parentName, bioNotes, track, rashidiPage, rashidiPace, direction, juzOrder, schedule, pace, revPace, revScope, minorLookbackWeeks, startSurahId, startFromAyah, revPage, revStartSurahId, revMode, memorizedJuz, extraMemJuzIds, phone, tathbitMode, tathbitJuzId, tathbitMonth, tathbitSinceDate, isKhatim });
+        Object.assign(savedSt, { name, age, schoolGrade, parentName, bioNotes, track, rashidiPage, rashidiPace, direction, juzOrder, schedule, pace, revPace, revScope, minorLookbackWeeks, startSurahId, startFromAyah, revPage, revStartSurahId, revMode, memorizedJuz, extraMemJuzIds, phone, tathbitMode, tathbitJuzId, tathbitMonth, tathbitSinceDate });
       }
     }
     if (!savedSt) {
       const tathbitMonth = tathbitMode ? _curHijriM : "";
       const tathbitSinceDate = tathbitMode ? (_curActiveS?.date || todayISO()) : "";
-      savedSt = { id: uid("st"), name, age, schoolGrade, parentName, bioNotes, track, rashidiPage, rashidiPace, direction, juzOrder, schedule, pace, revPace, revScope, minorLookbackWeeks, startSurahId, startFromAyah, revPage, revStartSurahId, revMode, memorizedJuz, extraMemJuzIds, phone, tathbitMode, tathbitJuzId, tathbitMonth, tathbitSinceDate, isKhatim };
+      savedSt = { id: uid("st"), name, age, schoolGrade, parentName, bioNotes, track, rashidiPage, rashidiPace, direction, juzOrder, schedule, pace, revPace, revScope, minorLookbackWeeks, startSurahId, startFromAyah, revPage, revStartSurahId, revMode, memorizedJuz, extraMemJuzIds, phone, tathbitMode, tathbitJuzId, tathbitMonth, tathbitSinceDate };
       h.students.push(savedSt);
     }
     if (h.autoSortStudentsAlpha) sortHalaqaStudentsAlphabetically(h);
@@ -30730,9 +30663,8 @@ function renderDailyReport() {
         const noteCellHtml = `${dailyBadgesHtml ? `${dailyBadgesHtml} ` : ""}<input type="text" class="no-print daily-note-inp" value="${escapeHtml(cleanFreeRest)}" placeholder="أضف ملاحظة..." oninput="updateDailyReportNote('${s.id}','${st.id}', this.value, this)"><span class="only-print-txt" style="display:none;">${escapeHtml(cleanFreeRest)}</span>`;
         if (maxDailyNoteLen < 14) maxDailyNoteLen = 14;
         const ptsDisp = getDailyReportPointsDisplay(s, r, st, isAbs, isNoRec);
-        const isKhatimRow = isStudentKhatim(st, h);
 
-        return { ok: true, idx, st, isKhatimRow, recHtml, recSabr: Boolean(_recSabrObj), evalSt, ptsDisp, dRevHtml, dRevCls, revSt, hwHtml, hwCls, hwMinHtml, hwMinCls, hwMajHtml, hwMajCls, hwIsRashidiRev, noteCellCls, noteCellHtml };
+        return { ok: true, idx, st, recHtml, recSabr: Boolean(_recSabrObj), evalSt, ptsDisp, dRevHtml, dRevCls, revSt, hwHtml, hwCls, hwMinHtml, hwMinCls, hwMajHtml, hwMajCls, hwIsRashidiRev, noteCellCls, noteCellHtml };
       } catch (rowErr) {
         console.warn("Daily report row error for student:", st?.name, rowErr);
         return { ok: false, idx, st };
@@ -30792,10 +30724,9 @@ function renderDailyReport() {
           : `<td class="td-range-unified col-sec-start ${row.hwMinCls}">${row.hwMinHtml}</td><td class="td-range-unified ${row.hwMajCls}">${row.hwMajHtml}</td>`)
         : `<td class="td-range-unified col-sec-start ${row.hwCls}">${row.hwHtml}</td>`;
 
-      const _kBadgeD = row.isKhatimRow ? `<span class="rep-khatim-badge">${h?.gender === "female" ? "خاتمة" : "خاتم"}</span>` : "";
-      tbl += `<tr${row.isKhatimRow ? ' class="tr-khatim"' : ''}>
+      tbl += `<tr>
         <td class="td-idx">${row.idx + 1}</td>
-        <td class="txt-right td-name-col">${escapeHtml(row.st.name)}${_kBadgeD}</td>
+        <td class="txt-right td-name-col">${escapeHtml(row.st.name)}</td>
         <td class="td-range-unified col-sec-start ${row.recSabr ? 'td-sabr' : ''}">${row.recHtml}</td>
         <td class="${row.evalSt.cls} td-eval-slim">${escapeHtml(row.evalSt.text)}</td>
         ${ptsOn ? `<td class="td-pts col-sec-start">${row.ptsDisp.html}</td>` : ''}
@@ -30880,9 +30811,8 @@ function renderDailyReport() {
         if (noteTxt.length > maxSatNoteLen) maxSatNoteLen = noteTxt.length;
         if (maxSatNoteLen < 14) maxSatNoteLen = 14;
         const ptsDisp = getDailyReportPointsDisplay(s, r, st, isAbs, isNoRec);
-        const isKhatimRow = isStudentKhatim(st, h);
 
-        return { ok: true, idx, st, isKhatimRow, minHtml, minSt, majHtml, majCls, majSt, ptsDisp, hwHtml, hwIsSabr, noteTxt, noteHtml };
+        return { ok: true, idx, st, minHtml, minSt, majHtml, majCls, majSt, ptsDisp, hwHtml, hwIsSabr, noteTxt, noteHtml };
       } catch (rowErr) {
         console.warn("Sat report row error for student:", st?.name, rowErr);
         return { ok: false, idx, st };
@@ -30925,10 +30855,9 @@ function renderDailyReport() {
         tbl += `<tr><td class="td-idx">${row.idx + 1}</td><td class="txt-right td-name-col">${escapeHtml(row.st?.name || "")}</td><td colspan="${totalSatCols - 2}">—</td></tr>`;
         return;
       }
-      const _kBadgeS = row.isKhatimRow ? `<span class="rep-khatim-badge">${h?.gender === "female" ? "خاتمة" : "خاتم"}</span>` : "";
-      tbl += `<tr${row.isKhatimRow ? ' class="tr-khatim"' : ''}>
+      tbl += `<tr>
         <td class="td-idx">${row.idx + 1}</td>
-        <td class="txt-right td-name-col">${escapeHtml(row.st.name)}${_kBadgeS}</td>
+        <td class="txt-right td-name-col">${escapeHtml(row.st.name)}</td>
         <td class="td-range-unified col-sec-start">${row.minHtml}</td>
         <td class="${row.minSt.cls} td-eval-slim">${escapeHtml(row.minSt.text)}</td>
         <td class="td-range-unified col-sec-start ${row.majCls}">${row.majHtml}</td>
@@ -36734,9 +36663,7 @@ async function exportDailyExcelStyled() {
 
         const rIdx = 8 + idx;
         const row = ws.getRow(rIdx);
-        const isKhatimXl = isStudentKhatim(st, h);
-        const stDispNameXl = isKhatimXl ? `${st.name} (${h?.gender === "female" ? "خاتمة" : "خاتم"})` : st.name;
-        const vals = [idx + 1, stDispNameXl, recTxt, evalSt.text];
+        const vals = [idx + 1, st.name, recTxt, evalSt.text];
         if (ptsOn) vals.push(ptsDisp.xl);
         vals.push(dRevTxt, revSt.text);
         if (xlDailyNextIsReview) {
@@ -36749,15 +36676,14 @@ async function exportDailyExcelStyled() {
         row.values = vals;
         row.height = Math.max(estimateRowHeight(cleanNote, 22, 46), 22);
 
-        const altRow = isKhatimXl ? "FFFDF8EA" : (idx % 2 === 1 ? "FFF8FAFC" : "FFFFFFFF");
+        const altRow = idx % 2 === 1 ? "FFF8FAFC" : "FFFFFFFF";
         for (let c = 1; c <= totalCols; c++) {
           let fill = altRow;
           let fontColor = "FF1E293B";
-          let bold = (c === 2 || c === 4 || c === revEvalCol || (ptsOn && c === ptsCol) || (isKhatimXl && c === 1));
+          let bold = (c === 2 || c === 4 || c === revEvalCol || (ptsOn && c === ptsCol));
           let sz = c === noteCol ? 9.5 : (c === 2 ? 10.5 : 10);
-          if (c === 2) fontColor = isKhatimXl ? "FF102540" : "FF0F172A";
-          if (isKhatimXl && (c === 1 || c === 2)) { fill = "FFF5E4B8"; fontColor = "FF102540"; }
-          if (ptsOn && c === ptsCol) { fill = isKhatimXl ? "FFFDF8EA" : "FFF8FAFC"; fontColor = "FF142A46"; }
+          if (c === 2) fontColor = "FF0F172A";
+          if (ptsOn && c === ptsCol) { fill = "FFF8FAFC"; fontColor = "FF142A46"; }
           if (c === 3 && _xlSabrObj) fill = "FFD1FAE5";
           if (c === 4 && evalSt.xlFill) { fill = evalSt.xlFill; fontColor = evalSt.xlFont; bold = true; }
           if (c === revEvalCol && revSt.xlFill) { fill = revSt.xlFill; fontColor = revSt.xlFont; bold = true; }
@@ -36874,22 +36800,19 @@ async function exportDailyExcelStyled() {
 
         const rIdx = 8 + idx;
         const row = ws.getRow(rIdx);
-        const isKhatimSatXl = isStudentKhatim(st, h);
-        const stDispSatXl = isKhatimSatXl ? `${st.name} (${h?.gender === "female" ? "خاتمة" : "خاتم"})` : st.name;
         row.values = ptsOn
-          ? [idx + 1, stDispSatXl, minTxt, minSt.text, majTxt, majSt.text, ptsDisp.xl, hwTxt, cleanNote]
-          : [idx + 1, stDispSatXl, minTxt, minSt.text, majTxt, majSt.text, hwTxt, cleanNote];
+          ? [idx + 1, st.name, minTxt, minSt.text, majTxt, majSt.text, ptsDisp.xl, hwTxt, cleanNote]
+          : [idx + 1, st.name, minTxt, minSt.text, majTxt, majSt.text, hwTxt, cleanNote];
         row.height = Math.max(estimateRowHeight(cleanNote, 22, 44), 22);
 
-        const altRow = isKhatimSatXl ? "FFFDF8EA" : (idx % 2 === 1 ? "FFF8FAFC" : "FFFFFFFF");
+        const altRow = idx % 2 === 1 ? "FFF8FAFC" : "FFFFFFFF";
         for (let c = 1; c <= totalCols; c++) {
           let fill = altRow;
           let fontColor = "FF1E293B";
-          let bold = (c === 2 || c === 4 || c === 6 || (ptsOn && c === ptsCol) || (isKhatimSatXl && c === 1));
+          let bold = (c === 2 || c === 4 || c === 6 || (ptsOn && c === ptsCol));
           let sz = c === noteCol ? 9.5 : (c === 2 ? 10.5 : 10);
-          if (c === 2) fontColor = isKhatimSatXl ? "FF102540" : "FF0F172A";
-          if (isKhatimSatXl && (c === 1 || c === 2)) { fill = "FFF5E4B8"; fontColor = "FF102540"; }
-          if (ptsOn && c === ptsCol) { fill = isKhatimSatXl ? "FFFDF8EA" : "FFF8FAFC"; fontColor = "FF142A46"; }
+          if (c === 2) fontColor = "FF0F172A";
+          if (ptsOn && c === ptsCol) { fill = "FFF8FAFC"; fontColor = "FF142A46"; }
           if (c === 4 && minSt.xlFill) { fill = minSt.xlFill; fontColor = minSt.xlFont; bold = true; }
           if (c === 6 && majSt.xlFill) { fill = majSt.xlFill; fontColor = majSt.xlFont; bold = true; }
           if (hasHwSabr && c === hwCol) fill = "FFD1FAE5";
@@ -46965,7 +46888,7 @@ async function exportSupBranchExcelStyled() {
 // ==============================================================================
 // TIBYAN v51: CENTRAL FIREBASE AUTH + REALTIME DATABASE + FOUNDER CONTROL SUITE
 // ==============================================================================
-const TIBYAN_APP_VERSION = "v251";
+const TIBYAN_APP_VERSION = "v252";
 function mkIcon(name, cls = "") {
   return `<svg class="mk-ico${cls ? " " + cls : ""}" aria-hidden="true"><use href="#ico-${name}"/></svg>`;
 }
@@ -54514,4 +54437,4 @@ if (document.readyState === "loading") window.addEventListener("DOMContentLoaded
 
 <!-- Makin App v188 -->
 </html>
-<!-- MAKIN v251 READY -->
+<!-- MAKIN v252 READY -->
